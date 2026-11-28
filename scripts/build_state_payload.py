@@ -69,6 +69,12 @@ def main() -> int:
             ],
         },
         "join": {
+            # The third bucket was in the artifact and missing from the page, so the table stopped at 99.0% before
+            # its own total. It is the small one (blank and the literal '0') and it belongs in the table.
+            "blank_or_zero_k": cov.get("blank_or_zero_label_k"),
+            "blank_or_zero_share": cov.get("blank_or_zero_share"),
+            "basis": ("realised (JV) expenditure, expenditure axis only (vuo='U'), 2016-2025; the recipient register "
+                      "covers 2017-2024, so the same-key screen can only draw on the overlap"),
             "joinable_k": cov["joinable_k"],
             "joinable_share": cov["joinable_share"],
             "other_policy_k": cov["other_policy_label_k"],

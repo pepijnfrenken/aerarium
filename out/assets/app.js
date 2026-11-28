@@ -759,11 +759,13 @@
   /* ---- c: where the registers join ---- */
   var j = S.join || {};
   var jEl = document.getElementById('st-joinable');
-  if (jEl) jEl.textContent = j.joinable_share == null ? '' : share(j.joinable_share) + ' of expenditure';
+  if (jEl) jEl.textContent = j.joinable_share == null ? '' : share(j.joinable_share) + ' by vocabulary';
+  put('st-join-basis', j.basis ? 'Basis: ' + esc(j.basis) + '.' : '');
   put('st-join-table', table(['Instrument label', 'Expenditure, € thousand', 'Share'], [
     ['carries a type the recipient register also prints', k(j.joinable_k), share(j.joinable_share)],
     ['policy instrument name the register never prints', k(j.other_policy_k), share(j.other_policy_share)],
-    ['<b>total expenditure</b>', '<b>'+k(j.total_k)+'</b>', '']
+    ['blank, or the literal "0"', k(j.blank_or_zero_k), share(j.blank_or_zero_share)],
+    ['<b>total realised expenditure</b>', '<b>'+k(j.total_k)+'</b>', '']
   ]) + table(['How much of expenditure can be compared', 'Expenditure, € thousand', 'Share'], [
     // Three different questions. The widest is a vocabulary test and belongs in a table, not in a headline.
     ['a label appears on both sides, any year, any chapter', k((j.screens||{}).vocabulary_k), share((j.screens||{}).vocabulary_share)],

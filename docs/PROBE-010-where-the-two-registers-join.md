@@ -19,10 +19,21 @@ written, because the two tables use the same words for different grains.
 
 Distinct keys at the full four-field grain, **with the year in every tuple and expenditure only** (`vuo='U'`, and
 `artikel_nummer` on the budget side): **28.391** on the budget side against **8.795** in the recipient
-register. A join across them is not a join; it is a filter that keeps whatever happens to collide. The year and the
-axis are part of the definition, not decoration: dropping the year and using `artikel_naam` instead of
-`artikel_nummer` gives 28.365, and the recipient counts are of distinct printed `ontvanger` strings, anonymised
-labels included.
+register. A join across them is not a join; it is a filter that keeps whatever happens to collide.
+
+The count depends on which key is used, and the earlier version of this paragraph attached the wrong number to the
+wrong change. Measured on `vuo='U'`, with the year in every tuple:
+
+| budget key | distinct keys |
+|---|---:|
+| `artikel_nummer` (numeric) + year | 28.391 |
+| `artikel_naam` (name) + year | 28.365 |
+| `artikel_naam` (name), year omitted | 11.451 |
+
+So 28.365 is not what dropping the year gives; it is what swapping the numeric article for the article *name* gives,
+with the year still in the key. Dropping the year collapses the budget side to 11.451. The recipient counts below are
+of distinct printed `ontvanger` strings — 8.795 with the year — and anonymous labels are counted among them, because
+a label is what the register prints.
 
 ## What "instrument" means on each side
 

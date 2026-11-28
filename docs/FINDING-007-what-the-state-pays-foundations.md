@@ -56,7 +56,10 @@ recorded money under a scheme whose name the register does not spell consistentl
 
 ## Identity is the difficulty, not volume
 
-Five entities, 152 rows in total. The work was not summing them, it was deciding which rows belong.
+Five policy institutes across 77 rows, and eleven international foundations across 75: 16 entities and 152 rows if
+the two cohorts are counted together, which they are not. The work was not summing them, it was deciding which rows
+belong. An earlier version put "five entities" beside the 152-row total, joining a cohort count to the combined
+sample.
 
 - **Nine rows named `Nederlandse Organisatie voor Technologie Ontwikkeling` carry Clingendael's KvK**, worth
   €24.703k. They are excluded: the name is TNO's, the register has misfiled the identifier. Excluding them is a

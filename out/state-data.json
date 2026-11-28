@@ -286,6 +286,9 @@
   ]
  },
  "join": {
+  "blank_or_zero_k": 33844522,
+  "blank_or_zero_share": 0.0097,
+  "basis": "realised (JV) expenditure, expenditure axis only (vuo='U'), 2016-2025; the recipient register covers 2017-2024, so the same-key screen can only draw on the overlap",
   "joinable_k": 1691673375,
   "joinable_share": 0.486,
   "other_policy_k": 1755353650,

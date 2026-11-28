@@ -788,8 +788,8 @@ for label, got, want in [
 
 p4 = (REPO / "docs" / "PROBE-004-neveninstellingen-in-the-reports.md").read_text(encoding="utf-8", errors="replace")
 checked += 1
-if "must not be read as a subsidy series" in p4 and "120 distinct name strings" in p4:
-    print("PASS  PROBE-004 states its units and refuses the mixed amount column")
+if "must not be read as a subsidy series" in p4 and "121 distinct" in p4 and "positional choice" in p4:
+    print("PASS  PROBE-004 states its units, its recount, and that a kept amount is positional")
 else:
     print("FAIL  PROBE-004 units or role caveat missing")
     fails.append("PROBE-004 units/role caveat missing")
@@ -1490,6 +1490,79 @@ if 'id="provenance"' in html and "prov-art-table" in html and "prov-find-table" 
 else:
     print("FAIL  the provenance section is missing from the page")
     fails.append("provenance section missing")
+
+# ---------------------------------------------------------------- audit 5, the seven blockers
+f9 = (REPO / "docs" / "FINDING-009-the-join-covers-46-percent.md").read_text(encoding="utf-8")
+for phrase, why in [
+    ("955.131", "XII 2019 JV excess"),
+    ("960.757", "XII 2020 JV excess"),
+    ("929.575", "XII 2018 JV excess"),
+    ("971.838", "XII 2021 JV excess"),
+]:
+    checked += 1
+    if phrase in f9:
+        print(f"PASS  FINDING-009 carries the realised {why}")
+    else:
+        print(f"FAIL  FINDING-009 lost the realised {why}")
+        fails.append(f"FINDING-009 missing JV {why}")
+
+checked += 1
+# The correction sentences quote the old figures on purpose, so the test is that they are no longer published as
+# current rows rather than that the strings have vanished.
+if "| 2019 | XII | € 926.481 k |" not in f9 and "XVII 2017 and 2018 have transfer appropriations" not in f9:
+    print("PASS  the mixed-phase XII table and the non-existent JV negative baseline are gone")
+else:
+    print("FAIL  FINDING-009 still prints a mixed-phase excess or a draft-phase baseline as realised")
+    fails.append("FINDING-009 mixed-phase leftovers")
+
+f8 = (REPO / "docs" / "FINDING-008-the-appropriation-never-carried.md").read_text(encoding="utf-8")
+checked += 1
+if (all(x in f8 for x in ("5.562,8 m", "2.612,6 m", "1.342,3 m", "236.406 k"))
+        and "€ 10.515,8 m, `Subsidies (regelingen)` € 5.499,4 m" not in f8):
+    print("PASS  FINDING-008's comparators are realised, not draft-plus-realised")
+else:
+    print("FAIL  FINDING-008 still adds the phases in its comparators")
+    fails.append("FINDING-008 phase sums")
+
+f2 = (REPO / "docs" / "FINDING-002-party-income-and-donors.md").read_text(encoding="utf-8")
+checked += 1
+if "30.200" in f2 and "remaining six" in f2 and "remaining seven" not in f2:
+    print("PASS  FINDING-002 ranks five cases and counts six in the tail")
+else:
+    print("FAIL  FINDING-002 still lists four cases as the four largest")
+    fails.append("FINDING-002 ranking")
+
+f7 = (REPO / "docs" / "FINDING-007-what-the-state-pays-foundations.md").read_text(encoding="utf-8")
+checked += 1
+if "Five entities, 152 rows" not in f7 and "77 rows" in f7:
+    print("PASS  FINDING-007 no longer joins a cohort count to the combined row total")
+else:
+    print("FAIL  FINDING-007 still says five entities, 152 rows")
+    fails.append("FINDING-007 stale cohort sentence")
+
+checked += 1
+if "567 joined = 328" in f9 and "seven were always excesses" in f9:
+    print("PASS  FINDING-009 separates the historical 533 population from the current 143")
+else:
+    print("FAIL  FINDING-009 conflates the historical and current overshoot populations")
+    fails.append("FINDING-009 historical count")
+
+p10 = (REPO / "docs" / "PROBE-010-where-the-two-registers-join.md").read_text(encoding="utf-8")
+checked += 1
+if all(x in p10 for x in ("28.391", "28.365", "11.451")) and "dropping the year and using" not in p10:
+    print("PASS  PROBE-010 gives key counts with their keys")
+else:
+    print("FAIL  PROBE-010 still attributes 28.365 to the wrong change")
+    fails.append("PROBE-010 key attribution")
+
+checked += 1
+stj = st["join"]
+if (stj.get("blank_or_zero_k") == 33844522
+        and stj["joinable_k"] + stj["other_policy_k"] + stj["blank_or_zero_k"] == stj["total_k"]):
+    print("PASS  the page's label table carries all three buckets and they sum to the total")
+else:
+    print("FAIL  the page's label table drops a bucket or does not sum")
+    fails.append("page label table incomplete")
 
 # ---------------------------------------------------------------- canary
 if "--canary" in sys.argv:

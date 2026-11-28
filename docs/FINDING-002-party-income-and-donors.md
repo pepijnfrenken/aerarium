@@ -41,18 +41,24 @@ Published totals: subsidy 2022 €28.873.282, 2023 €31.477.637, 2024 €29.131
 every year in this window — give to more than one party in the same year, together €376.303,27. Grouping them
 retrospectively as PRO removes two GL/PvdA-only cases (€3.991,56 and €3.776,75) and leaves **nine cases and
 €368.534,96**. The count is a function of the party definition, so it is named rather than presented as a fact.
-The four largest under the historical definition:
+The five largest under the historical definition, recomputed from `out/gifts_donors.csv` at donor-year grain:
 
 | year | donor | total | split |
 |---|---|---|---|
 | 2023 | Stichting The Dreamery Foundation | 140.000 | D66 100.000; GL 20.000; PvdA 20.000 |
 | 2023 | Chipshol 2000 B.V. | 98.400 | BVNL 50.000; FvD 48.400 |
 | 2024 | Godefridus van Hees Fonds | 52.200 | VVD 36.200; D66 16.000 |
+| 2023 | Godefridus van Hees Fonds | 30.200 | VVD 22.200; D66 8.000 |
 | 2023 | Piegretia B.V. | 30.000 | FvD 15.000; PVV 15.000 |
+
+An earlier version listed four rows and called them the four largest: it omitted Godefridus van Hees Fonds 2023,
+which is fourth at € 30.200, and pushed Piegretia to fifth.
 
 Godefridus van Hees Fonds appears in all three years, to D66, VVD, and to two of their neveninstellingen as
 well: VVD's JOVD (€7.200 in 2023, again in 2024) and D66's Mr. Hans van Mierlo Stichting (€8.500 in 2024).
-The remaining seven are individuals giving between €1.000 and €3.000 to GL, PvdA, Volt, CDA or NSC.
+The remaining six are individuals giving between € 3.144,68 and € 6.020,00 per donor-year, to GL, PvdA, CDA and
+NSC. An earlier version said seven cases between € 1.000 and € 3.000, which mixed the reporting threshold with the
+observed amounts.
 
 The donor is the join key. It exists only because the Wfpp requires gever and UBO to be named per
 contribution. Nothing else in the two registers connects them.

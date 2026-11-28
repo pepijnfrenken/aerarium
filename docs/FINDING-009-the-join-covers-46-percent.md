@@ -20,9 +20,11 @@ comparator.
 | above it, but inside the 2% tolerance | 143 |
 | above it by more than 2% | 96 |
 
-The middle bucket is not "within budget". Previously all 533 of the first two were published as "at or below",
-which mislabelled 143 groups the register puts *above* the line but close to it. The tolerance exists because
-re-publication moves a line by small amounts; it does not turn an excess into a match, and the words now say so.
+The middle bucket is not "within budget". The current split is 567 joined = 328 at or below + 143 above but inside
+the tolerance + 96 beyond it. That replaces a mixed-phase diagnostic of 575 joined = 526 at or below + 7 inside the
+tolerance + 42 beyond, where the 533 published as "at or below" was 526 + 7: the seven were always excesses, and the
+143 in the current cohort is a different population, not a reclassification of those seven. The tolerance exists
+because re-publication moves a line by small amounts; it does not turn an excess into a match, and the words say so.
 
 ## The three classes, over all 96 groups
 
@@ -44,16 +46,20 @@ A euro paid *to another chapter* is not a payment to a recipient, so a `Bijdrage
 begrotingshoofdstukken` line can carry an appropriation with no recipient row. **35** of the residual groups sit in
 a chapter-year that has such a line. That is the whole of the claim: the presence of the line, not an edge from it.
 
-| year | chapter | overshoot on `Bijdrage aan medeoverheden` | transfer appropriation | transfer in register |
-|---|---|---:|---:|---:|
-| 2019 | XII | € 926.481 k | € 14.697.584 k | € 6.010.410 k |
-| 2020 | XII | € 922.512 k | € 7.899.748 k | € 6.343.743 k |
-| 2018 | XII | € 860.014 k | € 12.930.367 k | € 6.335.031 k |
-| 2021 | XII | € 835.016 k | € 14.366.592 k | no rows |
+Realised (JV) figures, which is the basis of every number in this finding. The earlier version of this table summed
+the draft and realised phases, which inflated both the excess and the transfer line:
 
-In 2021 chapter XII appropriates € 14,4bn to transfer to other chapters and the register records **no** recipient row
-for it, while the chapter's payments to medeoverheden exceed their own line by € 835m. That is suggestive; it is not
-a reconciliation, and four of the 35 are overshoots *on the transfer instrument itself*, which a transfer cannot
+| year | chapter | JV excess on `Bijdrage aan medeoverheden` | JV transfer appropriation | transfer in register |
+|---|---|---:|---:|---:|
+| 2019 | XII | € 955.131 k | € 6.010.410 k | € 6.010.410 k |
+| 2020 | XII | € 960.757 k | no rows | € 6.343.743 k |
+| 2018 | XII | € 929.575 k | € 6.335.032 k | € 6.335.031 k |
+| 2021 | XII | € 971.838 k | no rows | no rows |
+
+The chapter's payments to medeoverheden exceed their own line in every year shown. In 2021 the register also carries
+no transfer row at all, so that year demonstrates an excess and nothing about transfer structure: an earlier version
+of this paragraph cited a 2021 transfer appropriation of € 14,4bn that exists only in the draft phase. That is
+suggestive; it is not a reconciliation, and four of the 35 are overshoots *on the transfer instrument itself*, which a transfer cannot
 explain. All 35 are therefore left unexplained in financing terms.
 
 ## Three screens, three answers, and only one of them is a join
@@ -103,9 +109,12 @@ instrument. Two of the largest:
 - **VI 2022, `Bijdrage aan medeoverheden`** — € 1.634.121 k over, no transfer appropriation in that chapter-year.
 - **A 2018, `Bijdrage aan agentschappen`** — € 1.625.872 k over, likewise.
 
-Nonpositive baselines are carried rather than classified: XVII 2017 and 2018 have transfer appropriations of
-−€ 272.332 k and −€ 35.922 k, and a negative baseline has no percentage-over-it meaning. Those rows keep their
-signed delta and are flagged `budget_nonpositive` instead of being ordered by ratio.
+Nonpositive baselines have no percentage-over-them meaning, and the store puts every one of them in the draft phase.
+On the realised account XVII has no negative chapter total in any year: the negatives (−€ 329.703 k in 2017,
+−€ 41.575 k in 2018) sit in OWB, so an earlier version of this paragraph, which presented −€ 272.332 k and
+−€ 35.922 k as realised baselines, was reading the phase it had just excluded. The `budget_nonpositive` flag remains
+in the artifact because a store can carry a negative line, but no row in the published realised cohort uses it to
+justify a ratio.
 
 ## The column that would have bridged it is empty
 

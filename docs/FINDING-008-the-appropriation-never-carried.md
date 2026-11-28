@@ -36,13 +36,17 @@ Chapter XVI in 2024:
 - draft appropriation (`OWB`), same line: € 235.885 k — a different quantity, never added to the realised figure;
 - recipient register, `Bekostiging`: **€ 24.419.057 k across 30 distinct recipient spellings**.
 
-The chapter's real appropriation instruments in 2024 are policy lines: `Geneeskundige geestelijke gezondheidszorg`
-€ 10.515,8 m, `Subsidies (regelingen)` € 5.499,4 m, `Geriatrische revalidatiezorg en eerstelijnsverblijf` € 2.647,2 m.
+The chapter's real appropriation instruments in 2024 are policy lines, on the realised account: `Geneeskundige
+geestelijke gezondheidszorg` € 5.562,8 m, `Subsidies (regelingen)` € 2.612,6 m, `Geriatrische revalidatiezorg en
+eerstelijnsverblijf` € 1.342,3 m. An earlier version of this paragraph published € 10.515,8 m, € 5.499,4 m and
+€ 2.647,2 m, which were the draft and realised phases added together on a page that exists to insist they are never
+added. The realised figures are the ones that can be compared with a payment register.
 There is no large appropriation line called `Bekostiging` because the money entering the register under that name
 does not come from the appropriation: it flows through the Zorginstituut from the zorgverzekeringsfonds and the Wlz.
 
 The same shape recurs in 2017, 2019, 2020, 2021 and 2023 — 2023 runs € 245.411 k realised against € 32.246.736 k in
-the register. It is **not** every year: in 2022 XVI carries € 413.627 k on the line and the register has no
+the register. It is **not** every year: in 2022 XVI carries € 236.406 k realised on the line (€ 413.627 k was
+the draft and realised phases added together, corrected here) and the register has no
 `Bekostiging` row at all, which is a coverage gap, not a reconciliation.
 
 ## Bijdrage aan sociale fondsen is the same shape

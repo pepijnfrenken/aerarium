@@ -1,8 +1,10 @@
 # PROBE 004 — the neveninstellingen each party names in its own report
 
 `scripts/extract_neveninstellingen.py` over `corpus/text/` (92 reports, 2020-2024). Output:
-`out/neveninstellingen.csv`, **242 rows** across **54 party-years**, **120 distinct name strings**, or **118** once
-punctuation is normalised, and **127 rows carrying an amount**. Retrieved 2026-11-20.
+`out/neveninstellingen.csv`, **242 rows** across **54 party-years** and **17 filer labels**, **121 distinct
+`entiteit` strings**, or **116** once case and punctuation are normalised, and **127 rows carrying an amount**.
+Recounted from the committed CSV; the earlier version said 120 and 118, and the exact-string count was off by one.
+Retrieved 2026-11-20.
 
 Two units matter here and they are easy to confuse: a row is a mention of an entity in one party's report for one
 year, not an entity, and not a payment. The count of distinct strings is also a string count: the same body printed
@@ -72,8 +74,12 @@ heading it came from. The evidence quote preserves that heading.
   `Wiardi Beckmanstichting` and `Wiardi Beckman Stichting`. Same for `Eduardo Freistichting` versus the register's
   `Eduardo Frei Stichting`, and `Fondsenwervinq` with a `q` from the PDF text layer. Per the project rule, an
   entity total across years is a decision about these strings and belongs in an adjudication ledger.
-- **Two figures on one line are refused, not guessed.** Budget-versus-actual columns leave nothing in the line
-  saying which is which, so the row keeps the name and drops the amount.
+- **Two figures on one line: the rule is narrower than the practice.** Where the line does not say which figure is
+  the amount, the row keeps the name and drops the amount — but not everywhere. Row 66 keeps € 28.460 from
+  `Rekening-courant Stichting Ondersteuning Tweede Kamerfractie FVD  33.181  28.460`, where the heading says nothing
+  about which column is which; the second figure was taken as the amount because it is the last on the line. That is
+  a positional choice, and `bedrag_is` on that row says the role is not distinguished rather than claiming it is. A
+  reader who needs certainty on those rows should treat the amount as a candidate.
 - **A few sub-€10 amounts survive.** They are page numbers or stray digits near a table. They are visible in
   `bedrag_eur` and were not deleted, because silent deletion is how a dataset starts lying.
 - **Party keys are canonicalised, filenames are not.** `FVD`→`FvD`, `GroenLinks`→`GL`, `ChristenUnie`→`CU`,
