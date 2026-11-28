@@ -28,6 +28,7 @@ fails the build; a hand-made file must be declared CURATED with a reason.
 | `overshoots.json` | scripts/overshoots.py |  |
 | `party-line-disclosure.csv` | src/aerarium/cli.py `aer grade` |  |
 | `party-lineage.json` | CURATED | Hand-entered party lineage: one dated event per name change, merger or split, each with a source URL. No public register states when a party stopped existing; the statute and the party's own announcements do. |
+| `provenance.json` | scripts/build_provenance.py | findings and probes parsed from docs/INDEX.md; artifact list read off out/ |
 | `rekenkamer.json` | scripts/classify_rekenkamer.py --titles |  |
 | `seats.json` | CURATED | Kiesraad seat allocation, transcribed per election. The seat builder serialises curated figures rather than parsing a machine-readable source, because the published result files are PDFs. |
 | `spending-campaign.csv` | scripts/extract_spending.py |  |
@@ -35,7 +36,7 @@ fails the build; a hand-made file must be declared CURATED with a reason.
 | `thinktanks.json` | scripts/thinktanks.py |  |
 | `view-data.json` | scripts/export_view.py (second pass) | the derivation has to land in the payload, so the export runs twice |
 
-28 artifacts: 6 curated, 22 generated.
+29 artifacts: 6 curated, 23 generated.
 
 ## Rebuild order
 
@@ -63,8 +64,9 @@ reads a file nothing earlier produces fails this script rather than producing a 
 18. `scripts/export_view.py (first pass)` — pass one exists because classify_donors reads this file
 19. `scripts/classify_donors.py`
 20. `scripts/export_view.py (second pass)` — the derivation has to land in the payload, so the export runs twice
-21. `scripts/build_state_payload.py`
-22. `scripts/reembed_view.py` — injects both payloads into out/index.html
-23. `scripts/check_page_renders.py` — executes the page's script against the embedded payload under node
-24. `scripts/build_manifest.py` — this file
-25. `scripts/verify_bindings.py` — binds prose to artifacts; must exit 0, then --canary must trip
+21. `scripts/build_provenance.py` — findings and probes parsed from docs/INDEX.md; artifact list read off out/
+22. `scripts/build_state_payload.py`
+23. `scripts/reembed_view.py` — injects both payloads into out/index.html
+24. `scripts/check_page_renders.py` — executes the page's script against the embedded payload under node
+25. `scripts/build_manifest.py` — this file
+26. `scripts/verify_bindings.py` — binds prose to artifacts; must exit 0, then --canary must trip

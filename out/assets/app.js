@@ -814,4 +814,42 @@
   var chKeys = Object.keys(byCh).slice(0, 10);
   put('rk-chapter-table', chKeys.length ? table(['Chapter', 'Findings attached by title'],
     chKeys.map(function(c){ return ['ch '+esc(c), NF.format(byCh[c])]; })) : '');
+
+  /* ---------- 11. provenance ---------- */
+  // The route back to the documents. Built from docs/INDEX.md and out/ by scripts/build_provenance.py, so this list
+  // cannot drift from the repository the way a typed index would.
+  var prov = S.provenance;
+  if(prov){
+    document.getElementById('prov-repo').innerHTML =
+      'Repository: <a href="'+esc(prov.repo)+'" rel="noopener"><b>'+esc(prov.repo.replace(/^https?:\/\//,''))+'</b></a>'+
+      ' \u00b7 the code, the findings and every artifact below. '+
+      'This page is generated from the same commit; what you are reading and what you can check are the same build.';
+    // The filename is a path, not a title: it carries the number, the kind and the slug the reader does not need
+    // twice. The link keeps the ref and the slug, shortened, and the claim gets the rest of the width and wraps.
+    function provList(rows, firstCol){
+      if(!rows || !rows.length) return '<p class="fine">None published.</p>';
+      return table([firstCol, 'What it establishes'],
+        rows.map(function(r){
+          var slug = r.file.replace(/\.md$/,'').replace(/^(FINDING|PROBE)-\d+-/, '');
+          return ['<a href="'+esc(r.url)+'" rel="noopener" title="'+esc(r.file)+'"><b>'+esc(r.ref)+'</b> '+esc(slug)+'</a>',
+                  esc(r.claim)];
+        }));
+    }
+    put('prov-find-table', provList(prov.findings, 'Finding'));
+    put('prov-probe-table', provList(prov.probes, 'Probe'));
+    document.getElementById('prov-count').textContent =
+      prov.findings.length+' findings \u00b7 '+prov.probes.length+' probes';
+    var arts = prov.artifacts || [];
+    // Sizes below a kilobyte rounded to "0 kB", which reads as an empty file. The extension is already in the name,
+    // so a separate format column repeated what the reader could see.
+    function sizeLabel(b){
+      if(b < 1024) return b+' B';
+      if(b < 1048576) return Math.max(1, Math.round(b/1024))+' kB';
+      return (b/1048576).toFixed(1)+' MB';
+    }
+    put('prov-art-table', arts.length ? table(['Artifact', 'Size'], arts.map(function(f){
+      return ['<a href="'+esc(f.url)+'" rel="noopener">'+esc(f.name)+'</a>', sizeLabel(f.bytes)];
+    })) : '');
+    document.getElementById('prov-art-count').textContent = arts.length+' files';
+  }
 })();

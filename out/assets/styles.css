@@ -276,7 +276,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
    summary table has nothing to scroll to, so it keeps the natural width. ID selectors win over the element rule
    inside the media query whatever the order. */
 #st-spend-table table,
-#rk-kinds-table table{min-width:0}
+#rk-kinds-table table,
+/* The provenance tables are two-column summaries too: a floor of 820 makes them scroll sideways and cuts the
+   claim off, which is exactly what happened until they were added here. */
+#prov-find-table table,
+#prov-probe-table table,
+#prov-art-table table{min-width:0}
 
 /* The first column of the rung-6 table carries row labels, not column headings. It was built with <th> cells and
    inherited the measurement-header styling - uppercase, letter-spaced, muted - which made every row look like a
@@ -286,3 +291,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   border-bottom:1px solid var(--rule2);vertical-align:middle;white-space:normal
 }
 #rk-kinds-table tbody tr:last-child th{font-weight:500}
+
+/* The provenance tables carry prose in their last column, unlike every other table on the page, which carries
+   numbers. Left to the default they ran wider than the column and cut the sentence off mid-word. */
+#prov-find-table table, #prov-probe-table table{width:100%;table-layout:fixed}
+#prov-find-table td:first-child, #prov-probe-table td:first-child,
+#prov-find-table th:first-child, #prov-probe-table th:first-child{width:240px}
+#prov-find-table td:last-child, #prov-probe-table td:last-child{overflow-wrap:anywhere}
+#prov-find-table th, #prov-probe-table th{white-space:normal}
+#prov-find-table td:last-child, #prov-probe-table td:last-child{
+  white-space:normal;line-height:1.45;padding-right:14px;vertical-align:top
+}
+/* The slug is one long token; nowrap on it forced the whole table wider than its column, which is what cut the
+   claim off at the right edge. It wraps now, and the cell stays top-aligned. */
+#prov-find-table td:first-child, #prov-probe-table td:first-child{
+  white-space:normal;overflow-wrap:anywhere;vertical-align:top
+}
+/* The first cell of every row is a <th> in this helper, and the global header rule centres it. These are row
+   labels, so they read from the left like every other label on the page. */
+#prov-find-table tbody th, #prov-probe-table tbody th, #prov-art-table tbody th{text-align:left}
+#prov-art-table td:first-child{white-space:nowrap}

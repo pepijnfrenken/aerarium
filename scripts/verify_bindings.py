@@ -1457,6 +1457,40 @@ for phrase, label in [
         print(f"FAIL  {label}: missing '{phrase}'")
         fails.append(f"README missing {phrase}")
 
+# ---------------------------------------------------------------- provenance section (page 11)
+prov = json.loads((OUT / "provenance.json").read_text(encoding="utf-8"))
+finding_files = sorted(f.name for f in (REPO / "docs").glob("FINDING-*.md"))
+checked += 1
+if len(prov["findings"]) == len(finding_files):
+    print(f"PASS  the page indexes every finding on disk: {len(prov['findings'])}")
+else:
+    print(f"FAIL  page indexes {len(prov['findings'])} findings, disk has {len(finding_files)}")
+    fails.append("provenance findings do not match docs/")
+
+checked += 1
+if prov["repo"].startswith("https://github.com/") and all(
+        r["url"].startswith(prov["repo"]) for r in prov["findings"] + prov["probes"]):
+    print("PASS  every finding and probe carries a repository URL")
+else:
+    print("FAIL  a finding or probe has no repository URL")
+    fails.append("provenance entry without a URL")
+
+data_files = [f for f in (OUT).rglob("*") if f.is_file() and f.suffix in (".json", ".csv")
+              and str(f.relative_to(OUT)) not in {"state-data.json", "provenance.json"}]
+checked += 1
+if len(prov["artifacts"]) == len(data_files):
+    print(f"PASS  the artifact list is the contents of out/: {len(prov['artifacts'])} files")
+else:
+    print(f"FAIL  artifact list has {len(prov['artifacts'])}, out/ has {len(data_files)} data files")
+    fails.append("provenance artifact list does not match out/")
+
+checked += 1
+if 'id="provenance"' in html and "prov-art-table" in html and "prov-find-table" in html:
+    print("PASS  the page carries the provenance section and its three containers")
+else:
+    print("FAIL  the provenance section is missing from the page")
+    fails.append("provenance section missing")
+
 # ---------------------------------------------------------------- canary
 if "--canary" in sys.argv:
     print("\n-- canary: perturbing one bound value to prove this checker can fail --")

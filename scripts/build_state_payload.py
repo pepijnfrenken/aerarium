@@ -45,8 +45,14 @@ def main() -> int:
     rk_counts = rk["counts"]
     rk_cov = rk["coverage"]
 
+    prov_path = OUT / "provenance.json"
+    prov = json.loads(prov_path.read_text(encoding="utf-8")) if prov_path.exists() else None
+
     payload = {
         "generated_by": "scripts/build_state_payload.py",
+        # The page's route back to its own documents: findings and probes parsed from docs/INDEX.md, artifacts read
+        # off out/. None means the step has not run, which the page renders as an absence rather than an empty list.
+        "provenance": prov,
         "year": gov.get("year"),
         "unit": "EUR thousand",
         "spend": {

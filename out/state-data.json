@@ -1,5 +1,238 @@
 {
  "generated_by": "scripts/build_state_payload.py",
+ "provenance": {
+  "generated_by": "scripts/build_provenance.py",
+  "repo": "https://github.com/pepijnfrenken/aerarium",
+  "findings": [
+   {
+    "ref": "001",
+    "file": "FINDING-001-party-line-disclosure.md",
+    "claim": "Party line disclosure 2016–2026: what the register publishes per party-year, and where a year is absent rather than zero.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/FINDING-001-party-line-disclosure.md"
+   },
+   {
+    "ref": "002",
+    "file": "FINDING-002-party-income-and-donors.md",
+    "claim": "Party income, and the donors appearing in more than one place; phrase hits are labelled as text matches, not verified readings.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/FINDING-002-party-income-and-donors.md"
+   },
+   {
+    "ref": "003",
+    "file": "FINDING-003-who-donates.md",
+    "claim": "Who donates: eighteen filers with positive gift money, spelling variants of one entity, and what the register will not tell you.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/FINDING-003-who-donates.md"
+   },
+   {
+    "ref": "004",
+    "file": "FINDING-004-spending-is-not-comparable.md",
+    "claim": "Party spending cannot be compared across parties from these documents; ten party-years with conflicting values.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/FINDING-004-spending-is-not-comparable.md"
+   },
+   {
+    "ref": "005",
+    "file": "FINDING-005-sp-and-pvv.md",
+    "claim": "SP's money is largely its own MPs' contributions; PVV's disclosures are near-empty and its debt line contradicts itself.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/FINDING-005-sp-and-pvv.md"
+   },
+   {
+    "ref": "006",
+    "file": "FINDING-006-what-a-ministry-spends.md",
+    "claim": "How big a ministry is: the `vuo` axis, programme spending, and why the personnel instrument is not the wage bill.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/FINDING-006-what-a-ministry-spends.md"
+   },
+   {
+    "ref": "007",
+    "file": "FINDING-007-what-the-state-pays-foundations.md",
+    "claim": "What the state pays policy institutes and party-international foundations, split by scheme, with the anonymised rows reported beside.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/FINDING-007-what-the-state-pays-foundations.md"
+   },
+   {
+    "ref": "008",
+    "file": "FINDING-008-the-appropriation-never-carried.md",
+    "claim": "€178,5bn of recipient money has no **realised** appropriation line behind it: premium- and fund-financed flows, graded as financed outside the appropriation.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/FINDING-008-the-appropriation-never-carried.md"
+   },
+   {
+    "ref": "009",
+    "file": "FINDING-009-the-join-covers-46-percent.md",
+    "claim": "The join covers 48,6% of realised expenditure; the other 50,4% is a vocabulary gap, not a disclosure failure. Also the correction that removed the draft phase from every appropriation in 008.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/FINDING-009-the-join-covers-46-percent.md"
+   }
+  ],
+  "probes": [
+   {
+    "ref": "001",
+    "file": "PROBE-001-what-the-sources-return.md",
+    "claim": "The first real calls: shapes, units, omission risks.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-001-what-the-sources-return.md"
+   },
+   {
+    "ref": "004",
+    "file": "PROBE-004-neveninstellingen-in-the-reports.md",
+    "claim": "The ancillary entities each party names in its own annual report: 242 rows, 54 party-years, 118 normalised names.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-004-neveninstellingen-in-the-reports.md"
+   },
+   {
+    "ref": "005",
+    "file": "PROBE-005-where-2025-lives.md",
+    "claim": "Why the dashboard series stops at 2024 and where 2025 lives; the candidate and party thresholds are different figures.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-005-where-2025-lives.md"
+   },
+   {
+    "ref": "006",
+    "file": "PROBE-006-recipients-are-not-a-decomposition.md",
+    "claim": "The recipient register is not a decomposition of a chapter total; the r3→r4 edge is instrument-level.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-006-recipients-are-not-a-decomposition.md"
+   },
+   {
+    "ref": "007",
+    "file": "PROBE-007-supplementary-budgets-not-served.md",
+    "claim": "`phase=O1`/`O2` return the union of draft and annual account, with a success status: the supplementary budgets are advertised and not served.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-007-supplementary-budgets-not-served.md"
+   },
+   {
+    "ref": "008",
+    "file": "PROBE-008-rekenkamer-is-documents-not-data.md",
+    "claim": "The Rekenkamer publishes findings as PDFs, not data; rung 6 is classification, not a key join.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-008-rekenkamer-is-documents-not-data.md"
+   },
+   {
+    "ref": "009",
+    "file": "PROBE-009-rekenkamer-crawl-and-what-titles-carry.md",
+    "claim": "The publication register enumerated from its own sitemap, harvested whole (2.677 of 2.677), and what titles alone can carry: 1.003 publications with 1.202 chapter attachments, body text unread.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-009-rekenkamer-crawl-and-what-titles-carry.md"
+   },
+   {
+    "ref": "010",
+    "file": "PROBE-010-where-the-two-registers-join.md",
+    "claim": "Where the two registers actually join: chapter × instrument type, not article, because the same word names a policy instrument on one side and a category on the other.",
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-010-where-the-two-registers-join.md"
+   }
+  ],
+  "artifacts": [
+   {
+    "name": "candidate-gifts-2025.csv",
+    "bytes": 144291,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/candidate-gifts-2025.csv"
+   },
+   {
+    "name": "debts-2025.json",
+    "bytes": 26943,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/debts-2025.json"
+   },
+   {
+    "name": "donor-claims.json",
+    "bytes": 13971,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/donor-claims.json"
+   },
+   {
+    "name": "donor-typology.json",
+    "bytes": 574172,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/donor-typology.json"
+   },
+   {
+    "name": "flow.json",
+    "bytes": 6449,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/flow.json"
+   },
+   {
+    "name": "gift-timing.json",
+    "bytes": 8123,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gift-timing.json"
+   },
+   {
+    "name": "gifts-2025-election.csv",
+    "bytes": 291816,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gifts-2025-election.csv"
+   },
+   {
+    "name": "gifts-2025-election.json",
+    "bytes": 4298,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gifts-2025-election.json"
+   },
+   {
+    "name": "gifts-2025-post-election.csv",
+    "bytes": 28378,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gifts-2025-post-election.csv"
+   },
+   {
+    "name": "gifts_donors.csv",
+    "bytes": 1275212,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gifts_donors.csv"
+   },
+   {
+    "name": "gifts_donors_public.csv",
+    "bytes": 1194310,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gifts_donors_public.csv"
+   },
+   {
+    "name": "gifts_reconcile.csv",
+    "bytes": 7357,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gifts_reconcile.csv"
+   },
+   {
+    "name": "govrun.json",
+    "bytes": 32426,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/govrun.json"
+   },
+   {
+    "name": "media-debt.json",
+    "bytes": 9789,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/media-debt.json"
+   },
+   {
+    "name": "neveninstellingen-functie.json",
+    "bytes": 5494,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/neveninstellingen-functie.json"
+   },
+   {
+    "name": "neveninstellingen.csv",
+    "bytes": 47989,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/neveninstellingen.csv"
+   },
+   {
+    "name": "overshoots.json",
+    "bytes": 36374,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/overshoots.json"
+   },
+   {
+    "name": "party-line-disclosure.csv",
+    "bytes": 13929,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/party-line-disclosure.csv"
+   },
+   {
+    "name": "party-lineage.json",
+    "bytes": 3135,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/party-lineage.json"
+   },
+   {
+    "name": "rekenkamer.json",
+    "bytes": 1871582,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/rekenkamer.json"
+   },
+   {
+    "name": "seats.json",
+    "bytes": 1688,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/seats.json"
+   },
+   {
+    "name": "spending-campaign.csv",
+    "bytes": 25704,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/spending-campaign.csv"
+   },
+   {
+    "name": "thinktanks.json",
+    "bytes": 36803,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/thinktanks.json"
+   },
+   {
+    "name": "view-data.json",
+    "bytes": 666648,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/view-data.json"
+   }
+  ],
+  "note": "Findings and probes are parsed from docs/INDEX.md, which is where this project records what each document claims; the artifact list is the contents of out/. Links point at the repository, so a reader can open the document that carries every figure on this page."
+ },
  "year": 2024,
  "unit": "EUR thousand",
  "spend": {
