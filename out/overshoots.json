@@ -1268,20 +1268,6 @@
    "class": "transfer-structure"
   },
   {
-   "jaar": 2022,
-   "chapter": "XVII",
-   "instrument": "Bijdrage aan (andere) begrotingshoofdstukken",
-   "budget_k": 0,
-   "register_k": 1046,
-   "overshoot_k": 1046,
-   "budget_nonpositive": true,
-   "transfer_budget_k": 0,
-   "transfer_register_k": 1046,
-   "transfer_budget_rows": 7,
-   "transfer_register_rows": 2,
-   "class": "unexplained"
-  },
-  {
    "jaar": 2023,
    "chapter": "V",
    "instrument": "Bijdrage aan agentschappen",
@@ -1293,6 +1279,20 @@
    "transfer_register_k": 843,
    "transfer_budget_rows": 3,
    "transfer_register_rows": 3,
+   "class": "unexplained"
+  },
+  {
+   "jaar": 2022,
+   "chapter": "XVII",
+   "instrument": "Bijdrage aan (andere) begrotingshoofdstukken",
+   "budget_k": 0,
+   "register_k": 1046,
+   "overshoot_k": 1046,
+   "budget_nonpositive": true,
+   "transfer_budget_k": 0,
+   "transfer_register_k": 1046,
+   "transfer_budget_rows": 7,
+   "transfer_register_rows": 2,
    "class": "unexplained"
   },
   {

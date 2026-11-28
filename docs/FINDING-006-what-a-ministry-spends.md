@@ -10,8 +10,11 @@ year. The check that caught it was an eleven-year series in `scripts/flow.py`: t
 
 **Corrected answer, 2024, realised account, expenditure axis only:** **€401.303.575k**. Of that,
 **€59.267.080k** is financial transactions and **€10.566.821k** moves to another budget chapter.
-**Programme spending is €331.469.674k.** Personnel is **€17.503.748k, or 5,3%** of it — and that is not the
-state's wage bill, for the reason in section 4.
+**Programme spending is €331.469.674k.** Personnel is **€17.503.748k, or 5,3% of programme spending**
+(4,4% of the gross expenditure axis) — and that is not the state's wage bill, for the reason in
+section 4. The two shares have different denominators and are published side by side in the artifact
+(`personnel_share_of_expenditure_pct` over programme spending, `personnel_share_of_axis_pct` over the
+gross axis); they are never one number.
 
 Artifact: `out/govrun.json`, built by `scripts/govrun.py`. Bound in `scripts/verify_bindings.py`.
 
@@ -21,7 +24,7 @@ Artifact: `out/govrun.json`, built by `scripts/govrun.py`. Bound in `scripts/ver
 |---|---|---:|---|
 | receipts | `O` | 92.034.075 | money coming in, including fund revenues and fines |
 | **expenditure** | `U` | **401.303.575** | what the chapters spend |
-| commitments | `V` | 0 | verplichtingen; absent 2023-2025, present 2016-2022 |
+| commitments | `V` | — (no rows) | verplichtingen; the 2024 JV carries no commitment rows at all, so the artifact publishes `commitments_k: null` with `commitments_rows: 0` — absent, not zero. Present in the store 2016–2022, absent from 2023 onward. |
 
 Commitments are not a smaller version of expenditure and were never additive to it. Where both exist they
 differ in timing, not in kind. Adding them is the error this finding used to make.
@@ -42,24 +45,31 @@ Two rows show why the axis matters. **Financiën** appears in the chapter table 
 
 ## 3. Each chapter on programme spending, 2024 (€k)
 
-| ch | ministry | programme | not programme | personnel | personnel % |
+Personnel percentages in this table divide by the chapter's **programme spending** (column 3), the
+same denominator as the national 5,3%. The artifact's per-chapter `personnel_share_of_realised_pct`
+divides by the **gross chapter sum** (`realised_k`), which is why IX reads 5,9% there and 20,8% here —
+two different denominators, never one number. A dash in the personnel column means the chapter carries
+no `Personele uitgaven` rows at all in 2024 (the artifact publishes `personnel_k: null` with
+`personnel_rows: 0`), which is not the same as a zero sum over existing rows.
+
+| ch | ministry | programme | not programme | personnel | personnel % of programme |
 |---|---|---:|---:|---:|---:|
 | XV | Sociale Zaken en Werkgelegenheid | 110.211.151 | 59.366 | 511.117 | 0,5% |
 | VIII | Onderwijs, Cultuur en Wetenschap | 53.448.818 | 3.014.965 | 365.321 | 0,7% |
-| B | Gemeentefonds | 43.835.927 | 0 | 0 | — |
+| B | Gemeentefonds | 43.835.927 | 0 | — | — |
 | VI | Justitie en Veiligheid | 25.483.438 | 0 | 1.447.008 | 5,7% |
 | IX | Financiën en Nationale Schuld | 21.725.430 | 54.586.916 | 4.521.103 | 20,8% |
 | XVI | Volksgezondheid, Welzijn en Sport | 15.729.481 | 21.438 | 509.869 | 3,2% |
 | X | Defensie | 12.358.734 | 89.477 | 8.308.166 | 67,2% |
 | VII | Binnenlandse Zaken en Koninkrijksrelaties | 10.762.328 | 162.943 | 466.542 | 4,3% |
-| V | Buitenlandse Zaken | 10.187.379 | 0 | 0 | — |
+| V | Buitenlandse Zaken | 10.187.379 | 0 | — | — |
 | XIII | Economische Zaken | 8.775.808 | 1.233.862 | 551.702 | 6,3% |
-| C | Provinciefonds | 3.954.345 | 0 | 0 | — |
-| XVII | Buitenlandse Handel en Ontwikkelingssamenwerking | 3.945.006 | 40.800 | 0 | — |
+| C | Provinciefonds | 3.954.345 | 0 | — | — |
+| XVII | Buitenlandse Handel en Ontwikkelingssamenwerking | 3.945.006 | 40.800 | — | — |
 | XIV | Landbouw, Natuur en Voedselkwaliteit | 3.937.436 | 106.519 | 196.179 | 5,0% |
 | XII | Infrastructuur en Waterstaat | 3.510.189 | 10.408.456 | 602.353 | 17,2% |
-| A | Infrastructuurfonds | 3.397.282 | 0 | 0 | — |
-| H | BES-fonds | 103.883 | 0 | 0 | — |
+| A | Infrastructuurfonds | 3.397.282 | 0 | — | — |
+| H | BES-fonds | 103.883 | 0 | — | — |
 | IV | Koninkrijksrelaties | 103.039 | 109.159 | 24.388 | 23,7% |
 
 Four chapters are funds rather than ministries (B Gemeentefonds, C Provinciefonds, A Infrastructuurfonds, H
@@ -72,20 +82,36 @@ because they are chapters of the Rijksbegroting, not because they are organisati
 
 - **Defensie** books €8.308.166k there — 67,2% of its programme spending. A defence force whose cost is mostly
   people is plausible.
-- **Buitenlandse Zaken** (V) and **BHOS** (XVII) show **zero** in 2024 while their other-year personnel totals
-  are not zero. Their staff costs are booked as contributions or opdrachten.
+- **Buitenlandse Zaken** (V) and **BHOS** (XVII) have **no `Personele uitgaven` rows at all** in 2024 —
+  absence, not a zero sum — while their other-year personnel totals are not zero. Their staff costs are
+  booked as contributions or opdrachten. The artifact now publishes this as `personnel_k: null` beside
+  `personnel_rows: 0`.
 - Six chapters — B, V, XVII, C, A, H — have no personnel row at all in 2024.
 
 A national share over this instrument measures **which ministries use the label**, not how much of the Dutch
-state's money goes on pay. The per-chapter column is what the account says; the national 5,3% carries that
-warning in the artifact. Answering the wage-bill question properly needs the apparaatskosten tables, or the
-Jaarrapportage Bedrijfsvoering Rijk — a separate ingest, named rather than approximated.
+state's money goes on pay. The per-chapter column is what the account says; the national 5,3% (of programme
+spending; 4,4% of the gross expenditure axis) carries that warning in the artifact. Answering the wage-bill
+question properly needs the apparaatskosten tables, or the Jaarrapportage Bedrijfsvoering Rijk — a separate
+ingest, named rather than approximated.
 
-## 5. Draft against realisation
+## 5. Draft against realisation, and why the artifact's year is 2024
 
 The API serves `OWB` (draft) and `JV` (realised) and **not O1/O2**, the suppletoire wetten. "Ceiling" here
 means the draft ceiling, and the distance to the account contains every Voorjaarsnota and Najaarsnota this
 source cannot show. No budget-versus-actual percentage is published for that reason.
+
+The artifact's per-chapter `delta_pct` therefore carries an explicit label (`delta_pct_note` beside each
+chapter, and a `limits.delta_pct` entry in the artifact): it is a **phase-to-phase diagnostic** — the
+draft beside the account of the same year — and not a variance against a budget. It inherits every
+limitation in this section and is not comparable across years that changed the suppletoire structure.
+
+**Why the artifact's year is 2024.** The generator's earlier comment claimed 2024 was the last year with
+both a draft and a realised account. That was false: 2025 carries both phases in the store (18 JV and 20
+OWB chapter codes). The actual selection criterion, verified against the store, is: **the latest year
+whose JV leaves no chapter realised without an OWB row beside it** (no JV-only chapter). 2025 fails it
+because chapter IX is realised there with no OWB rows at all. Partial coverage is a property of the store
+in every year and is labelled rather than hidden: 2024 itself has no JV rows for III (Algemene Zaken) and
+F (Diergezondheidsfonds), both of which carry OWB rows that year.
 
 ## 6. Two more columns that do not do what their names suggest
 

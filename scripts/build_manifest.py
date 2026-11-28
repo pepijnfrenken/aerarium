@@ -15,6 +15,7 @@ can tell which rows carry a document behind them. Curated is not a defect; an *u
 from __future__ import annotations
 
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -32,8 +33,9 @@ CURATED: dict[str, str] = {
         "'from_name' basis. Registers publish names and amounts, never what an entity does."
     ),
     "seats.json": (
-        "Kiesraad seat allocation, transcribed per election. The seat builder serialises curated figures rather "
-        "than parsing a machine-readable source, because the published result files are PDFs."
+        "Kiesraad seat allocation, transcribed per election, and written out by scripts/build_seats.py from a table "
+        "held inside that script. It is curated in substance (the published results are PDFs, not data) and generated "
+        "in form, and both halves are stated because either one alone misleads a reader about where to edit."
     ),
     "assets/styles.css": (
         "The page's stylesheet, extracted from the inline <style> block so the page's markup, styling and "
@@ -63,10 +65,14 @@ PIPELINE: list[dict] = [
     {"step": "scripts/redact_outputs.py", "writes": ["gifts_donors_public.csv"], "reads": ["gifts_donors.csv"]},
     {"step": "scripts/extract_spending.py", "writes": ["spending-campaign.csv"], "reads": []},
     {"step": "scripts/extract_neveninstellingen.py", "writes": ["neveninstellingen.csv"], "reads": []},
-    {"step": "scripts/build_seats.py", "writes": [], "reads": ["seats.json"],
-     "note": "serialises the curated seat table; seats.json is the curated source, not a product of this step"},
+    {"step": "scripts/build_seats.py", "writes": ["seats.json"], "reads": [],
+     "note": "serialises a seat table held as a literal in the script; seats.json is that serialisation, and the "
+             "script is where the curated figures actually live"},
     {"step": "src/aerarium/cli.py `aer grade`", "writes": ["party-line-disclosure.csv"], "reads": []},
     {"step": "scripts/gift_timing.py", "writes": ["gift-timing.json"], "reads": ["gifts_donors.csv"]},
+    {"step": "scripts/ingest_all_chapters.py", "writes": [], "reads": [],
+     "note": "loads the full budget into the store; the state figures do not exist without it, and the README "
+             "bootstrap used to ingest chapter VII only"},
     {"step": "scripts/govrun.py", "writes": ["govrun.json"], "reads": []},
     {"step": "scripts/thinktanks.py", "writes": ["thinktanks.json"], "reads": []},
     {"step": "scripts/classify_creditors.py", "writes": ["media-debt.json"],
@@ -76,20 +82,30 @@ PIPELINE: list[dict] = [
     {"step": "scripts/flow.py", "writes": ["flow.json"], "reads": []},
     {"step": "scripts/overshoots.py", "writes": ["overshoots.json"], "reads": []},
     {"step": "scripts/classify_rekenkamer.py --titles", "writes": ["rekenkamer.json"], "reads": []},
+    # The export reads eleven artifacts, not nine, and the second pass re-runs the first pass's loaders rather than
+    # reading only the typology. Both are declared, because a step whose inputs are understated is a step nobody can
+    # reproduce.
     {"step": "scripts/export_view.py (first pass)", "writes": ["view-data.json"],
      "reads": ["gifts_donors.csv", "gifts_reconcile.csv", "party-line-disclosure.csv", "gifts-2025-election.json",
                "debts-2025.json", "media-debt.json", "neveninstellingen-functie.json", "spending-campaign.csv",
-               "party-lineage.json"],
-     "note": "pass one exists because classify_donors reads this file"},
+               "party-lineage.json", "seats.json"],
+     "optional_reads": ["donor-typology.json"],
+     "note": "pass one exists because classify_donors reads this file; it also re-loads a typology left by a "
+             "previous build, so on a re-run it reads what pass two wrote"},
     {"step": "scripts/classify_donors.py", "writes": ["donor-typology.json"], "reads": ["view-data.json"]},
     {"step": "scripts/export_view.py (second pass)", "writes": ["view-data.json"],
-     "reads": ["donor-typology.json"], "note": "the derivation has to land in the payload, so the export runs twice"},
+     "reads": ["gifts_donors.csv", "gifts_reconcile.csv", "party-line-disclosure.csv", "gifts-2025-election.json",
+               "debts-2025.json", "media-debt.json", "neveninstellingen-functie.json", "spending-campaign.csv",
+               "party-lineage.json", "seats.json", "donor-typology.json"],
+     "note": "the derivation has to land in the payload, so the export runs twice; this pass repeats pass one's "
+             "loaders and adds the typology"},
     {"step": "scripts/build_provenance.py", "writes": ["provenance.json"], "reads": [],
      "note": "findings and probes parsed from docs/INDEX.md; artifact list read off out/"},
     {"step": "scripts/build_state_payload.py", "writes": ["state-data.json"],
      "reads": ["govrun.json", "overshoots.json", "rekenkamer.json", "provenance.json"]},
-    {"step": "scripts/reembed_view.py", "writes": [], "reads": ["view-data.json", "state-data.json"],
-     "note": "injects both payloads into out/index.html"},
+    {"step": "scripts/reembed_view.py", "writes": ["index.html"], "reads": ["index.html", "view-data.json",
+                                                                         "state-data.json"],
+     "note": "injects both payloads into the curated shell, replacing the previous payload blocks"},
     {"step": "scripts/check_page_renders.py", "writes": [], "reads": ["index.html", "assets/app.js"],
      "note": "executes the page's script against the embedded payload under node",
      },
@@ -99,12 +115,49 @@ PIPELINE: list[dict] = [
 ]
 
 
+# A gate reads everything on purpose and declares nothing: enumerating its inputs would be a maintenance trap with no
+# benefit, since its job is to compare all of them. Every step that *produces* something is checked.
+CHECKERS = ("scripts/verify_bindings.py", "scripts/check_page_renders.py", "scripts/build_manifest.py")
+
+
+def check_declarations(steps: list[dict], artifacts: set[str]) -> list[str]:
+    """A step may not touch an artifact it does not declare.
+
+    This is the check that audit 5 asked for: the declared map was accurate about the order and understated the reads,
+    which is the failure mode of every hand-written build doc. The script's own source is scanned for artifact names,
+    so a new read that nobody declared fails the build instead of quietly becoming an undocumented dependency.
+    """
+    problems: list[str] = []
+    for i, step in enumerate(steps, 1):
+        m = re.search(r"(scripts/[\w_]+\.py|src/[\w/]+\.py)", step["step"])
+        if not m or m.group(1) in CHECKERS:
+            continue
+        src_path = ROOT / m.group(1)
+        if not src_path.exists():
+            continue
+        try:
+            src = src_path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        declared = (set(step.get("reads", [])) | set(step.get("writes", []))
+                    | set(step.get("optional_reads", [])))
+        for name in artifacts:
+            if name in declared:
+                continue
+            # match the bare filename as a quoted or path-fragment token
+            if re.search(r"[\"'/]" + re.escape(name) + r"[\"']", src):
+                problems.append(f"step {i} ({step['step']}) mentions {name} but does not declare it")
+    return problems
+
+
 def check_order(steps: list[dict]) -> list[str]:
     """Every declared read must be produced by an earlier step, or be curated. Returns the problems."""
     produced = {name for name, _ in CURATED.items()}
     problems: list[str] = []
     for i, s in enumerate(steps, 1):
-        for r in s["reads"]:
+        for r in s["reads"] + s.get("optional_reads", []):
+            if r in s.get("optional_reads", []):
+                continue
             if r not in produced:
                 problems.append(f"step {i} ({s['step']}) reads {r}, which nothing earlier produces")
         produced |= set(s["writes"])
@@ -125,6 +178,7 @@ def main() -> int:
     unclaimed = [a for a in artifacts if a not in producer]
     ghosts = [w for s in PIPELINE for w in s["writes"] if not (OUT / w).exists()]
     problems = check_order(PIPELINE)
+    undeclared = check_declarations(PIPELINE, {a for a in artifacts if a.startswith(("scripts/", "src/")) is False})
 
     lines = [
         "# Artifact manifest",
@@ -176,7 +230,9 @@ def main() -> int:
             print("  -", g)
     for p in problems:
         print("  ORDER:", p)
-    if unclaimed or ghosts or problems:
+    for u in undeclared:
+        print("  UNDECLARED:", u)
+    if unclaimed or ghosts or problems or undeclared:
         return 1
     print("every artifact has a declared producer, every declared output exists, and no step reads a file "
           "nothing earlier produces")

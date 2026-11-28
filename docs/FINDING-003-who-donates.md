@@ -1,22 +1,30 @@
 # FINDING 003 — who donates, and what the register will not tell you
 
-From the dashboard's donor-level gift rows, 2022-2024: 2.301 donors, €25.038.264,64, every party-year
+From the dashboard's donor-level gift rows, 2022-2024: 2.301 donor keys, €25.038.264,64, every party-year
 reconciled to the published total. The question asked was why these entities give. The register has no field
 for that, and this finding does not invent one. What follows separates what is published, what can be counted,
 and what is either a stated motive or nothing.
 
+The 2.301 is the page's key: the printed name lowercased and its whitespace collapsed. As printed the same rows
+are 2.309 distinct strings — seven pairs differ only in runs of whitespace and one only in case — so a count of
+"donors" is a count under a stated convention, and is named as such where it appears.
+
 ## The register records a transaction, not a reason
 
-Per contribution it publishes: the donor's name, the donor's address, the amount above €1.000, the date, the
-receiving party or neveninstelling, and — for 137 rows — the UBO behind the donor. It publishes no purpose, no
-sector, no interest, no contact, no counterpart. A €150.000 gift from a B.V. and a €150.000 gift from an MPC
-are the same row with a different name.
+Per contribution it publishes: the donor's name, the donor's address, the amount, the date, the receiving party or
+neveninstelling, and — for 137 rows — the UBO behind the donor. It publishes no purpose, no sector, no interest, no
+contact, no counterpart. A €150.000 gift from a B.V. and a €150.000 gift from an MPC are the same row with a
+different name.
+
+The floors are read off the extract and no further: the lowest positive contribution is €1.000 in every year, and
+the lowest positive donor-year total is €4.500 in 2022 and 2023 against €1.000 in 2024. Those are what this
+publication contains, not a restatement of the statutory reporting threshold, which is not asserted here.
 
 So the answer to "why" is not in this source, and any figure below is about *what* the donors are, not why.
 
 ## What the donor population is made of
 
-Classified by name and by the register's own entity tags, 2.301 donors (money rounded to whole euros; the
+Classified by name and by the register's own entity tags, the same 2.301 keys (money rounded to whole euros; the
 underlying figures carry cents and are in `out/donor-typology.json`):
 
 | class | donors | money | share |
@@ -78,28 +86,33 @@ three also paid €30.319,66 to the party itself that year (Van Sparrentak €15
 their total to the GroenLinks family in 2022 is €238.818,66. Two documents, no shared key, the same figure to
 the euro on the foundation.
 
-**Two: for VVD the largest "donor" is VVD.** The register prints the party's campaign foundation in more than one
-spelling — `Stichting VVD Ondersteuning Tweede Kamerverkiezing,`, `Stichting Ondersteuning VVD Tweede
-Kamerverkiezing,` and `Stichting Ondersteuning VVD Tweede Kamer-verkiezing (SOV)` all appear, including as a
-third-party payee name on the same rows. Treating the variants as separate foundations and adding them counts one
-organisation twice. As **one** entity, SOV gave the party **€1.600.000** across the window (€1.300.000 in 2023,
-€300.000 in 2022). Beside it sit Stichting Het Thorbeckefonds (€350.000) and Stichting Ivo Opstelten Foundation
-(€160.000), which are different legal persons and are listed separately for that reason, with the spelling
-variants shown rather than merged.
+**Two: for VVD the largest "donor" is a name that reads as its own campaign foundation.** The register prints the
+party's campaign foundation in more than one spelling:
+`Stichting VVD Ondersteuning Tweede Kamerverkiezing,`, `Stichting Ondersteuning VVD Tweede Kamerverkiezing,` and
+`Stichting Ondersteuning VVD Tweede Kamer-verkiezing (SOV)` all appear, including as a third-party payee name on the
+same rows. Read as one foundation those spelling variants total **€1.600.000** across the window (€1.300.000 in
+2023, €300.000 in 2022); the artifacts do not read them that way. Each printed string is its own donor key and no
+two of them are added: the 2022 string is tagged `party_vehicle` by the register, the 2023 string is untagged and
+classified `entity`. Beside the 2023 row sit Stichting Het Thorbeckefonds (€350.000) and Stichting Ivo Opstelten
+Foundation (€160.000), which are different legal persons and are listed separately for that reason.
 
 All of them are named as VVD's own neveninstellingen in the party's 2024 report. SOV alone reports receiving
 €1.244.932 in 2023 from third parties, and the party reports gifts from SOV. Those are two disclosures in two
 documents; nothing in either register links a particular euro of the first to a particular euro of the second, so
-the trail is *asserted by the filings and not traced*, and the €1.300.000 attributed to SOV in 2023 rests on merging
-word-order variants of one name. The merge is a labelled claim with its basis stated, not an adjudication of
-identity. Reading the party-level rows as outside money counts the same euros twice, and reading two spellings of
-one foundation as two donors does it a third time.
+the trail is *asserted by the filings and not traced*. The €1.300.000 carried in 2023 under a word-order variant of
+that name is a probable alias, not a recorded identity: it stands as its own donor row, and nothing here is an
+adjudication of identity. Reading the party-level rows as outside money counts the same euros twice, and adding the
+spelling variants as if they were one donor would do it a third time — which is why the rows are left apart.
 
-So "gift share" is not a measure of outside influence. For SP and GL a large share of the money arrives from
-their own elected representatives under a salary-transfer arrangement, so the ratio measures an internal rule more
-than outside support; for VVD it measures the party's own fundraising vehicle. How much, exactly, is stated in the
-entity shares above rather than in this sentence. The register cannot distinguish the three without
-this outside reading, which is why the naive ranking is wrong in both directions.
+So "gift share" is not a measure of outside influence. The page's ratio is private gifts ÷ (private gifts + state
+subsidy) — the two income components both sources publish — so it is a share of that observed subtotal, not of total
+income. A party with no subsidy row gets a denominator missing that component: PVV prints 100,0% against the gift
+figure alone, which is a share of an observed subtotal, not full coverage. For SP and GL a large share of the money
+arrives from their own elected representatives under a salary-transfer arrangement, so the ratio measures an internal
+rule more than outside support; for VVD, if the €1.300.000 is the alias it reads as, it measures the party's own
+fundraising vehicle. How much, exactly, is stated in the entity shares above rather than in this sentence. The
+register cannot distinguish the three without this outside reading, which is why the naive ranking is wrong in both
+directions.
 
 ## Bequests
 
@@ -148,19 +161,22 @@ donating to a party that opposes a property tax is a hypothesis the documents do
 
 ## Corrections this finding forces on earlier work
 
-- **"Gift-dominant" was the wrong framing.** GL at 50,6% and SP at 52,0% gift share is mostly their own
+- **"Gift-dominant" was the wrong framing.** GL at 50,6% and SP at 52,0% gift share — gifts ÷ (gifts + state
+  subsidy), the two published income components, so a share of that subtotal — is mostly their own
   representatives' salary transfers. The composition table above replaces the ratio.
-- **The 2023 VVD gift total of €3.592.775 includes €1.810.000 from VVD's own foundations** (2024: €327.495).
-  Party-level gift totals are gross of internal movement, and are labelled that way from now on. An earlier
-  version of this line assigned both amounts to 2024; the donor register puts them in 2023.
+- **The 2023 VVD gift total of €3.592.775 includes €1.810.000 from VVD's own foundations** — and €1.300.000 of
+  that is the one SOV row the artifacts keep unmerged, a probable alias rather than a confirmed identity, so the
+  €1.810.000 is not a fully identified total: €350.000 is Stichting Het Thorbeckefonds and €160.000 is Stichting
+  Ivo Opstelten Foundation. Party-level gift totals are gross of internal movement, and are labelled that way from
+  now on. An earlier version of this line put a second amount beside it as 2024; that figure (€327.495) is the whole
+  2024 VVD page total, and €293.495 of it was received by its neveninstellingen from third parties rather than paid
+  by them to the party. The donor register puts the €1.810.000 in 2023.
 - **Of that €1.810.000, €1.300.000 rests on an inference, not a confirmed identity.** It comes from a name that
   is a word-order permutation of a VVD neveninstelling named in the party's own report, classified `entity`
-  because the register does not tag it. Flagged and counted separately from the confirmed foundation donors.
-  The euros are not shown to have been traced through both legs.
+  because the register does not tag it, and carried as its own donor row rather than merged into the register's
+  tagged SOV spelling. The euros are not shown to have been traced through both legs.
 - **2025 is not unpublished, it is published elsewhere.** The dashboard's year page for 2025 renders empty, but
   BZK published a separate overview of gifts around the 2025 Tweede Kamer election, in two disjoint windows
-  (`out/gifts-2025-election.json`, `out/gifts-2025-post-election.json`). Both are ingested and the page draws them;
+  (`out/gifts-2025-election.json` for 1 January–8 October, `out/gifts-2025-post-election.csv` for 9–29 October; the
+  second window has no JSON artifact). Both are ingested and the page draws them;
   this note said "not ingested here" after that had stopped being true, which is the correction.
-- **One VVD donation of €1.300.000 comes from a name that is a word-order permutation of a VVD neveninstelling
-  named in the party's own report.** It is classified `entity`, not `party_vehicle`, because the register does
-  not tag it and the identity is an inference. Flagged, not merged.

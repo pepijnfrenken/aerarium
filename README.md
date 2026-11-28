@@ -130,7 +130,8 @@ the finding.
 
     .venv/bin/python scripts/build_manifest.py      # writes docs/MANIFEST.md, incl. the rebuild order
     .venv/bin/python scripts/check_page_renders.py  # executes the page's script under node
-    .venv/bin/python scripts/verify_bindings.py     # 213 bound values: prose parsed, numbers recomputed
+    .venv/bin/python scripts/verify_bindings.py     # 225 checks: 10 parse a figure out of prose and recompute it; the rest compare an
+                                                     # artifact, a document or the rendered page by hand
                                                      # --canary proves the checker can fail
 
 The report corpus is fetched with `scripts/fetch_corpus.sh` (92 documents) and the Rekenkamer corpus with
@@ -154,7 +155,9 @@ graded from an article-level join would be a number about nothing.
 - A series that renames a category without saying so is a lie told in a chart.
 - A balance is not a floor, and a percentage whose numerator and denominator cover different periods is not a share.
 - No motive is inferred. The registers record transactions; where a reason is documented, it is quoted and attributed.
-- **213 of the project's figures are bound** in `scripts/verify_bindings.py`: each is parsed out of the prose,
+- **225 checks** run in `scripts/verify_bindings.py`, of which **10 parse a figure out of prose and recompute it**;
+  the rest compare an artifact, a document or the rendered page against the thing it describes. Saying "225
+  bound figures" would overstate what the gate reads, which is the defect the gate exists to catch:
   recomputed from the artifact, and the run fails when they disagree. It also executes the published page under
   node, because a correct payload is not a working page. It covers the claims listed in that file, not every
   number in the tree, and `--canary` perturbs one value to prove the checker can fail.

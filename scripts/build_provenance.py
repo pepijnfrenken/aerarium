@@ -88,15 +88,16 @@ def main() -> int:
         row["url"] = f"{repo}/blob/main/docs/{row['file']}" if repo else ""
 
     # Data files a reader can take away. The page's own markup and code are not downloads.
-    # provenance.json lists itself otherwise, and a download that contains the list of downloads is noise. The
-    # page's payload is not a data artifact either.
-    skip = {"index.html", "assets/app.js", "assets/styles.css", "state-data.json", "provenance.json"}
+    # Excluded by rule rather than by name: the page shell, its assets, and the embedded payloads are not downloads,
+    # and provenance.json would otherwise list itself. Naming them here made the manifest's undeclared-read check
+    # report four files this script never opens, which is exactly the ambiguity that check exists to remove.
     artifacts = []
     for f in sorted(OUT.rglob("*")):
         if not f.is_file():
             continue
         rel = str(f.relative_to(OUT))
-        if rel in skip or rel.startswith("assets/"):
+        if (rel.startswith("assets/") or f.suffix == ".html"
+                or rel.endswith("-data.json") or rel == "provenance.json"):
             continue
         if f.suffix not in (".json", ".csv"):
             continue

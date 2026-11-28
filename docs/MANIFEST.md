@@ -21,7 +21,7 @@ fails the build; a hand-made file must be declared CURATED with a reason.
 | `gifts_donors_public.csv` | scripts/redact_outputs.py |  |
 | `gifts_reconcile.csv` | scripts/extract_gifts.py |  |
 | `govrun.json` | scripts/govrun.py |  |
-| `index.html` | CURATED | The reader-facing page shell: hand-written markup, CSS and browser code. Only the embedded JSON payload is generated (by export_view.py, then reembed_view.py). The shell has no generator, which is why the render-layer bugs the audits found live here and are guarded by string assertions in verify_bindings.py. |
+| `index.html` | scripts/reembed_view.py | injects both payloads into the curated shell, replacing the previous payload blocks |
 | `media-debt.json` | scripts/classify_creditors.py |  |
 | `neveninstellingen-functie.json` | CURATED | Hand-coded function, type and certainty for each ancillary entity, each with a source URL or an explicit 'from_name' basis. Registers publish names and amounts, never what an entity does. |
 | `neveninstellingen.csv` | scripts/extract_neveninstellingen.py |  |
@@ -30,13 +30,13 @@ fails the build; a hand-made file must be declared CURATED with a reason.
 | `party-lineage.json` | CURATED | Hand-entered party lineage: one dated event per name change, merger or split, each with a source URL. No public register states when a party stopped existing; the statute and the party's own announcements do. |
 | `provenance.json` | scripts/build_provenance.py | findings and probes parsed from docs/INDEX.md; artifact list read off out/ |
 | `rekenkamer.json` | scripts/classify_rekenkamer.py --titles |  |
-| `seats.json` | CURATED | Kiesraad seat allocation, transcribed per election. The seat builder serialises curated figures rather than parsing a machine-readable source, because the published result files are PDFs. |
+| `seats.json` | scripts/build_seats.py | serialises a seat table held as a literal in the script; seats.json is that serialisation, and the script is where the curated figures actually live |
 | `spending-campaign.csv` | scripts/extract_spending.py |  |
 | `state-data.json` | scripts/build_state_payload.py |  |
 | `thinktanks.json` | scripts/thinktanks.py |  |
-| `view-data.json` | scripts/export_view.py (second pass) | the derivation has to land in the payload, so the export runs twice |
+| `view-data.json` | scripts/export_view.py (second pass) | the derivation has to land in the payload, so the export runs twice; this pass repeats pass one's loaders and adds the typology |
 
-29 artifacts: 6 curated, 23 generated.
+29 artifacts: 4 curated, 25 generated.
 
 ## Rebuild order
 
@@ -51,22 +51,23 @@ reads a file nothing earlier produces fails this script rather than producing a 
 5. `scripts/redact_outputs.py`
 6. `scripts/extract_spending.py`
 7. `scripts/extract_neveninstellingen.py`
-8. `scripts/build_seats.py` — serialises the curated seat table; seats.json is the curated source, not a product of this step
+8. `scripts/build_seats.py` — serialises a seat table held as a literal in the script; seats.json is that serialisation, and the script is where the curated figures actually live
 9. `src/aerarium/cli.py `aer grade``
 10. `scripts/gift_timing.py`
-11. `scripts/govrun.py`
-12. `scripts/thinktanks.py`
-13. `scripts/classify_creditors.py`
-14. `scripts/donor_claims.py`
-15. `scripts/flow.py`
-16. `scripts/overshoots.py`
-17. `scripts/classify_rekenkamer.py --titles`
-18. `scripts/export_view.py (first pass)` — pass one exists because classify_donors reads this file
-19. `scripts/classify_donors.py`
-20. `scripts/export_view.py (second pass)` — the derivation has to land in the payload, so the export runs twice
-21. `scripts/build_provenance.py` — findings and probes parsed from docs/INDEX.md; artifact list read off out/
-22. `scripts/build_state_payload.py`
-23. `scripts/reembed_view.py` — injects both payloads into out/index.html
-24. `scripts/check_page_renders.py` — executes the page's script against the embedded payload under node
-25. `scripts/build_manifest.py` — this file
-26. `scripts/verify_bindings.py` — binds prose to artifacts; must exit 0, then --canary must trip
+11. `scripts/ingest_all_chapters.py` — loads the full budget into the store; the state figures do not exist without it, and the README bootstrap used to ingest chapter VII only
+12. `scripts/govrun.py`
+13. `scripts/thinktanks.py`
+14. `scripts/classify_creditors.py`
+15. `scripts/donor_claims.py`
+16. `scripts/flow.py`
+17. `scripts/overshoots.py`
+18. `scripts/classify_rekenkamer.py --titles`
+19. `scripts/export_view.py (first pass)` — pass one exists because classify_donors reads this file; it also re-loads a typology left by a previous build, so on a re-run it reads what pass two wrote
+20. `scripts/classify_donors.py`
+21. `scripts/export_view.py (second pass)` — the derivation has to land in the payload, so the export runs twice; this pass repeats pass one's loaders and adds the typology
+22. `scripts/build_provenance.py` — findings and probes parsed from docs/INDEX.md; artifact list read off out/
+23. `scripts/build_state_payload.py`
+24. `scripts/reembed_view.py` — injects both payloads into the curated shell, replacing the previous payload blocks
+25. `scripts/check_page_renders.py` — executes the page's script against the embedded payload under node
+26. `scripts/build_manifest.py` — this file
+27. `scripts/verify_bindings.py` — binds prose to artifacts; must exit 0, then --canary must trip

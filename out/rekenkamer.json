@@ -7,6 +7,10 @@
  "coverage": {
   "pages_harvested": 2677,
   "pages_in_scope": 2677,
+  "expected_in_scope": 2677,
+  "observed_in_scope": 2677,
+  "missing_in_scope": 0,
+  "extra_in_scope": 0,
   "harvest_complete": true,
   "scope_mismatch": false,
   "documents_held": 2677,
@@ -17,7 +21,12 @@
   "publications_classified": 2677,
   "attached_by_title": 1202,
   "attached_pages": 1003,
-  "attached_by_title_and_a_finding": 574,
+  "attached_on_selected_forms": 574,
+  "selected_forms": [
+   "verantwoordingsonderzoek",
+   "bijlage",
+   "aandachtspunten"
+  ],
   "body_matches_not_attempted": 2677,
   "no_chapter_in_title": 1674
  },
@@ -29,6 +38,11 @@
   "overig": 105,
   "reactie": 389,
   "verantwoordingsonderzoek": 253
+ },
+ "attachments_by_selected_form": {
+  "verantwoordingsonderzoek": 253,
+  "bijlage": 184,
+  "aandachtspunten": 137
  },
  "by_kind": {
   "aandachtspunten": 146,

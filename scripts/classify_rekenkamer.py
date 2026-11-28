@@ -31,6 +31,36 @@ OUT = ROOT / "out" / "rekenkamer.json"
 # In-scope population: non-video /documenten pages from 2016, derived from the sitemap index (PROBE-009).
 PAGES_IN_SCOPE = 2677
 
+# The publisher forms that typically carry a review: the study itself, its appendix, and the attention notes. This is
+# a statement about the form a document is published in, never about whether it contains a finding on a budget line.
+SELECTED_FORMS = ("verantwoordingsonderzoek", "bijlage", "aandachtspunten")
+
+
+def scope_comparison(docs: list[dict]) -> dict:
+    """Compare the held pages against the archived sitemap scope, as sets.
+
+    A count cannot distinguish "complete" from "2.677 documents, some of them the wrong ones". The expected set is
+    the archived URL list filtered by the same predicate the fetcher applies; the observed set is what the corpus
+    actually holds. Returns None fields when the archive is not present, so the flag is `None` rather than a
+    confident True on a machine that cannot check.
+    """
+    urls_path = ROOT / "corpus" / "rekenkamer" / "urls.json"
+    if not urls_path.exists():
+        return {"expected": None, "observed": len(docs), "missing": None, "extra": None, "complete": None}
+    import json as _json
+    import re as _re
+    try:
+        urls = _json.loads(urls_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"expected": None, "observed": len(docs), "missing": None, "extra": None, "complete": None}
+    expected = {u for u in urls
+                if _re.search(r"/documenten/(\d{4})/", u) and "/videos/" not in u
+                and int(_re.search(r"/documenten/(\d{4})/", u).group(1)) >= 2016}
+    observed = {d.get("page") for d in docs if d.get("page")}
+    return {"expected": len(expected), "observed": len(observed),
+            "missing": len(expected - observed), "extra": len(observed - expected),
+            "complete": expected == observed}
+
 # Chapter -> the words a report would use for that ministry. Kept narrow on purpose: a broad term like
 # "zorg" appears in almost every report about anything, and a match on it says nothing.
 CHAPTER_TERMS = {
@@ -183,6 +213,7 @@ def titles_only_mode() -> int:
     for d in titled:
         for c in d["chapters_in_title"]:
             by_chapter[c] = by_chapter.get(c, 0) + 1
+    scope = scope_comparison(docs)
     payload = {
         "generated_by": "scripts/classify_rekenkamer.py --titles",
         "source": "rekenkamer.nl publications, harvested from the site's sitemap index",
@@ -198,8 +229,14 @@ def titles_only_mode() -> int:
             #
             # Exact equality, not `>=`: an earlier form used `>=` and would have called the corpus complete while
             # the scope held unrelated extras and was missing documents, which is the failure the count is for.
-            "harvest_complete": len(docs) == PAGES_IN_SCOPE,
-            "scope_mismatch": len(docs) != PAGES_IN_SCOPE,
+            # Completeness is a set comparison, not a cardinality one: 2.677 wrong-scope URLs would satisfy a count.
+            # Expected comes from the archived sitemap scope under the same predicate the fetcher uses.
+            "expected_in_scope": scope.get("expected"),
+            "observed_in_scope": scope.get("observed"),
+            "missing_in_scope": scope.get("missing"),
+            "extra_in_scope": scope.get("extra"),
+            "harvest_complete": scope.get("complete"),
+            "scope_mismatch": not scope.get("complete") if scope.get("complete") is not None else None,
             "documents_held": len(docs),
             "pdfs_downloaded": 0,
         },
@@ -211,10 +248,16 @@ def titles_only_mode() -> int:
             # Attachments, not publications: a publication naming two ministries contributes two. The singular
             # "findings" count this replaced was a publication count on a finding-kind filter, and the two numbers
             # were being compared as though they measured the same thing.
+            # `attached_by_title` was defined twice here, once as pages and once as attachments; the second won and
+            # the first was dead. One key, one meaning: attachments.
             "attached_by_title": sum(len(d["chapters_in_title"]) for d in titled),
             "attached_pages": len(titled),
-            "attached_by_title_and_a_finding": sum(len(d["chapters_in_title"]) for d in titled
-                                                   if is_finding(d["kind"])),
+            # Named for what it counts. The old key said "and_a_finding", which claimed the title rule had found a
+            # finding; it counts attachments on three publisher forms that typically carry review, and the
+            # composition is published beside it so the total is reproducible from its parts.
+            "attached_on_selected_forms": sum(len(d["chapters_in_title"]) for d in docs
+                                              if d["kind"] in SELECTED_FORMS and d.get("chapters_in_title")),
+            "selected_forms": list(SELECTED_FORMS),
             "body_matches_not_attempted": len(docs),
             "no_chapter_in_title": len(docs) - len(titled),
         },
@@ -223,6 +266,9 @@ def titles_only_mode() -> int:
         "attachments_by_kind": {k: sum(len(d["chapters_in_title"]) for d in docs
                                        if d["kind"] == k and d.get("chapters_in_title"))
                                 for k in sorted({d["kind"] for d in docs})},
+        "attachments_by_selected_form": {k: sum(len(d["chapters_in_title"]) for d in docs
+                                                 if d["kind"] == k and d.get("chapters_in_title"))
+                                          for k in SELECTED_FORMS},
         "by_kind": {k: sum(1 for d in docs if d["kind"] == k)
                     for k in sorted({d["kind"] for d in docs})},
         "by_chapter": dict(sorted(by_chapter.items(), key=lambda x: -x[1])),
@@ -234,10 +280,11 @@ def titles_only_mode() -> int:
     }
     OUT.write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding="utf-8")
     _pct = 100 * len(docs) / PAGES_IN_SCOPE
-    _state = "complete" if len(docs) >= PAGES_IN_SCOPE else "INCOMPLETE"
+    _state = {True: "complete", False: "INCOMPLETE", None: "UNVERIFIED (archive absent)"}[scope.get("complete")]
     print(f"wrote {OUT.relative_to(ROOT)} (titles-only, coverage {_state}: {len(docs)}/{PAGES_IN_SCOPE} = {_pct:.1f}%)")
     for k, v in payload["counts"].items():
-        print(f"  {k:<34}{v:>5}")
+        # `selected_forms` is a list, not a count; the fixed-width numeric format crashed on it once.
+        print(f"  {k:<34}{v if not isinstance(v, (list, tuple)) else ', '.join(map(str, v)):>5}")
     print("  by chapter:", payload["by_chapter"])
     print("  by kind:", payload["by_kind"])
     return 0

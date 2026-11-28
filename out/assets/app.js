@@ -165,9 +165,11 @@
     var md = (L.media || []);
     if(md.length){
       var mt = L.media_totals || {};
+      // Two corrections here. The party row adds the two windows, so it is not a balance "at filing"; and the
+      // creditor cell counted records, not names - one creditor appearing in both windows was counted twice.
       document.getElementById('media-table').innerHTML =
-        '<table><thead><tr><th>Party</th><th class="n">Owed to media at filing<span class="unit">balance, not spend</span></th>'+
-        '<th class="n">Share of its debt</th><th class="n">Creditors</th><th>Largest single creditor</th></tr></thead><tbody>'+
+        '<table><thead><tr><th>Party</th><th class="n">Media creditors<span class="unit">both periods pooled, balance</span></th>'+
+        '<th class="n">Share of its disclosed debt</th><th class="n">Creditor records<span class="unit">names may repeat</span></th><th>Largest single creditor</th></tr></thead><tbody>'+
         md.map(function(x){
           var top = x.creditors && x.creditors.length ? x.creditors[0] : null;
           return '<tr><td class="party">'+esc(x.partij)+
@@ -186,7 +188,7 @@
             '<td colspan="3" class="muted">'+pnum(share,1)+'% of that window\'s disclosed debt ('+
             peur(w.all_debt_eur)+') \u00b7 '+n(w.media_creditor_rows)+' of '+n(w.creditor_rows)+' creditor rows</td></tr>';
         }).join('')+'</tfoot></table>';
-      document.getElementById('media-count').textContent = md.length+' parties with media debt';
+      document.getElementById('media-count').textContent = md.length+' parties with media debt \u00b7 rows pool two periods';
       var un = L.media_unclassified || {};
       var unNames = Object.keys(un);
       var unTotal = unNames.reduce(function(a,k){ return a + un[k]; }, 0);
@@ -228,8 +230,10 @@
             : (p.gifts_to_8oct||0) + (p.gifts_final_3_weeks||0);
       return t != null && t > 0;
     }).length;
+    // These are display groups, not filings: the groups merge filer labels (27 groups expand to 28 labels) and one
+    // of them is a party whose only row is a debt overview with no gift amount at all.
     document.getElementById('latest-count').textContent =
-      rows.length+' filing rows \u00b7 '+_pos+' with a positive 2025 amount';
+      rows.length+' display groups \u00b7 '+_pos+' with a positive 2025 amount';
     document.getElementById('latest-lede').innerHTML =
       'The dashboard stops at 2024. <b>2025 is published somewhere else:</b> BZK released ODS overviews for the '+
       'Tweede Kamer election of 29 October 2025, covering gifts from 1 January 2024 to 8 October 2025, plus a '+
@@ -789,9 +793,13 @@
     var factor = (r.budget_k && r.budget_k > 0) ? '×' + new Intl.NumberFormat('en-GB',{maximumFractionDigits:0}).format(r.register_k/r.budget_k) : 'n/a';
     return [String(r.jaar), 'ch '+esc(r.chapter)+' · '+esc(r.instrument), k(r.budget_k), k(r.register_k), factor];
   });
-  put('st-outside-table', rows.length ? table(['Year', 'Chapter and instrument', 'Appropriation', 'In the register', 'Factor'], rows)
+  // Two money columns with no unit, and a table that is six rows out of eighteen. Both were unlabelled.
+  put('st-outside-table', rows.length ? table(['Year', 'Chapter and instrument',
+      'Appropriation<span class="unit">EUR thousand, realised JV</span>',
+      'In the register<span class="unit">EUR thousand</span>', 'Factor'], rows)
     : '<p class="panelnote">No rows available.</p>');
-  put('st-outside-src', o.note || '');
+  put('st-outside-src', (o.note || '') +
+      (rows.length && o.groups ? ' Showing ' + rows.length + ' of ' + o.groups + ' groups; the artifact carries all of them.' : ''));
 
   /* ---- rung 6 ---- */
   var rk = S.rekenkamer || {};
@@ -809,12 +817,24 @@
      rk.attached_pages == null ? '' : NF.format(rk.attached_pages), ''],
     ['body text read', '<span class="na">not measured</span>', '<span class="na">not measured</span>']
   ])));
+  // The 574 is not a findings count: it is attachments on three publisher forms. Name the parts.
+  var sel = rk.attachments_by_selected_form || {};
+  var selKeys = Object.keys(sel);
+  var selSum = selKeys.reduce(function(s,k){ return s + sel[k]; }, 0);
+  put('rk-selected', selKeys.length
+    ? '<span class="nw"><b>' + NF.format(selSum) + '</b></span> attachments sit on the three forms that typically carry ' +
+      'a review \u2014 ' + selKeys.map(function(k){ return esc(k) + ' ' + NF.format(sel[k]); }).join(', ') +
+      ' \u2014 counted because of the form the publisher gave each document, not because a finding was found on a line.'
+    : '');
   put('rk-src', (rk.pages != null ? NF.format(rk.pages) + ' of ' + NF.format(rk.pages_in_scope) + ' in-scope publications' : '') +
       ' enumerated from the Rekenkamer sitemap index · no PDF read, so the body-match count is unmeasured, not zero.');
 
   var byCh = rk.by_chapter || {};
   var chKeys = Object.keys(byCh).slice(0, 10);
-  put('rk-chapter-table', chKeys.length ? table(['Chapter', 'Findings attached by title'],
+  // "Findings attached" was a label the paragraph beside it explicitly disclaims: a title rule sees the word
+  // "verantwoordingsonderzoek", not a finding about article 3. The column counts attachments whose title names a
+  // ministry, and it now says so.
+  put('rk-chapter-table', chKeys.length ? table(['Chapter', 'Title-vocabulary attachments'],
     chKeys.map(function(c){ return ['ch '+esc(c), NF.format(byCh[c])]; })) : '');
 
   /* ---------- 11. provenance ---------- */

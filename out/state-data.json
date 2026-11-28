@@ -122,7 +122,7 @@
    },
    {
     "name": "donor-claims.json",
-    "bytes": 13971,
+    "bytes": 13977,
     "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/donor-claims.json"
    },
    {
@@ -132,7 +132,7 @@
    },
    {
     "name": "flow.json",
-    "bytes": 6449,
+    "bytes": 7446,
     "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/flow.json"
    },
    {
@@ -172,7 +172,7 @@
    },
    {
     "name": "govrun.json",
-    "bytes": 32426,
+    "bytes": 42197,
     "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/govrun.json"
    },
    {
@@ -207,7 +207,7 @@
    },
    {
     "name": "rekenkamer.json",
-    "bytes": 1871582,
+    "bytes": 1871893,
     "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/rekenkamer.json"
    },
    {
@@ -224,11 +224,6 @@
     "name": "thinktanks.json",
     "bytes": 36803,
     "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/thinktanks.json"
-   },
-   {
-    "name": "view-data.json",
-    "bytes": 666648,
-    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/view-data.json"
    }
   ],
   "note": "Findings and probes are parsed from docs/INDEX.md, which is where this project records what each document claims; the artifact list is the contents of out/. Links point at the repository, so a reader can open the document that carries every figure on this page."
@@ -419,6 +414,19 @@
   "pages_in_scope": 2677,
   "harvest_complete": true,
   "attached_attachments": 1202,
+  "attached_on_selected_forms": 574,
+  "attachments_by_selected_form": {
+   "verantwoordingsonderzoek": 253,
+   "bijlage": 184,
+   "aandachtspunten": 137
+  },
+  "scope": {
+   "expected": 2677,
+   "observed": 2677,
+   "missing": 0,
+   "extra": 0,
+   "complete": true
+  },
   "attached_pages": 1003,
   "attachments_by_kind": {
    "aandachtspunten": 137,

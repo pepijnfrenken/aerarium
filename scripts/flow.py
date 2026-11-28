@@ -189,8 +189,12 @@ def main() -> int:
         "matched_with_a_nonpositive_side": nonpositive,
         "budget_only": total_b - len(common),
         "register_only": total_r - len(common),
-        "note": ("A matched group is a claim that two registers describe the same instrument line. "
-                 "Rows are aggregated after normalisation, so two spellings of one line are one group. "
+        "note": ("A matched group is a normalised label comparison, not a claim about same-line "
+                 "identity. The two registers use the same words at different grains — the budget's "
+                 "instrument_naam is a policy instrument (286 values) while the recipient register's "
+                 "instrument is a type (11 values). A match means the normalised labels collided, not "
+                 "that the same accounting line was found. "
+                 "Rows are aggregated after normalisation, so two spellings of one label are one group. "
                  "Where the register exceeds the budget it is usually a scheme financed outside the "
                  "appropriation (premium-funded care, fund flows); where the budget exceeds the register "
                  "it is usually an instrument type for which no recipient is published. Groups with a "
@@ -217,12 +221,20 @@ def main() -> int:
         else:
             b = art_totals(bmap, jaar, ch, art, 2, 1)
             r = art_totals(rmap, jaar, ch, art, 2, 1)
-        examples.append({
+        ex = {
             "year": jaar, "chapter": ch, "article": art, "instrument": instr,
             "basis": "article" if art else "instrument",
             "budget_k": b, "register_k": r,
             "ratio": round(r / b, 1) if b else None,
-        })
+        }
+        if art is not None:
+            ex["diagnostic_scope"] = (
+                "Article-level sum across instruments. The budget's instrument_naam is a policy "
+                "instrument; the recipient register's instrument is a type. The numerator and "
+                "denominator do not cover the same instrument set, so this is a diagnostic of "
+                "grain mismatch, not a like-to-like comparison."
+            )
+        examples.append(ex)
 
     payload = {
         "generated_by": "scripts/flow.py",
@@ -233,8 +245,9 @@ def main() -> int:
                              "traceability, not a claim that those euros were traced."),
             "disclosure_grade": ("Register side, in EUR thousand: named versus anonymised among the money the "
                                  "register publishes. Valid within the register only."),
-            "claim_join": ("Matching labels across the two registers. Counts, not sums: the two registers "
-                           "measure different quantities on the same line."),
+            "claim_join": ("Matching normalised labels across the two registers. Counts, not sums: label "
+                           "collisions at (year, chapter, article, instrument), not identified accounting "
+                           "lines. The two registers use the same words at different grains."),
             "financing_basis": ("Premium-financed expenditure is reported apart from appropriation-financed "
                                 "expenditure. The premium labels exist from 2016 to 2019 only, so the two "
                                 "bases cannot be compared across that break and no harmonised national "

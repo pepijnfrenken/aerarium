@@ -101,8 +101,9 @@ raw value and the multiplier.
 
 The payee is not always the party. The CDA is absent from the 2020 file; in 2021 its subsidy arrives under
 `STICHTING SECRETARIAAT CDA` (KvK 41152088). D66 receives as `D66` (KvK 40407863), the SP as `SP`
-(KvK 40346246 in 2020-2021, **12042006** in 2022-2024, legal form "Besloten Ven…" in 2024). Identity is the
-difficulty, exactly as the naming doc predicted, and the KvK field both solves and complicates it.
+(KvK 40346246 in 2020-2021, **12042006** in 2022-2024, legal form "Besloten Ven…" in 2024 — whether that is one
+legal person or two is **provisional**, see §6 item 5). Identity is the difficulty, exactly as the naming doc
+predicted, and the KvK field both solves and complicates it.
 
 ## 4. The neveninstellingen are structurally absent from the register
 
@@ -160,8 +161,12 @@ release of that date) states it contains "een overzicht van neveninstellingen" a
 4. **`id = titel.lower()` exactly**, every row tested. No RSIN, no normalisation beyond case. KvK is the only
    external identifier and it is **blank for 13 of 20** named party rows in 2024 and blank for all anonymised
    rows.
-5. **One entity, two KvK numbers**: SP 40346246 (2020-2021) vs 12042006 (2022-2024). Do not coalesce
-   silently; adjudicate and record the decision.
+5. **One printed name, two KvK numbers — identity provisional**: SP 40346246 (2020-2021, legal form
+   `Vereniging`) vs 12042006 (2022-2024, `Besloten Vennootschap`). The store cannot settle that these are one
+   entity: `SELECT count(*) FROM adjudication` returns 0, so no decision is recorded, and the two legal forms are
+   themselves a reason to keep the rows apart. Do not coalesce silently. What would settle it is a recorded
+   `adjudication` row naming both identifiers with its evidence and decider, or a primary document that names both
+   numbers for the same party — a KvK extract, or the SP's own report.
 6. **8.241 `regelingen`, 941 `artikelen`, 176 `hoofdstukken`** in the aggregate endpoints vs 277.664 row-level
    records. The aggregate lists are chart inputs, not a rollup you can validate against: `hoofdstukken` totals
    are sums over all years, and an entity can appear in several chapters.

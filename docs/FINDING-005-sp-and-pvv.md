@@ -6,14 +6,18 @@ Two parties, opposite ends of the same register. Both are correct filings. Neith
 
 SP's gift total for 2022-2024 is the largest of any party apart from GroenLinks/PvdA. It is not outside money.
 
-The 2024 report states it on one line:
+The 2024 report states the arrangement on one line:
 
     Totaal ontvangen bijdragen volksvertegenwoordigers 2024                          1.999.889
     Totale netto-afdracht volksvertegenwoordigers 2024 cf jaarrekening 2024 SP       1.999.889
 
-Against €2.098.889,33 in gifts for 2024, that is **95,3% from SP's own elected representatives**. The mechanism is
-the party's rule that a representative surrenders the parliamentary allowance and takes back a fixed salary; the
-difference flows to the party and is filed as a contribution, because under the Wfpp that is what it is.
+The register's gift total for SP in 2024 is €2.098.889,33, so that line is **95,3% of the two totals**. That is a
+comparison of two independently published totals, not a traced subset: nothing in either document carries a key
+that matches a gift row to that report line, so it does not show that 95,3% of the individual gifts have been
+traced to elected representatives. Inside the report the same line is 72,4% of its own €2.761.798 total received
+contributions for 2024, which is why the percentage moves with the denominator. The mechanism is the party's rule
+that a representative surrenders the parliamentary allowance and takes back a fixed salary; the difference flows to
+the party and is filed as a contribution, because under the Wfpp that is what it is.
 
 - 270 distinct SP "donors" across the three years on the **raw published name string**, median €20.579,22. On
   the page's lowercased-and-whitespace-normalised convention the same set is 269 keys and €20.634,90, because
@@ -25,7 +29,9 @@ difference flows to the party and is filed as a contribution, because under the 
 - Entity share of SP's money: **0,0%**. SP takes essentially nothing from companies or foundations.
 
 So a chart of "private gifts per party" puts SP second, and that reading is wrong. SP is the party that funds
-itself out of its own salaries. The page's income ratio is labelled "gift share, gross" for exactly this reason.
+itself out of its own salaries. The page's income ratio is labelled "gift share, gross" for exactly this reason: it
+is gifts ÷ (gifts + state subsidy), the two income components both sources publish, so a share of that observed
+subtotal rather than of total income.
 
 SP also reports its parliamentary group budgets separately: **Fractiebudget Tweede Kamer 2024 €2.508.000** and
 **Eerste Kamer 2024 €135.434**. That is Kamer money for the group, distinct from the Wfpp subsidy the party
@@ -50,8 +56,13 @@ are reconciled, the honest statement is that PVV's 2024 filing shows a small neg
 liabilities, not a debt total of €12.803. Neither figure establishes how the party's wider political operation
 is financed.
 
-- PVV appears in **none** of the 19 subsidy rows for 2022-2024. Its own reports say €0 received, so this is not a
-  hole in the register: the party takes nothing through the Wfpp subsidy route.
+- PVV appears in **none** of the 19 parties in the subsidy table for 2022-2024. Its own reports state €0 in
+  subsidies received, which is the only ground in this project for reading that missing row as a zero rather than an
+  absence; it is a statement by the filer, not a measurement by the register.
+- The page's gift share is private gifts ÷ (private gifts + state subsidy), computed from the two published income
+  components. For PVV there is no subsidy row, so it prints 100,0% against the gift figure alone: a share of an
+  observed subtotal with a component missing, not a statement that gifts are PVV's whole income or that its income
+  is fully observed.
 - Gifts: €35.000 (2022), €15.000 (2023), €0 (2024), all to Stichting Vrienden van de PVV, which is its only
   neveninstelling. No scientific bureau, no youth wing, nothing else named.
 - 2025, to 8 October: **€1.000** from M. Vinogradovs to Stichting Vrienden van de PVV, flagged in the source as an

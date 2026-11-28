@@ -51,6 +51,11 @@ here.
 | 2 | `AUDIT-2-gpt62sol.md` | Not sound; findings carried into the next round. |
 | 3 | `AUDIT-3-gpt62sol.md` | Not sound, six blockers; all dispositioned subsequently. |
 | 4 | `AUDIT-4-gpt62sol.md` | Not sound, five blockers — all five confirmed on recomputation. The worst: draft and realised budget phases were being summed as an "appropriation". |
+| 5 | `AUDIT-5-gpt62sol.md` | Not sound, seven blockers. Its disposition table on audit 4 says PARTLY FIXED almost everywhere: the artifacts were right and the prose had not followed them. Twelve majors and four minors remain open. |
+| 5a | `lanes/AUDIT-5-lane-a.md` | Party-side prose: the PVV ratio against a missing component, the SP 95,3%, the VVD alias, label counts and thresholds. |
+| 5b | `lanes/AUDIT-5-lane-b.md` | State and join prose: measured excess versus financing hypothesis, zero baselines, vocabulary versus coverage, and what the 574 counts. |
+| 5c | `lanes/AUDIT-5-lane-c.md` | `govrun.py`: absence published as zero, an unlabelled phase delta, two personnel denominators, and a false year-selection comment. |
+| 5d | `lanes/AUDIT-5-lane-d.md` | `flow.py` and PROBE-010: label comparison relabelled, article-level multiples given scope, residual causes left open. |
 
 Audit reports are frozen. They cite the paths that existed when they were written, which is why they still say
 `docs/LANE-*` after the 2026-11-22 move to `docs/lanes/`. Corrections are not written back into an audit; they are

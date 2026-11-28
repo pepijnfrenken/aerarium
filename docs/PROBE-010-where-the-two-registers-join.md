@@ -87,11 +87,15 @@ Chapter × instrument type, over budget (all expenditure) and recipient money:
 The first count is a diagnostic; the second is the comparator, because the recipient register records payments
 actually made. The middle bucket is not "within budget" and is not counted as a match.
 
-The 96 groups at this grain are not each a puzzle of their own: 18 are financed outside the appropriation and 35
-share a chapter-year with a positive transfer line (`FINDING-008`, `FINDING-009`). Each remaining group is either a
-booking difference (money recorded
-under a neighbour chapter, a shared instrument) or a key collision, and each can be named. That work is next, and
-until it is done no euro is graded.
+The 96 groups at this grain break down by what is directly observable from the store:
+
+| sub‑population | count | what is known | what would settle each remaining case |
+|---|---|---|---|
+| Financed outside the appropriation | 18 | Register amount exceeds budget by more than 2%; the chapter-year has a transfer line documented in FINDING-008/009 and the register instrument is an outside-appropriation type (social fund, fund flow). | No further tracing needed — mechanism is structural, not a join failure. |
+| Share a chapter-year with a positive transfer line | 35 | Register exceeds budget and the same year has a matching transfer instrument elsewhere in the same chapter. | Trace which part of the excess corresponds to the transfer amount. That is a separate exercise at the article-instrument-row grain, not done here. |
+| Unexplained | 43 | Register exceeds budget with no identified financing mechanism. Sub‑groups: 23 have a zero chapter-year transfer comparator (no transfer row exists in the chapter-year at all), 20 have no comparator row in the store. | For the 23 zero-comparator groups: check whether the register side spans more instrument types than the budget side books, or whether the chapter collects a premium‑funded scheme under a label the budget treats as a transfer. For the 20 missing‑comparator groups: confirm the transfer line was published under a different <chapter, year> tuple or is absent from this store. Each case requires a separate lookup; until that work is done, no single cause label applies to the unexplained set. |
+
+The 18 financed-outside and 35 transfer‑structure groups are accounted for. The 43 unexplained groups remain open — assigning them to "booking difference" or "key collision" without per‑group evidence would overstate what the join can show. That work is next, and until it is done no euro is graded.
 
 ## What this changes
 

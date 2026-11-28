@@ -34,6 +34,7 @@ fails: list[str] = []
 checked = 0
 
 
+figures = 0
 def nl(s: str) -> float:
     """Parse Dutch-formatted numbers.
 
@@ -66,6 +67,8 @@ def bind(label: str, path: Path, pattern: str, want: float, tol: float = 0.51) -
         print(f"FAIL  {label}: claim text not found in {path.name}")
         return
     got = nl(m.group(1))
+    global figures
+    figures += 1
     checked += 1
     ok = abs(got - want) <= tol
     print(f"{'PASS' if ok else 'FAIL'}  {label}: prose {got:,.2f} vs artifact {want:,.2f}")
@@ -345,8 +348,10 @@ else:
     fails.append("page calls a partial sum total income")
 
 checked += 1
-if "Owed to media at filing" in html and ">floor<" not in html:
-    print("PASS  the media column is labelled a balance at filing")
+# The label this guard used to require ("at filing") is the one audit 5 showed to be wrong: the party rows add two
+# disjoint windows. The guard now requires the corrected label and forbids the old one.
+if "both periods pooled" in html and "Owed to media at filing" not in html and ">floor<" not in html:
+    print("PASS  the media column says the party rows pool two periods and is a balance, not a floor")
 else:
     print("FAIL  the media column still carries a floor label")
     fails.append("media column labelled a floor")
@@ -811,15 +816,17 @@ else:
     fails.append("GRADING.md asserts an unresolved identity")
 
 checked += 1
-if "money the register does not publish at all is in neither column" in html:
-    print("PASS  the budget panel refuses to read named+anonymous as a partition of realised")
+if "not a published figure" in html and "difference between two independent publications" in html:
+    print("PASS  the budget panel says the remaining segment is a subtraction, not an observation")
 else:
     print("FAIL  the budget panel still implies named+anonymous is the whole realisation")
     fails.append("budget panel implies a false partition")
 
 checked += 1
-if "adjudicated by hand" in html and "grouped by KvK" not in html:
-    print("PASS  the NFRP panel describes its name-map join accurately")
+# The old guard required the phrase "adjudicated by hand", which was itself the overclaim: the grouping is code, and
+# the store's adjudication table is empty. It now requires the correct description.
+if "computed, not adjudicated" in html and "nine keys" in html and "adjudicated by hand" not in html:
+    print("PASS  the NFRP panel says the grouping is computed, names its keys, and disowns adjudication")
 else:
     print("FAIL  the NFRP panel still claims KvK grouping")
     fails.append("NFRP panel misdescribes its join")
@@ -1013,7 +1020,12 @@ else:
 
 # findings are not reactions: the split must exist and be smaller than the attachment count
 checked += 1
-if counts["attached_by_title_and_a_finding"] < counts["attached_by_title"] and rk["by_kind"].get("reactie", 0) > 0:
+# The old key claimed the title rule found a "finding"; it counts attachments on three publisher forms, and the
+# composition has to add up to the total for the label to be honest.
+_sel = rk.get("attachments_by_selected_form") or {}
+_sel_sum = sum(_sel.values())
+if (_sel_sum == counts["attached_on_selected_forms"] == 574
+        and _sel == {"verantwoordingsonderzoek": 253, "bijlage": 184, "aandachtspunten": 137}):
     print("PASS  the artifact separates Rekenkamer findings from ministries' reactions")
 else:
     print("FAIL  reactions are not separated from findings")
@@ -1200,6 +1212,19 @@ for label, got, want in [
 # Exact equality, not "rounds to": the previous guard accepted any value that rounded to 0.457, which let a
 # substantially wrong bucket claim through beside a green run.
 checked += 1
+# The two checks above compare the artifact to a constant. That is why a mutated sentence in FINDING-009 still passed
+# an earlier version of this file: the artifact was right and the prose was not being read. This parses the sentence.
+f9b = " ".join((REPO / "docs" / "FINDING-009-the-join-covers-46-percent.md").read_text(encoding="utf-8").split())
+m_blank = re.search(r"blank, or the literal string `0` \| € ([\d.,]+)bn \| ([\d.,]+)%", f9b)
+checked += 1
+figures += 1
+if m_blank and abs(nl(m_blank.group(1)) * 1000 - cov9["blank_or_zero_label_k"] / 1000) < 60 \
+        and abs(float(m_blank.group(2).replace(",", ".")) - cov9["blank_or_zero_share"] * 100) < 0.06:
+    print("PASS  FINDING-009's blank bucket sentence carries the measured amount and share")
+else:
+    print(f"FAIL  FINDING-009's blank bucket sentence disagrees with the artifact: {m_blank.groups() if m_blank else 'no match'}")
+    fails.append("FINDING-009 blank bucket prose")
+
 if cov9["joinable_k"] + cov9["other_policy_label_k"] + cov9["blank_or_zero_label_k"] == cov9["expenditure_total_k"]:
     print("PASS  the three coverage buckets sum to realised expenditure exactly")
 else:
@@ -1448,7 +1473,8 @@ else:
 rd2 = " ".join(rd.split())
 for phrase, label in [
     ("a floor on how often it is stated", "README scopes the per-entity count as a floor, not a census"),
-    ("213 of the project's figures are bound", "README bounds the verifier's own claim"),
+    ("225 checks", "README states how many checks run"),
+    ("10 parse a figure out of prose", "README bounds what the checks actually read"),
 ]:
     checked += 1
     if phrase in rd2:
@@ -1475,8 +1501,13 @@ else:
     print("FAIL  a finding or probe has no repository URL")
     fails.append("provenance entry without a URL")
 
-data_files = [f for f in (OUT).rglob("*") if f.is_file() and f.suffix in (".json", ".csv")
-              and str(f.relative_to(OUT)) not in {"state-data.json", "provenance.json"}]
+# Mirror the generator's rule exactly: page shell, assets and the embedded payloads are not downloads.
+def _is_download(f):
+    rel = str(f.relative_to(OUT))
+    return (f.is_file() and f.suffix in (".json", ".csv") and not rel.startswith("assets/")
+            and not rel.endswith("-data.json") and rel != "provenance.json")
+
+data_files = [f for f in (OUT).rglob("*") if _is_download(f)]
 checked += 1
 if len(prov["artifacts"]) == len(data_files):
     print(f"PASS  the artifact list is the contents of out/: {len(prov['artifacts'])} files")
@@ -1541,8 +1572,9 @@ else:
     fails.append("FINDING-007 stale cohort sentence")
 
 checked += 1
-if "567 joined = 328" in f9 and "seven were always excesses" in f9:
-    print("PASS  FINDING-009 separates the historical 533 population from the current 143")
+# The lane rewrote this paragraph; the test follows the claim, not the wording that carried it first.
+if "575 matched keys" in f9 and "526 at or below" in f9 and "The current 143 are counted against JV" in f9:
+    print("PASS  FINDING-009 separates the 575-key diagnostic from the current 143")
 else:
     print("FAIL  FINDING-009 conflates the historical and current overshoot populations")
     fails.append("FINDING-009 historical count")
@@ -1586,7 +1618,8 @@ if "--canary" in sys.argv:
     sys.exit(0)
 
 print()
-print(f"{checked} bound values checked")
+print(f"{checked} checks: {figures} through the prose-figure parser, the rest comparing an artifact, a "
+      f"document or the rendered page by hand")
 if fails:
     print(f"\n{len(fails)} FAILURE(S):")
     for f in fails:

@@ -1,30 +1,30 @@
-# Finding 009 — the join covers 48,6% of expenditure, and the rest is vocabulary, not disclosure
+# Finding 009: 48,6% of stored realised JV expenditure has a shared instrument label
 
-Vintage 2026-11-28. Store `data/aerarium.duckdb`, read-only. Join at chapter × instrument type (`PROBE-010`), on the
-**realised account** (`fase='JV'`).
+Vintage 2026-11-28. Store `data/aerarium.duckdb`, read-only. The comparison matches year, chapter and instrument type
+(`PROBE-010`) using the realised account (`fase='JV'`) and expenditure axis (`vuo='U'`).
 
-**Correction, 2026-11-28 — this supersedes the first version of this finding.** Two things were wrong in it. It
-summed the draft budget and the realised account, so every "appropriation" was draft plus realised; and it filed
-the literal string `0` with the policy labels, which put a missing marker into a bucket described as named policy
-instruments. On the realised basis the joinable share is **48,6%**, not 45,7%, and the policy bucket is **50,4%**,
-not 54,1%. The all-phase sum survives only as `diagnostic_all_phases` in `out/overshoots.json` and is not a
-comparator.
+**Correction, 2026-11-28.** The first version added the draft budget to the realised account and counted the missing
+marker `0` as a policy label. The corrected vocabulary share is **48,6%** and the policy-label share is **50,4%**.
+`out/overshoots.json` retains the mixed-phase calculation under `diagnostic_all_phases` for historical comparison
+with the first version. The current expenditure comparisons use JV alone.
 
 ## The join at this grain
 
-**567** chapter-instrument-type years join. The register against the realised appropriation:
+**567** year-chapter-instrument keys appear in both registers. The register amounts compare with JV as follows.
 
 | bucket | groups |
 |---|---:|
 | at or below the appropriation | 328 |
 | above it, but inside the 2% tolerance | 143 |
-| above it by more than 2% | 96 |
+| register amount exceeds `1.02 × realised amount` | 96 |
 
-The middle bucket is not "within budget". The current split is 567 joined = 328 at or below + 143 above but inside
-the tolerance + 96 beyond it. That replaces a mixed-phase diagnostic of 575 joined = 526 at or below + 7 inside the
-tolerance + 42 beyond, where the 533 published as "at or below" was 526 + 7: the seven were always excesses, and the
-143 in the current cohort is a different population, not a reclassification of those seven. The tolerance exists
-because re-publication moves a line by small amounts; it does not turn an excess into a match, and the words say so.
+The 143 differences in the middle bucket are positive. The earlier mixed-phase diagnostic had 575 matched keys,
+with 526 at or below, 7 positive differences within tolerance and 42 beyond the threshold. The first version
+combined the 526 and 7 in one bucket. The current 143 are counted against JV.
+
+Among the 96 beyond the threshold, **86** have a positive baseline and a percentage excess above 2%. The other
+**10** have an observed zero baseline. Their signed register-minus-JV differences are defined and their percentage
+excess is undefined. A missing comparator row leaves the key outside the comparison and the difference undefined.
 
 ## The three classes, over all 96 groups
 
@@ -32,22 +32,22 @@ because re-publication moves a line by small amounts; it does not turn an excess
 
 | class | groups | overshoot |
 |---|---:|---:|
-| outside the appropriation (premium- and fund-financed) | 18 | € 178.462,2 m |
-| shares a chapter-year with a positive transfer appropriation | 35 | € 5.293,1 m |
-| neither | 43 | € 8.352,2 m |
+| `Bekostiging` and `Bijdrage aan sociale fondsen` | 18 | € 178.462,2 m |
+| other instruments with a positive JV transfer comparator in the chapter-year | 35 | € 5.293,1 m |
+| other instruments with a zero or missing JV transfer comparator in the chapter-year | 43 | € 8.352,2 m |
 
-The first row is `FINDING-008`. The classes are interpretations laid over measured deltas: the artifact carries each
-group's delta, both sides, and the transfer line's amounts and row counts, so a reader can disagree with a class
-without recomputing the arithmetic.
+`FINDING-008` measures the first row and describes the hypothesis that these flows include premium and social-fund
+financing. The artifact gives each group's signed difference, both amounts and the transfer comparator's amount
+and row count. The class label `outside-appropriation` names the hypothesis in the artifact.
 
-## Class 1 — a transfer appropriation is not a traced edge
+## Chapter-year transfer comparators
 
-A euro paid *to another chapter* is not a payment to a recipient, so a `Bijdrage aan (andere)
-begrotingshoofdstukken` line can carry an appropriation with no recipient row. **35** of the residual groups sit in
-a chapter-year that has such a line. That is the whole of the claim: the presence of the line, not an edge from it.
+A positive JV `Bijdrage aan (andere) begrotingshoofdstukken` comparator records an appropriation for a transfer
+to another chapter. The **35** groups with a positive comparator share its chapter and year. This gives context
+for the comparison. Attribution would require tracing a transfer to a particular group.
 
-Realised (JV) figures, which is the basis of every number in this finding. The earlier version of this table summed
-the draft and realised phases, which inflated both the excess and the transfer line:
+The table uses JV for the excess and the transfer appropriation. The transfer register column is a separate
+observation.
 
 | year | chapter | JV excess on `Bijdrage aan medeoverheden` | JV transfer appropriation | transfer in register |
 |---|---|---:|---:|---:|
@@ -56,88 +56,61 @@ the draft and realised phases, which inflated both the excess and the transfer l
 | 2018 | XII | € 929.575 k | € 6.335.032 k | € 6.335.031 k |
 | 2021 | XII | € 971.838 k | no rows | no rows |
 
-The chapter's payments to medeoverheden exceed their own line in every year shown. In 2021 the register also carries
-no transfer row at all, so that year demonstrates an excess and nothing about transfer structure: an earlier version
-of this paragraph cited a 2021 transfer appropriation of € 14,4bn that exists only in the draft phase. That is
-suggestive; it is not a reconciliation, and four of the 35 are overshoots *on the transfer instrument itself*, which a transfer cannot
-explain. All 35 are therefore left unexplained in financing terms.
+The register exceeds the `Bijdrage aan medeoverheden` line in each year shown. The transfer comparator is present in
+JV in 2018 and 2019 and absent in 2020 and 2021. The register has a transfer row in 2020 and none in 2021. Four of
+the 35 groups with positive transfer comparators are excesses on the transfer instrument itself. The cause of all
+35 excesses remains open.
 
-## Three screens, three answers, and only one of them is a join
+## Shared labels and matching keys
 
-The 48,6% below is the **vocabulary** screen: it asks only whether an instrument string appears somewhere on both
-sides, in any year and any chapter. It is a ceiling on comparability, not a join. Two stricter questions, on the same
-realised universe (`out/overshoots.json`, `screens`):
+All three screens use stored realised JV expenditure from **2016–2025** as the denominator. The recipient register
+spans **2017–2024**, so only those overlapping years can contribute to the same-key numerators. The vocabulary
+screen checks whether a string occurs anywhere in both sources. The key screens require the same year, chapter
+and instrument type (`out/overshoots.json`, `screens`).
 
-| screen | expenditure comparable | share |
+| screen | stored realised JV expenditure | share |
 |---|---:|---:|
 | vocabulary — the label appears on both sides | € 1.691,7bn | 48,6% |
 | same key — year, chapter and type coincide | € 1.162,4bn | 33,4% |
-| same key, excluding the two outside-appropriation types | € 843,0bn | 24,2% |
+| same key, excluding `Bekostiging` and `Bijdrage aan sociale fondsen` | € 843,0bn | 24,2% |
 
-The gap between the first and second rows is 15,2 percentage points of expenditure that shares a *word* with the
-register but not a *line*: same-type payments exist somewhere, in another year or another chapter. The third row
-removes the premium- and fund-financed types, because a matched key there does not describe a matched flow. Any
-claim about how much of expenditure can be followed must name which of these three it means; none of them is a euro
-traced from an appropriation to a recipient.
+The first screen exceeds the second by 15,2 percentage points of stored realised JV expenditure. That gap is on
+keys whose labels occur in the register in a different year or chapter. The third screen tests the effect of
+excluding the two instrument types discussed in `FINDING-008`. A matched key supports an aggregate comparison.
+Tracing a payment requires evidence linking it to the appropriation, which these screens leave unmeasured.
 
-## Class 2 — the register's vocabulary covers 48,6% of expenditure
+## Instrument labels on stored realised JV expenditure
 
-On the realised account, expenditure of **€ 3.480,9bn** splits:
+The **€ 3.480,9bn** denominator comprises the following label groups.
 
-| instrument label | expenditure | share |
+| instrument label | stored realised JV expenditure | share |
 |---|---:|---:|
-| one of the ten instrument types the register uses | **€ 1.691,7bn** | **48,6%** |
-| a policy instrument name the register never prints | € 1.755,4bn | 50,4% |
+| a named type the recipient register also uses | **€ 1.691,7bn** | **48,6%** |
+| a policy instrument name the recipient register never prints | € 1.755,4bn | 50,4% |
 | blank, or the literal string `0` | € 33,8bn | 1,0% |
 
-The register's `instrument` column holds ten types (`Bekostiging`, `Bijdrage aan medeoverheden`, `Subsidies
-(regelingen)` …). The budget's `instrument_naam` holds 286 values, most of which are policy lines —
-`Functionele uitgaven van de Koning`, `Geneeskundige geestelijke gezondheidszorg`. **No recipient row can sit under
-50,4% of expenditure**, and their absence from the register is a naming difference, not a failure to disclose. A
-reachability measure that counts those euros as "money that stopped at rung 3" is measuring the budget's labelling
-convention.
+The budget's `instrument_naam` has **168** distinct labels on the JV expenditure axis and **286** across both
+phases on that axis, counting the stored missing markers where present. Of the recipient register's **ten** named
+instrument types, **nine** exactly match a named JV label. The budget also uses labels such as `Functionele uitgaven
+van de Koning` and `Geneeskundige geestelijke gezondheidszorg`. An unmatched label establishes a vocabulary gap.
+Recipient disclosure and record-level reach require separate evidence.
 
-The `0` bucket matters for honesty in the other direction: a literal `0` is a missing marker, not a policy
-instrument, and folding it into the policy bucket overstates how much of the state's money is labelled with a
-deliberate scheme name.
+## Residual groups with zero or missing transfer comparators
 
-## Class 3 — what is genuinely unexplained
+Of the **43** residual groups without a positive JV transfer comparator, **23** have chapter-year transfer rows
+whose JV amounts sum to zero and **20** have no JV transfer row. Two of the largest in the latter group follow.
 
-**43** groups have neither a positive transfer appropriation in their chapter-year nor an outside-appropriation
-instrument. Two of the largest:
+- **VI 2022, `Bijdrage aan medeoverheden`** has a signed excess of € 1.634.121 k.
+- **A 2018, `Bijdrage aan agentschappen`** has a signed excess of € 1.625.872 k.
 
-- **VI 2022, `Bijdrage aan medeoverheden`** — € 1.634.121 k over, no transfer appropriation in that chapter-year.
-- **A 2018, `Bijdrage aan agentschappen`** — € 1.625.872 k over, likewise.
+The artifact preserves the transfer amount as `0` for an observed zero sum and `null` when the comparator is absent.
+The transfer row count identifies which state applies.
 
-Nonpositive baselines have no percentage-over-them meaning, and the store puts every one of them in the draft phase.
-On the realised account XVII has no negative chapter total in any year: the negatives (−€ 329.703 k in 2017,
-−€ 41.575 k in 2018) sit in OWB, so an earlier version of this paragraph, which presented −€ 272.332 k and
-−€ 35.922 k as realised baselines, was reading the phase it had just excluded. The `budget_nonpositive` flag remains
-in the artifact because a store can carry a negative line, but no row in the published realised cohort uses it to
-justify a ratio.
+## The `rbv_model` field is empty
 
-## The column that would have bridged it is empty
+Across JV and OWB, the expenditure axis contains **44.433 physical rows** and **44.352 whole-row-distinct rows**.
+Every one of the distinct rows has the empty string in `budget_line.rbv_model`, with zero NULLs. This field therefore
+supplies no mapping from policy labels to recipient types in the stored data. A mapping through other fields or an
+external classification remains untested here.
 
-`budget_line` carries `rbv_model`, which reads like the instrument classification that would map policy lines onto
-register types. It is **blank in all 44.352 whole-row-distinct expenditure rows**, every year, and the column holds
-no NULLs — the blank is the empty string. That is the second such column in this schema, after
-`beleid_of_niet_beleid`, and it means the bridge has to come from outside: the RBV instrument classification as
-published, not as a column in the API.
-
-## What this fixes about the project's claims
-
-The grade distribution cannot cover 100% of expenditure. It covers the **48,6%** that carries a register-compatible
-instrument label, and everything outside it must be graded *not comparable*, never *absent*. That is a narrower
-claim than "every euro is graded", and this finding is the correction that made it true.
-
-The 96 groups, in full, with their deltas and transfer columns, are in `out/overshoots.json` so a reader can check
-any of them rather than take a class on trust.
-
-## Not claimed
-
-- That the residual groups are errors. Thirty-five share a chapter-year with a transfer line and forty-three have
-  nothing; neither state is a mistake and neither is a reconciliation.
-- That 48,6% is a disclosure rate. It is a share of expenditure the two registers can *label* the same way. How much
-  of the state's money reaches a named recipient is a separate question, and `PROBE-006` measured the naming side.
-- That a label shared anywhere is a join. Two rows carrying the same instrument string in different years are not a
-  matched key; that stricter screen is a separate measurement and is not claimed here.
+The 96 groups are available in `out/overshoots.json` with signed differences and transfer amounts and row counts.
