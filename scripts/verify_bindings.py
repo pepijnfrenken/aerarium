@@ -1448,7 +1448,7 @@ else:
 rd2 = " ".join(rd.split())
 for phrase, label in [
     ("a floor on how often it is stated", "README scopes the per-entity count as a floor, not a census"),
-    ("209 of the project's figures are bound", "README bounds the verifier's own claim"),
+    ("213 of the project's figures are bound", "README bounds the verifier's own claim"),
 ]:
     checked += 1
     if phrase in rd2:
