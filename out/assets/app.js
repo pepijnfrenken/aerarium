@@ -802,7 +802,10 @@
   if (oEl) oEl.textContent = o.overshoot_k == null ? '' : '€ ' +
     new Intl.NumberFormat('en-GB',{maximumFractionDigits:1}).format(o.overshoot_k/1000) + ' m over';
   var rows = (o.rows || []).map(function(r){
-    var factor = (r.budget_k && r.budget_k > 0) ? '×' + new Intl.NumberFormat('en-GB',{maximumFractionDigits:0}).format(r.register_k/r.budget_k) : 'n/a';
+    // The artifact decides whether a factor exists; the page only formats it. Computing it here once produced a
+    // division the register cannot support (zero baseline), and 'n/a' with no explanation reads as a rendering gap.
+    var factor = (r.factor != null) ? '×' + new Intl.NumberFormat('en-GB',{maximumFractionDigits:1}).format(r.factor)
+                                   : '<span class="na">undefined: no baseline</span>';
     return [String(r.jaar), 'ch '+esc(r.chapter)+' · '+esc(r.instrument), k(r.budget_k), k(r.register_k), factor];
   });
   // Two money columns with no unit, and a table that is six rows out of eighteen. Both were unlabelled.
@@ -811,7 +814,10 @@
       'In the register<span class="unit">EUR thousand</span>', 'Factor'], rows)
     : '<p class="panelnote">No rows available.</p>');
   put('st-outside-src', (o.note || '') +
-      (rows.length && o.groups ? ' Showing ' + rows.length + ' of ' + o.groups + ' groups; the artifact carries all of them.' : ''));
+      (rows.length ? ' All ' + rows.length + ' groups in this class are listed.' : '') +
+      (o.zero_baseline_groups ? ' Across all ' + NF.format(o.groups_total || 0) + ' compared groups, ' +
+        NF.format(o.zero_baseline_groups) + ' have a zero or negative appropriation baseline, so their factor is ' +
+        'undefined rather than infinite: the register records a payment against a line that carries nothing.' : ''));
 
   /* ---- rung 6 ---- */
   var rk = S.rekenkamer || {};

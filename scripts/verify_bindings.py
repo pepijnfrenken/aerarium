@@ -306,6 +306,27 @@ else:
     print(f"FAIL  the state payload's source list is incomplete: {_src}")
     fails.append("state sources")
 
+# The outside-appropriation table is the state page's core evidence. It showed six of eighteen rows until the split,
+# which invites a reader to read a sample as the class. Every row the artifact holds must reach the page.
+checked += 1
+_out = json.loads((OUT / "state-data.json").read_text(encoding="utf-8")).get("outside", {})
+_rows = _out.get("rows") or []
+if (len(_rows) == _out.get("groups") == 18 and _out.get("groups_total") == 96
+        and _out.get("zero_baseline_groups") == 10
+        and all(r.get("factor") is None or r.get("factor") > 0 for r in _rows)):
+    print("PASS  the outside-appropriation table carries all 18 groups, and no factor exists without a baseline")
+else:
+    print(f"FAIL  outside table/payload disagree: rows={len(_rows)} groups={_out.get('groups')} "
+          f"total={_out.get('groups_total')} zero={_out.get('zero_baseline_groups')}")
+    fails.append("outside table rows")
+
+checked += 1
+if "undefined: no baseline" in html and "zero or negative appropriation baseline" in html:
+    print("PASS  the page explains a missing factor instead of printing a division by zero")
+else:
+    print("FAIL  a zero baseline is not explained where the factor is drawn")
+    fails.append("zero-baseline explanation")
+
 checked += 1
 if "NF.format(v/1000)+'k'" in html:
     print("FAIL  budget axis still divides a thousands value by 1000 and labels it k")

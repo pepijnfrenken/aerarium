@@ -351,11 +351,7 @@
     "register_k": 32246736,
     "overshoot_k": 32001325,
     "budget_nonpositive": false,
-    "transfer_budget_k": 9,
-    "transfer_register_k": 9,
-    "transfer_budget_rows": 5,
-    "transfer_register_rows": 1,
-    "class": "outside-appropriation"
+    "factor": 131.4
    },
    {
     "jaar": 2024,
@@ -365,11 +361,7 @@
     "register_k": 24419057,
     "overshoot_k": 24219204,
     "budget_nonpositive": false,
-    "transfer_budget_k": 159,
-    "transfer_register_k": 159,
-    "transfer_budget_rows": 5,
-    "transfer_register_rows": 3,
-    "class": "outside-appropriation"
+    "factor": 122.2
    },
    {
     "jaar": 2021,
@@ -379,11 +371,7 @@
     "register_k": 23183151,
     "overshoot_k": 23173151,
     "budget_nonpositive": false,
-    "transfer_budget_k": 786,
-    "transfer_register_k": 786,
-    "transfer_budget_rows": 3,
-    "transfer_register_rows": 2,
-    "class": "outside-appropriation"
+    "factor": 2318.3
    },
    {
     "jaar": 2020,
@@ -393,11 +381,7 @@
     "register_k": 20172859,
     "overshoot_k": 20162859,
     "budget_nonpositive": false,
-    "transfer_budget_k": 489,
-    "transfer_register_k": 490,
-    "transfer_budget_rows": 3,
-    "transfer_register_rows": 2,
-    "class": "outside-appropriation"
+    "factor": 2017.3
    },
    {
     "jaar": 2019,
@@ -407,11 +391,7 @@
     "register_k": 17436873,
     "overshoot_k": 17426873,
     "budget_nonpositive": false,
-    "transfer_budget_k": 1075,
-    "transfer_register_k": 1075,
-    "transfer_budget_rows": 3,
-    "transfer_register_rows": 1,
-    "class": "outside-appropriation"
+    "factor": 1743.7
    },
    {
     "jaar": 2021,
@@ -421,13 +401,131 @@
     "register_k": 14753941,
     "overshoot_k": 14448256,
     "budget_nonpositive": false,
-    "transfer_budget_k": 62,
-    "transfer_register_k": 62,
-    "transfer_budget_rows": 8,
-    "transfer_register_rows": 1,
-    "class": "outside-appropriation"
+    "factor": 48.3
+   },
+   {
+    "jaar": 2018,
+    "chapter": "XV",
+    "instrument": "Bijdrage aan sociale fondsen",
+    "budget_k": 10000,
+    "register_k": 13862630,
+    "overshoot_k": 13852630,
+    "budget_nonpositive": false,
+    "factor": 1386.3
+   },
+   {
+    "jaar": 2020,
+    "chapter": "XVI",
+    "instrument": "Bekostiging",
+    "budget_k": 251160,
+    "register_k": 12541132,
+    "overshoot_k": 12289972,
+    "budget_nonpositive": false,
+    "factor": 49.9
+   },
+   {
+    "jaar": 2019,
+    "chapter": "XVI",
+    "instrument": "Bekostiging",
+    "budget_k": 168408,
+    "register_k": 8577527,
+    "overshoot_k": 8409119,
+    "budget_nonpositive": false,
+    "factor": 50.9
+   },
+   {
+    "jaar": 2018,
+    "chapter": "XVI",
+    "instrument": "Bekostiging",
+    "budget_k": 622345,
+    "register_k": 6920237,
+    "overshoot_k": 6297892,
+    "budget_nonpositive": false,
+    "factor": 11.1
+   },
+   {
+    "jaar": 2017,
+    "chapter": "XVI",
+    "instrument": "Bekostiging",
+    "budget_k": 1071003,
+    "register_k": 7078205,
+    "overshoot_k": 6007202,
+    "budget_nonpositive": false,
+    "factor": 6.6
+   },
+   {
+    "jaar": 2020,
+    "chapter": "IX",
+    "instrument": "Bekostiging",
+    "budget_k": 834,
+    "register_k": 78335,
+    "overshoot_k": 77501,
+    "budget_nonpositive": false,
+    "factor": 93.9
+   },
+   {
+    "jaar": 2019,
+    "chapter": "X",
+    "instrument": "Bekostiging",
+    "budget_k": 4448,
+    "register_k": 72534,
+    "overshoot_k": 68086,
+    "budget_nonpositive": false,
+    "factor": 16.3
+   },
+   {
+    "jaar": 2019,
+    "chapter": "IX",
+    "instrument": "Bekostiging",
+    "budget_k": 42715,
+    "register_k": 54858,
+    "overshoot_k": 12143,
+    "budget_nonpositive": false,
+    "factor": 1.3
+   },
+   {
+    "jaar": 2017,
+    "chapter": "IX",
+    "instrument": "Bekostiging",
+    "budget_k": 14669,
+    "register_k": 25056,
+    "overshoot_k": 10387,
+    "budget_nonpositive": false,
+    "factor": 1.7
+   },
+   {
+    "jaar": 2023,
+    "chapter": "X",
+    "instrument": "Bekostiging",
+    "budget_k": 4672,
+    "register_k": 7776,
+    "overshoot_k": 3104,
+    "budget_nonpositive": false,
+    "factor": 1.7
+   },
+   {
+    "jaar": 2021,
+    "chapter": "IX",
+    "instrument": "Bekostiging",
+    "budget_k": 4955,
+    "register_k": 7118,
+    "overshoot_k": 2163,
+    "budget_nonpositive": false,
+    "factor": 1.4
+   },
+   {
+    "jaar": 2021,
+    "chapter": "X",
+    "instrument": "Bekostiging",
+    "budget_k": 4147,
+    "register_k": 4518,
+    "overshoot_k": 371,
+    "budget_nonpositive": false,
+    "factor": 1.1
    }
   ],
+  "zero_baseline_groups": 10,
+  "groups_total": 96,
   "note": "Premium- and fund-financed flows. They reach a named recipient but were never appropriated, so they do not satisfy the chain from rung 1. The mechanism for the social funds is inferred from the mismatch and the statutory financing; the arithmetic is measured."
  },
  "rekenkamer": {

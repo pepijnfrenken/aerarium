@@ -107,9 +107,20 @@ def main() -> int:
         "outside": {
             "groups": cls.get("outside-appropriation", {}).get("groups"),
             "overshoot_k": cls.get("outside-appropriation", {}).get("overshoot_k"),
+            # All of them, not the first six: this is the page's core evidence, and a truncated list under a total
+            # of eighteen invites a reader to assume the six are the whole class.
             "rows": [
-                g for g in ovr["groups"] if g["class"] == "outside-appropriation"
-            ][:6],
+                {"jaar": g["jaar"], "chapter": g["chapter"], "instrument": g["instrument"],
+                 "budget_k": g["budget_k"], "register_k": g["register_k"], "overshoot_k": g["overshoot_k"],
+                 "budget_nonpositive": g["budget_nonpositive"],
+                 # A factor needs a positive baseline. Where the appropriation carries nothing, the ratio is
+                 # undefined, and an artifact that stored inf or a large number would launder that into a measurement.
+                 "factor": (None if g["budget_nonpositive"] or not g["budget_k"]
+                            else round(g["register_k"] / g["budget_k"], 1))}
+                for g in ovr["groups"] if g["class"] == "outside-appropriation"
+            ],
+            "zero_baseline_groups": sum(1 for g in ovr["groups"] if g["budget_nonpositive"]),
+            "groups_total": len(ovr["groups"]),
             "note": ("Premium- and fund-financed flows. They reach a named recipient but were never appropriated, "
                      "so they do not satisfy the chain from rung 1. The mechanism for the social funds is inferred "
                      "from the mismatch and the statutory financing; the arithmetic is measured."),
