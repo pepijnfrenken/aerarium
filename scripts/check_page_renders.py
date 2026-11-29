@@ -100,7 +100,9 @@ def extract(html: str, page: pathlib.Path | None = None) -> tuple[str, str, str]
             continue
         src = re.search(r'src="([^"]+)"', tag)
         if src:
-            path = (base / src.group(1)).resolve()
+            # Assets are requested under a content hash (`app.js?v=7e099d39`); the query string is a cache key, not
+            # part of the filename on disk.
+            path = (base / src.group(1).split("?")[0]).resolve()
             if not path.exists():
                 raise FileNotFoundError(f"page references a missing script: {path}")
             parts.append(path.read_text(encoding="utf-8", errors="replace"))
@@ -110,6 +112,10 @@ def extract(html: str, page: pathlib.Path | None = None) -> tuple[str, str, str]
 
 
 PAGES = [("index.html", "data"), ("state.html", "state-data")]
+
+# Tables whose cells are amounts. Everything else may carry identifiers (KvK, dossier numbers) and is not held to the
+# scale rule.
+MONEY_TABLES = ["st-spend-table", "st-chapter-table", "st-join-table", "st-outside-table", "budget-table"]
 
 
 def main() -> int:
@@ -135,6 +141,54 @@ def main() -> int:
         if rc != 0:
             return rc
     print("PASS  every declared table on every page renders")
+    return 0
+
+
+def bind_state_text(stdout: str) -> int:
+    """Bind the state page's rendered money text to the payload it was drawn from.
+
+    A rendered table is the only place a rounding error is visible: the payload can hold 0,0097 and the page can print
+    "1%", and every JSON-side gate stays green. Each expectation below is recomputed from out/state-data.json, never
+    typed in.
+    """
+    import math
+
+    texts: dict[str, str] = {}
+    for line in stdout.splitlines():
+        if line.startswith("MONEYTEXT "):
+            _, tid, txt = line.split(" ", 2)
+            texts[tid] = txt
+
+    st = json.loads((ROOT / "out" / "state-data.json").read_text(encoding="utf-8"))
+    sp, j = st["spend"], st["join"]
+
+    def sig(x, sf=3):
+        if x == 0:
+            return "0"
+        d = max(0, sf - 1 - int(math.floor(math.log10(abs(x)))))
+        return format(round(x, d), f",.{d}f")
+
+    expect: list[tuple[str, str, str]] = [
+        ("spend", sig(sp["expenditure_axis_k"] / 1e6), "expenditure axis in bn"),
+        ("spend", sig(sp["programme_k"] / 1e6), "programme spending in bn"),
+        ("spend", sig(sp["personnel_k"] / 1e6), "personnel instrument in bn"),
+        ("join", sig(100 * j["joinable_share"], 3) + "%", "joinable share"),
+        ("join", sig(100 * j["other_policy_share"], 3) + "%", "policy-vocabulary share"),
+        ("join", sig(100 * j["blank_or_zero_share"], 2) + "%", "blank-or-zero share at two decimals"),
+    ]
+    bad: list[str] = []
+    for table, want, what in expect:
+        key = f"st-{table}-table"
+        body = texts.get(key, "")
+        # the page separates the number from the sign with a non-breaking space
+        if want.replace("%", "") not in body.replace("\u00a0", " "):
+            bad.append(f"{what}: expected {want!r} in {key}")
+    if bad:
+        print("FAIL  rendered state figures disagree with the payload")
+        for b in bad:
+            print("   ", b)
+        return 1
+    print(f"PASS  {len(expect)} rendered state figures match the payload at three significant figures")
     return 0
 
 
@@ -186,6 +240,31 @@ def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
         + "\nvar __want = " + want + ";\n"
         + "var __empty = __want.filter(function(id){ var e = __byId[id]; return !e || !e.innerHTML || e.innerHTML.length < 40; });\n"
         + "if (__empty.length) { throw new Error('tables declared in the markup rendered nothing: ' + __empty.join(', ')); }\n"
+        # A figure printed to seven digits invites the reader to divide by a thousand. Money is scaled (k/m/bn/tn) and
+        # the exact euro amount lives in the tooltip, so a bare long integer in a cell is a formatting failure.
+        + "var __money = " + json.dumps(MONEY_TABLES) + ";\n"
+        + "var __bare = [];\n"
+        + "__want.forEach(function(id){\n"
+        + "  var html = (__byId[id] && __byId[id].innerHTML) || '';\n"
+        # Only the tables that hold money. An eight-digit KvK number is an identifier: a rule that reads it as an
+        # unformatted amount fails on a correct page, and a currency sign is not a reliable proxy because a money
+        # table and an identifier table both carry one.
+        + "  if (__money.indexOf(id) < 0) { return; }\n"
+        # Thousands separators are the whole point: 401,303,575 has no run of seven digits, so a check that looks for
+        # a long digit run misses every figure it exists to catch. Separators come out first.
+        + "  var stripped = html.replace(/title=\"[^\"]*\"/g, '').replace(/<[^>]*>/g, ' ')"
+        + ".replace(/[,\\u00a0\\u202f]/g, '');\n"
+        + "  var m = stripped.match(/(?:^|[^\\d.,])(\\d{7,})(?![\\d])/g);\n"
+        + "  if (m) { __bare.push(id + ' [' + m.slice(0,3).join(',') + ']'); }\n"
+        + "});\n"
+        + "if (__bare.length) { throw new Error('unscaled figure with seven or more digits: ' + __bare.join(' | ')); }\n"
+        # The rendered text is emitted so the caller can bind it to the payload. A gate that only proves "something
+        # drew" cannot see that a share was rounded from 0,97% to 1%.
+        + "__money.forEach(function(id){\n"
+        + "  var h = (__byId[id] && __byId[id].innerHTML) || '';\n"
+        + "  var txt = h.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim();\n"
+        + "  console.log('MONEYTEXT ' + id + ' ' + txt);\n"
+        + "});\n"
         + "console.log('EXECUTED_CLEAN');\n}"
         + " catch (e) { console.error('THREW: ' + (e && e.stack ? e.stack.split('\\n').slice(0,4).join('\\n') : e)); "
         + "process.exitCode = 1; }\n"
@@ -198,6 +277,10 @@ def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
     out = (r.stdout or "") + (r.stderr or "")
     if "EXECUTED_CLEAN" in r.stdout and r.returncode == 0:
         print(f"PASS  {page.name}: {len(wrap_ids)} declared tables drawn")
+        if page.name == "state.html":
+            rc = bind_state_text(r.stdout)
+            if rc != 0:
+                return rc
         return 0
     print(f"FAIL  {page.name}: page script threw or a declared table stayed empty")
     for line in out.strip().splitlines()[:14]:

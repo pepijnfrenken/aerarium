@@ -107,7 +107,11 @@ PIPELINE: list[dict] = [
     # provenance payload, so neither page has to embed the other's data to show where its numbers come from.
     {"step": "scripts/reembed_view.py", "writes": ["index.html", "state.html"],
      "reads": ["index.html", "state.html", "view-data.json", "state-data.json", "provenance.json"],
-     "note": "injects each page's payload into the markup that owns the block, replacing the previous contents"},
+     # The stamp is the assets' own content hash, so this step must read them. They are hand-maintained sources, not
+     # outputs of an earlier step, which is why they are optional reads rather than reads.
+     "optional_reads": ["assets/app.js", "assets/styles.css"],
+     "note": "injects each page's payload into the markup that owns the block, and stamps the asset URLs with the "
+             "assets' current content hashes so a cached script cannot arrive beside a new page"},
     {"step": "scripts/check_page_renders.py", "writes": [], "reads": ["index.html", "assets/app.js"],
      "note": "executes the page's script against the embedded payload under node",
      },

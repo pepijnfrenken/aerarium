@@ -327,6 +327,51 @@ else:
     print("FAIL  a zero baseline is not explained where the factor is drawn")
     fails.append("zero-baseline explanation")
 
+# The asset stamp must match the asset. A stale stamp is the mixed-build state Pages caching produces on its own, and
+# a page that names a hash it does not serve is worse than one that names none.
+checked += 1
+import hashlib as _h
+_js_stamp = _h.sha256((OUT / "assets" / "app.js").read_bytes()).hexdigest()[:8]
+_css_stamp = _h.sha256((OUT / "assets" / "styles.css").read_bytes()).hexdigest()[:8]
+_bad = [pname for pname in PAGES
+        if f"assets/app.js?v={_js_stamp}" not in (OUT / pname).read_text(encoding="utf-8")
+        or f"assets/styles.css?v={_css_stamp}" not in (OUT / pname).read_text(encoding="utf-8")]
+if not _bad:
+    print(f"PASS  both pages request the assets under their current hashes ({_js_stamp}, {_css_stamp})")
+else:
+    print(f"FAIL  stale asset stamp on: {', '.join(_bad)}")
+    fails.append("asset stamp stale")
+
+# The state page's lede states three money figures and a share. They are recomputed here from the payload with the same
+# three-significant-figure rule the page uses, so a hand-typed headline cannot drift from the table under it.
+checked += 1
+_st = json.loads((OUT / "state-data.json").read_text(encoding="utf-8"))
+_sp = _st["spend"]
+
+
+def _sig(x, sf=3):
+    """Same rule as the page: three significant figures, thousands separator, no trailing zeros."""
+    import math
+    if x == 0:
+        return "0"
+    d = max(0, sf - 1 - int(math.floor(math.log10(abs(x)))))
+    return format(round(x, d), f",.{d}f")
+
+
+_axis = _sig(_sp["expenditure_axis_k"] / 1e6)          # k -> bn, 3 sf
+_prog = _sig(_sp["programme_k"] / 1e6)
+_pers = _sig(_sp["personnel_k"] / 1e6)
+_pers_share = f"{100 * _sp['personnel_k'] / _sp['programme_k']:.2f}%"
+_page = (OUT / "state.html").read_text(encoding="utf-8")
+_want = [f"\u20ac {_axis} bn", f"\u20ac {_prog} bn", f"\u20ac {_pers} bn", _pers_share,
+         f"{_pers_share} of programme spending"]
+_missing = [w for w in _want[:3] if w not in _page]
+if not _missing and _pers_share in _page:
+    print(f"PASS  the lede's {_axis} bn / {_prog} bn / {_pers} bn and {_pers_share} are recomputed from the payload")
+else:
+    print(f"FAIL  lede figures disagree with the payload: missing {_missing} or share {_pers_share}")
+    fails.append("state lede figures")
+
 checked += 1
 if "NF.format(v/1000)+'k'" in html:
     print("FAIL  budget axis still divides a thousands value by 1000 and labels it k")

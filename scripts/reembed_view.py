@@ -23,6 +23,7 @@ quietly invents document structure is a build whose output nobody reviewed.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -44,6 +45,26 @@ def block_re(bid: str) -> re.Pattern:
 def encode(obj) -> str:
     # `</` inside JSON would close the script element early, so it is escaped.
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def asset_stamp(name: str) -> str:
+    """First eight hex characters of the asset's own hash.
+
+    Pages caches out/ with max-age=600, so for up to ten minutes after a deploy a reader can receive the new page and
+    the previous script. For a project whose claim is that the page and its documents are the same build, a mixed pair
+    is the defect: the markup would promise a figure the cached script does not know how to draw. A content hash in
+    the query string makes the two arrive together.
+    """
+    path = OUT / name
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+
+
+def version_assets(page: str) -> str:
+    js = asset_stamp("assets/app.js")
+    css = asset_stamp("assets/styles.css")
+    page = re.sub(r'src="assets/app\.js(?:\?v=[^"]*)?"', f'src="assets/app.js?v={js}"', page)
+    page = re.sub(r'href="assets/styles\.css(?:\?v=[^"]*)?"', f'href="assets/styles.css?v={css}"', page)
+    return page
 
 
 def main() -> int:
@@ -83,6 +104,7 @@ def main() -> int:
                 return 1
             lines.append(f"  {bid}: {old_len:,} -> {len(payload):,} chars")
 
+        page = version_assets(page)
         path.write_text(page, encoding="utf-8")
         report[page_name] = lines + [f"  page: {before:,} -> {len(page):,} bytes"]
 

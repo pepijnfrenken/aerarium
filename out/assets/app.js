@@ -728,17 +728,40 @@
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
   }
-  function k(v){                       /* € thousand, as the store holds it */
-    if (v == null) return '<span class="na">not published</span>';
-    return '<span class="nw">' + NF.format(v) + '</span>';
+  // Money is printed at the scale that keeps the mantissa readable: k, m, bn, tn. The store holds EUR thousand, so a
+  // naive render turned 3.480.871.547 into a nine-digit number under a "EUR thousand" header and left the reader to
+  // divide by a thousand. The exact euro figure is still there, in the tooltip, because a scaled number must not be
+  // the only version of a figure that exists.
+  // Three significant figures, always. A reader cannot tell 401 from 401.3, and a table that mixes 401 with 48.6 and
+  // 0,97 invites the eye to compare digits of unequal meaning. The exact euro amount stays in the tooltip.
+  function sig(x, sf){
+    sf = sf || 3;
+    var a = Math.abs(x);
+    if (a === 0) return '0';
+    var d = Math.max(0, sf - 1 - Math.floor(Math.log(a) / Math.LN10));
+    return new Intl.NumberFormat('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d}).format(x);
   }
-  function mln(v){                     /* € thousand rendered as € million */
+  function money(v, opts){
     if (v == null) return '<span class="na">not published</span>';
-    return '<span class="nw">' + new Intl.NumberFormat('en-GB',{maximumFractionDigits:1}).format(v/1000) + '</span>';
+    var eur = v * 1000, a = Math.abs(eur), s, unit, d;
+    if (a >= 1e12)      { s = eur / 1e12; unit = '\u00a0tn'; }
+    else if (a >= 1e9)  { s = eur / 1e9;  unit = '\u00a0bn'; }
+    else if (a >= 1e6)  { s = eur / 1e6;  unit = '\u00a0m'; }
+    else if (a >= 1e3)  { s = eur / 1e3;  unit = '\u00a0k'; }
+    else                { s = eur;        unit = ''; }
+    var exact = new Intl.NumberFormat('en-GB').format(eur);
+    return '<span class="nw" title="\u20ac ' + exact + '">\u20ac\u00a0' + sig(s, (opts && opts.sf) || 3) + unit + '</span>';
   }
+  var k = money;   // the state tables were written against k(); the scale is now chosen, not assumed
+  // `mln` printed a bare number under a million-euro assumption; it now uses the same scale rule as every other
+  // money cell, so a class total of 178 million reads bn/m and not 178,462.
+  function mln(v){ return money(v); }
   function share(v){
     if (v == null) return '<span class="na">not measured</span>';
-    return new Intl.NumberFormat('en-GB',{style:'percent',maximumFractionDigits:1}).format(v);
+    // 0,97% rendered as "1%" beside 48,6% is a claim of one significant figure next to a claim of three, and it hides
+    // that the bucket is a rounding sliver rather than a category.
+    var p = v * 100;
+    return '<span class="nw">' + sig(p, Math.abs(p) < 1 ? 2 : 3) + '%</span>';
   }
   function table(head, rows){
     var h = '<table><thead><tr>' + head.map(function(c){ return '<th>'+c+'</th>'; }).join('') + '</tr></thead><tbody>';
@@ -756,7 +779,7 @@
   var sp = S.spend || {};
   var yEl = document.getElementById('st-year');
   if (yEl) yEl.textContent = S.year ? String(S.year) : '';
-  put('st-spend-table', table(['Line', '€ thousand'], [
+  put('st-spend-table', table(['Line', '€'], [
     ['Expenditure axis (vuo = U)', k(sp.expenditure_axis_k)],
     ['less financial transactions', k(sp.financial_k)],
     ['less inter-chapter transfers', k(sp.interchapter_k)],
@@ -768,7 +791,7 @@
 
   /* ---- b: largest chapters on programme spending ---- */
   var ranked = (sp.ranked_chapters || []);
-  put('st-chapter-table', ranked.length ? table(['Chapter', 'Programme spending, € thousand'],
+  put('st-chapter-table', ranked.length ? table(['Chapter', 'Programme spending'],
     ranked.map(function(c){ return [esc(c.chapter)+' · '+esc(c.name), k(c.spending_k)]; }))
     : '<p class="panelnote">No chapter rows available.</p>');
 
@@ -777,12 +800,12 @@
   var jEl = document.getElementById('st-joinable');
   if (jEl) jEl.textContent = j.joinable_share == null ? '' : share(j.joinable_share) + ' by vocabulary';
   put('st-join-basis', j.basis ? 'Basis: ' + esc(j.basis) + '.' : '');
-  put('st-join-table', table(['Instrument label', 'Expenditure, € thousand', 'Share'], [
+  put('st-join-table', table(['Instrument label', 'Expenditure', 'Share'], [
     ['carries a type the recipient register also prints', k(j.joinable_k), share(j.joinable_share)],
     ['policy instrument name the register never prints', k(j.other_policy_k), share(j.other_policy_share)],
     ['blank, or the literal "0"', k(j.blank_or_zero_k), share(j.blank_or_zero_share)],
     ['<b>total realised expenditure</b>', '<b>'+k(j.total_k)+'</b>', '']
-  ]) + table(['How much of expenditure can be compared', 'Expenditure, € thousand', 'Share'], [
+  ]) + table(['How much of expenditure can be compared', 'Expenditure', 'Share'], [
     // Three different questions. The widest is a vocabulary test and belongs in a table, not in a headline.
     ['a label appears on both sides, any year, any chapter', k((j.screens||{}).vocabulary_k), share((j.screens||{}).vocabulary_share)],
     ['the year, chapter and instrument type coincide', k((j.screens||{}).same_key_k), share((j.screens||{}).same_key_share)],
@@ -800,7 +823,8 @@
   var o = S.outside || {};
   var oEl = document.getElementById('st-outside');
   if (oEl) oEl.textContent = o.overshoot_k == null ? '' : '€ ' +
-    new Intl.NumberFormat('en-GB',{maximumFractionDigits:1}).format(o.overshoot_k/1000) + ' m over';
+    (o.overshoot_k == null ? 'not measured'
+      : '\u20ac\u00a0' + sig(o.overshoot_k / 1e6, 3) + '\u00a0bn over');
   var rows = (o.rows || []).map(function(r){
     // The artifact decides whether a factor exists; the page only formats it. Computing it here once produced a
     // division the register cannot support (zero baseline), and 'n/a' with no explanation reads as a rendering gap.
@@ -810,8 +834,8 @@
   });
   // Two money columns with no unit, and a table that is six rows out of eighteen. Both were unlabelled.
   put('st-outside-table', rows.length ? table(['Year', 'Chapter and instrument',
-      'Appropriation<span class="unit">EUR thousand, realised JV</span>',
-      'In the register<span class="unit">EUR thousand</span>', 'Factor'], rows)
+      'Appropriation<span class="unit">realised JV</span>',
+      'In the register<span class="unit">as paid</span>', 'Factor'], rows)
     : '<p class="panelnote">No rows available.</p>');
   put('st-outside-src', (o.note || '') +
       (rows.length ? ' All ' + rows.length + ' groups in this class are listed.' : '') +

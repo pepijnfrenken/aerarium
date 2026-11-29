@@ -158,6 +158,12 @@ graded from an article-level join would be a number about nothing.
 
 ## Rules this repository holds itself to
 
+**Numbers.** Every published figure is scaled to k, m, bn or tn, rounded to three significant figures, and printed
+with the exact euro amount beside it in the artifact and in the figure's tooltip. A percentage below 1% is given to two
+decimals, because 0,97% rounded to 1% is a different claim from the 48,6% next to it. No cell prints a bare
+seven-digit integer: a reader should never have to divide by a thousand to understand a sentence.
+
+
 - A ceiling is not a payment, and an aggregate is not a flow.
 - Absence is not zero. An empty page is `no-data-published`, never €0.
 - A series that renames a category without saying so is a lie told in a chart.

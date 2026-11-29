@@ -21,7 +21,7 @@ fails the build; a hand-made file must be declared CURATED with a reason.
 | `gifts_donors_public.csv` | scripts/redact_outputs.py |  |
 | `gifts_reconcile.csv` | scripts/extract_gifts.py |  |
 | `govrun.json` | scripts/govrun.py |  |
-| `index.html` | scripts/reembed_view.py | injects each page's payload into the markup that owns the block, replacing the previous contents |
+| `index.html` | scripts/reembed_view.py | injects each page's payload into the markup that owns the block, and stamps the asset URLs with the assets' current content hashes so a cached script cannot arrive beside a new page |
 | `media-debt.json` | scripts/classify_creditors.py |  |
 | `neveninstellingen-functie.json` | CURATED | Hand-coded function, type and certainty for each ancillary entity, each with a source URL or an explicit 'from_name' basis. Registers publish names and amounts, never what an entity does. |
 | `neveninstellingen.csv` | scripts/extract_neveninstellingen.py |  |
@@ -33,7 +33,7 @@ fails the build; a hand-made file must be declared CURATED with a reason.
 | `seats.json` | scripts/build_seats.py | serialises a seat table held as a literal in the script; seats.json is that serialisation, and the script is where the curated figures actually live |
 | `spending-campaign.csv` | scripts/extract_spending.py |  |
 | `state-data.json` | scripts/build_state_payload.py |  |
-| `state.html` | scripts/reembed_view.py | injects each page's payload into the markup that owns the block, replacing the previous contents |
+| `state.html` | scripts/reembed_view.py | injects each page's payload into the markup that owns the block, and stamps the asset URLs with the assets' current content hashes so a cached script cannot arrive beside a new page |
 | `thinktanks.json` | scripts/thinktanks.py |  |
 | `view-data.json` | scripts/export_view.py (second pass) | the derivation has to land in the payload, so the export runs twice; this pass repeats pass one's loaders and adds the typology |
 
@@ -68,7 +68,7 @@ reads a file nothing earlier produces fails this script rather than producing a 
 21. `scripts/export_view.py (second pass)` — the derivation has to land in the payload, so the export runs twice; this pass repeats pass one's loaders and adds the typology
 22. `scripts/build_provenance.py` — findings and probes parsed from docs/INDEX.md; artifact list read off out/
 23. `scripts/build_state_payload.py`
-24. `scripts/reembed_view.py` — injects each page's payload into the markup that owns the block, replacing the previous contents
+24. `scripts/reembed_view.py` — injects each page's payload into the markup that owns the block, and stamps the asset URLs with the assets' current content hashes so a cached script cannot arrive beside a new page
 25. `scripts/check_page_renders.py` — executes the page's script against the embedded payload under node
 26. `scripts/build_manifest.py` — this file
 27. `scripts/verify_bindings.py` — binds prose to artifacts; must exit 0, then --canary must trip
