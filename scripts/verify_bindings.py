@@ -513,8 +513,10 @@ checked += 1
 if "is mostly what its entity received" in f2txt:
     print("FAIL  FINDING-002 still calls 34.7% of VVD's total 'mostly'")
     fails.append("FINDING-002 overstates the foundation share as mostly")
-elif "34,7%" in f2txt and "received *by*" in f2txt:
-    print("PASS  FINDING-002 states the foundation share as 34,7% and gets the flow direction right")
+elif "34.7%" in f2txt and "received *by*" in f2txt:
+    # The share is written with a decimal point, like every other percentage in the project; the Dutch comma was the
+    # odd one out and only survived because a guard was written against it.
+    print("PASS  FINDING-002 states the foundation share as 34.7% and gets the flow direction right")
 else:
     print("FAIL  FINDING-002 lacks the corrected share or direction")
     fails.append("FINDING-002 VVD foundation share/direction not corrected")

@@ -32,8 +32,8 @@ For 2024 alone the same ratio separates further: GL 57,0%, SP 54,3%, PvdA 29,9%,
 VVD 6,6%, NSC 2,8%. Two parties take more in private gifts than in state subsidy. That is not a claim about
 influence; it is what the two registers say when read together, and neither shows it alone.
 
-Published totals: subsidy 2022 €28.873.282, 2023 €31.477.637, 2024 €29.131.718. Gifts 2022 €6.039.924,73,
-2023 €10.064.750,01, 2024 €8.933.589,90.
+Published totals: subsidy 2022 €28.9 m, 2023 €31.5 m, 2024 €29.1 m. Gifts 2022 €6.04 m,
+2023 €10.1 m, 2024 €8.93 m.
 
 ## Donors in more than one place
 
@@ -69,17 +69,17 @@ The register's subsidy side never names a party's scientific institute. The gift
 Wfpp obliges the neveninstelling to file its own contributions of €1.000 or more. 30 entities are named as
 recipients:
 
-- 2023 VVD, Stichting Ondersteuning VVD Tweede Kamerverkiezing (SOV): €1.244.932
+- 2023 VVD, Stichting Ondersteuning VVD Tweede Kamerverkiezing (SOV): €1.24 m
 - 2024 PvdA, Centrum voor Lokaal Bestuur: €768.024,80
 - 2024 VVD, SOV: €247.795
 - 2024 GL, GroenLinks in de Europese Unie: €212.142,16 (2023 €200.683; 2022 €208.499)
 - 2024 CDA, Stichting CDA Business Club €192.948,99; Christendemocratische Club voor Fondsenwerving €130.350
 - 2022 CU, Mr. G. Groen van Prinsterer-stichting: €122.000
 
-VVD's 2023 gift total is €3.592.775. Two different figures got conflated here in an earlier version. The
-register records €1.244.932 received *by* Stichting Ondersteuning VVD Tweede Kamerverkiezing from other donors
+VVD's 2023 gift total is €3.59 m. Two different figures got conflated here in an earlier version. The
+register records €1.24 m received *by* Stichting Ondersteuning VVD Tweede Kamerverkiezing from other donors
 in 2023 — money flowing into the foundation, not out of it — and separately records the same foundation giving
-€1.300.000 to VVD that year. So one foundation accounts for 34,7% of VVD's reported total, not "mostly" of it,
+€1.30 m to VVD that year. So one foundation accounts for 34.7% of VVD's reported total, not "mostly" of it,
 and the register does not show that the incoming euros are the ones that were passed on.
 
 The wider point stands and is worth separating from the arithmetic: a party-level gift total is not the same
