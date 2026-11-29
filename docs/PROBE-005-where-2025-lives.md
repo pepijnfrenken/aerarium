@@ -17,9 +17,9 @@ should, and it is published — just not in the place the dashboard puts it. Thi
   - supplementary overviews for the **final three weeks** (9 to 29 October 2025), submitted by 29 November 2025
     and published by 29 December 2025.
 - **The threshold differs by workbook, and they are not interchangeable**: the party gift workbooks state
-  €1.000 per donor per year. €767,12 is the **candidate** threshold, in the candidate workbook only. An
-  earlier version of this probe applied the €767,12 cutoff to party gifts, which was wrong; the party CSVs
-  contain no positive donor total below €1.000.
+  EUR 1,000 per donor per year. EUR 767.12 is the **candidate** threshold, in the candidate workbook only. An
+  earlier version of this probe applied the EUR 767.12 cutoff to party gifts, which was wrong; the party CSVs
+  contain no positive donor total below EUR 1,000.
 
 Sources: rijksoverheid.nl `documenten/2025/10/22/overzichten-financiering-politieke-partijen-2024`,
 `actueel/nieuws/2025/10/22/publicatie-overzichten-giften-en-schulden-tweede-kamerverkiezing-2025`, and the BZK
@@ -44,12 +44,12 @@ type, never the status.
 
 `scripts/ingest_tk2025.py`, `out/gifts-2025-election.csv`, `out/gifts-2025-election.json`:
 
-- **Gifts 2025 to 8 October: €9.148.658,46** across 27 parties.
-- Two-year column for parties without a seat in 2024: €9.258.031,72, which equals the sum of the donor rows to the
+- **Gifts 2025 to 8 October: EUR 9.15 m** across 27 parties.
+- Two-year column for parties without a seat in 2024: EUR `9,258,031.72`, which equals the sum of the donor rows to the
   cent. **0 of 27 parties fail to reconcile.**
 - **3.404 donor detail rows, of which 2.042 carry a positive 2025 amount**; the remaining rows are printed by the
-  workbook with money dated 2023 or 2024 only. Counted in rows per filing party: GL €2.233.874,32 (670),
-  SP €1.536.307,35 (191), D66 €1.228.601,11 (136), PvdA €996.163,09 (311), VVD €729.099,00 (132).
+  workbook with money dated 2023 or 2024 only. Counted in rows per filing party: GL EUR 2.23 m (670),
+  SP EUR 1.54 m (191), D66 EUR 1.23 m (136), PvdA EUR 996 k (311), VVD EUR 729 k (132).
 
 The party numbering does not agree between the summary block and the detail block (`06. BBB` versus `07. BBB`),
 and GL and PvdA share the number 02 because they ran on one list. Joining on the label therefore loses BBB
@@ -58,10 +58,10 @@ entirely; the join is on the party **name**.
 ## Candidates
 
 1.168 sheet rows covering **1.166 distinct candidates**. Six rows carry a gift; those rows belong to **four
-candidates**, and the four amounts total **€11.499** — €5.000 dated 2023 and €6.499 dated 2025: D66's
-P. Bamenga €5.000, CDA's J.M. Zwinkels €2.000, K.P. Klein €3.500, and A.M. der der Spek €999 from Hilte Pass BV.
-The €999 is **above** the candidate threshold of €767,12 that the candidate workbook prints, and below the
-€1.000 party threshold; it was published because the workbook reports it, not because it cleared the party bar.
+candidates**, and the four amounts total **EUR 11.5 k** — EUR 5.00 k dated 2023 and EUR 6.50 k dated 2025: D66's
+P. Bamenga EUR 5.00 k, CDA's J.M. Zwinkels EUR 2.00 k, K.P. Klein EUR 3.50 k, and A.M. der der Spek EUR 999 from Hilte Pass BV.
+The EUR 999 is **above** the candidate threshold of EUR 767.12 that the candidate workbook prints, and below the
+EUR 1,000 party threshold; it was published because the workbook reports it, not because it cleared the party bar.
 
 Candidate gifts are a smaller object than party gifts and almost unstudied. The file covers 2023, 2024 and 2025
 per candidate, so it also back-fills two years the dashboard never had.

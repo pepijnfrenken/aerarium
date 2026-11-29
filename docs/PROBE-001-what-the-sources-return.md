@@ -90,8 +90,8 @@ The same scheme, the same ministry, published at four different granularities in
 - **2021** — 15 named recipients (€27,0M) plus one small anonymised row (€0,6M). Mostly named, not fully.
 - **2022, 2023** — a small named remainder (€5,1–5,3M) plus one anonymised row carrying the bulk (€22,1M, €24,3M).
 - **2024** — 20 named recipients totalling €4,5M and no anonymised row at all. The remainder is not published
-  in any form. The 2024 slice also carries party amounts that cannot be the subsidy (VVD €5k, D66 €4k, CDA
-  €3k against a €32,9M ceiling in the following year's begroting), so part of it is residual payment, not
+  in any form. The 2024 slice also carries party amounts that cannot be the subsidy (VVD € 5 k, D66 € 4 k, CDA
+  € 3 k against a €32,9M ceiling in the following year's begroting), so part of it is residual payment, not
   subsidy. **2024 is unverified until reconciled against the 2024 slotwet.** Do not report the 2024 figure as
   a subsidy total.
 
@@ -120,7 +120,7 @@ What does appear in the party-adjacent zone, named, with KvK:
 |---|---|---|
 | Stichting Kennispunt Lokale Politieke Partijen (KvK 81607393) | Toerusting en ondersteuning politieke ambtsdragers; Weerbaar bestuur | 2021 15; 2022 330; 2023 354+13; 2024 360; 2025 448 (API) |
 | Stichting ProDemos (KvK 50938053) | ProDemos; Toerusting…; Verbinding inwoner en overheid | anonymised 2017-2019, named from 2020 |
-| Stichting Professor mr. J.R. Thorbecke Leerstoel (KvK 41167405) | Stichting Thorbeckeleerstoel | anonymised 2019 (€165k), named 2021 (€99k), 2024 (€376k) |
+| Stichting Professor mr. J.R. Thorbecke Leerstoel (KvK 41167405) | Stichting Thorbeckeleerstoel | anonymised 2019 (€ 165 k), named 2021 (€ 99 k), 2024 (€ 376 k) |
 
 ProDemos and the Thorbecke chair show the same publication drift as the parties: the same entity anonymised in
 one year and named with a KvK number in the next. Anonymisation is a per-year publication practice, not a

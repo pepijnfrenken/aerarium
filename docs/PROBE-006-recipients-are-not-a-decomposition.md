@@ -5,10 +5,10 @@ against chapter sums that mixed receipts and commitments. The figures below are 
 (`vuo='U'`) and the conclusion is unchanged. The attribution of the XVII overrun to an ODA accounting treatment
 is **UNVERIFIED** without a scheme crosswalk and is now labelled as such here.
 
-**Result:** named recipients in the register sum to **€197.969.404k** against **€401.303.575k** on the
-expenditure axis for 2024 — 49,33%. That quotient is a diagnostic only, because two chapters come out **above
-100%**, which is impossible if the register were a breakdown of the chapter's own money: **XVI VWS at 189,98%**
-and **XVII BHOS at 108,82%**.
+**Result:** named recipients in the register sum to **EUR 198 bn** against **EUR 401 bn** on the
+expenditure axis for 2024 — 49.33%. That quotient is a diagnostic only, because two chapters come out **above
+100%**, which is impossible if the register were a breakdown of the chapter's own money: **XVI VWS at 189.98%**
+and **XVII BHOS at 108.82%**.
 
 A share above 100% is not a rounding problem. It means the two registers do not partition the same money, and
 any flow percentage computed by dividing one chapter total by the other is arithmetic dressed as disclosure.
@@ -16,8 +16,8 @@ any flow percentage computed by dividing one chapter total by the other is arith
 ## What the overrun is
 
 The three largest XVI recipient rows are all `Zorginstituut Nederland` under `Bekostiging`, and together they are
-**€24.155.500k**; the whole `Bekostiging` instrument for the chapter is **€24.419.057k** against a chapter XVI
-expenditure total of **€15.750.919k**. (The fourth largest row uses the ZBO/RWT instrument, not `Bekostiging`.) The
+**EUR 24.2 bn**; the whole `Bekostiging` instrument for the chapter is **EUR 24.4 bn** against a chapter XVI
+expenditure total of **EUR 15.8 bn**. (The fourth largest row uses the ZBO/RWT instrument, not `Bekostiging`.) The
 Wlz and the Zorgverzekeringsfonds flow through the Zorginstituut and are financed largely by premiums, not by the
 appropriation on chapter XVI. The register publishes the **recipient of the flow**; the chapter publishes the
 **appropriation's share of it**. They are different quantities that share a budget structure.
@@ -58,9 +58,9 @@ Recipient rows by year, and how much of the money is anonymised:
 | 2023 | 40.436 | 24.290 | 1.873 | 80.895.060 | 122.677.872 |
 | 2024 | 66.269 | 46.619 | 944 | 4.740.918 | 197.969.404 |
 
-Three regimes, not one series. 2017-2019 publish **only** anonymised recipients while carrying €129-148bn each.
-2020-2023 publish both, with a few hundred anonymised rows still absorbing €50-157bn. 2024 collapses the
-anonymised total to €4,7bn and names €198bn. The row counts also swing by two orders of magnitude, which is a
+Three regimes, not one series. 2017-2019 publish **only** anonymised recipients while carrying EUR 129-148 bn each.
+2020-2023 publish both, with a few hundred anonymised rows still absorbing EUR 50.0-157 bn. 2024 collapses the
+anonymised total to EUR 4.74 bn and names EUR 198 bn. The row counts also swing by two orders of magnitude, which is a
 change in how detail is published, not in how much was paid.
 
 Any multi-year flow series must show those three regimes as breaks. A line drawn through them would say

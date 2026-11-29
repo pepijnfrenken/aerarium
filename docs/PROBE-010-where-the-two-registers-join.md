@@ -57,7 +57,7 @@ The recipient register's `instrument` is an **instrument type**: **ten named typ
 | *(blank)* | 974 | 224 |
 
 Nine of those eleven strings also appear as `instrument_naam` in the budget, on **24.391 rows carrying
-€3.380.951 m of the €7.392.472 m** of expenditure in the store when both phases are summed. On the realised account
+€3.38 tn of the €7.39 tn** of expenditure in the store when both phases are summed. On the realised account
 alone (`fase='JV'`) the joinable share is **48,6%** of **€3.480,9bn**, with 50,4% on policy labels and 1,0% blank or
 a literal `0`; `FINDING-009` carries those buckets. What follows in this probe uses the two-phase sum and is a
 labelling measurement, not a comparator. The rest of the budget lines are

@@ -15,8 +15,8 @@ other.
 | policy institutes | 5 | 77 | 77.705 |
 | party-international foundations | 11 | 75 | 7.753 |
 
-Five policy institutes carry €77.705k across 77 rows: Clingendael, ProDemos, the Anne Frank Stichting, HCSS and
-Rathenau. Eleven party-international foundations carry €7.753k across 75 rows. The two cohorts are counted
+Five policy institutes carry € 77.7 m across 77 rows: Clingendael, ProDemos, the Anne Frank Stichting, HCSS and
+Rathenau. Eleven party-international foundations carry € 7.75 m across 75 rows. The two cohorts are counted
 separately and their rows are never added into one figure: 16 entities and 152 rows describe the whole sample, not
 either class, and a sentence that put "five entities" beside a 152-row total would be joining two different
 populations. Six policy institutes were searched and five matched; the search set is named in
@@ -26,7 +26,7 @@ with the money, and this project publishes no purpose for any of them.
 
 ## The scheme split, which is the point
 
-The eleven party-international foundations' €7.753k breaks down by recorded scheme into three groups:
+The eleven party-international foundations' € 7.75 m breaks down by recorded scheme into three groups:
 
 | recorded scheme | rows | €k |
 |---|---:|---:|
@@ -36,22 +36,22 @@ The eleven party-international foundations' €7.753k breaks down by recorded sc
 
 The two NFRP rows are **one fund printed two ways**. They are reported apart rather than merged, because merging
 them would assert an identity this project has not verified against a scheme register, and because the difference
-matters: a reader who sees only €3.289k under the NFRP label is reading a name match, not the fund's total. The
-fund as a family is **€5.555k (57 rows)**.
+matters: a reader who sees only € 3.29 m under the NFRP label is reading a name match, not the fund's total. The
+fund as a family is **€ 5.55 m (57 rows)**.
 
-**FICDD, worked as an example,** because it is the case an audit caught. Eight rows, €596k:
+**FICDD, worked as an example,** because it is the case an audit caught. Eight rows, € 596 k:
 
-- `NFRP Politieke Partijen` €129k (2 rows), `NFRP Politieke Partijen 2023` €111k, `NFRP Politieke Partijen
-  Programma 2022` €6k, `NFRP Politieke Partijen Programma 2018` €3k
-- `Nederlands Fonds voor Regionale Partnerschappen` €149k (the same fund, spelled out)
-- `Subsidieregeling BZ 2006` €155k
-- `Matra overheid tot overheid 2020-2024` €43k
+- `NFRP Politieke Partijen` € 129 k (2 rows), `NFRP Politieke Partijen 2023` € 111 k, `NFRP Politieke Partijen
+  Programma 2022` € 6 k, `NFRP Politieke Partijen Programma 2018` € 3 k
+- `Nederlands Fonds voor Regionale Partnerschappen` € 149 k (the same fund, spelled out)
+- `Subsidieregeling BZ 2006` € 155 k
+- `Matra overheid tot overheid 2020-2024` € 43 k
 
-So €398k arrives through the NFRP family, €155k through the general BZ 2006 subsidy scheme, and €43k through
-Matra. A single figure of €596k would have read as one programme. It is three.
+So € 398 k arrives through the NFRP family, € 155 k through the general BZ 2006 subsidy scheme, and € 43 k through
+Matra. A single figure of € 596 k would have read as one programme. It is three.
 
-**Clingendael shows the same defect in the scheme field:** `Subsidieregeling BZ 2006` €16.403k and `BZ 2006`
-€5.215k are one scheme in two spellings, together €21.618k of its €44.769k. That is 48,3% of the institute's
+**Clingendael shows the same defect in the scheme field:** `Subsidieregeling BZ 2006` € 16.4 m and `BZ 2006`
+€ 5.21 m are one scheme in two spellings, together € 21.6 m of its € 44.8 m. That is 48,3% of the institute's
 recorded money under a scheme whose name the register does not spell consistently.
 
 ## Identity is the difficulty, not volume
@@ -62,18 +62,18 @@ belong. An earlier version put "five entities" beside the 152-row total, joining
 sample.
 
 - **Nine rows named `Nederlandse Organisatie voor Technologie Ontwikkeling` carry Clingendael's KvK**, worth
-  €24.703k. They are excluded: the name is TNO's, the register has misfiled the identifier. Excluding them is a
+  € 24.7 m. They are excluded: the name is TNO's, the register has misfiled the identifier. Excluding them is a
   judgement and it is recorded in `out/thinktanks.json` under `exclusion_ledger`, with the reason per row.
 - **`Oud Clingendael Zorg B.V.`** is a care company, not the institute. Excluded.
-- **Two Anne Frank Montessorischool rows** (€114k) share a name prefix and nothing else. Excluded.
+- **Two Anne Frank Montessorischool rows** (€ 114 k) share a name prefix and nothing else. Excluded.
 - **Rathenau is matched by name only.** KvK 54667089 is KNAW's, and a KvK join on it sweeps in the Huygens
-  Institute for €8,5m. One row, 2021, €224k, is what Rathenau shows.
+  Institute for €8,5m. One row, 2021, € 224 k, is what Rathenau shows.
 
 ## Where the named total is not the scheme total
 
-ProDemos is the clean case. It is named in ten rows for **€26.040k**, but the scheme that carries its name also
-publishes rows **without a recipient**: **€8.979k in 2022**, €5.266k in 2019, €4.403k in 2018 and €4.312k in 2017.
-Clingendael has one such row, €812k in 2022.
+ProDemos is the clean case. It is named in ten rows for **€ 26.0 m**, but the scheme that carries its name also
+publishes rows **without a recipient**: **€ 8.98 m in 2022**, € 5.27 m in 2019, € 4.40 m in 2018 and € 4.31 m in 2017.
+Clingendael has one such row, € 812 k in 2022.
 
 Those amounts are reported beside the named total and **never added to it**, because the register does not say that
 this money reached the entity. What they establish is narrower and still useful: on a scheme named for the
@@ -81,7 +81,7 @@ institute, the state publishes a large sum with the recipient withheld. So the n
 **attributed**, not what the scheme spent, and the denominator a share would need is not in the register.
 
 The join here is bounded deliberately. Matching anonymised rows on a **shared** scheme name — `Subsidieregeling BZ
-2006`, which hundreds of recipients sit under — produced €1,203,081k for Clingendael in a single year. That is not a
+2006`, which hundreds of recipients sit under — produced €1.20 bn for Clingendael in a single year. That is not a
 conservative estimate, it is a false positive, and it is why only schemes whose name contains the entity's own name
 are matched. The rule costs recall and buys the ability to state each figure without a caveat.
 

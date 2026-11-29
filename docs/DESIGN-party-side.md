@@ -12,9 +12,9 @@ document class (party annual reports as PDF). Stated here because scope widens o
   pages, bestand_grootte_mb). 92 rows: 2020 (14 parties), 2021 (20), 2022 (19), 2023 (20), 2024 (19). `link`
   points at `open.overheid.nl`, i.e. the party's submitted PDF.
 - **`/dashboard/subsidies`** is server-rendered and carries the Wfpp subsidy per party per year, 2022-2024.
-  Totals as published: 2022 €28.873.282, 2023 €31.477.637, 2024 €29.131.718.
+  Totals as published: 2022 EUR 28.9 m, 2023 EUR 31.5 m, 2024 EUR 29.1 m.
 - **`/dashboard/jaarlijkse-verantwoording/giften`** is server-rendered per year, with contributions of
-  €1.000+ per party: 2024 total €8.933.589,90 across 20 parties.
+  EUR 1,000+ per party: 2024 total EUR 8.93 m across 20 parties.
 - **`/dashboard/over-de-politieke-partijen`** publishes *counts*, not a list: for 2024, 16
   politiek-wetenschappelijke instituten, 12 politieke jongerenorganisaties, 14 neveninstellingen van
   buitenlandse activiteiten, 380.670 subsidiabele leden, 20.476 leden van jongerenorganisaties.
@@ -31,8 +31,8 @@ The same year, the same scheme, three published figures that are three different
 | 2023 | 29.458k | 29.458k | €31.477.637 |
 | 2024 | 33.923k | 4.510k named, 0 anonymised | €29.131.718 |
 
-The register tracks the jaarverslag line closely in 2022-2023 (within 8k) and collapses in 2024. The
-dashboard sits above both by €1,4M in 2022 and €2,0M in 2023, and below the 2024 realisation by €4,8M. Nobody
+The register tracks the jaarverslag line closely in 2022-2023 (within EUR 8 k) and collapses in 2024. The
+dashboard sits above both by EUR 1.42 m in 2022 and EUR 2.02 m in 2023, and below the 2024 realisation by EUR 4.79 m. Nobody
 publishes the beschikking that would reconcile them, so the labels do the work they can: `JV` is the
 realisation, the register is payments attributed to recipients, and the dashboard is what BZK says it paid.
 They are not interchangeable and this repository will not sum them.
@@ -42,10 +42,10 @@ They are not interchangeable and this repository will not sum them.
 Not in any structured source. It is in the PDFs, and the wording differs per party.
 
 **CDA 2024**, cover letter, verbatim: "De totaalbedragen van de uitgegeven subsidie per entiteit zijn:"
-Stichting Secretariaat CDA €1.122.033; Stichting Wetenschappelijk Instituut voor het CDA €389.379;
-Vereniging Christen Democratisch Jongeren Appèl €133.397; Eduardo Frei Stichting €117.654. Sum €1.762.463
-against the dashboard's €2.026.177 for the same party-year. The two labels differ (`uitgegeven` = spent,
-`uitgekeerd` = paid), so the €263.714 is not automatically an anomaly: it is two quantities, and the
+Stichting Secretariaat CDA EUR 1.12 m; Stichting Wetenschappelijk Instituut voor het CDA EUR 389 k;
+Vereniging Christen Democratisch Jongeren Appèl EUR 133 k; Eduardo Frei Stichting EUR 118 k. Sum EUR 1.76 m
+against the dashboard's EUR 2.03 m for the same party-year. The two labels differ (`uitgegeven` = spent,
+`uitgekeerd` = paid), so the EUR 264 k is not automatically an anomaly: it is two quantities, and the
 beschikking that would reconcile them is not published.
 
 **50PLUS 2024**, narrative rather than table, and it states the mechanism: "Het Ministerie van Binnenlandse
@@ -60,9 +60,9 @@ party reports.
 
 ## Why art. 8 matters more than the list
 
-Art. 8 Wfpp publishes the formula, not just a total: a base amount (€275.925) plus a per-seat amount
-(€82.883) plus a member component, **plus separate components for each designated neveninstelling type** — a
-politiek-wetenschappelijk instituut (base €201.008 + €20.825 per seat), a politieke jongerenorganisatie
+Art. 8 Wfpp publishes the formula, not just a total: a base amount (EUR 275,925) plus a per-seat amount
+(EUR 82,883) plus a member component, **plus separate components for each designated neveninstelling type** — a
+politiek-wetenschappelijk instituut (base EUR 201,008 + EUR 20,825 per seat), a politieke jongerenorganisatie
 (formula over a base, seats and members), and an instelling voor buitenlandse activiteiten (formula over base
 and seats), with the amounts updated annually by ministerial regeling (last: Stcrt. 2026, 19658, per 6 June
 2026).

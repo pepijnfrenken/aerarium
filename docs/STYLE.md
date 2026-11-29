@@ -14,7 +14,11 @@ that holds the observation, and the artifact or tooltip behind it.
     € 401 bn        not  401,303,575     (a bare nine-digit integer under a "thousand" header)
     € 3.48 tn       not  3,480,871,547
 
-Three significant figures is a choice, not a law. It is chosen because 401 and 48.6 in the same column invite the eye
+Three significant figures is a choice, not a law. Two figures compared directly against each other may carry a
+fourth digit when three would make them identical: two excesses of EUR 1,63 bn tell a reader nothing about which
+is larger, and the comparison is the claim. The extra digit is the smallest that keeps them apart, and the
+reason appears in the sentence.
+ It is chosen because 401 and 48.6 in the same column invite the eye
 to compare digits of unequal meaning, and because 401.3 in front of a reader who wants one number is noise.
 
 ## Percentages

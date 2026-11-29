@@ -20,9 +20,9 @@ declares which column is budget and which is realised, and the parties do not sh
 Reading the second amount as the realised figure — the layout CDA and GL use — gives 42 lines across 31
 party-years. But:
 
-- **10 of those 31 party-years produce conflicting values.** D66 2024 yields both €3.604.671 and €5.801.168 from
-  different tables that both label a campaign line. PvdD 2020 yields €10.000 and €829.291. VVD 2023 yields
-  €1.000.000 and €333.160, which is a sub-item and a total.
+- **10 of those 31 party-years produce conflicting values.** D66 2024 yields both EUR 3.60 m and EUR 5.80 m from
+  different tables that both label a campaign line. PvdD 2020 yields EUR 10.0 k and EUR 829 k. VVD 2023 yields
+  EUR 1.00 m and EUR 333 k, which is a sub-item and a total.
 - **30 lines carry a single amount** and never say whether it is budget or actual.
 - **59 lines carry three or more** amounts and cannot be resolved by position at all.
 
@@ -75,7 +75,7 @@ number is honest; a wrong one is not.
   {`pair`, `single`, `ambiguous`}, `value_eur` only where a pair exists, and the printed line as `raw_line`.
 - `scripts/extract_spending.py` — the extractor, with the declared rule and its limits in the docstring.
 - Conflicts: D66 2024, D66 2021, PvdD 2021, PvdD 2020, VVD 2023, SGP 2023, CU 2020, 50PLUS 2021, **NSC 2024**
-  (€185.458 against €238.643) and **SGP 2024** (€7.500 against €814.541). An earlier version of this list gave
+  (EUR 185 k against EUR 239 k) and **SGP 2024** (EUR 7.50 k against EUR 815 k). An earlier version of this list gave
   eight of the ten; the two 2024 cases were found by an audit and are added here.
 - The numbers are positional: `value_eur` is the amount in the second numeric column of the line, which is a
   **candidate** value for "actual" until the column heading has been checked against the party's own table.

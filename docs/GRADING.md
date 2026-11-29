@@ -49,7 +49,7 @@ repository exists to prevent:
 measurement of disclosure, not a residual to be spread across recipients.
 
 A `documented-zero` realisation against a non-zero ceiling is a reportable state. `Decentrale politieke
-partijen` in 2025 is exactly that: 8.382k ceiling, 0 realised.
+partijen` in 2025 is exactly that: EUR 8.38 m ceiling, 0 realised.
 
 ## Units
 

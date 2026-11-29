@@ -47,8 +47,8 @@ the finding.
   everything it received. SP: 28,3% of its dated gifts (71,5% dated), 20,2% of everything. SP's pattern is
   consistent with salary transfers rather than campaigns; the register records no purpose field, so that
   remains an interpretation, not a finding.
-- **The state side stops at the party.** 2024: 20 parties named, €4.510k attributed. Realised subsidy for those
-  parties is €33.923k, so €29.413k of it is not attributed to a named recipient in the register — a difference
+- **The state side stops at the party.** 2024: 20 parties named, € 4.51 m attributed. Realised subsidy for those
+  parties is € 33.9 m, so € 29.4 m of it is not attributed to a named recipient in the register — a difference
   between two published figures, not a count of money the parties failed to report, and no row states it as
   unreported. The per-entity split appears in 10 of the 92 annual report texts, counted as the phrase
   `per entiteit` rather than as verified tables: a report that states the split in another wording is not
@@ -62,8 +62,8 @@ the finding.
   above the €767,12 candidate threshold. The largest single amount is €5.000 to D66's P. Bamenga, dated
   21 October 2023, not 2025.
 - **€178.462,2m of recipient money has no realised appropriation line behind it.** Two instrument types carry it:
-  `Bekostiging` (chapter XVI's realised line is €199.853k in 2024 while the register records €24.419.057k across 30
-  distinct recipient spellings) and `Bijdrage aan sociale fondsen` (a €10.000k line per phase against €13,9–23,2bn a
+  `Bekostiging` (chapter XVI's realised line is €200 m in 2024 while the register records €24.4 bn across 30
+  distinct recipient spellings) and `Bijdrage aan sociale fondsen` (a € 10.0 m line per phase against €13,9–23,2bn a
   year in 2018–2021). These are premium- and fund-financed flows, not appropriated money, and they carry their own
   grade: *recorded at the recipient, financed outside the appropriation*.
 - **The join covers 48,6% of expenditure, and that is the honest ceiling.** Of **€3.480,9bn** of realised

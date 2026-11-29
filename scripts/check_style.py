@@ -38,7 +38,9 @@ BASELINE = REPO / "docs" / "style-baseline.json"
 
 BARE = re.compile(r"(?<![\d.,])(\d{7,})(?![\d])")
 SEP = re.compile(r"(?<![\d.,])(\d{1,3}(?:[,.]\d{3}){2,})(?![\d])")
-KVK = re.compile(r"\bKvK\b|kvk_?nummer|Kamerstuk|\bkenmerk\b", re.I)
+# Legal and registration identifiers are not amounts. BWBR is a wetten.overheid.nl identifier, and a
+# Kamerstuk number is a document label.
+KVK = re.compile(r"\bKvK\b|kvk_?nummer|Kamerstuk|\bkenmerk\b|\bBWBR\d+|\bStb\.|\bStcrt\b", re.I)
 
 
 def prose_lines(text: str):
@@ -52,6 +54,10 @@ def prose_lines(text: str):
         if fenced:
             continue
         if line.lstrip().startswith("|"):
+            continue
+        # Four leading spaces is a code block in markdown, which is how a quoted table from a source document is
+        # written here. Its figures are the source's, not ours to reformat.
+        if raw.startswith("    ") or raw.startswith("\t"):
             continue
         if "http://" in line or "https://" in line:
             line = re.sub(r"https?://\S+", " ", line)
@@ -71,9 +77,16 @@ def scan(path: Path) -> list[str]:
             # 5+ significant digits: an exact amount quoted in prose rather than a rounded one
             if len(digits.lstrip("0")) >= 5 and len(digits) >= 7:
                 hits.append(f"{path.name}:{lineno} {token}")
+        # A thousands value carrying separators and a k suffix ("435.738 k") is EUR 436 m written the long way. The
+        # first version of this rule only looked at seven-digit runs and let five of these through in one document.
+        for m in re.finditer(r"(?<![\d.,])(\d{1,3}(?:[.,]\d{3})+)\s*k\b", line):
+            hits.append(f"{path.name}:{lineno} {m.group(0)}")
         for m in BARE.finditer(line):
             token = m.group(1)
             if len(token) == 8:      # KvK numbers are 8 digits and appear without the word nearby
+                continue
+            if token.startswith("000"):
+                # A money amount is never zero-padded to ten digits; this is a record identifier in a source table.
                 continue
             hits.append(f"{path.name}:{lineno} {token}")
     return hits

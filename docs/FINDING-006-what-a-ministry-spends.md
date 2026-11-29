@@ -1,16 +1,20 @@
 # Finding 006 — How big is a ministry, and what is it spending?
 
-**Correction, 2026-11-21.** The first version of this finding reported a gross chapter sum of €493.337.650k and
-programme spending of €336.200.500k. Both were wrong, and the cause was a column I never filtered on.
+**Correction, 2026-11-21.** The first version of this finding reported a gross chapter sum of EUR 493 bn and
+programme spending of EUR 336 bn. Both were wrong, and the cause was a column I never filtered on.
 `budget_line` carries a `vuo` axis with three values: **`O` = ontvangsten (receipts)**, **`U` = uitgaven
-(expenditure)**, **`V` = verplichtingen (commitments)**. I summed all three. That inflated 2016 to €698bn, about
-double what the Dutch state spends, and I published the 2024 total without checking it against a neighbouring
-year. The check that caught it was an eleven-year series in `scripts/flow.py`: the drop from €899bn (2019) to
-€338bn (2020) was not a budget cut, it was my query.
+(expenditure)**, **`V` = verplichtingen (commitments)**. I summed all three. Over one phase that roughly doubles the
+expenditure axis (on 2016 rows, all axes sum to EUR 788 bn against EUR 327 bn on the expenditure axis alone), and I
+published the 2024 total without checking it against a neighbouring year. The check that caught it was an eleven-year
+series in `scripts/flow.py`: a fall of more than half in a single year was not a budget cut, it was my query.
 
-**Corrected answer, 2024, realised account, expenditure axis only:** **€401.303.575k**. Of that,
-**€59.267.080k** is financial transactions and **€10.566.821k** moves to another budget chapter.
-**Programme spending is €331.469.674k.** Personnel is **€17.503.748k, or 5,3% of programme spending**
+The magnitudes this paragraph carried before the correction (EUR 698 bn, EUR 899 bn, EUR 338 bn) do not reproduce from
+the store as it now stands, under any phase or axis rule I can reconstruct. They are withdrawn rather than restated: a
+figure that cannot be recomputed does not belong in a correction note.
+
+**Corrected answer, 2024, realised account, expenditure axis only:** **EUR 401 bn**. Of that,
+**EUR 59.3 bn** is financial transactions and **EUR 10.6 bn** moves to another budget chapter.
+**Programme spending is EUR 331 bn.** Personnel is **EUR 17.5 bn, or 5,3% of programme spending**
 (4,4% of the gross expenditure axis) — and that is not the state's wage bill, for the reason in
 section 4. The two shares have different denominators and are published side by side in the artifact
 (`personnel_share_of_expenditure_pct` over programme spending, `personnel_share_of_axis_pct` over the
@@ -39,9 +43,9 @@ differ in timing, not in kind. Adding them is the error this finding used to mak
 
 The classification of every instrument is printed inside the artifact, so a reader who disagrees can recompute.
 
-Two rows show why the axis matters. **Financiën** appears in the chapter table at €76.312.346k and is a
-**€21.725.430k** ministry with **€54.586.916k** of loans and treasury movements beside it. **IenW** appears at
-€13.918.645k and is **€3.510.189k** of spending plus a **€10.408.456k** transfer to the funds.
+Two rows show why the axis matters. **Financiën** appears in the chapter table at EUR 76.3 bn and is a
+**EUR 21.7 bn** ministry with **EUR 54.6 bn** of loans and treasury movements beside it. **IenW** appears at
+EUR 13.9 bn and is **EUR 3.51 bn** of spending plus a **EUR 10.4 bn** transfer to the funds.
 
 ## 3. Each chapter on programme spending, 2024 (€k)
 
@@ -80,7 +84,7 @@ because they are chapters of the Rijksbegroting, not because they are organisati
 
 `Personele uitgaven` is an instrument line, and ministries do not use it uniformly.
 
-- **Defensie** books €8.308.166k there — 67,2% of its programme spending. A defence force whose cost is mostly
+- **Defensie** books EUR 8.31 bn there — 67,2% of its programme spending. A defence force whose cost is mostly
   people is plausible.
 - **Buitenlandse Zaken** (V) and **BHOS** (XVII) have **no `Personele uitgaven` rows at all** in 2024 —
   absence, not a zero sum — while their other-year personnel totals are not zero. Their staff costs are

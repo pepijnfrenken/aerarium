@@ -100,8 +100,8 @@ Recipient disclosure and record-level reach require separate evidence.
 Of the **43** residual groups without a positive JV transfer comparator, **23** have chapter-year transfer rows
 whose JV amounts sum to zero and **20** have no JV transfer row. Two of the largest in the latter group follow.
 
-- **VI 2022, `Bijdrage aan medeoverheden`** has a signed excess of € 1.634.121 k.
-- **A 2018, `Bijdrage aan agentschappen`** has a signed excess of € 1.625.872 k.
+- **VI 2022, `Bijdrage aan medeoverheden`** has a signed excess of € 1.634 bn.
+- **A 2018, `Bijdrage aan agentschappen`** has a signed excess of € 1.626 bn.
 
 The artifact preserves the transfer amount as `0` for an observed zero sum and `null` when the comparator is absent.
 The transfer row count identifies which state applies.

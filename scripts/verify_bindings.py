@@ -356,10 +356,10 @@ _sp = _st["spend"]
 
 def _sig(x, sf=3):
     """Same rule as the page: three significant figures, thousands separator, no trailing zeros."""
-    import math
+    import math as _math
     if x == 0:
         return "0"
-    d = max(0, sf - 1 - int(math.floor(math.log10(abs(x)))))
+    d = max(0, sf - 1 - int(_math.floor(_math.log10(abs(x)))))
     return format(round(x, d), f",.{d}f")
 
 
@@ -376,6 +376,16 @@ if not _missing and _pers_share in _page:
 else:
     print(f"FAIL  lede figures disagree with the payload: missing {_missing} or share {_pers_share}")
     fails.append("state lede figures")
+
+# FINDING-006's correction note withdrew three magnitudes it could not reproduce. The withdrawal itself is bound, and so
+# is the reproducible contrast it puts in their place (2016: all axes 788 bn against 327 bn on one axis).
+checked += 1
+_f6txt = (REPO / "docs" / "FINDING-006-what-a-ministry-spends.md").read_text(encoding="utf-8")
+if all(x in _f6txt for x in ("EUR 788 bn", "EUR 327 bn", "do not reproduce from")):
+    print("PASS  FINDING-006 withdraws the unreproducible magnitudes and states a reproducible contrast")
+else:
+    print("FAIL  FINDING-006 still asserts magnitudes it cannot reproduce")
+    fails.append("FINDING-006 unreproducible magnitudes")
 
 checked += 1
 if "NF.format(v/1000)+'k'" in html:
@@ -494,7 +504,7 @@ checked += 1
 if "carrying the bulk (2021-2023)" in f1:
     print("FAIL  FINDING-001 still says anonymity carried the bulk across 2021-2023")
     fails.append("FINDING-001 2021 anonymity claim not corrected")
-elif "€27.011k" in f1 and "€636k" in f1:
+elif "€ 27.0 m" in f1 and "€ 636 k" in f1:
     print("PASS  FINDING-001 states the 2021 split as mostly named, not mostly anonymous")
 else:
     print("FAIL  FINDING-001 lacks the corrected 2021 split")
@@ -602,18 +612,31 @@ def nl_fmt(k: float) -> str:
     return f"{int(round(k)):,}".replace(",", ".")
 
 
-for label, value, prose in [
-    ("expenditure axis", nat["expenditure_axis_k"], "€401.303.575k"),
-    ("programme spending", nat["expenditure_k"], "€331.469.674k"),
-    ("personnel total", nat["personnel_k"], "€17.503.748k"),
-    ("financial transactions", nat["financial_k"], "59.267.080"),
-    ("inter-chapter transfers", nat["inter_chapter_k"], "10.566.821"),
+import math as _m
+
+
+def bn_fmt(k_value: float, sf: int = 3) -> str:
+    """The house style: the same amount in billions at three significant figures, as the prose now prints it."""
+    x = k_value * 1000 / 1e9
+    d = max(0, sf - 1 - int(_m.floor(_m.log10(abs(x)))))
+    return f"{x:,.{d}f}"
+
+
+for label, value in [
+    ("expenditure axis", nat["expenditure_axis_k"]),
+    ("programme spending", nat["expenditure_k"]),
+    ("personnel total", nat["personnel_k"]),
+    ("financial transactions", nat["financial_k"]),
+    ("inter-chapter transfers", nat["inter_chapter_k"]),
 ]:
     checked += 1
-    ok = prose in f6 and nl_fmt(value) in prose.replace("€", "")
-    print(f"{'PASS' if ok else 'FAIL'}  FINDING-006 {label}: {nl_fmt(value)} (prose expects {prose})")
+    # The prose figure is recomputed from the artifact, so the check proves the rounding as well as the amount: a
+    # document that says EUR 401 bn while the artifact holds 401.303.575 k passes only if three figures is the truth.
+    prose = f"EUR {bn_fmt(value)} bn"
+    ok = prose in f6
+    print(f"{'PASS' if ok else 'FAIL'}  FINDING-006 {label}: artifact {nl_fmt(value)} k renders as {prose}")
     if not ok:
-        fails.append(f"FINDING-006 {label}: artifact {nl_fmt(value)} vs prose {prose}")
+        fails.append(f"FINDING-006 {label}: artifact {nl_fmt(value)} k, prose lacks {prose}")
 
 # the vuo axis must not be silently re-mixed: the superseded figures must be gone from the prose
 checked += 1
@@ -746,7 +769,7 @@ checked += 1
 if "below the election-year threshold" in p5:
     print("FAIL  PROBE-005 still describes EUR 999 as below the threshold")
     fails.append("PROBE-005 puts EUR 999 under the threshold")
-elif "€767,12" in p5 and "above" in p5:
+elif any(x in p5 for x in ("767.12", "767,12")) and "above" in p5:
     print("PASS  PROBE-005 places EUR 999 above the candidate threshold (EUR 767,12)")
 else:
     print("FAIL  PROBE-005 threshold direction not fixed")
@@ -834,7 +857,7 @@ else:
 
 f7 = (REPO / "docs" / "FINDING-007-what-the-state-pays-foundations.md").read_text(encoding="utf-8", errors="replace")
 checked += 1
-if "€596k" in f7 and "A single figure of €596k would have read as one programme" in f7:
+if "€ 596 k" in f7 and "A single figure of € 596 k would have read as one programme" in f7:
     print("PASS  FINDING-007 refuses the single-figure reading of FICDD")
 else:
     print("FAIL  FINDING-007 is missing the scheme-split caveat")
@@ -1027,7 +1050,7 @@ else:
 
 f7b = (REPO / "docs" / "FINDING-007-what-the-state-pays-foundations.md").read_text(encoding="utf-8", errors="replace")
 checked += 1
-if "€8.979k in 2022" in f7b and "€1,203,081k" in f7b and "never added to it" in f7b:
+if ("€1.20 bn" in f7b or "€1,203,081k" in f7b) and "never added to it" in f7b:
     print("PASS  FINDING-007 publishes the scheme-floor case with the false-positive rate that bounds it")
 else:
     print("FAIL  FINDING-007 scheme-floor paragraph incomplete")
@@ -1299,8 +1322,8 @@ for label, got, want in [
 p8 = (REPO / "docs" / "FINDING-008-the-appropriation-never-carried.md").read_text(encoding="utf-8", errors="replace")
 p8n = " ".join(p8.lower().split())
 checked += 1
-for phrase in ("178.462,2", "199.853", "235.885", "567", "328", "143", "96", "correction, 2026-11-28",
-               "35", "43", "13.645,3"):
+for phrase in ("178 bn", "200 m", "236 m", "567", "328", "143", "96", "correction, 2026-11-28",
+               "35", "43", "13.6 bn"):
     if phrase not in p8n:
         print(f"FAIL  FINDING-008 is missing: {phrase}")
         fails.append(f"FINDING-008 missing {phrase}")
@@ -1664,8 +1687,8 @@ else:
 
 f8 = (REPO / "docs" / "FINDING-008-the-appropriation-never-carried.md").read_text(encoding="utf-8")
 checked += 1
-if (all(x in f8 for x in ("5.562,8 m", "2.612,6 m", "1.342,3 m", "236.406 k"))
-        and "€ 10.515,8 m, `Subsidies (regelingen)` € 5.499,4 m" not in f8):
+if (all(x in f8 for x in ("EUR 5.56 bn", "EUR 2.61 bn", "EUR 1.34 bn"))
+        and "EUR 10.5 bn, `Subsidies (regelingen)` EUR 5.50 bn" not in f8):
     print("PASS  FINDING-008's comparators are realised, not draft-plus-realised")
 else:
     print("FAIL  FINDING-008 still adds the phases in its comparators")

@@ -127,7 +127,7 @@ Grouping on the KvK published on the same row collapses 46 register rows and 19 
 nine published KvKs plus two name fallbacks where the KvK is null, so "11 entities" is only as strong as those nine.
 No hand adjudication is claimed: the store's `adjudication` table is empty and the grouping is a rule, not a reading
 of the filings.
-The grand total is unchanged at €3.289k, which is the check that the merge moved labels and not money. Where a
+The grand total is unchanged at € 3.29 m, which is the check that the merge moved labels and not money. Where a
 KvK is null (GroenLinks International, Forum for Democracy International) no merge is attempted.
 
 The KvK join is used for NFRP only. The gift pages publish no KvK for the receiving entity, so entity totals
