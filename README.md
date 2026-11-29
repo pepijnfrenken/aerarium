@@ -25,21 +25,21 @@ the finding.
 ## Headline results
 
 - **2024 is not where the data ends.** 2025 is published by a different route: BZK released ODS overviews for the
-  29 October 2025 election. **€10.169.959,32** in gifts was recorded for parties in 2025 up to election day,
-  against €8.933.589,90 in all of 2024. Of that, **€1.021.300,86** arrived in the final three weeks.
+  29 October 2025 election. **€10.2 m** in gifts was recorded for parties in 2025 up to election day, against
+  €8.93 m in all of 2024. Of that, **€1.02 m** arrived in the final three weeks.
 
-- **2.301 donor name labels, €25.038.264,64** in contributions 2022-2024, every party-year reconciled to the
+- **2,301 donor name labels, €25.0 m** in contributions 2022-2024, every party-year reconciled to the
   euro before use. Labels, not established legal identities: the register prints a name per row and the same
   organisation appears in several spellings, so the count is of printed labels. The reporting threshold that
   survived a donation also changed inside the window (€4.500 in 2022-2023, €1.000 in 2024), so a count across
   the three years is a count of disclosures under three vintages, not one.
 - **Gift money is 75% individuals, 19% entities, 3% bequests, 3% party vehicles.** Entity share ranges from 0,0%
   (SP) and 0,3% (GL) to 79,9% (BVNL) and 72,2% (SGP): two different systems, not a gradient.
-- **The largest "donors" are the parties.** VVD's biggest is VVD: €1.810.000 of its €3.592.775 in 2023 came from its
+- **The largest "donors" are the parties.** VVD's biggest is VVD: €1.81 m of its €3.59 m in 2023 came from its
   own foundations. SP's and GL's biggest are their own elected representatives under a salary-transfer rule.
 - **GroenLinks and PvdA are one party now (PRO).** Read together they are the largest organisation in the window:
-  €20.529.188 against VVD's €19.554.840.
-- **Donations cluster in campaign windows — among donors whose gifts carry a date.** €1.135.143 arrived in the
+  €20.5 m against VVD's €19.6 m.
+- **Donations cluster in campaign windows — among donors whose gifts carry a date.** €1.14 m arrived in the
   90 days up to and including election day (24 August – 22 November 2023, 91 dates): 36,5% of all dated 2023
   contributions, 1,75× the same calendar window a year earlier. Election day itself is inside the window, which is
   why the dates are given rather than the phrase "before the election". The concentration is uneven and it moves with how much of a party's money is dated at

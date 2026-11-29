@@ -99,20 +99,25 @@ win_total = sum(r.get("in_window", 0) for r in timing.get("per_party_2023", []))
 readme = REPO / "README.md"
 
 bind("README total gift money", readme,
-     r"\*\*2\.?\d* donor name labels, €([\d.,]+)\*\*", gift_total)
+     r"\*\*[\d,]+ donor name labels, €([\d.]+) m\*\*", gift_total / 1e6, tol=0.06)
 
-bind("README donor count", readme,
-     r"\*\*([\d.]+) donor name labels, €[\d.,]+\*\*", donor_count)
+checked += 1
+_rdc = re.search(r"\*\*([\d,]+) donor name labels", (REPO / "README.md").read_text(encoding="utf-8"))
+if _rdc and abs(int(_rdc.group(1).replace(",", "")) - donor_count) < 1:
+    print(f"PASS  README donor count {_rdc.group(1)} matches the artifact")
+else:
+    print(f"FAIL  README donor count {_rdc.group(1) if _rdc else 'missing'} does not match {donor_count}")
+    fails.append("README donor count")
 
 bind("README entity share", readme,
      r"(\d+)% entities", typ["by_party"]["__national__"]["entity_share"]
      if "__national__" in typ.get("by_party", {}) else 100 * typ["money"]["entity"] / gift_total, tol=0.6)
 
 bind("README PRO combined", readme,
-     r"€([\d.]+) against VVD's", 20529188, tol=1)
+     r"€([\d.]+) m against VVD's", 20529188 / 1e6, tol=0.06)
 
 bind("README campaign window money", readme,
-     r"€([\d.]+) arrived in the", win_total, tol=1)
+     r"€([\d.]+) m arrived in the", win_total / 1e6, tol=0.06)
 
 bind("README CDA dated-of-2023 coverage", readme,
      r"only ([\d,]+)% of its 2023 total", per_party["CDA"]["dated_share_of_2023"], tol=0.06)
@@ -123,9 +128,9 @@ bind("README SP dated-of-2023 coverage", readme,
 # ---------------------------------------------------------------- FINDING 003
 f3 = REPO / "docs" / "FINDING-003-who-donates.md"
 bind("FINDING-003 VVD 2023 gift total", f3,
-     r"2023 VVD gift total of €([\d.]+)", 3592775, tol=1)
+     r"2023 VVD gift total of €([\d.]+) m", 3592775 / 1e6, tol=0.06)
 bind("FINDING-003 VVD foundation subtotal", f3,
-     r"includes €([\d.]+) from VVD's own foundations", 1810000, tol=1)
+     r"includes €([\d.]+) m from VVD's own foundations", 1810000 / 1e6, tol=0.06)
 
 # ---------------------------------------------------------------- think tanks
 # The prose for these lives in the commit history and in this artifact's own totals; bind the
@@ -749,7 +754,7 @@ checked += 1
 if "Stichting VVD Ondersteuning Tweede Kamerverkiezing gave" in f3c:
     print("FAIL  FINDING-003 still presents two spellings of SOV as separate foundations")
     fails.append("FINDING-003 double counts SOV spellings")
-elif "€1.600.000" in f3c and "spelling" in f3c:
+elif "€1.60 m" in f3c and "spelling" in f3c:
     print("PASS  FINDING-003 treats SOV's spellings as one entity and names the variants")
 else:
     print("FAIL  FINDING-003 VVD spelling treatment not fixed")
@@ -1727,6 +1732,18 @@ if "--canary" in sys.argv:
     sys.exit(0)
 
 print()
+# The house style is a gate: a document may not add a long money run in prose. Legacy is recorded in
+# docs/style-baseline.json, and every edit should retire some of it.
+import subprocess as _sp
+_style = _sp.run([sys.executable, str(REPO / "scripts" / "check_style.py"), "--strict"],
+                 capture_output=True, text=True)
+checked += 1
+if _style.returncode == 0:
+    print("PASS  " + (_style.stdout.strip().splitlines() or ["style ratchet holds"])[-1])
+else:
+    print("FAIL  " + (_style.stdout.strip().splitlines() or ["style gate failed"])[0])
+    fails.append("house style ratchet")
+
 print(f"{checked} checks: {figures} through the prose-figure parser, the rest comparing an artifact, a "
       f"document or the rendered page by hand")
 if fails:

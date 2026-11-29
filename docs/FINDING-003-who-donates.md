@@ -1,6 +1,6 @@
 # FINDING 003 — who donates, and what the register will not tell you
 
-From the dashboard's donor-level gift rows, 2022-2024: 2.301 donor keys, €25.038.264,64, every party-year
+From the dashboard's donor-level gift rows, 2022-2024: 2.301 donor keys, €25.0 m, every party-year
 reconciled to the published total. The question asked was why these entities give. The register has no field
 for that, and this finding does not invent one. What follows separates what is published, what can be counted,
 and what is either a stated motive or nothing.
@@ -90,16 +90,16 @@ the euro on the foundation.
 party's campaign foundation in more than one spelling:
 `Stichting VVD Ondersteuning Tweede Kamerverkiezing,`, `Stichting Ondersteuning VVD Tweede Kamerverkiezing,` and
 `Stichting Ondersteuning VVD Tweede Kamer-verkiezing (SOV)` all appear, including as a third-party payee name on the
-same rows. Read as one foundation those spelling variants total **€1.600.000** across the window (€1.300.000 in
+same rows. Read as one foundation those spelling variants total **€1.60 m** across the window (€1.30 m in
 2023, €300.000 in 2022); the artifacts do not read them that way. Each printed string is its own donor key and no
 two of them are added: the 2022 string is tagged `party_vehicle` by the register, the 2023 string is untagged and
-classified `entity`. Beside the 2023 row sit Stichting Het Thorbeckefonds (€350.000) and Stichting Ivo Opstelten
-Foundation (€160.000), which are different legal persons and are listed separately for that reason.
+classified `entity`. Beside the 2023 row sit Stichting Het Thorbeckefonds (€350 k) and Stichting Ivo Opstelten
+Foundation (€160 k), which are different legal persons and are listed separately for that reason.
 
 All of them are named as VVD's own neveninstellingen in the party's 2024 report. SOV alone reports receiving
-€1.244.932 in 2023 from third parties, and the party reports gifts from SOV. Those are two disclosures in two
+€1.24 m in 2023 from third parties, and the party reports gifts from SOV. Those are two disclosures in two
 documents; nothing in either register links a particular euro of the first to a particular euro of the second, so
-the trail is *asserted by the filings and not traced*. The €1.300.000 carried in 2023 under a word-order variant of
+the trail is *asserted by the filings and not traced*. The €1.30 m carried in 2023 under a word-order variant of
 that name is a probable alias, not a recorded identity: it stands as its own donor row, and nothing here is an
 adjudication of identity. Reading the party-level rows as outside money counts the same euros twice, and adding the
 spelling variants as if they were one donor would do it a third time — which is why the rows are left apart.
@@ -109,7 +109,7 @@ subsidy) — the two income components both sources publish — so it is a share
 income. A party with no subsidy row gets a denominator missing that component: PVV prints 100,0% against the gift
 figure alone, which is a share of an observed subtotal, not full coverage. For SP and GL a large share of the money
 arrives from their own elected representatives under a salary-transfer arrangement, so the ratio measures an internal
-rule more than outside support; for VVD, if the €1.300.000 is the alias it reads as, it measures the party's own
+rule more than outside support; for VVD, if the €1.30 m is the alias it reads as, it measures the party's own
 fundraising vehicle. How much, exactly, is stated in the entity shares above rather than in this sentence. The
 register cannot distinguish the three without this outside reading, which is why the naive ranking is wrong in both
 directions.
@@ -124,7 +124,7 @@ party. Nothing in the register says why someone left money to PvdD; the will is 
 ## The merged party does not look like either of its halves
 
 GroenLinks and PvdA are one party since 2026-07-01 (PRO), so their donor profiles belong together. Combined
-over 2022-2024: €7.773.405,02 in gifts, of which €40.000 from entities. That is 0,5% organisational money. An
+over 2022-2024: €7.77 m in gifts, of which €40 k from entities. That is 0,5% organisational money. An
 earlier version of this line called it "the second lowest of any formation here", which the artifact does not
 support: SP, DENK, NSC and OPNL are all recorded at 0,0%, so 0,5% ranks fifth, not second, and the comparison
 set has to be stated for the rank to mean anything. What the number does show is that the merged formation is
@@ -145,7 +145,7 @@ Three cases, and only because the donor or the reporting states it:
   involvement in the leadership choice. The donation is in the register; the sequence is in the reporting. The
   causal claim is the journalists', not the register's.
 - **SP's opposite case.** The SP states it accepts no gifts from companies or sponsors and funds itself from
-  members and representatives. The register agrees: €1.812 of €6.229.126 is entity money, and that one row is
+  members and representatives. The register agrees: €1.812 of €6.23 m is entity money, and that one row is
   a person whose surname contains "Groep".
 
 ## Lobbying: the second ledger is not there to join
@@ -164,14 +164,14 @@ donating to a party that opposes a property tax is a hypothesis the documents do
 - **"Gift-dominant" was the wrong framing.** GL at 50,6% and SP at 52,0% gift share — gifts ÷ (gifts + state
   subsidy), the two published income components, so a share of that subtotal — is mostly their own
   representatives' salary transfers. The composition table above replaces the ratio.
-- **The 2023 VVD gift total of €3.592.775 includes €1.810.000 from VVD's own foundations** — and €1.300.000 of
+- **The 2023 VVD gift total of €3.59 m includes €1.81 m from VVD's own foundations** — and €1.30 m of
   that is the one SOV row the artifacts keep unmerged, a probable alias rather than a confirmed identity, so the
-  €1.810.000 is not a fully identified total: €350.000 is Stichting Het Thorbeckefonds and €160.000 is Stichting
+  €1.81 m is not a fully identified total: €350 k is Stichting Het Thorbeckefonds and €160 k is Stichting
   Ivo Opstelten Foundation. Party-level gift totals are gross of internal movement, and are labelled that way from
   now on. An earlier version of this line put a second amount beside it as 2024; that figure (€327.495) is the whole
   2024 VVD page total, and €293.495 of it was received by its neveninstellingen from third parties rather than paid
-  by them to the party. The donor register puts the €1.810.000 in 2023.
-- **Of that €1.810.000, €1.300.000 rests on an inference, not a confirmed identity.** It comes from a name that
+  by them to the party. The donor register puts the €1.81 m in 2023.
+- **Of that €1.81 m, €1.30 m rests on an inference, not a confirmed identity.** It comes from a name that
   is a word-order permutation of a VVD neveninstelling named in the party's own report, classified `entity`
   because the register does not tag it, and carried as its own donor row rather than merged into the register's
   tagged SOV spelling. The euros are not shown to have been traced through both legs.
