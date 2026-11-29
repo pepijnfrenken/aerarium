@@ -258,11 +258,54 @@ else:
 # The page is served as markup + out/assets/app.js + out/assets/styles.css. A prose guard that reads
 # only index.html now finds nothing and fails on a working site, which is why this concatenates what the
 # browser actually receives.
-html = (OUT / "index.html").read_text(encoding="utf-8")
+# Two pages now, one ledger each, and most prose guards describe a claim that lives on one of them. The variable
+# holds what a reader of the site can reach: both pages plus the shared script and stylesheet.
+PAGES = ("index.html", "state.html")
+html = "\n".join((OUT / _p).read_text(encoding="utf-8") for _p in PAGES)
 for _asset in ("assets/app.js", "assets/styles.css"):
     _p = OUT / _asset
     if _p.exists():
         html += "\n" + _p.read_text(encoding="utf-8")
+for _p in PAGES:
+    _t = (OUT / _p).read_text(encoding="utf-8")
+    _other = "state.html" if _p == "index.html" else "index.html"
+    _own = "data" if _p == "index.html" else "state-data"
+    _foreign = "state-data" if _p == "index.html" else "data"
+    checked += 1
+    if f'href="{_other}"' not in _t:
+        print(f"FAIL  {_p} has no link to {_other}; a reader who lands there cannot reach the other ledger")
+        fails.append(f"{_p} tab missing")
+    elif f'id="{_foreign}"' in _t and not _foreign.startswith(_own):
+        print(f"FAIL  {_p} embeds the other page's ledger (#{_foreign})")
+        fails.append(f"{_p} carries the wrong payload")
+    else:
+        print(f"PASS  {_p} links {_other} and carries only its own ledger")
+
+# Audit-5 minor 27: the footer called a two-file page a "single-file edition" and gave one date for artifacts built in
+# different weeks. Both pages are now named by ledger, and the party footer dates the payload and the snapshot apart.
+checked += 1
+if "single-file edition" in html:
+    print("FAIL  a footer still calls a page loading local CSS and JS a single-file edition")
+    fails.append("single-file claim reintroduced")
+else:
+    print("PASS  no page claims to be a single file")
+
+checked += 1
+if "donor labels" in html and "donors · no network requests" not in html:
+    print("PASS  the footer counts donor labels rather than donors")
+else:
+    print("FAIL  the footer still calls normalised donor labels donors")
+    fails.append("footer donor wording")
+
+checked += 1
+_stp = json.loads((OUT / "state-data.json").read_text(encoding="utf-8"))
+_src = _stp.get("sources") or []
+if len(_src) == 3 and all(x.get("id") and x.get("url") and x.get("licence") for x in _src):
+    print("PASS  the state payload declares three sources, each with an id, a URL and a licence")
+else:
+    print(f"FAIL  the state payload's source list is incomplete: {_src}")
+    fails.append("state sources")
+
 checked += 1
 if "NF.format(v/1000)+'k'" in html:
     print("FAIL  budget axis still divides a thousands value by 1000 and labels it k")

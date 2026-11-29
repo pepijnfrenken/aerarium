@@ -103,9 +103,11 @@ PIPELINE: list[dict] = [
      "note": "findings and probes parsed from docs/INDEX.md; artifact list read off out/"},
     {"step": "scripts/build_state_payload.py", "writes": ["state-data.json"],
      "reads": ["govrun.json", "overshoots.json", "rekenkamer.json", "provenance.json"]},
-    {"step": "scripts/reembed_view.py", "writes": ["index.html"], "reads": ["index.html", "view-data.json",
-                                                                         "state-data.json"],
-     "note": "injects both payloads into the curated shell, replacing the previous payload blocks"},
+    # Two pages, one ledger each: the party page carries the party payload and both pages carry the small
+    # provenance payload, so neither page has to embed the other's data to show where its numbers come from.
+    {"step": "scripts/reembed_view.py", "writes": ["index.html", "state.html"],
+     "reads": ["index.html", "state.html", "view-data.json", "state-data.json", "provenance.json"],
+     "note": "injects each page's payload into the markup that owns the block, replacing the previous contents"},
     {"step": "scripts/check_page_renders.py", "writes": [], "reads": ["index.html", "assets/app.js"],
      "note": "executes the page's script against the embedded payload under node",
      },
@@ -157,6 +159,11 @@ def check_order(steps: list[dict]) -> list[str]:
     for i, s in enumerate(steps, 1):
         for r in s["reads"] + s.get("optional_reads", []):
             if r in s.get("optional_reads", []):
+                continue
+            # A step that reads a file it also writes is rewriting it in place, not depending on an earlier
+            # producer: the payload injector rewrites the markup it read. Requiring a producer for that file would
+            # force a fake ordering between a step and itself.
+            if r in s.get("writes", []):
                 continue
             if r not in produced:
                 problems.append(f"step {i} ({s['step']}) reads {r}, which nothing earlier produces")

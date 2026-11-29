@@ -81,7 +81,15 @@ the finding.
 
 ## Layout
 
-    out/index.html               the ledger page: markup + two embedded payloads, no network, renders from file://
+The site is two pages, one ledger each, with tabs in the masthead. A reader who wants what parties take goes to
+`index.html`; a reader who wants what the state pays out goes to `state.html`. They are separate because their data
+has separate lifecycles and separate failure modes: a party register that publishes nothing new should not be able to
+blank half of a page about the begroting. Neither page embeds the other's payload, and each carries only the
+provenance list it needs to link every figure back to its document.
+
+
+    out/index.html               party ledger: markup + the party payload and the provenance payload, no network
+    out/state.html               the Rijk: markup + the state payload and the provenance payload, same assets
     out/assets/app.js            the page's application script (editable source)
     out/assets/styles.css        the page's stylesheet (editable source)
     out/view-data.json           the party side, as the page draws it, with source ids

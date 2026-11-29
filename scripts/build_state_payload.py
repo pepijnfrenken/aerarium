@@ -48,8 +48,23 @@ def main() -> int:
     prov_path = OUT / "provenance.json"
     prov = json.loads(prov_path.read_text(encoding="utf-8")) if prov_path.exists() else None
 
+    # Each page declares the sources it draws on. The party page's strip described the party registers only, and this
+    # payload carried no provenance of its own, so a reader of the state side had no list of what it was built from.
+    sources = [
+        {"id": "rijksfinancien", "label": "Rijksfinancien open data — begroting and jaarverslag tables",
+         "url": "https://www.rijksfinancien.nl/open-data",
+         "licence": "CC-0 / publiek domein (Ministerie van Financien)"},
+        {"id": "rekenkamer", "label": "Rekenkamer publicatie-index (sitemap, titles only; no PDF read)",
+         "url": "https://www.rekenkamer.nl",
+         "licence": "Geen licentieverklaring aangetroffen; publicatie is wettelijk voorgeschreven"},
+        {"id": "partijfinanciering", "label": "Dashboard partijfinanciering — uitgekeerde subsidies (chapter VII only)",
+         "url": "https://www.partijfinanciering.nl/dashboard/subsidies",
+         "licence": "Geen licentieverklaring aangetroffen; publicatie is wettelijk voorgeschreven (Wfpp art. 21 en 30)"},
+    ]
     payload = {
         "generated_by": "scripts/build_state_payload.py",
+        "generated_at": __import__("datetime").date.today().isoformat(),
+        "sources": sources,
         # The page's route back to its own documents: findings and probes parsed from docs/INDEX.md, artifacts read
         # off out/. None means the step has not run, which the page renders as an absence rather than an empty list.
         "provenance": prov,

@@ -1,7 +1,15 @@
 (function(){
   'use strict';
 
-  var DATA = JSON.parse(document.getElementById('data').textContent);
+  // The site is two pages now: this block belongs to the party page, which is the only page that carries #data.
+  // A reader who lands on state.html loads the same script, so the block returns instead of throwing on a missing
+  // payload. The state block below has guarded its own id from the start.
+  var _partyPayload = document.getElementById('data');
+  // Content, not just the element: the render harness creates an element for any id a script asks for, so an
+  // existence check passed on the state page and JSON.parse then threw on an empty string. A page whose payload
+  // block is present but empty should degrade, not die.
+  if (!_partyPayload || !_partyPayload.textContent) return;
+  var DATA = JSON.parse(_partyPayload.textContent);
   var SRC = {};
   DATA.meta.sources.forEach(function(s){ SRC[s.id] = s; });
 
@@ -686,8 +694,12 @@
     'Party totals exclude years a source does not publish for that party. ' +
     'The gift-entity table counts gift edges, not unique donors; no entity name is merged with another.';
 
+  // Two dates, because the payload and the snapshot it cites were not built in the same week, and one date on the
+  // page implied they were. `donors` was also a count of normalised labels, not of people or entities.
+  var _snap = (DATA.subsidy && DATA.subsidy.snapshot || '').replace(/\D/g, '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
   document.getElementById('foot-meta').textContent =
-    'dataset generated '+DATA.meta.generated_at+' · '+DATA.meta.sources.length+' sources · '+DATA.gifts.donors.length+' donors · no network requests';
+    'party payload '+DATA.meta.generated_at + (_snap ? ' · subsidy snapshot '+_snap : '') +
+    ' · '+DATA.meta.sources.length+' sources · '+NF.format(DATA.gifts.donors.length)+' donor labels · no network requests';
 })();
 
 /* ------------------------------------------------------------------------------------------
@@ -836,11 +848,64 @@
   // ministry, and it now says so.
   put('rk-chapter-table', chKeys.length ? table(['Chapter', 'Title-vocabulary attachments'],
     chKeys.map(function(c){ return ['ch '+esc(c), NF.format(byCh[c])]; })) : '');
+  /* ---- sources and footer for the state page ---- */
+  // The party block filled the masthead strip and footer on the one-page site. This page has its own ids so neither
+  // block depends on the other page's markup.
+  var stripEl = document.getElementById('st-srcstrip');
+  if (stripEl) {
+    // The party page's strip is a four-column grid of .srccard cells; an anchor child became a grid cell with the
+    // card's own rules cutting through the label, so the state strip renders the same card structure.
+    stripEl.innerHTML = (S.sources || []).map(function(x){
+      return '<div class="srccard">' +
+        '<div class="sid">' + esc(x.id || '') + '</div>' +
+        '<div class="slabel"><a href="' + esc(x.url) + '" rel="noopener">' + esc(x.label) + '</a></div>' +
+        '<div class="slic">' + esc(x.licence) + '</div>' +
+      '</div>';
+    }).join('');
+  }
+  var footEl = document.getElementById('st-foot-meta');
+  if (footEl) {
+    footEl.textContent = 'state side · ' + (S.sources || []).length + ' sources · ' +
+      (S.generated_at || '') + ' · realised fase only · no network requests';
+  }
 
-  /* ---------- 11. provenance ---------- */
+})();
+
+
+/* ------------------------------------------------------------------------------------------
+   Provenance. Was section 11 inside the state block, which meant the party page could only show it while carrying
+   the entire state payload. It now reads its own small payload (#prov-data, built by build_provenance.py) so both
+   pages can carry it without either page embedding the other's data.
+   ------------------------------------------------------------------------------------------ */
+(function(){
+  'use strict';
+
+  var pel = document.getElementById('prov-data');
+  if (!pel) return;
+  var P;
+  try { P = JSON.parse(pel.textContent); } catch (e) { return; }
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function table(head, rows){
+    var h = '<table><thead><tr>' + head.map(function(c){ return '<th>'+c+'</th>'; }).join('') + '</tr></thead><tbody>';
+    h += rows.map(function(r){
+      return '<tr>' + r.map(function(c,i){ return '<t'+(i===0?'h':'d')+'>'+c+'</t'+(i===0?'h':'d')+'>'; }).join('') + '</tr>';
+    }).join('');
+    return h + '</tbody></table>';
+  }
+  function put(id, html){
+    var node = document.getElementById(id);
+    if (node) node.innerHTML = html;
+  }
+
+  /* provenance: the route back to the documents */
   // The route back to the documents. Built from docs/INDEX.md and out/ by scripts/build_provenance.py, so this list
   // cannot drift from the repository the way a typed index would.
-  var prov = S.provenance;
+  var prov = P;
   if(prov){
     document.getElementById('prov-repo').innerHTML =
       'Repository: <a href="'+esc(prov.repo)+'" rel="noopener"><b>'+esc(prov.repo.replace(/^https?:\/\//,''))+'</b></a>'+
@@ -874,4 +939,5 @@
     })) : '');
     document.getElementById('prov-art-count').textContent = arts.length+' files';
   }
+
 })();

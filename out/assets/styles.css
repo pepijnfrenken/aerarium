@@ -311,3 +311,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
    labels, so they read from the left like every other label on the page. */
 #prov-find-table tbody th, #prov-probe-table tbody th, #prov-art-table tbody th{text-align:left}
 #prov-art-table td:first-child{white-space:nowrap}
+
+/* ------------------------------------------------------------------------------------------
+   Two pages, one ledger each. The tabs sit inside the masthead and stay in markup, so a page
+   that loses its script still shows a reader where the other half is.
+   ------------------------------------------------------------------------------------------ */
+.pagetabs{
+  display:flex;gap:0;margin:18px 0 0;border-bottom:1px solid var(--rule);
+}
+.pagetabs a{
+  font-family:var(--num);font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;padding:9px 16px 8px;border-bottom:2px solid transparent;
+  margin-bottom:-1px;
+}
+.pagetabs a:hover{color:var(--ink);background:var(--panel)}
+.pagetabs a[aria-current="page"]{
+  color:var(--accent);border-bottom-color:var(--accent);font-weight:700;background:transparent;
+}
+/* A list that is prose with bullets: the limits section, not a table of figures. */
+ul.plain{margin:5px 0 4px;padding-left:20px}
+ul.plain li{margin:0 0 9px;max-width:82ch}
+ul.plain li b{font-weight:700}
+ul.plain code{font-family:var(--num);font-size:12px;background:var(--rule2);padding:1px 4px}

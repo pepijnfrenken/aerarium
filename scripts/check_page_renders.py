@@ -44,9 +44,11 @@ function __el(id) {
 }
 const __payload = globalThis.__PAYLOAD__ || '';
 const __state = globalThis.__STATE__ || '';
+const __prov = globalThis.__PROV__ || '';
 const __byId = {
   data: Object.assign(__el('data'), { textContent: __payload }),
   'state-data': Object.assign(__el('state-data'), { textContent: __state }),
+  'prov-data': Object.assign(__el('prov-data'), { textContent: __prov }),
 };
 globalThis.document = {
   getElementById: (id) => (__byId[id] || (__byId[id] = __el(id))),
@@ -107,55 +109,83 @@ def extract(html: str, page: pathlib.Path | None = None) -> tuple[str, str, str]
     return payload, "\n".join(parts), state
 
 
+PAGES = [("index.html", "data"), ("state.html", "state-data")]
+
+
 def main() -> int:
+    """Run the real script against each page's real payload.
+
+    Two pages, one ledger each. A page is checked against its own payload id: the state page carries no #data block,
+    and requiring one would fail on a page that is correct. The strongest assertion available without hardcoding ids
+    is the markup's own promise: every element the page declares as a tablewrap must hold content after the script
+    runs, so a section that throws early and leaves the rest empty fails here.
+    """
     node = shutil.which("node")
     if not node:
         print("node not found", file=sys.stderr)
         return 2
-    if not PAGE.exists():
-        print("out/index.html missing", file=sys.stderr)
-        return 2
-    page = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else PAGE
-    payload, app, state = extract(page.read_text(encoding="utf-8", errors="replace"), page)
-    if not payload or not app:
-        print("could not extract payload or app script", file=sys.stderr)
-        return 2
-    try:
-        json.loads(payload)
-    except json.JSONDecodeError as e:
-        print(f"FAIL  embedded payload is not valid JSON: {e}")
-        return 1
-    # A page that draws a state section but carries no state payload renders an empty panel and looks merely thin.
-    # If the markup exists, the data must exist.
+    wanted = [(name, bid) for name, bid in PAGES]
+    if len(sys.argv) > 1:
+        wanted = [(sys.argv[1], "data" if "index" in sys.argv[1] else "state-data")]
+    for name, bid in wanted:
+        if not (ROOT / "out" / name).exists():
+            print(f"out/{name} missing", file=sys.stderr)
+            return 2
+        rc = check_page(ROOT / "out" / name, bid, node)
+        if rc != 0:
+            return rc
+    print("PASS  every declared table on every page renders")
+    return 0
+
+
+def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
     page_text = page.read_text(encoding="utf-8", errors="replace")
+    payload, app, state = extract(page_text, page)
+    if not app:
+        print(f"could not extract the app script from {page.name}", file=sys.stderr)
+        return 2
+    own = payload if payload_id == "data" else state
+    if not own:
+        print(f"FAIL  {page.name} draws its ledger but carries no #{payload_id} payload")
+        return 1
+    try:
+        json.loads(own)
+    except json.JSONDecodeError as e:
+        print(f"FAIL  {page.name}: embedded #{payload_id} payload is not valid JSON: {e}")
+        return 1
+    prov = ""
+    mp = re.search(r'<script[^>]*id="prov-data"[^>]*>(.*?)</script>', page_text, re.S)
+    if mp:
+        prov = mp.group(1)
+        try:
+            json.loads(prov)
+        except json.JSONDecodeError as e:
+            print(f"FAIL  {page.name}: provenance payload is not valid JSON: {e}")
+            return 1
+    else:
+        print(f"FAIL  {page.name} has no #prov-data block, so its provenance section cannot draw")
+        return 1
+
     ids = re.findall(r'\sid="([^"]+)"', page_text)
     dupes = sorted({i for i in ids if ids.count(i) > 1})
     if dupes:
-        print(f"FAIL  duplicate element ids in the page: {', '.join(dupes)}")
+        print(f"FAIL  duplicate element ids in {page.name}: {', '.join(dupes)}")
         print("       getElementById returns the first match, so the second element silently never renders")
         return 1
 
-    if '<section id="state"' in page_text and not state:
-        print("FAIL  the page has a state section but no embedded state payload")
-        return 1
-    if state:
-        try:
-            json.loads(state)
-        except json.JSONDecodeError as e:
-            print(f"FAIL  embedded state payload is not valid JSON: {e}")
-            return 1
-
+    # The page's own promise: every tablewrap it declares must hold content once the payload is in.
+    wraps = [t for t in re.findall(r"<div[^>]*>", page_text) if "tablewrap" in t]
+    wrap_ids = [re.search(r'id="([^"]+)"', t).group(1) for t in wraps if re.search(r'id="([^"]+)"', t)]
+    want = json.dumps(wrap_ids)
     harness = (
         "globalThis.__PAYLOAD__ = " + json.dumps(payload) + ";\n"
         + "globalThis.__STATE__ = " + json.dumps(state) + ";\n"
+        + "globalThis.__PROV__ = " + json.dumps(prov) + ";\n"
         + PRELUDE
         + "\ntry {\n" + app
-        # A section that silently renders nothing is the failure this gate exists for, so the state sections are
-        # required to carry content once the payload is present.
-        + ("\nvar __st = __byId['st-spend-table'], __rk = __byId['rk-kinds-table'];\n"
-           "if (!__st || !__st.innerHTML || __st.innerHTML.length < 40) { throw new Error('state section 08 rendered nothing'); }\n"
-           "if (!__rk || !__rk.innerHTML || __rk.innerHTML.length < 40) { throw new Error('rung-6 section 09 rendered nothing'); }\n"
-           if state else "")
+        + "\nvar __want = " + want + ";\n"
+        + "var __empty = __want.filter(function(id){ var e = __byId[id]; return !e || !e.innerHTML || e.innerHTML.length < 40; });\n"
+        + "if (__empty.length) { throw new Error('tables declared in the markup rendered nothing: ' + __empty.join(', ')); }\n"
         + "console.log('EXECUTED_CLEAN');\n}"
         + " catch (e) { console.error('THREW: ' + (e && e.stack ? e.stack.split('\\n').slice(0,4).join('\\n') : e)); "
         + "process.exitCode = 1; }\n"
@@ -167,9 +197,9 @@ def main() -> int:
     r = subprocess.run([node, str(tmp)], capture_output=True, text=True, timeout=120)
     out = (r.stdout or "") + (r.stderr or "")
     if "EXECUTED_CLEAN" in r.stdout and r.returncode == 0:
-        print("PASS  page script executes end to end with the embedded payload")
+        print(f"PASS  {page.name}: {len(wrap_ids)} declared tables drawn")
         return 0
-    print("FAIL  page script threw; every panel after the failure never renders")
+    print(f"FAIL  {page.name}: page script threw or a declared table stayed empty")
     for line in out.strip().splitlines()[:14]:
         print("   ", line)
     return 1
