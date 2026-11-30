@@ -2945,8 +2945,9 @@
           var chartEl = document.getElementById('rev-society-chart');
           if (chartEl) {
             var rowH = 34;
-            var mt = 28, mb = 16, lblW = 152, netW = 92, padR = 10;
-            var W = 680;
+            var maxLblChars = Math.max.apply(null, groups.map(function(g){ return (nl ? g.nl : g.en).length; }));
+            var mt = 28, mb = 16, lblW = Math.max(152, Math.min(228, Math.round(maxLblChars * 6.8 + 18))), netW = 86, padR = 10;
+            var W = 720;
             var chartW = W - lblW - netW - padR;
             var H = mt + groups.length * rowH + mb;
 
@@ -3171,7 +3172,7 @@
           var nlBench = OL.groups[0] && OL.groups[0].total ? OL.groups[0].total.net_participation_pct : 74.5;
 
           if (chartEl) {
-            var W = 680, rowH = 32, mt = 28, mb = 14, lblW = 168, unempW = 90, padR = 12;
+            var W = 720, rowH = 32, mt = 28, mb = 14, lblW = 192, unempW = 86, padR = 12;
             var barW = W - lblW - unempW - padR - 46;
             var H = mt + rows.length * rowH + mb;
             var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(nl ? 'Netto arbeidsparticipatie en werkloosheid naar herkomst (CBS 2025)' : 'Net labour participation and unemployment by origin (CBS 2025)') + '">';
