@@ -33,7 +33,11 @@ REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "out"
 
 PAGES: dict[str, list[tuple[str, str]]] = {
-    "index.html": [("data", "view-data.json"), ("prov-data", "provenance.json")],
+    "index.html": [
+        ("data", "view-data.json"),
+        ("timing-data", "gift-timing.json"),
+        ("prov-data", "provenance.json"),
+    ],
     "state.html": [("state-data", "state-data.json"), ("prov-data", "provenance.json")],
 }
 

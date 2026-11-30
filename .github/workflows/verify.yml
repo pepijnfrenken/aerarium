@@ -1,0 +1,70 @@
+name: Verify AERARIUM
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Run unit tests (pytest)
+        run: pytest -v
+
+      - name: Verify rendered pages and embedded payloads
+        run: python3 scripts/check_page_renders.py
+
+      - name: Verify style and layout invariants
+        run: python3 scripts/check_style.py --strict
+
+      - name: Privacy guard — forbid PII columns in public CSVs
+        run: |
+          python3 - <<'EOF'
+          import csv, glob, sys
+          FORBIDDEN = {"adres", "adres_donor", "plaats_ubo", "ubo_plaats"}
+          bad = []
+          for p in sorted(glob.glob("out/*.csv")):
+              with open(p, encoding="utf-8", newline="") as f:
+                  r = csv.reader(f)
+                  hdr = [h.strip().lower() for h in next(r, [])]
+                  hits = sorted(FORBIDDEN.intersection(hdr))
+                  if hits:
+                      bad.append((p, hits))
+          if bad:
+              for p, hits in bad:
+                  print(f"FAIL: PII columns {hits} found in {p}", file=sys.stderr)
+              sys.exit(1)
+          print("PASS: no forbidden PII columns in out/*.csv")
+          EOF
+
+      - name: Provenance guard — every listed artifact is tracked
+        run: |
+          python3 - <<'EOF'
+          import json, subprocess, sys
+          prov = json.loads(open("out/provenance.json", encoding="utf-8").read())
+          tracked = set(subprocess.check_output(["git", "ls-files", "out/"], text=True).splitlines())
+          missing = [
+              a["name"] for a in prov.get("artifacts", [])
+              if f"out/{a['name']}" not in tracked
+          ]
+          if missing:
+              print(f"FAIL: provenance lists untracked artifacts: {missing}", file=sys.stderr)
+              sys.exit(1)
+          print(f"PASS: all {len(prov.get('artifacts', []))} provenance artifacts are git-tracked")
+          EOF

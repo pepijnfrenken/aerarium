@@ -756,3 +756,149 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   display:flex;justify-content:space-between;gap:8px;padding:2px 0;color:#3d4042;
 }
 .art-parts li span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+/* share / copy-link button */
+.share-btn{
+  font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.04em;
+  padding:4px 10px;border:1px solid var(--rule);border-radius:999px;
+  background:var(--panel);color:var(--ink);cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;transition:all .15s;
+}
+.share-btn:hover{border-color:var(--ink);background:var(--paper)}
+.share-btn.copied{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* inline glossary ? badges and popover */
+.gloss-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:15px;height:15px;margin-left:4px;padding:0;
+  border-radius:50%;border:1px solid var(--rule);background:var(--paper);
+  color:var(--muted);font-family:var(--sans);font-size:9.5px;font-weight:700;
+  line-height:1;cursor:pointer;vertical-align:middle;transition:all .15s;
+}
+.gloss-btn:hover,.gloss-btn:focus-visible{
+  border-color:var(--ink);color:var(--ink);background:#ece8dc;outline:none;
+}
+#gloss-pop{
+  position:fixed;z-index:260;display:none;
+  width:min(340px,90vw);padding:12px 14px;
+  background:#16181a;color:#f5f2ea;border:1px solid #3a3d40;border-radius:6px;
+  box-shadow:0 12px 28px rgba(0,0,0,.28);font-family:var(--sans);font-size:12px;line-height:1.5;
+}
+#gloss-pop.on{display:block}
+#gloss-pop .gp-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.14);
+}
+#gloss-pop .gp-term{font-weight:700;font-size:12.5px;letter-spacing:.03em;color:#fff}
+#gloss-pop .gp-close{
+  background:none;border:0;color:#b8b5ab;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;
+}
+#gloss-pop .gp-close:hover{color:#fff}
+#gloss-pop .gp-body{color:#e6e2d6;margin:0}
+
+/* PRO (GL + PvdA) toggle button */
+.pro-toggle{
+  font-family:var(--sans);font-size:11.5px;font-weight:600;
+  padding:5px 11px;border-radius:999px;
+  border:1px solid var(--rule);background:var(--panel);color:var(--ink);
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s;
+}
+.pro-toggle:hover{border-color:var(--ink)}
+.pro-toggle.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pro-toggle .pro-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;
+}
+.pro-toggle.on .pro-dot{background:#fff}
+
+/* donation timing 36-month chart */
+.tchart-box{
+  background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:14px 16px;margin-bottom:14px;
+}
+.tchart-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--rule2);
+}
+.tchart-head h3{font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin:0}
+.twin-pills{display:inline-flex;gap:4px;align-items:center}
+.twin-pill{
+  font-family:var(--num);font-size:10.5px;font-weight:600;padding:3px 9px;
+  border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink);cursor:pointer;
+}
+.twin-pill.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.tkpis{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;
+}
+.tkpi{
+  background:var(--paper);border:1px solid var(--rule2);border-radius:4px;padding:8px 10px;
+}
+.tkpi-lbl{font-family:var(--sans);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tkpi-val{font-family:var(--num);font-size:16px;font-weight:700;margin-top:2px;color:var(--ink)}
+.tkpi-sub{font-family:var(--sans);font-size:10.5px;color:var(--muted);margin-top:2px}
+.tbars-wrap{
+  position:relative;height:155px;display:flex;align-items:flex-end;gap:3px;
+  padding:10px 4px 22px 4px;border-bottom:1px solid var(--rule);
+}
+.tcol{
+  flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+  position:relative;min-width:6px;
+}
+.tbar{
+  width:100%;background:var(--sub);border-radius:2px 2px 0 0;min-height:2px;transition:opacity .12s;
+}
+.tbar.win{background:var(--accent)}
+.tcol:hover .tbar{opacity:.82}
+.tcol.yr-start{border-left:1px dashed var(--rule);padding-left:2px}
+.tcol-yr{
+  position:absolute;bottom:-19px;left:2px;font-family:var(--num);font-size:9.5px;font-weight:600;color:var(--muted);
+  white-space:nowrap;
+}
+.tcol-el{
+  position:absolute;top:-4px;font-family:var(--num);font-size:9px;font-weight:700;
+  color:var(--accent);white-space:nowrap;
+}
+@media (max-width:720px){
+  .tkpis{grid-template-columns:1fr}
+}
+
+/* per-resident / per-household unit switcher */
+.unit-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:12px;padding:8px 12px;background:var(--paper);
+  border:1px solid var(--rule2);border-radius:var(--radius);
+}
+.unit-pills{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}
+.upill{
+  font-family:var(--sans);font-size:11px;font-weight:600;padding:4px 10px;
+  border:1px solid var(--rule);border-radius:4px;background:var(--panel);color:var(--ink);cursor:pointer;
+}
+.upill:hover{border-color:var(--ink)}
+.upill.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.unit-note{font-family:var(--sans);font-size:11px;color:var(--muted)}
+
+/* Rekenkamer 2025 verdict card in ministry dossier & table badges */
+.rk-verdict{
+  background:var(--paper);border:1px solid var(--rule);border-left:3.5px solid var(--sub);
+  border-radius:4px;padding:10px 12px;margin-top:6px;
+}
+.rk-verdict.has-serious{border-left-color:var(--accent)}
+.rk-verdict.clean{border-left-color:var(--teal)}
+.rk-vhead{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:6px}
+.vbadge{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;
+  font-family:var(--num);font-size:10px;font-weight:600;white-space:nowrap;
+}
+.vbadge.serious{background:rgba(154,44,37,.14);color:#8a231c}
+.vbadge.warn{background:rgba(168,130,63,.18);color:#6e5018}
+.vbadge.ok{background:rgba(47,108,109,.15);color:#1f5253}
+.vbadge.res{background:rgba(47,108,109,.10);color:#2f6c6d;border:1px solid rgba(47,108,109,.28)}
+.rk-vsum{font-family:var(--sans);font-size:11.5px;line-height:1.48;color:#343739;margin:0 0 6px 0}
+.rk-vlist{list-style:none;margin:4px 0 6px 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.rk-vlist li{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  font-family:var(--sans);font-size:11px;padding:3px 6px;background:var(--panel);
+  border:1px solid var(--rule2);border-radius:3px;
+}
+.rk-vlinks{display:flex;gap:12px;flex-wrap:wrap;font-family:var(--sans);font-size:11px;margin-top:4px}
+.rk-vlinks a{color:var(--accent);text-decoration:underline;font-weight:600}
+

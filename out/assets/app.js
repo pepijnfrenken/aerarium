@@ -851,6 +851,40 @@
 
   /* ---- rung 6 ---- */
   var rk = S.rekenkamer || {};
+  var v25 = rk.verdicts_2025 || null;
+  if (v25 && v25.reports && v25.reports.length) {
+    var totSer = 0, totImp = 0, totRes = 0;
+    v25.reports.forEach(function(r){
+      totSer += (r.serious_imperfections || 0);
+      totImp += (r.imperfections_count || 0);
+      totRes += (r.resolved_in_2025 || 0);
+    });
+    put('rk-v25-count', v25.reports.length + ' reports · ' + v25.chapters_covered + ' chapters · ' +
+        totSer + ' serious · ' + totImp + ' imperfections · ' + totRes + ' resolved');
+    put('rk-v25-note',
+      'Parsed directly from the official structured HTML summary pages of the <b>Resultaten verantwoordingsonderzoek 2025</b> ' +
+      '(published 20 May 2026 on rekenkamer.nl). Symbols on rekenkamer.nl: <b>ernstige onvolkomenheid</b> (serious imperfection), ' +
+      '<b>onvolkomenheid</b> (imperfection), and <b>opgelost</b> (resolved in 2025). This covers only the 20 official 2025 ministry audit summaries; ' +
+      'the broader 2,677-document corpus below remains titles-only.');
+    var vRows = v25.reports.map(function(r){
+      var chLbl = (r.chapters || []).join(', ');
+      var titleShort = String(r.title || '').replace(/^Resultaten verantwoordingsonderzoek 2025\s*/i, '');
+      var badges = [];
+      if (r.serious_imperfections > 0) badges.push('<span class="vbadge serious">' + r.serious_imperfections + ' serious</span>');
+      if (r.imperfections_count > 0) badges.push('<span class="vbadge warn">' + r.imperfections_count + ' imperf.</span>');
+      if (r.serious_imperfections === 0 && r.imperfections_count === 0) badges.push('<span class="vbadge ok">0 open</span>');
+      if (r.resolved_in_2025 > 0) badges.push('<span class="vbadge res">' + r.resolved_in_2025 + ' resolved</span>');
+      var links = '<a href="' + esc(r.page_url) + '" target="_blank" rel="noopener">HTML</a>' +
+                  (r.pdf_url ? ' · <a href="' + esc(r.pdf_url) + '" target="_blank" rel="noopener">PDF</a>' : '');
+      return [
+        '<span class="nw"><b>' + esc(chLbl || '—') + '</b></span>',
+        esc(titleShort),
+        badges.join(' '),
+        links
+      ];
+    });
+    put('rk-verdicts-table', table(['Chapter(s)', 'Ministry / Report (2025 VO)', '2025 Verdict (Onvolkomenheden)', 'Source'], vRows));
+  }
   var kinds = rk.by_kind || {};
   var attk = rk.attachments_by_kind || {};
   var kindRows = Object.keys(kinds).sort(function(a,b){ return kinds[b]-kinds[a]; })
@@ -1428,11 +1462,63 @@
         }
       });
 
-      var partyMetric = 'total';
-      var selectedParty = 'VVD';
-      var compareParties = ['GL', 'PvdA', 'VVD'];
+      var initP = new URLSearchParams(window.location ? window.location.search : '');
+      var combinePro = initP.get('pro') === '1';
+      var partyMetric = initP.get('metric') || 'total';
+      var selectedParty = initP.get('party') || (combinePro ? 'PRO' : 'VVD');
+      var compareParties = initP.get('cmp') ? initP.get('cmp').split(',').filter(Boolean) : (combinePro ? ['PRO', 'VVD', 'D66'] : ['GL', 'PvdA', 'VVD']);
+
+      function getPartyMap(){
+        if (!combinePro || !P['GL'] || !P['PvdA']) return P;
+        var outP = {};
+        Object.keys(P).forEach(function(k){
+          if (k !== 'GL' && k !== 'PvdA') outP[k] = P[k];
+        });
+        var gl = P['GL'], pv = P['PvdA'];
+        var subY = {}, giftY = {};
+        YS.forEach(function(y){
+          subY[y] = (gl.sub[y] || 0) + (pv.sub[y] || 0);
+          giftY[y] = (gl.gift[y] || 0) + (pv.gift[y] || 0);
+        });
+        var subSum = (gl.subSum || 0) + (pv.subSum || 0);
+        var giftSum = (gl.giftSum || 0) + (pv.giftSum || 0);
+        var typTot = ((gl.typ && gl.typ.total) || 0) + ((pv.typ && pv.typ.total) || 0);
+        var typEnt = ((gl.typ && gl.typ.entity) || 0) + ((pv.typ && pv.typ.entity) || 0);
+        var typInd = ((gl.typ && gl.typ.individual) || 0) + ((pv.typ && pv.typ.individual) || 0);
+        var typBeq = ((gl.typ && gl.typ.bequest) || 0) + ((pv.typ && pv.typ.bequest) || 0);
+        var typVeh = ((gl.typ && gl.typ.party_vehicle) || 0) + ((pv.typ && pv.typ.party_vehicle) || 0);
+        var pro25 = (L.parties || []).filter(function(x){ return x.partij === 'PRO'; })[0];
+        var g25 = pro25 ? ((pro25.gifts_to_8oct || 0) + (pro25.gifts_final_3_weeks || 0)) : null;
+        var mergedDonors = (gl.donors || []).concat(pv.donors || []).sort(function(a,b){ return b.amount - a.amount; }).slice(0, 6);
+        var mergedEntities = {};
+        Object.keys(gl.entities || {}).forEach(function(ek){ mergedEntities[ek] = (mergedEntities[ek] || 0) + gl.entities[ek]; });
+        Object.keys(pv.entities || {}).forEach(function(ek){ mergedEntities[ek] = (mergedEntities[ek] || 0) + pv.entities[ek]; });
+        outP['PRO'] = {
+          name: 'PRO (GL + PvdA)',
+          sub: subY,
+          gift: giftY,
+          subSum: subSum,
+          giftSum: giftSum,
+          total: subSum + giftSum,
+          typ: {
+            total: typTot,
+            entity: typEnt,
+            individual: typInd,
+            bequest: typBeq,
+            party_vehicle: typVeh,
+            entity_share: typTot > 0 ? (100 * typEnt / typTot) : 0
+          },
+          donors: mergedDonors,
+          entities: mergedEntities,
+          gifts2025: g25,
+          seats2025: seatMap['PRO'] != null ? seatMap['PRO'] : (seatMap['GL-PvdA'] != null ? seatMap['GL-PvdA'] : 20),
+          proMerged: true
+        };
+        return outP;
+      }
 
       function buildPartyBubbleItems(){
+        var PM = getPartyMap();
         var list = [];
         if (partyMetric === 'gifts2025') {
           (L.parties || []).forEach(function(lp){
@@ -1458,8 +1544,8 @@
           });
           return list;
         }
-        Object.keys(P).forEach(function(k){
-          var rec = P[k];
+        Object.keys(PM).forEach(function(k){
+          var rec = PM[k];
           var val = partyMetric === 'gifts' ? (rec.giftSum || 0)
                   : partyMetric === 'subsidy' ? (rec.subSum || 0)
                   : rec.total;
@@ -1475,7 +1561,7 @@
             baseStroke: '#39434b',
             accentStroke: '#9a2c25',
             fill: '#fffdf8',
-            tip: k + ' — 2022–2024\n' +
+            tip: (rec.proMerged ? 'PRO (GL + PvdA combined)' : k) + ' — 2022–2024\n' +
                  'State subsidy:  ' + fmtEurExact(rec.subSum) + '\n' +
                  'Private gifts:  ' + fmtEurExact(rec.giftSum) + '\n' +
                  'Two-source sum: ' + fmtEurExact(rec.total)
@@ -1487,7 +1573,8 @@
       function renderPartyDossier(id){
         var el = document.getElementById('party-dossier');
         if (!el) return;
-        var rec = P[id];
+        var PM = getPartyMap();
+        var rec = PM[id];
         // Handle joint list like GL-PvdA if clicked in 2025 mode
         if (!rec) {
           var lp = (L.parties || []).filter(function(x){ return x.partij === id; })[0];
@@ -1656,11 +1743,12 @@
       }
 
       function renderPartyCompare(){
-        var allPartyOpts = Object.keys(P).sort(function(a,b){ return P[b].total - P[a].total; }).map(function(k){
-          return { id: k, label: k, title: k + ' · ' + fmtEurCompact(P[k].total) };
+        var PM = getPartyMap();
+        var allPartyOpts = Object.keys(PM).sort(function(a,b){ return PM[b].total - PM[a].total; }).map(function(k){
+          return { id: k, label: k, title: k + ' · ' + fmtEurCompact(PM[k].total) };
         });
-        var cols = compareParties.filter(function(id){ return P[id]; }).map(function(id){
-          var rec = P[id];
+        var cols = compareParties.filter(function(id){ return PM[id]; }).map(function(id){
+          var rec = PM[id];
           return { id: id, title: rec.name, sub: rec.seats2025 != null ? (rec.seats2025 + ' seats (2025)') : '0 seats (2025)', rec: rec };
         });
         var rows = [
@@ -1692,11 +1780,31 @@
         );
       }
 
+      function syncPartyUrl(){
+        if (typeof window === 'undefined' || !window.history || !window.history.replaceState) return;
+        try {
+          var u = new URL(window.location.href);
+          u.searchParams.set('party', selectedParty);
+          if (partyMetric !== 'total') u.searchParams.set('metric', partyMetric); else u.searchParams.delete('metric');
+          if (combinePro) u.searchParams.set('pro', '1'); else u.searchParams.delete('pro');
+          if (compareParties.length) u.searchParams.set('cmp', compareParties.join(',')); else u.searchParams.delete('cmp');
+          window.history.replaceState(null, '', u.toString());
+        } catch (e) {}
+      }
+
       function refreshPartyExplorer(){
         var items = buildPartyBubbleItems();
         if (!items.some(function(x){ return x.id === selectedParty; }) && items.length) {
           selectedParty = items[0].id;
         }
+        var proBtn = document.getElementById('pro-toggle-btn');
+        if (proBtn) {
+          proBtn.classList.toggle('on', combinePro);
+          proBtn.setAttribute('aria-pressed', combinePro ? 'true' : 'false');
+        }
+        arr(document.querySelectorAll('#party-metric-pills .mpill')).forEach(function(x){
+          x.classList.toggle('active', x.getAttribute('data-metric') === partyMetric);
+        });
         var packed = packCircles(items);
         renderBubbleSVG(document.getElementById('party-bubbles'), packed, selectedParty, compareParties, function(id){
           selectedParty = id;
@@ -1717,24 +1825,167 @@
         }
         renderPartyDossier(selectedParty);
         renderPartyCompare();
+        syncPartyUrl();
+      }
+
+      var proBtnEl = document.getElementById('pro-toggle-btn');
+      if (proBtnEl) {
+        proBtnEl.addEventListener('click', function(){
+          combinePro = !combinePro;
+          if (combinePro) {
+            selectedParty = 'PRO';
+            compareParties = compareParties.map(function(x){ return (x === 'GL' || x === 'PvdA') ? 'PRO' : x; })
+              .filter(function(v, i, a){ return a.indexOf(v) === i; });
+          } else {
+            if (selectedParty === 'PRO') selectedParty = 'GL';
+            compareParties = compareParties.reduce(function(acc, x){
+              if (x === 'PRO') { acc.push('GL'); acc.push('PvdA'); }
+              else acc.push(x);
+              return acc;
+            }, []).slice(0, 4);
+          }
+          refreshPartyExplorer();
+        });
       }
 
       arr(document.querySelectorAll('#party-metric-pills .mpill')).forEach(function(b){
         b.addEventListener('click', function(){
           partyMetric = b.getAttribute('data-metric');
-          arr(document.querySelectorAll('#party-metric-pills .mpill')).forEach(function(x){ x.classList.toggle('active', x === b); });
           refreshPartyExplorer();
         });
       });
       arr(document.querySelectorAll('#party-compare-presets .preset-btn')).forEach(function(b){
         b.addEventListener('click', function(){
           var pr = b.getAttribute('data-preset');
-          compareParties = pr === 'clear' ? [] : pr.split(',').filter(function(x){ return P[x]; });
+          var PM = getPartyMap();
+          if (pr === 'clear') compareParties = [];
+          else if (combinePro && pr === 'GL,PvdA,VVD') compareParties = ['PRO', 'VVD'];
+          else compareParties = pr.split(',').map(function(x){
+            return (combinePro && (x === 'GL' || x === 'PvdA')) ? 'PRO' : x;
+          }).filter(function(v, i, a){ return PM[v] && a.indexOf(v) === i; });
           refreshPartyExplorer();
         });
       });
 
       refreshPartyExplorer();
+    }
+  }
+
+  /* ==========================================================================================
+     5b. DONATION TIMING & CAMPAIGN-WINDOW VISUAL (index.html, #timing-data)
+     ========================================================================================== */
+  var timingEl = document.getElementById('timing-data');
+  if (timingEl && timingEl.textContent && document.getElementById('timing-chart')) {
+    var TM;
+    try { TM = JSON.parse(timingEl.textContent); } catch (e) { TM = null; }
+    if (TM && TM.monthly_eur) {
+      var activeWin = '90';
+      var w2023 = (TM.windows || []).filter(function(w){ return w.election === '2023-11-22'; })[0];
+      var mMetaEl = document.getElementById('timing-meta');
+      if (mMetaEl && TM.meta) {
+        mMetaEl.textContent = NF.format(TM.meta.dated_rows || 0) + ' dated gifts · ' + fmtEurCompact(TM.meta.total_dated_eur);
+      }
+      var tLedeEl = document.getElementById('timing-lede');
+      if (tLedeEl && TM.meta) {
+        tLedeEl.innerHTML = 'Of all 2022–2024 private gifts, <b>' + NF.format(TM.meta.dated_rows || 0) + ' rows (' +
+          fmtEurCompact(TM.meta.total_dated_eur) + ')</b> carry a payment date. Comparing the 2023 Tweede Kamer election window (22 Nov 2023) ' +
+          'against the <b>exact same calendar dates in 2022 and 2024</b> separates election spikes from year-end seasonal giving.';
+      }
+      var tNoteEl = document.getElementById('timing-note');
+      if (tNoteEl && TM.meta) {
+        tNoteEl.innerHTML = '<b>Caveat:</b> ' + esc(TM.meta.note || '') + ' Parties with low dated coverage (e.g. D66 at 27.0% in 2023) publish most gifts without dates.';
+      }
+      var tSrcEl = document.getElementById('timing-src');
+      if (tSrcEl) {
+        tSrcEl.textContent = 'Source: out/gift-timing.json · Dashboard partijfinanciering (2022–2024 dated contribution rows)';
+      }
+
+      function renderTimingChart(){
+        var chartEl = document.getElementById('timing-chart');
+        if (!chartEl) return;
+        var wb = (w2023 && w2023.by_days && w2023.by_days[activeWin]) ? w2023.by_days[activeWin] : null;
+        var winMonths = activeWin === '30' ? ['2023-10', '2023-11']
+                      : activeWin === '60' ? ['2023-09', '2023-10', '2023-11']
+                      : activeWin === '120' ? ['2023-07', '2023-08', '2023-09', '2023-10', '2023-11']
+                      : ['2023-08', '2023-09', '2023-10', '2023-11'];
+
+        var ratio22 = (wb && wb.same_window_year_before) ? (wb.inside_eur / wb.same_window_year_before) : null;
+        var ratio24 = (wb && wb.same_window_year_after) ? (wb.inside_eur / wb.same_window_year_after) : null;
+
+        var kpiHtml = wb ? (
+          '<div class="tkpis">' +
+            '<div class="tkpi"><div class="tkpi-lbl">2023 Election Window (' + esc(activeWin) + 'd lookback)</div>' +
+              '<div class="tkpi-val">' + esc(fmtEurCompact(wb.inside_eur)) + '</div>' +
+              '<div class="tkpi-sub">' + esc(wb.from) + ' to ' + esc(wb.to) + '</div></div>' +
+            '<div class="tkpi"><div class="tkpi-lbl">Same dates in 2022 (baseline)</div>' +
+              '<div class="tkpi-val">' + esc(fmtEurCompact(wb.same_window_year_before)) + '</div>' +
+              '<div class="tkpi-sub">' + (ratio22 != null ? ('2023 was ' + ratio22.toFixed(2) + '× 2022') : '') + '</div></div>' +
+            '<div class="tkpi"><div class="tkpi-lbl">Same dates in 2024 (baseline)</div>' +
+              '<div class="tkpi-val">' + esc(fmtEurCompact(wb.same_window_year_after)) + '</div>' +
+              '<div class="tkpi-sub">' + (ratio24 != null ? ('2023 was ' + ratio24.toFixed(2) + '× 2024') : '') + '</div></div>' +
+          '</div>'
+        ) : '';
+
+        var months = Object.keys(TM.monthly_eur).sort();
+        var maxM = Math.max.apply(null, months.map(function(m){ return TM.monthly_eur[m] || 0; }).concat([1]));
+        var barsHtml = '<div class="tbars-wrap">' + months.map(function(m){
+          var v = TM.monthly_eur[m] || 0;
+          var h = Math.max(2, (v / maxM) * 100);
+          var inWin = winMonths.indexOf(m) >= 0;
+          var isJan = m.slice(5) === '01';
+          var isEl = m === '2023-11';
+          var tip = m + '\nDated gifts: ' + fmtEurExact(v) + (inWin ? '\n(Inside 2023 campaign window)' : '');
+          return '<div class="tcol' + (isJan ? ' yr-start' : '') + '" data-tip="' + esc(tip) + '">' +
+            (isEl ? '<span class="tcol-el">22 Nov ’23</span>' : '') +
+            '<div class="tbar' + (inWin ? ' win' : '') + '" style="height:' + h.toFixed(1) + '%"></div>' +
+            (isJan ? '<span class="tcol-yr">' + esc(m.slice(0, 4)) + '</span>' : '') +
+          '</div>';
+        }).join('') + '</div>';
+
+        chartEl.innerHTML =
+          '<div class="tchart-head">' +
+            '<h3>Monthly dated private gifts (Jan 2022 – Dec 2024)</h3>' +
+            '<div class="twin-pills" role="group" aria-label="Campaign window sensitivity">' +
+              '<span class="metric-label" style="margin-right:4px">Window:</span>' +
+              ['30', '60', '90', '120'].map(function(d){
+                return '<button type="button" class="twin-pill' + (activeWin === d ? ' active' : '') + '" data-twin="' + d + '">' + d + 'd</button>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+          kpiHtml + barsHtml;
+
+        arr(chartEl.querySelectorAll('.twin-pill[data-twin]')).forEach(function(b){
+          b.addEventListener('click', function(){
+            activeWin = b.getAttribute('data-twin');
+            renderTimingChart();
+          });
+        });
+      }
+
+      renderTimingChart();
+
+      var pRows = (TM.per_party_2023 || []).slice().sort(function(a,b){ return (b.in_window || 0) - (a.in_window || 0); });
+      var pcEl = document.getElementById('timing-party-count');
+      if (pcEl) pcEl.textContent = pRows.length + ' parties with dated 2023 gifts';
+      var tblEl = document.getElementById('timing-table');
+      if (tblEl && pRows.length) {
+        tblEl.innerHTML = '<table><thead><tr>' +
+          '<th>Party</th><th class="r">In 91-day window (2023)</th><th class="r">2023 dated total</th>' +
+          '<th class="r">Window share of 2023</th><th class="r">Dated coverage (2023)</th><th class="r">2022 dated</th><th class="r">2024 dated</th>' +
+          '</tr></thead><tbody>' +
+          pRows.map(function(r){
+            return '<tr>' +
+              '<td><b>' + esc(r.partij) + '</b></td>' +
+              '<td class="n">' + esc(fmtEurCompact(r.in_window)) + '</td>' +
+              '<td class="n">' + esc(fmtEurCompact(r.year_2023)) + '</td>' +
+              '<td class="n">' + (r.share_of_2023_in_window != null ? r.share_of_2023_in_window.toFixed(1) + '%' : '—') + '</td>' +
+              '<td class="n">' + (r.dated_share_of_2023 != null ? r.dated_share_of_2023.toFixed(1) + '%' : '—') + '</td>' +
+              '<td class="n">' + esc(fmtEurCompact(r.year_2022)) + '</td>' +
+              '<td class="n">' + esc(fmtEurCompact(r.year_2024)) + '</td>' +
+            '</tr>';
+          }).join('') +
+          '</tbody></table>';
+      }
     }
   }
 
@@ -1773,11 +2024,54 @@
         '2024_JV':  { yr: 2024, fase: 'JV',  label: '2024 Realised (JV)',  banner: '<b>2024 Realised (JV):</b> latest year with full recipient-register (Rung 4) overlap (2017–2024) and pre-split ministry structure.' }
       };
 
-      var activeSKey = (trajSeries && trajSeries['2025_JV']) ? '2025_JV' : '2024_JV';
+      var initS = new URLSearchParams(window.location ? window.location.search : '');
+      var defaultSKey = (trajSeries && trajSeries['2025_JV']) ? '2025_JV' : '2024_JV';
+      var activeSKey = (initS.get('year') && trajSeries && trajSeries[initS.get('year')]) ? initS.get('year') : defaultSKey;
       var activeShiftKey = '2024_JV:2025_JV';
-      var stateMetric = 'spending';
-      var selectedCh = 'XV';
-      var compareChs = ['XV', 'VIII', 'XVI', 'X'];
+      var stateMetric = initS.get('metric') || 'spending';
+      var unitMode = (initS.get('unit') === 'capita' || initS.get('unit') === 'household') ? initS.get('unit') : 'total';
+      var selectedCh = initS.get('ch') || 'XV';
+      var compareChs = initS.get('cmp') ? initS.get('cmp').split(',').filter(Boolean) : ['XV', 'VIII', 'XVI', 'X'];
+      var popData = S.population || null;
+      var verdicts2025 = (rk.verdicts_2025 && rk.verdicts_2025.by_chapter) ? rk.verdicts_2025.by_chapter : {};
+
+      function getPopInfo(yr){
+        if (!popData || !popData.by_year) return { pop: 18044027, hh: 8430000, yr: 2025, fallback: true };
+        var rec = popData.by_year[String(yr)];
+        if (rec && rec.population && rec.households) {
+          return { pop: rec.population, hh: rec.households, yr: rec.year, fallback: false };
+        }
+        var lat = popData.latest || {};
+        return { pop: lat.population || 18044027, hh: lat.households || 8430000, yr: lat.year || 2026, fallback: true };
+      }
+
+      function fmtScaledEur(eurVal, yr, compact){
+        if (eurVal == null || isNaN(eurVal)) return 'n/a';
+        if (unitMode === 'total') return fmtEurCompact(eurVal);
+        var pi = getPopInfo(yr);
+        var div = unitMode === 'household' ? pi.hh : pi.pop;
+        var v = eurVal / div;
+        var abs = Math.abs(v);
+        var sgn = v < 0 ? '−' : '';
+        var sfx = compact ? (unitMode === 'household' ? '/hh' : '/res') : (unitMode === 'household' ? ' / hh.' : ' / res.');
+        if (abs >= 100) return sgn + '€ ' + NF.format(Math.round(abs)) + sfx;
+        if (abs >= 1) return sgn + '€ ' + abs.toFixed(1) + sfx;
+        return sgn + '€ ' + abs.toFixed(2) + sfx;
+      }
+
+      function renderUnitNote(sd){
+        var el = document.getElementById('state-unit-note');
+        if (!el) return;
+        if (unitMode === 'total') {
+          el.innerHTML = 'Showing <b>national totals</b> in € (exact euro amounts in tooltips).';
+          return;
+        }
+        var pi = getPopInfo(sd.year);
+        var denom = unitMode === 'household' ? pi.hh : pi.pop;
+        var what = unitMode === 'household' ? 'households' : 'residents';
+        el.innerHTML = 'Divided by <b>' + NF.format(denom) + ' ' + what + '</b> (CBS 85496NED, 1 Jan ' + pi.yr +
+          (pi.fallback ? ', latest published CBS count' : '') + '). Tooltips keep exact national €.';
+      }
 
       function getSeriesData(skey){
         if (trajSeries && trajSeries[skey]) return trajSeries[skey];
@@ -1832,13 +2126,14 @@
         var pm = PHASE_META[activeSKey] || { yr: sd.year, fase: sd.fase };
         var bannerEl = document.getElementById('state-phase-banner');
         if (bannerEl) bannerEl.innerHTML = pm.banner || '';
+        renderUnitNote(sd);
 
         var skpi = document.getElementById('state-kpis');
         if (skpi) {
           skpi.innerHTML = [
-            { lbl: 'Expenditure Axis (' + pm.yr + ' ' + pm.fase + ')', val: fmtEurCompact((nat.expenditure_axis_k || 0) * 1000), sub: 'vuo = U (' + (pm.fase === 'JV' ? 'realised' : 'proposed budget') + '), ' + (sd.chapters ? sd.chapters.length : 0) + ' chapters' },
-            { lbl: 'Programme Spending', val: fmtEurCompact((nat.programme_k || 0) * 1000), sub: 'Less loans & inter-chapter transfers', accent: true },
-            { lbl: 'Personnel Instrument', val: fmtEurCompact((nat.personnel_k || 0) * 1000), sub: (persPct != null ? fmtPct(persPct, 2) : 'n/a') + ' of programme (where reported)' },
+            { lbl: 'Expenditure Axis (' + pm.yr + ' ' + pm.fase + ')', val: fmtScaledEur((nat.expenditure_axis_k || 0) * 1000, sd.year), sub: unitMode === 'total' ? ('vuo = U (' + (pm.fase === 'JV' ? 'realised' : 'proposed budget') + '), ' + (sd.chapters ? sd.chapters.length : 0) + ' chapters') : ('National: ' + fmtEurCompact((nat.expenditure_axis_k || 0) * 1000)) },
+            { lbl: 'Programme Spending', val: fmtScaledEur((nat.programme_k || 0) * 1000, sd.year), sub: unitMode === 'total' ? 'Less loans & inter-chapter transfers' : ('National: ' + fmtEurCompact((nat.programme_k || 0) * 1000)), accent: true },
+            { lbl: 'Personnel Instrument', val: fmtScaledEur((nat.personnel_k || 0) * 1000, sd.year), sub: (persPct != null ? fmtPct(persPct, 2) : 'n/a') + ' of programme (where reported)' },
             { lbl: 'Register Join (Vocabulary)', val: jn.joinable_share != null ? fmtPct(jn.joinable_share * 100, 1) : 'n/a', sub: '2016–2025 JV · 50.4% policy labels' }
           ].map(function(k){
             return '<div class="kpi'+(k.accent?' accent':'')+'">' +
@@ -1858,7 +2153,7 @@
                   : c.spending_k;
           if (!val || val <= 0) return null;
           var hasOutside = c.outside_k > 0;
-          var valLbl = stateMetric === 'rekenkamer' ? (NF.format(val) + ' att.') : fmtEurCompact(val * 1000);
+          var valLbl = stateMetric === 'rekenkamer' ? (NF.format(val) + ' att.') : fmtScaledEur(val * 1000, sd.year, true);
           return {
             id: code,
             abbr: c.abbr,
@@ -1871,7 +2166,8 @@
             accentStroke: '#9a2c25',
             fill: '#fffdf8',
             tip: c.abbr + ' · Chapter ' + code + ' — ' + c.name + '\n' +
-                 sd.year + ' ' + sd.fase + ' programme: ' + fmtEurCompact(c.spending_k * 1000) + '\n' +
+                 sd.year + ' ' + sd.fase + ' programme: ' + fmtEurCompact(c.spending_k * 1000) +
+                 (unitMode !== 'total' ? (' (' + fmtScaledEur(c.spending_k * 1000, sd.year) + ')') : '') + '\n' +
                  'Rekenkamer att.:  ' + NF.format(c.rk_attachments) + ' (titles)\n' +
                  'Outside-approp.:  ' + (c.outside_k > 0 ? fmtEurCompact(c.outside_k * 1000) : 'none')
           };
@@ -1897,15 +2193,44 @@
             var cls = 'd-tcol' + (h.fase === 'OWB' ? ' owb' : '') + (isCur ? ' cur' : '');
             return '<div class="'+cls+'">' +
               '<div class="dt-y"><span>'+h.year+'</span><span class="phase-tag '+(h.fase==='OWB'?'owb':'jv')+'">'+h.fase+'</span></div>' +
-              '<div class="dt-v">'+esc(h.spending_k != null ? fmtEurCompact(h.spending_k * 1000) : 'absent')+'</div>' +
+              '<div class="dt-v">'+esc(h.spending_k != null ? fmtScaledEur(h.spending_k * 1000, h.year, true) : 'absent')+'</div>' +
               '<div class="dt-bar"><i style="width:'+w.toFixed(1)+'%"></i></div>' +
             '</div>';
           }).join('') + '</div></div>';
 
+        // Rekenkamer 2025 Verdict card (Rung 6)
+        var vd = verdicts2025[code] || null;
+        var rkVerdictHtml = '';
+        if (vd) {
+          var vCls = 'rk-verdict' + (vd.serious_imperfections > 0 ? ' has-serious' : (vd.imperfections_count === 0 ? ' clean' : ''));
+          var badges = [];
+          if (vd.serious_imperfections > 0) badges.push('<span class="vbadge serious">' + vd.serious_imperfections + ' serious imperfection' + (vd.serious_imperfections > 1 ? 's' : '') + '</span>');
+          if (vd.imperfections_count > 0) badges.push('<span class="vbadge warn">' + vd.imperfections_count + ' imperfection' + (vd.imperfections_count > 1 ? 's' : '') + '</span>');
+          if (vd.serious_imperfections === 0 && vd.imperfections_count === 0) badges.push('<span class="vbadge ok">0 open imperfections</span>');
+          if (vd.resolved_in_2025 > 0) badges.push('<span class="vbadge res">' + vd.resolved_in_2025 + ' resolved in 2025</span>');
+          var topImps = (vd.imperfections || []).filter(function(x){ return x.status !== 'opgelost'; }).slice(0, 4);
+          var impList = topImps.length
+            ? '<ul class="rk-vlist">' + topImps.map(function(it){
+                var b = it.status === 'ernstige onvolkomenheid' ? '<span class="vbadge serious">serious</span>' : '<span class="vbadge warn">open</span>';
+                return '<li><span>' + esc(it.topic) + '</span>' + b + '</li>';
+              }).join('') + '</ul>'
+            : '';
+          rkVerdictHtml = '<div class="d-block"><h4>Algemene Rekenkamer 2025 Verdict (Rung 6)</h4>' +
+            '<div class="' + vCls + '">' +
+              '<div class="rk-vhead">' + badges.join('') + '</div>' +
+              (vd.summary ? '<p class="rk-vsum">' + esc(vd.summary) + '</p>' : '') +
+              impList +
+              '<div class="rk-vlinks">' +
+                '<a href="' + esc(vd.page_url) + '" target="_blank" rel="noopener">Read 2025 summary on rekenkamer.nl ↗</a>' +
+                (vd.pdf_url ? '<a href="' + esc(vd.pdf_url) + '" target="_blank" rel="noopener">Official PDF ↗</a>' : '') +
+              '</div>' +
+            '</div></div>';
+        }
+
         var outHtml = c.outside_rows.length
           ? '<div class="d-block"><h4>Outside-appropriation overshoots (2017–24, '+c.outside_rows.length+' groups)</h4><ul class="d-list">' +
             c.outside_rows.slice(0, 5).map(function(r){
-              return '<li><span class="d-name">'+r.jaar+' · '+esc(r.instrument)+'</span><span class="n">'+esc(fmtEurCompact(r.overshoot_k * 1000))+'</span></li>';
+              return '<li><span class="d-name">'+r.jaar+' · '+esc(r.instrument)+'</span><span class="n">'+esc(fmtScaledEur(r.overshoot_k * 1000, r.jaar))+'</span></li>';
             }).join('') + '</ul></div>'
           : '<div class="d-note">No outside-appropriation overshoot groups recorded for '+esc(c.abbr)+' (chapter '+esc(code)+') in the 2017–2024 register.</div>';
 
@@ -1927,14 +2252,14 @@
               var parts = a.parts || [];
               var partsHtml = parts.length
                 ? '<ul class="art-parts">' + parts.map(function(pt){
-                    return '<li><span title="'+esc(pt.name)+'">'+esc(pt.name)+'</span><span class="n">'+esc(fmtEurCompact(pt.amount_k * 1000))+'</span></li>';
+                    return '<li><span title="'+esc(pt.name)+'">'+esc(pt.name)+'</span><span class="n" data-tip="'+esc(fmtEurExact(pt.amount_k * 1000))+'">'+esc(fmtScaledEur(pt.amount_k * 1000, sd.year))+'</span></li>';
                   }).join('') + '</ul>'
                 : '<ul class="art-parts"><li><span class="muted">No further sub-parts published on this article.</span></li></ul>';
               return '<details class="art-item">' +
                 '<summary>' +
                   '<div class="art-row">' +
                     '<span class="art-name" title="'+esc(a.name)+'">'+(a.nr ? '<span class="art-nr">Art. '+esc(a.nr)+'</span>' : '')+esc(a.name)+(parts.length ? '<span class="art-caret">▸</span>' : '')+'</span>' +
-                    '<span class="art-val">'+esc(fmtEurCompact(a.amount_k * 1000))+(pctA != null ? '<span>'+fmtPct(pctA, 1)+'</span>' : '')+'</span>' +
+                    '<span class="art-val" data-tip="'+esc(fmtEurExact(a.amount_k * 1000))+'">'+esc(fmtScaledEur(a.amount_k * 1000, sd.year))+(pctA != null ? '<span>'+fmtPct(pctA, 1)+'</span>' : '')+'</span>' +
                   '</div>' +
                   '<div class="art-bar"><i style="width:'+w.toFixed(1)+'%"></i></div>' +
                 '</summary>' +
@@ -1949,7 +2274,7 @@
               return '<div class="art-item">' +
                 '<div class="art-row">' +
                   '<span class="art-name" title="'+esc(it.name)+'">'+esc(it.name)+'</span>' +
-                  '<span class="art-val">'+esc(fmtEurCompact(it.amount_k * 1000))+(pctI != null ? '<span>'+fmtPct(pctI, 1)+'</span>' : '')+'</span>' +
+                  '<span class="art-val" data-tip="'+esc(fmtEurExact(it.amount_k * 1000))+'">'+esc(fmtScaledEur(it.amount_k * 1000, sd.year))+(pctI != null ? '<span>'+fmtPct(pctI, 1)+'</span>' : '')+'</span>' +
                 '</div>' +
                 '<div class="art-bar"><i class="instr" style="width:'+w.toFixed(1)+'%"></i></div>' +
               '</div>';
@@ -1973,12 +2298,12 @@
             '<button type="button" class="cmp-btn'+(inCmp?' active':'')+'" id="state-cmp-toggle">'+(inCmp ? '✓ Comparing' : '+ Compare')+'</button>' +
           '</div>' +
           '<div class="d-metrics">' +
-            '<div class="d-stat"><div class="dl">Programme Spending</div><div class="dv">'+esc(fmtEurCompact(c.spending_k * 1000))+'</div><div class="ds">'+esc(fmtEurExact(c.spending_k * 1000))+'</div></div>' +
-            '<div class="d-stat"><div class="dl">Financial &amp; Transfers</div><div class="dv">'+esc(c.non_spending_k != null ? fmtEurCompact(c.non_spending_k * 1000) : 'n/a')+'</div><div class="ds">Excluded from programme</div></div>' +
-            '<div class="d-stat"><div class="dl">Personnel Instrument</div><div class="dv">'+esc(c.personnel_k != null ? fmtEurCompact(c.personnel_k * 1000) : 'not published')+'</div><div class="ds">'+(persShare ? persShare + ' of chapter programme' : 'No personnel row')+'</div></div>' +
+            '<div class="d-stat"><div class="dl">Programme Spending</div><div class="dv">'+esc(fmtScaledEur(c.spending_k * 1000, sd.year))+'</div><div class="ds">'+esc(fmtEurExact(c.spending_k * 1000))+'</div></div>' +
+            '<div class="d-stat"><div class="dl">Financial &amp; Transfers</div><div class="dv">'+esc(c.non_spending_k != null ? fmtScaledEur(c.non_spending_k * 1000, sd.year) : 'n/a')+'</div><div class="ds">Excluded from programme</div></div>' +
+            '<div class="d-stat"><div class="dl">Personnel Instrument</div><div class="dv">'+esc(c.personnel_k != null ? fmtScaledEur(c.personnel_k * 1000, sd.year) : 'not published')+'</div><div class="ds">'+(persShare ? persShare + ' of chapter programme' : 'No personnel row')+'</div></div>' +
             '<div class="d-stat"><div class="dl">Rekenkamer Titles</div><div class="dv">'+esc(NF.format(c.rk_attachments))+'</div><div class="ds">Title-vocabulary attachments</div></div>' +
           '</div>' +
-          trajHtml + breakHtml + vwsNote + outHtml;
+          trajHtml + rkVerdictHtml + breakHtml + vwsNote + outHtml;
 
         arr(el.querySelectorAll('.art-tab[data-bmode]')).forEach(function(b){
           b.addEventListener('click', function(){
@@ -2048,11 +2373,11 @@
           var w = Math.max(2, (Math.abs(r.delta) / maxAbs) * 100);
           var isPos = r.delta >= 0;
           var sign = isPos ? '+' : '−';
-          var valTxt = sign + fmtEurCompact(Math.abs(r.delta) * 1000);
+          var valTxt = sign + fmtScaledEur(Math.abs(r.delta) * 1000, s2.year);
           var tip = r.abbr + ' (' + r.code + ') — ' + r.name + '\n' +
                     s1.year + ' ' + s1.fase + ': ' + fmtEurCompact(r.v1 * 1000) + '\n' +
                     s2.year + ' ' + s2.fase + ': ' + fmtEurCompact(r.v2 * 1000) + '\n' +
-                    'Change: ' + valTxt + (r.pct != null ? ' (' + (isPos ? '+' : '') + r.pct.toFixed(1) + '%)' : '');
+                    'Change: ' + sign + fmtEurCompact(Math.abs(r.delta) * 1000) + (r.pct != null ? ' (' + (isPos ? '+' : '') + r.pct.toFixed(1) + '%)' : '');
           return '<div class="srow" data-scode="'+esc(r.code)+'" data-tip="'+esc(tip)+'">' +
             '<div class="srow-lbl">'+esc(r.abbr)+'<span>'+esc(r.code)+'</span></div>' +
             '<div class="srow-neg">'+(isPos ? '' : '<div class="sbar-neg" style="width:'+w.toFixed(1)+'%"></div>')+'</div>' +
@@ -2076,7 +2401,7 @@
             noBaseline.sort(function(a,b){ return b.val_k - a.val_k; });
             newEl.innerHTML = '<span>New or no ' + s1.year + ' ' + s1.fase + ' baseline:</span>' +
               noBaseline.map(function(nb){
-                return '<span class="shift-new-pill" title="'+esc(nb.name)+'"><b>'+esc(nb.abbr)+'</b> ('+esc(nb.code)+'): '+esc(fmtEurCompact(nb.val_k * 1000))+'</span>';
+                return '<span class="shift-new-pill" title="'+esc(nb.name)+'"><b>'+esc(nb.abbr)+'</b> ('+esc(nb.code)+'): '+esc(fmtScaledEur(nb.val_k * 1000, s2.year))+'</span>';
               }).join('');
           } else {
             newEl.innerHTML = '';
@@ -2118,11 +2443,11 @@
           return;
         }
         var rows = [
-          { label: sd.year + ' ' + sd.fase + ' Programme', num: function(x){ return x.c.spending_k; }, fmt: function(x){ return fmtEurCompact(x.c.spending_k * 1000); } },
+          { label: sd.year + ' ' + sd.fase + ' Programme', num: function(x){ return x.c.spending_k; }, fmt: function(x){ return fmtScaledEur(x.c.spending_k * 1000, sd.year); } },
           { label: 'Share of National', num: function(x){ return nat.programme_k ? (100 * x.c.spending_k / nat.programme_k) : null; }, fmt: function(x){ return nat.programme_k ? fmtPct(100 * x.c.spending_k / nat.programme_k, 1) : 'n/a'; } },
-          { label: 'Financial & Transfers', num: function(x){ return x.c.non_spending_k; }, fmt: function(x){ return x.c.non_spending_k != null ? fmtEurCompact(x.c.non_spending_k * 1000) : 'n/a'; } },
-          { label: 'Personnel Instrument', num: function(x){ return x.c.personnel_k; }, fmt: function(x){ return x.c.personnel_k != null ? fmtEurCompact(x.c.personnel_k * 1000) : 'not published'; } },
-          { label: 'Outside-Appropriation', num: function(x){ return x.c.outside_k; }, fmt: function(x){ return x.c.outside_k > 0 ? fmtEurCompact(x.c.outside_k * 1000) : 'none'; } },
+          { label: 'Financial & Transfers', num: function(x){ return x.c.non_spending_k; }, fmt: function(x){ return x.c.non_spending_k != null ? fmtScaledEur(x.c.non_spending_k * 1000, sd.year) : 'n/a'; } },
+          { label: 'Personnel Instrument', num: function(x){ return x.c.personnel_k; }, fmt: function(x){ return x.c.personnel_k != null ? fmtScaledEur(x.c.personnel_k * 1000, sd.year) : 'not published'; } },
+          { label: 'Outside-Appropriation', num: function(x){ return x.c.outside_k; }, fmt: function(x){ return x.c.outside_k > 0 ? fmtScaledEur(x.c.outside_k * 1000, 2024) : 'none'; } },
           { label: 'Rekenkamer Attachments', num: function(x){ return x.c.rk_attachments; }, fmt: function(x){ return NF.format(x.c.rk_attachments); } }
         ];
         var thead = '<thead><tr><th class="cmp-metric-col">Metric</th>' + cols.map(function(col){
@@ -2160,9 +2485,31 @@
         });
       }
 
+      function syncStateUrl(){
+        if (typeof window === 'undefined' || !window.history || !window.history.replaceState) return;
+        try {
+          var u = new URL(window.location.href);
+          u.searchParams.set('year', activeSKey);
+          u.searchParams.set('ch', selectedCh);
+          if (unitMode !== 'total') u.searchParams.set('unit', unitMode); else u.searchParams.delete('unit');
+          if (stateMetric !== 'spending') u.searchParams.set('metric', stateMetric); else u.searchParams.delete('metric');
+          if (compareChs.length) u.searchParams.set('cmp', compareChs.join(',')); else u.searchParams.delete('cmp');
+          window.history.replaceState(null, '', u.toString());
+        } catch (e) {}
+      }
+
       function refreshStateExplorer(){
         var built = buildChapterMap(activeSKey);
         var sd = built.sd, CH = built.map;
+        arr(document.querySelectorAll('#state-year-pills .ypill')).forEach(function(x){
+          x.classList.toggle('active', x.getAttribute('data-skey') === activeSKey);
+        });
+        arr(document.querySelectorAll('#state-unit-pills .upill')).forEach(function(x){
+          x.classList.toggle('active', x.getAttribute('data-unit') === unitMode);
+        });
+        arr(document.querySelectorAll('#state-metric-pills .mpill')).forEach(function(x){
+          x.classList.toggle('active', x.getAttribute('data-metric') === stateMetric);
+        });
         renderStateKPIs(sd);
         var items = buildStateBubbleItems(CH, sd);
         if (!items.some(function(x){ return x.id === selectedCh; }) && items.length) {
@@ -2189,19 +2536,24 @@
         renderStateDossier(selectedCh, CH, sd);
         renderStateCompare(CH, sd);
         renderStateShifts();
+        syncStateUrl();
       }
 
       arr(document.querySelectorAll('#state-year-pills .ypill')).forEach(function(b){
         b.addEventListener('click', function(){
           activeSKey = b.getAttribute('data-skey');
-          arr(document.querySelectorAll('#state-year-pills .ypill')).forEach(function(x){ x.classList.toggle('active', x === b); });
+          refreshStateExplorer();
+        });
+      });
+      arr(document.querySelectorAll('#state-unit-pills .upill')).forEach(function(b){
+        b.addEventListener('click', function(){
+          unitMode = b.getAttribute('data-unit');
           refreshStateExplorer();
         });
       });
       arr(document.querySelectorAll('#state-metric-pills .mpill')).forEach(function(b){
         b.addEventListener('click', function(){
           stateMetric = b.getAttribute('data-metric');
-          arr(document.querySelectorAll('#state-metric-pills .mpill')).forEach(function(x){ x.classList.toggle('active', x === b); });
           refreshStateExplorer();
         });
       });
@@ -2287,7 +2639,18 @@
       spr_out: 'Outside-approp. (SZW, VWS, FIN, DEF)',
       spr_new: '2025+ Ministries (AenM, VRO, KGG, DEF)',
       s_year_lbl: 'Year & phase',
-      s_shifts_title: 'Where money is moving — year-over-year shifts (same phase)'
+      s_shifts_title: 'Where money is moving — year-over-year shifts (same phase)',
+      share_btn: 'Copy link',
+      pro_toggle: 'Combine GL + PvdA as PRO',
+      sub_timing: 'Donation Timing (2022–24)',
+      timing_h2: 'When donations arrive: campaign window vs. baseline',
+      timing_tbl_h3: 'Per-party campaign-window share (2023)',
+      s_unit_lbl: 'Show amounts as',
+      u_total: 'Total €',
+      u_capita: 'Per resident',
+      u_household: 'Per household',
+      rk_v25_h3: 'Official 2025 Verantwoordingsonderzoek verdicts (20 ministry reports, published 20 May 2026)',
+      rk_corpus_h3: 'Full sitemap corpus (2,677 publications, titles only)'
     },
     nl: {
       tab_parties: 'Partijen en giften',
@@ -2298,6 +2661,17 @@
       back_tabs: 'Terug naar tabbladen',
       presets: 'Voorbeelden:',
       clear: 'Wissen',
+      share_btn: 'Kopieer link',
+      pro_toggle: 'Voeg GL + PvdA samen als PRO',
+      sub_timing: 'Timing van giften (2022–24)',
+      timing_h2: 'Wanneer giften binnenkomen: campagneperiode vs. basislijn',
+      timing_tbl_h3: 'Aandeel campagneperiode per partij (2023)',
+      s_unit_lbl: 'Toon bedragen als',
+      u_total: 'Totaal €',
+      u_capita: 'Per inwoner',
+      u_household: 'Per huishouden',
+      rk_v25_h3: 'Officiële oordelen Verantwoordingsonderzoek 2025 (20 departementsrapporten, 20 mei 2026)',
+      rk_corpus_h3: 'Volledig sitemap-corpus (2.677 publicaties, alleen titels)',
       // Parties page
       p_kicker: 'Partijfinanciering in Nederland · 2016–2026',
       p_dek: 'Waar Nederlands partijgeld vandaan komt — rijkssubsidie, particuliere giften en de stichtingen rond partijen — en <b>elk cijfer draagt zijn eigen bron</b>.',
@@ -2771,3 +3145,108 @@
   var initial = getSavedLang();
   if (initial === 'nl') applyLang('nl');
 })();
+
+
+/* ------------------------------------------------------------------------------------------
+   Shareable link button (#share-btn) + Inline Bilingual Glossary Popover (.gloss-btn / #gloss-pop)
+   ------------------------------------------------------------------------------------------ */
+(function(){
+  'use strict';
+
+  var GLOSSARY = {
+    jv_owb: {
+      en: { term: 'JV vs. OWB (Budget Phases)', body: 'JV (Jaarverslag) is realised expenditure from audited annual accounts. OWB (Ontwerpbegroting) is the proposed budget plan submitted on Prinsjesdag — a ceiling, not spent money. Never sum JV and OWB.' },
+      nl: { term: 'JV vs. OWB (Begrotingsfasen)', body: 'JV (Jaarverslag) zijn de gerealiseerde uitgaven uit de jaarrekening. OWB (Ontwerpbegroting) is het voorgestelde begrotingsplan van Prinsjesdag — een plafond, geen uitgegeven geld. Tel JV en OWB nooit bij elkaar op.' }
+    },
+    outside: {
+      en: { term: 'Outside-Appropriation Overshoot', body: 'Recipient-register payments (especially healthcare Zvw/Wlz and social funds) that vastly exceed the appropriated budget line because they are funded via premiums and off-budget funds rather than the annual appropriation.' },
+      nl: { term: 'Buiten de begroting gefinancierd', body: 'Betalingen in het ontvangersregister (vooral zorg Zvw/Wlz en sociale fondsen) die de begrotingsregel ver overstijgen omdat ze via premies en fondsen buiten de reguliere begroting worden gefinancierd.' }
+    },
+    rung6: {
+      en: { term: 'Rung 6 — Algemene Rekenkamer', body: 'The 6th rung of public-money accountability: independent audit by the Netherlands Court of Audit (Algemene Rekenkamer). Here we show the 20 official 2025 Verantwoordingsonderzoek verdicts (published 20 May 2026) alongside the 2,677-document title index.' },
+      nl: { term: 'Trede 6 — Algemene Rekenkamer', body: 'De 6e trede van verantwoording: onafhankelijke controle door de Algemene Rekenkamer. Hier tonen we de 20 officiële oordelen uit het Verantwoordingsonderzoek 2025 (20 mei 2026) naast de volledige titel-index van 2.677 publicaties.' }
+    },
+    neven: {
+      en: { term: 'Neveninstellingen (Ancillary Entities)', body: 'Foundations and associations legally linked to a political party — such as scientific bureaus (think tanks), youth wings, international foundations, and campaign-support foundations. Under the Wfpp they must be disclosed alongside the party.' },
+      nl: { term: 'Neveninstellingen', body: 'Stichtingen en verenigingen die aan een politieke partij zijn gelieerd — zoals wetenschappelijke bureaus, jongerenorganisaties, internationale stichtingen en campagnestichtingen. Onder de Wfpp moeten hun giften worden gemeld.' }
+    },
+    nfrp: {
+      en: { term: 'NFRP (Chapter V, Foreign Affairs)', body: 'Nederlands Fonds voor Regionale Partnerschappen (formerly MATRA). Its "Politieke Partijen" window is the one place in the national recipient register where the state names party-linked international foundations directly.' },
+      nl: { term: 'NFRP (Hoofdstuk V, Buitenlandse Zaken)', body: 'Nederlands Fonds voor Regionale Partnerschappen (voorheen MATRA). Het loket "Politieke Partijen" is de enige plek in het rijksregister waar de staat internationale partijstichtingen met naam als ontvanger vermeldt.' }
+    }
+  };
+
+  // Share button: copy current deep-linked URL to clipboard
+  var shareBtn = document.getElementById('share-btn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function(){
+      var url = (typeof window !== 'undefined' && window.location) ? window.location.href : '';
+      var isNl = document.documentElement && document.documentElement.lang === 'nl';
+      var doneLabel = isNl ? '✓ Link gekopieerd' : '✓ Link copied';
+      var prevLabel = shareBtn.textContent;
+      function markCopied(){
+        shareBtn.textContent = doneLabel;
+        shareBtn.classList.add('copied');
+        setTimeout(function(){
+          shareBtn.classList.remove('copied');
+          shareBtn.textContent = prevLabel;
+        }, 1800);
+      }
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(markCopied, markCopied);
+      } else {
+        markCopied();
+      }
+    });
+  }
+
+  // Inline glossary popover
+  var pop = document.getElementById('gloss-pop');
+  if (pop) {
+    function closePop(){
+      pop.classList.remove('on');
+      pop.setAttribute('aria-hidden', 'true');
+    }
+    function openPop(key, anchor){
+      var entry = GLOSSARY[key];
+      if (!entry) return;
+      var lang = (document.documentElement && document.documentElement.lang === 'nl') ? 'nl' : 'en';
+      var data = entry[lang] || entry.en;
+      pop.innerHTML =
+        '<div class="gp-head">' +
+          '<span class="gp-term">' + data.term + '</span>' +
+          '<button type="button" class="gp-close" aria-label="Close">&times;</button>' +
+        '</div>' +
+        '<p class="gp-body">' + data.body + '</p>';
+      pop.classList.add('on');
+      pop.setAttribute('aria-hidden', 'false');
+      if (anchor && typeof anchor.getBoundingClientRect === 'function') {
+        var r = anchor.getBoundingClientRect();
+        var top = Math.min((window.innerHeight || 700) - 180, r.bottom + 8);
+        var left = Math.max(12, Math.min((window.innerWidth || 1000) - 356, r.left - 20));
+        pop.style.top = Math.max(12, top) + 'px';
+        pop.style.left = left + 'px';
+      }
+      var closeBtn = pop.querySelector('.gp-close');
+      if (closeBtn) closeBtn.addEventListener('click', closePop);
+    }
+
+    document.addEventListener('click', function(e){
+      var t = e.target;
+      var gbtn = (t && t.closest) ? t.closest('.gloss-btn[data-gloss]') : null;
+      if (gbtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        openPop(gbtn.getAttribute('data-gloss'), gbtn);
+        return;
+      }
+      if (pop.classList.contains('on') && !(t && t.closest && t.closest('#gloss-pop'))) {
+        closePop();
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closePop();
+    });
+  }
+})();
+

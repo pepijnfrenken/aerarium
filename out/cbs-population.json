@@ -1,0 +1,53 @@
+{
+ "generated_by": "scripts/fetch_cbs_population.py",
+ "retrieved_at": "2026-11-30",
+ "source": {
+  "publisher": "CBS StatLine — Bevolking; kerncijfers (85496NED)",
+  "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85496NED/table",
+  "api_url": "https://opendata.cbs.nl/ODataApi/odata/85496NED/TypedDataSet",
+  "licence": "CC-BY 4.0 (Centraal Bureau voor de Statistiek)",
+  "note": "Official 1 January population and private household counts. For budget years beyond the latest published CBS count (e.g. 2026-2027 proposed budgets), the latest published CBS denominator is used and labelled."
+ },
+ "latest": {
+  "year": 2026,
+  "population": 18130208,
+  "households": 8475000
+ },
+ "by_year": {
+  "2020": {
+   "year": 2020,
+   "population": 17407585,
+   "households": 7998000
+  },
+  "2021": {
+   "year": 2021,
+   "population": 17475415,
+   "households": 8043000
+  },
+  "2022": {
+   "year": 2022,
+   "population": 17590672,
+   "households": 8139000
+  },
+  "2023": {
+   "year": 2023,
+   "population": 17811291,
+   "households": 8270000
+  },
+  "2024": {
+   "year": 2024,
+   "population": 17942942,
+   "households": 8374000
+  },
+  "2025": {
+   "year": 2025,
+   "population": 18044027,
+   "households": 8430000
+  },
+  "2026": {
+   "year": 2026,
+   "population": 18130208,
+   "households": 8475000
+  }
+ }
+}

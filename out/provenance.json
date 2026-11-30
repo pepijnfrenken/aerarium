@@ -119,6 +119,11 @@
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/candidate-gifts-2025.csv"
   },
   {
+   "name": "cbs-population.json",
+   "bytes": 1311,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/cbs-population.json"
+  },
+  {
    "name": "debts-2025.json",
    "bytes": 26943,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/debts-2025.json"
@@ -202,6 +207,11 @@
    "name": "party-lineage.json",
    "bytes": 3135,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/party-lineage.json"
+  },
+  {
+   "name": "rekenkamer-verdicts-2025.json",
+   "bytes": 51420,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/rekenkamer-verdicts-2025.json"
   },
   {
    "name": "rekenkamer.json",

@@ -49,6 +49,10 @@ def main() -> int:
     prov = json.loads(prov_path.read_text(encoding="utf-8")) if prov_path.exists() else None
     traj_path = OUT / "budget-trajectory.json"
     traj = json.loads(traj_path.read_text(encoding="utf-8")) if traj_path.exists() else None
+    cbs_path = OUT / "cbs-population.json"
+    cbs = json.loads(cbs_path.read_text(encoding="utf-8")) if cbs_path.exists() else None
+    rk_verdicts_path = OUT / "rekenkamer-verdicts-2025.json"
+    rk_verdicts = json.loads(rk_verdicts_path.read_text(encoding="utf-8")) if rk_verdicts_path.exists() else None
 
     # Each page declares the sources it draws on. The party page's strip described the party registers only, and this
     # payload carried no provenance of its own, so a reader of the state side had no list of what it was built from.
@@ -56,9 +60,12 @@ def main() -> int:
         {"id": "rijksfinancien", "label": "Rijksfinancien open data — begroting and jaarverslag tables",
          "url": "https://www.rijksfinancien.nl/open-data",
          "licence": "CC-0 / publiek domein (Ministerie van Financien)"},
-        {"id": "rekenkamer", "label": "Rekenkamer publicatie-index (sitemap, titles only; no PDF read)",
+        {"id": "rekenkamer", "label": "Rekenkamer publicatie-index (sitemap, titles only) + 2025 Verantwoordingsonderzoek HTML summaries",
          "url": "https://www.rekenkamer.nl",
          "licence": "Geen licentieverklaring aangetroffen; publicatie is wettelijk voorgeschreven"},
+        {"id": "cbs", "label": "CBS StatLine — Bevolking; kerncijfers (85496NED, residents & households)",
+         "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85496NED/table",
+         "licence": "CC-BY 4.0 (Centraal Bureau voor de Statistiek)"},
         {"id": "partijfinanciering", "label": "Dashboard partijfinanciering — uitgekeerde subsidies (chapter VII only)",
          "url": "https://www.partijfinanciering.nl/dashboard/subsidies",
          "licence": "Geen licentieverklaring aangetroffen; publicatie is wettelijk voorgeschreven (Wfpp art. 21 en 30)"},
@@ -71,6 +78,7 @@ def main() -> int:
         # off out/. None means the step has not run, which the page renders as an absence rather than an empty list.
         "provenance": prov,
         "trajectory": traj,
+        "population": cbs,
         "year": gov.get("year"),
         "unit": "EUR thousand",
         "spend": {
@@ -158,6 +166,7 @@ def main() -> int:
             "by_chapter_all": rk.get("by_chapter", {}),
             # null, never 0: no PDF was downloaded, so no body text was read.
             "body_matches": None,
+            "verdicts_2025": rk_verdicts,
             "note": ("A publication is attached to a chapter only when its own title names that ministry. The "
                      "counts are of attachments, not publications, and they are split by the form the publisher "
                      "gives the document, because a title rule cannot tell a finding from the ministry's reply to "

@@ -1,0 +1,1668 @@
+{
+ "generated_by": "scripts/fetch_rekenkamer_verdicts.py",
+ "retrieved_at": "2026-11-30",
+ "source": {
+  "publisher": "Algemene Rekenkamer — Resultaten verantwoordingsonderzoek 2025",
+  "url": "https://www.rekenkamer.nl",
+  "licence": "Geen licentieverklaring aangetroffen; publicatie is wettelijk voorgeschreven",
+  "note": "Parsed from the structured HTML summary pages of the 2025 Verantwoordingsonderzoek (published 20 May 2026). Covers only these 2025 ministry audit summaries; the broader 2,677-document Rekenkamer sitemap corpus remains titles-only with unread PDFs."
+ },
+ "reports_count": 20,
+ "chapters_covered": 29,
+ "reports": [
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 De Koning",
+   "date": "2026-05-20",
+   "chapters": [
+    "I"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-de-koning",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-de-koning/i-de-koning-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 Staten-Generaal",
+   "date": "2026-05-20",
+   "chapters": [
+    "II"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-sg",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-sg/iia-staten-generaal-c-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 Overige Hoge Colleges van Staat, Kabinetten van de Gouverneurs en de Kiesraad.",
+   "date": "2026-05-20",
+   "chapters": [
+    "IIB"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-ohcvs",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-ohcvs/iib-overige-hoge-colleges-van-staat-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Algemene Zaken",
+   "date": "2026-05-20",
+   "chapters": [
+    "III"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-az",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-az/iii-algemene-zaken-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 Koninkrijksrelaties en BES-fonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "IV",
+    "H"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-kr",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-kr/iv-kr-h-bes-fonds-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Financiën en Nationale Schuld",
+   "date": "2026-05-20",
+   "chapters": [
+    "IX"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-fin",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-fin/ix-financien-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 8,
+   "resolved_in_2025": 2,
+   "imperfections": [
+    {
+     "topic": "M&O-beleid Belastingdienst: MKB en UHB",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Beheer grote geldstromen Douane",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "IT-legacy grote belastingmiddelen",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Inkoopbeheerbeleidsdepartement",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Betalingsregelingen Belastingdienst",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "M&O-beleid EU btw e-commerce",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Softwarewijzigingsbeheer Belastingdienst",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Weerbaarheid IT Douane",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Inkoopbeheer Toeslagen",
+     "status": "opgelost",
+     "section": "resolved",
+     "development_2025": ""
+    },
+    {
+     "topic": "Inkoopbeheer Douane",
+     "status": "opgelost",
+     "section": "resolved",
+     "development_2025": ""
+    }
+   ]
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Buitenlandse Zaken",
+   "date": "2026-05-20",
+   "chapters": [
+    "V"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-buza",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-buza/v-buitenlandse-zaken-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 1,
+   "imperfections_count": 1,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "Verplichtingenbeheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "little_progress"
+    },
+    {
+     "topic": "Inrichting financiële administratie",
+     "status": "ernstige onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    }
+   ]
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Justitie en Veiligheid",
+   "date": "2026-05-20",
+   "chapters": [
+    "VI"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-jenv",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-jenv/vi-jenv-d-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 1,
+   "imperfections_count": 7,
+   "resolved_in_2025": 1,
+   "imperfections": [
+    {
+     "topic": "Afpakketen (openstaand recht)",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Coördinatie prestaties in de strafrechtketen",
+     "status": "ernstige onvolkomenheid",
+     "section": "existing",
+     "development_2025": "little_progress"
+    },
+    {
+     "topic": "Uitvoeringstoetsen",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Slachtofferrechten: naleving wettelijke informatieplichten door het OM",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Onduidelijkheid over herstel foutieve tenaamstellingen van veroordeelden",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Mogelijk onrechtmatig handelen bij foutieve tenaamstellingen van veroordeelden",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "IT-beheer DJI",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Accreditaties IT-systemen en opvolging verbeterpunten beveiligingstesten",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Prestatieverklaringen JIO",
+     "status": "opgelost",
+     "section": "resolved",
+     "development_2025": ""
+    }
+   ]
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Binnenlandse Zaken en Koningkrijksrelaties,  Gemeentefonds en Provinciefonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "VII",
+    "B",
+    "C"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-bzk",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-bzk/vii-bzk-b-gf-c-pf-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 3,
+   "resolved_in_2025": 1,
+   "imperfections": [
+    {
+     "topic": "Inkoopbeheer Nationaal Coördinator Groningen",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Inkoopbeheer SSC-ICT",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Opgeloste onvokomenheid",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Rijksbreed IT-beheer",
+     "status": "opgelost",
+     "section": "new",
+     "development_2025": ""
+    }
+   ]
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Onderwijs, Cultuur en Wetenschap",
+   "date": "2026-05-20",
+   "chapters": [
+    "VIII"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-ocw",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-ocw/viii-ocw-d-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 3,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "M&O-beleid subsidies onderwijsinstellingen",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "M&O-beleid bekostiging onderwijsinstellingen",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Uitvoeringstoetsen Inspectie van het onderwijs",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    }
+   ]
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Defensie en Defensiematerieelbegrotingsfonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "X",
+    "K"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-def",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-def/x-defensie-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 1,
+   "imperfections_count": 8,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "Inkoop",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Munitiebeheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Vastgoedbeheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "little_progress"
+    },
+    {
+     "topic": "IT-beheer/autorisatiemanagement",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "little_progress"
+    },
+    {
+     "topic": "Beveiliging militaire objecten",
+     "status": "ernstige onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Cryptobeheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Inventarisatie",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Fraude en corruptiebeleid",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Vertrouwelijk (*)",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    }
+   ]
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Infrastructuur en Waterstaat, Mobiliteitsfonds en Deltafonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "XII",
+    "A",
+    "J"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-ienw",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-ienw/xii-ienw-a-mf-j-df-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 2,
+   "resolved_in_2025": 1,
+   "imperfections": [
+    {
+     "topic": "Aanbestedingen Rijkswaterstaat",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Opgeloste onvokomenheid",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": ""
+    },
+    {
+     "topic": "Aanbestedingen kerndepartement",
+     "status": "opgelost",
+     "section": "existing",
+     "development_2025": ""
+    }
+   ]
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Economische Zaken en  Nationaal Groeifonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "XIII",
+    "L"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-ez",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-ez/xiil-ez-erratum-wr-260608.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 2,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "Autorisatiebeheer financieel beheer (Oracle EBS)",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Inkoopbeheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    }
+   ]
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur en Diergezondheidsfonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "XIV",
+    "F"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-lvvn",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-lvvn/xiv-lvvn-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 1,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "Autorisatiebeheer Oracle EBS",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    }
+   ]
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Sociale Zaken en Werkgelegenheid",
+   "date": "2026-05-20",
+   "chapters": [
+    "XV"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-szw",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-szw/xv-szw-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 2,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "Financieel beheer Rijksdienst Caribisch Nederland-unit SZW",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Sturing en toezicht op rechtmatigheid uitkeringen",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    }
+   ]
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Volksgezondheid, Welzijn en Sport",
+   "date": "2026-05-20",
+   "chapters": [
+    "XVI"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-vws",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-vws/xvi-vws-d-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 3,
+   "resolved_in_2025": 2,
+   "imperfections": [
+    {
+     "topic": "Financieel beheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Uitvoeringstoetsen",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Pallas (aandachtspunt)",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Inkoopbeheer",
+     "status": "opgelost",
+     "section": "resolved",
+     "development_2025": ""
+    },
+    {
+     "topic": "Subsidiebeheer",
+     "status": "opgelost",
+     "section": "resolved",
+     "development_2025": ""
+    }
+   ]
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 Buitenlandse Handel en Ontwikkelingshulp",
+   "date": "2026-05-20",
+   "chapters": [
+    "XVII"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-bho",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-bho/xvii-bho-d-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 1,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "Toezicht op Invest Internationaal",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "little_progress"
+    }
+   ]
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Asiel en Migratie",
+   "date": "2026-05-20",
+   "chapters": [
+    "XX"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-aenm",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-aenm/xx-aenm-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 2,
+   "resolved_in_2025": 1,
+   "imperfections": [
+    {
+     "topic": "Accreditaties IT-systemen en opvolging verbeterpunten beveiligingstesten",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Beheersing beslistermijnen asielprocedure",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Prestatieverklaringen IND",
+     "status": "opgelost",
+     "section": "resolved",
+     "development_2025": ""
+    }
+   ]
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Volkshuisvesting en Ruimtelijke Ordening",
+   "date": "2026-05-20",
+   "chapters": [
+    "XXII"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-vro",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-vro/xxii-vro-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  },
+  {
+   "title": "Resultaten verantwoordingsonderzoek 2025 Klimaat en Groene Groei en  Klimaatfonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "XXIII",
+    "M"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-kengg",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-kengg/xxiii-kgg-wr.pdf",
+   "summary": "Samenvattend oordeel over de financiële informatie in het Jaarverslag 2025 van het Klimaatfonds Het Klimaatfonds is in 2025 als begrotingsfonds gestart. Het Klimaatfonds is een overhevelingsfonds en heeft geen eigen verplichtingen, uitgaven en ontvangsten.",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  }
+ ],
+ "by_chapter": {
+  "I": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 De Koning",
+   "date": "2026-05-20",
+   "chapters": [
+    "I"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-de-koning",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-de-koning/i-de-koning-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  },
+  "II": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 Staten-Generaal",
+   "date": "2026-05-20",
+   "chapters": [
+    "II"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-sg",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-sg/iia-staten-generaal-c-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  },
+  "IIB": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 Overige Hoge Colleges van Staat, Kabinetten van de Gouverneurs en de Kiesraad.",
+   "date": "2026-05-20",
+   "chapters": [
+    "IIB"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-ohcvs",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-ohcvs/iib-overige-hoge-colleges-van-staat-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  },
+  "III": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Algemene Zaken",
+   "date": "2026-05-20",
+   "chapters": [
+    "III"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-az",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-az/iii-algemene-zaken-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  },
+  "IV": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 Koninkrijksrelaties en BES-fonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "IV",
+    "H"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-kr",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-kr/iv-kr-h-bes-fonds-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  },
+  "H": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 Koninkrijksrelaties en BES-fonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "IV",
+    "H"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-kr",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-kr/iv-kr-h-bes-fonds-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  },
+  "IX": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Financiën en Nationale Schuld",
+   "date": "2026-05-20",
+   "chapters": [
+    "IX"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-fin",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-fin/ix-financien-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 8,
+   "resolved_in_2025": 2,
+   "imperfections": [
+    {
+     "topic": "M&O-beleid Belastingdienst: MKB en UHB",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Beheer grote geldstromen Douane",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "IT-legacy grote belastingmiddelen",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Inkoopbeheerbeleidsdepartement",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Betalingsregelingen Belastingdienst",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "M&O-beleid EU btw e-commerce",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Softwarewijzigingsbeheer Belastingdienst",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Weerbaarheid IT Douane",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Inkoopbeheer Toeslagen",
+     "status": "opgelost",
+     "section": "resolved",
+     "development_2025": ""
+    },
+    {
+     "topic": "Inkoopbeheer Douane",
+     "status": "opgelost",
+     "section": "resolved",
+     "development_2025": ""
+    }
+   ]
+  },
+  "V": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Buitenlandse Zaken",
+   "date": "2026-05-20",
+   "chapters": [
+    "V"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-buza",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-buza/v-buitenlandse-zaken-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 1,
+   "imperfections_count": 1,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "Verplichtingenbeheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "little_progress"
+    },
+    {
+     "topic": "Inrichting financiële administratie",
+     "status": "ernstige onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    }
+   ]
+  },
+  "VI": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Justitie en Veiligheid",
+   "date": "2026-05-20",
+   "chapters": [
+    "VI"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-jenv",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-jenv/vi-jenv-d-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 1,
+   "imperfections_count": 7,
+   "resolved_in_2025": 1,
+   "imperfections": [
+    {
+     "topic": "Afpakketen (openstaand recht)",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Coördinatie prestaties in de strafrechtketen",
+     "status": "ernstige onvolkomenheid",
+     "section": "existing",
+     "development_2025": "little_progress"
+    },
+    {
+     "topic": "Uitvoeringstoetsen",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Slachtofferrechten: naleving wettelijke informatieplichten door het OM",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Onduidelijkheid over herstel foutieve tenaamstellingen van veroordeelden",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Mogelijk onrechtmatig handelen bij foutieve tenaamstellingen van veroordeelden",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "IT-beheer DJI",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Accreditaties IT-systemen en opvolging verbeterpunten beveiligingstesten",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Prestatieverklaringen JIO",
+     "status": "opgelost",
+     "section": "resolved",
+     "development_2025": ""
+    }
+   ]
+  },
+  "VII": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Binnenlandse Zaken en Koningkrijksrelaties,  Gemeentefonds en Provinciefonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "VII",
+    "B",
+    "C"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-bzk",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-bzk/vii-bzk-b-gf-c-pf-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 3,
+   "resolved_in_2025": 1,
+   "imperfections": [
+    {
+     "topic": "Inkoopbeheer Nationaal Coördinator Groningen",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Inkoopbeheer SSC-ICT",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Opgeloste onvokomenheid",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Rijksbreed IT-beheer",
+     "status": "opgelost",
+     "section": "new",
+     "development_2025": ""
+    }
+   ]
+  },
+  "B": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Binnenlandse Zaken en Koningkrijksrelaties,  Gemeentefonds en Provinciefonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "VII",
+    "B",
+    "C"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-bzk",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-bzk/vii-bzk-b-gf-c-pf-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 3,
+   "resolved_in_2025": 1,
+   "imperfections": [
+    {
+     "topic": "Inkoopbeheer Nationaal Coördinator Groningen",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Inkoopbeheer SSC-ICT",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Opgeloste onvokomenheid",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Rijksbreed IT-beheer",
+     "status": "opgelost",
+     "section": "new",
+     "development_2025": ""
+    }
+   ]
+  },
+  "C": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Binnenlandse Zaken en Koningkrijksrelaties,  Gemeentefonds en Provinciefonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "VII",
+    "B",
+    "C"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-bzk",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-bzk/vii-bzk-b-gf-c-pf-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 3,
+   "resolved_in_2025": 1,
+   "imperfections": [
+    {
+     "topic": "Inkoopbeheer Nationaal Coördinator Groningen",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Inkoopbeheer SSC-ICT",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Opgeloste onvokomenheid",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Rijksbreed IT-beheer",
+     "status": "opgelost",
+     "section": "new",
+     "development_2025": ""
+    }
+   ]
+  },
+  "VIII": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Onderwijs, Cultuur en Wetenschap",
+   "date": "2026-05-20",
+   "chapters": [
+    "VIII"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-ocw",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-ocw/viii-ocw-d-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 3,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "M&O-beleid subsidies onderwijsinstellingen",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "M&O-beleid bekostiging onderwijsinstellingen",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Uitvoeringstoetsen Inspectie van het onderwijs",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    }
+   ]
+  },
+  "X": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Defensie en Defensiematerieelbegrotingsfonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "X",
+    "K"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-def",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-def/x-defensie-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 1,
+   "imperfections_count": 8,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "Inkoop",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Munitiebeheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Vastgoedbeheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "little_progress"
+    },
+    {
+     "topic": "IT-beheer/autorisatiemanagement",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "little_progress"
+    },
+    {
+     "topic": "Beveiliging militaire objecten",
+     "status": "ernstige onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Cryptobeheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Inventarisatie",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Fraude en corruptiebeleid",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Vertrouwelijk (*)",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    }
+   ]
+  },
+  "K": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Defensie en Defensiematerieelbegrotingsfonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "X",
+    "K"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-def",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-def/x-defensie-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 1,
+   "imperfections_count": 8,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "Inkoop",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Munitiebeheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Vastgoedbeheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "little_progress"
+    },
+    {
+     "topic": "IT-beheer/autorisatiemanagement",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "little_progress"
+    },
+    {
+     "topic": "Beveiliging militaire objecten",
+     "status": "ernstige onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Cryptobeheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Inventarisatie",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Fraude en corruptiebeleid",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Vertrouwelijk (*)",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    }
+   ]
+  },
+  "XII": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Infrastructuur en Waterstaat, Mobiliteitsfonds en Deltafonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "XII",
+    "A",
+    "J"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-ienw",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-ienw/xii-ienw-a-mf-j-df-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 2,
+   "resolved_in_2025": 1,
+   "imperfections": [
+    {
+     "topic": "Aanbestedingen Rijkswaterstaat",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Opgeloste onvokomenheid",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": ""
+    },
+    {
+     "topic": "Aanbestedingen kerndepartement",
+     "status": "opgelost",
+     "section": "existing",
+     "development_2025": ""
+    }
+   ]
+  },
+  "A": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Infrastructuur en Waterstaat, Mobiliteitsfonds en Deltafonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "XII",
+    "A",
+    "J"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-ienw",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-ienw/xii-ienw-a-mf-j-df-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 2,
+   "resolved_in_2025": 1,
+   "imperfections": [
+    {
+     "topic": "Aanbestedingen Rijkswaterstaat",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Opgeloste onvokomenheid",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": ""
+    },
+    {
+     "topic": "Aanbestedingen kerndepartement",
+     "status": "opgelost",
+     "section": "existing",
+     "development_2025": ""
+    }
+   ]
+  },
+  "J": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Infrastructuur en Waterstaat, Mobiliteitsfonds en Deltafonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "XII",
+    "A",
+    "J"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-ienw",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-ienw/xii-ienw-a-mf-j-df-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 2,
+   "resolved_in_2025": 1,
+   "imperfections": [
+    {
+     "topic": "Aanbestedingen Rijkswaterstaat",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Opgeloste onvokomenheid",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": ""
+    },
+    {
+     "topic": "Aanbestedingen kerndepartement",
+     "status": "opgelost",
+     "section": "existing",
+     "development_2025": ""
+    }
+   ]
+  },
+  "XIII": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Economische Zaken en  Nationaal Groeifonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "XIII",
+    "L"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-ez",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-ez/xiil-ez-erratum-wr-260608.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 2,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "Autorisatiebeheer financieel beheer (Oracle EBS)",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Inkoopbeheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    }
+   ]
+  },
+  "L": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Economische Zaken en  Nationaal Groeifonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "XIII",
+    "L"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-ez",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-ez/xiil-ez-erratum-wr-260608.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 2,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "Autorisatiebeheer financieel beheer (Oracle EBS)",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Inkoopbeheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    }
+   ]
+  },
+  "XIV": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur en Diergezondheidsfonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "XIV",
+    "F"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-lvvn",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-lvvn/xiv-lvvn-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 1,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "Autorisatiebeheer Oracle EBS",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    }
+   ]
+  },
+  "F": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur en Diergezondheidsfonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "XIV",
+    "F"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-lvvn",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-lvvn/xiv-lvvn-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 1,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "Autorisatiebeheer Oracle EBS",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    }
+   ]
+  },
+  "XV": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Sociale Zaken en Werkgelegenheid",
+   "date": "2026-05-20",
+   "chapters": [
+    "XV"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-szw",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-szw/xv-szw-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 2,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "Financieel beheer Rijksdienst Caribisch Nederland-unit SZW",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Sturing en toezicht op rechtmatigheid uitkeringen",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    }
+   ]
+  },
+  "XVI": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Volksgezondheid, Welzijn en Sport",
+   "date": "2026-05-20",
+   "chapters": [
+    "XVI"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-vws",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-vws/xvi-vws-d-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 3,
+   "resolved_in_2025": 2,
+   "imperfections": [
+    {
+     "topic": "Financieel beheer",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Uitvoeringstoetsen",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Pallas (aandachtspunt)",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Inkoopbeheer",
+     "status": "opgelost",
+     "section": "resolved",
+     "development_2025": ""
+    },
+    {
+     "topic": "Subsidiebeheer",
+     "status": "opgelost",
+     "section": "resolved",
+     "development_2025": ""
+    }
+   ]
+  },
+  "XVII": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 Buitenlandse Handel en Ontwikkelingshulp",
+   "date": "2026-05-20",
+   "chapters": [
+    "XVII"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-bho",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-bho/xvii-bho-d-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 1,
+   "resolved_in_2025": 0,
+   "imperfections": [
+    {
+     "topic": "Toezicht op Invest Internationaal",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "little_progress"
+    }
+   ]
+  },
+  "XX": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Asiel en Migratie",
+   "date": "2026-05-20",
+   "chapters": [
+    "XX"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-aenm",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-aenm/xx-aenm-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 2,
+   "resolved_in_2025": 1,
+   "imperfections": [
+    {
+     "topic": "Accreditaties IT-systemen en opvolging verbeterpunten beveiligingstesten",
+     "status": "onvolkomenheid",
+     "section": "existing",
+     "development_2025": "progress"
+    },
+    {
+     "topic": "Beheersing beslistermijnen asielprocedure",
+     "status": "onvolkomenheid",
+     "section": "new",
+     "development_2025": ""
+    },
+    {
+     "topic": "Prestatieverklaringen IND",
+     "status": "opgelost",
+     "section": "resolved",
+     "development_2025": ""
+    }
+   ]
+  },
+  "XXII": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 ministerie van Volkshuisvesting en Ruimtelijke Ordening",
+   "date": "2026-05-20",
+   "chapters": [
+    "XXII"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-vro",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-vro/xxii-vro-wr.pdf",
+   "summary": "",
+   "has_negative_opinion": true,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  },
+  "XXIII": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 Klimaat en Groene Groei en  Klimaatfonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "XXIII",
+    "M"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-kengg",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-kengg/xxiii-kgg-wr.pdf",
+   "summary": "Samenvattend oordeel over de financiële informatie in het Jaarverslag 2025 van het Klimaatfonds Het Klimaatfonds is in 2025 als begrotingsfonds gestart. Het Klimaatfonds is een overhevelingsfonds en heeft geen eigen verplichtingen, uitgaven en ontvangsten.",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  },
+  "M": {
+   "title": "Resultaten verantwoordingsonderzoek 2025 Klimaat en Groene Groei en  Klimaatfonds",
+   "date": "2026-05-20",
+   "chapters": [
+    "XXIII",
+    "M"
+   ],
+   "page_url": "https://www.rekenkamer.nl/documenten/2026/05/20/vo-2025-kengg",
+   "pdf_url": "https://www.rekenkamer.nl/site/binaries/site-content/collections/documents/2026/05/20/vo-2025-kengg/xxiii-kgg-wr.pdf",
+   "summary": "Samenvattend oordeel over de financiële informatie in het Jaarverslag 2025 van het Klimaatfonds Het Klimaatfonds is in 2025 als begrotingsfonds gestart. Het Klimaatfonds is een overhevelingsfonds en heeft geen eigen verplichtingen, uitgaven en ontvangsten.",
+   "has_negative_opinion": false,
+   "clean_no_imperfections": false,
+   "serious_imperfections": 0,
+   "imperfections_count": 0,
+   "resolved_in_2025": 0,
+   "imperfections": []
+  }
+ }
+}

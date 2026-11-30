@@ -45,10 +45,12 @@ function __el(id) {
 const __payload = globalThis.__PAYLOAD__ || '';
 const __state = globalThis.__STATE__ || '';
 const __prov = globalThis.__PROV__ || '';
+const __timing = globalThis.__TIMING__ || '';
 const __byId = {
   data: Object.assign(__el('data'), { textContent: __payload }),
   'state-data': Object.assign(__el('state-data'), { textContent: __state }),
   'prov-data': Object.assign(__el('prov-data'), { textContent: __prov }),
+  'timing-data': Object.assign(__el('timing-data'), { textContent: __timing }),
 };
 globalThis.document = {
   getElementById: (id) => (__byId[id] || (__byId[id] = __el(id))),
@@ -227,6 +229,12 @@ def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
         print("       getElementById returns the first match, so the second element silently never renders")
         return 1
 
+    timing = ""
+    mt = re.search(r'<script[^>]*id="timing-data"[^>]*>(.*?)</script>', page_text, re.S)
+    if mt:
+        timing = mt.group(1)
+        json.loads(timing)
+
     # The page's own promise: every tablewrap it declares must hold content once the payload is in.
     wraps = [t for t in re.findall(r"<div[^>]*>", page_text) if "tablewrap" in t]
     wrap_ids = [re.search(r'id="([^"]+)"', t).group(1) for t in wraps if re.search(r'id="([^"]+)"', t)]
@@ -235,6 +243,7 @@ def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
         "globalThis.__PAYLOAD__ = " + json.dumps(payload) + ";\n"
         + "globalThis.__STATE__ = " + json.dumps(state) + ";\n"
         + "globalThis.__PROV__ = " + json.dumps(prov) + ";\n"
+        + "globalThis.__TIMING__ = " + json.dumps(timing) + ";\n"
         + PRELUDE
         + "\ntry {\n" + app
         + "\nvar __want = " + want + ";\n"
