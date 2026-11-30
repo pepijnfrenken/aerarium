@@ -97,7 +97,8 @@ def main() -> int:
             continue
         rel = str(f.relative_to(OUT))
         if (rel.startswith("assets/") or f.suffix == ".html"
-                or rel.endswith("-data.json") or rel == "provenance.json"):
+                or rel.endswith("-data.json") or rel == "provenance.json"
+                or rel == "gifts_donors.csv"):
             continue
         if f.suffix not in (".json", ".csv"):
             continue

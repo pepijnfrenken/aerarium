@@ -3,7 +3,7 @@
   "source": "out/gifts_donors.csv (dashboard donor rows, kind=contribution)",
   "dated_rows": 3784,
   "total_dated_eur": 8933574.99,
-  "window_choice": "90 days before election day, chosen by hand; 30/60/90/120 all reported",
+  "window_choice": "90-day lookback including election day (91 calendar dates), chosen by hand; 30/60/90/120 all reported",
   "elections_in_window": [
    "2023-11-22"
   ],

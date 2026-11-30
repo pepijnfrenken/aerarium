@@ -110,7 +110,7 @@
  "artifacts": [
   {
    "name": "candidate-gifts-2025.csv",
-   "bytes": 144291,
+   "bytes": 141906,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/candidate-gifts-2025.csv"
   },
   {
@@ -135,12 +135,12 @@
   },
   {
    "name": "gift-timing.json",
-   "bytes": 8123,
+   "bytes": 8154,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gift-timing.json"
   },
   {
    "name": "gifts-2025-election.csv",
-   "bytes": 291816,
+   "bytes": 279638,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gifts-2025-election.csv"
   },
   {
@@ -150,13 +150,8 @@
   },
   {
    "name": "gifts-2025-post-election.csv",
-   "bytes": 28378,
+   "bytes": 25795,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gifts-2025-post-election.csv"
-  },
-  {
-   "name": "gifts_donors.csv",
-   "bytes": 1275212,
-   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gifts_donors.csv"
   },
   {
    "name": "gifts_donors_public.csv",

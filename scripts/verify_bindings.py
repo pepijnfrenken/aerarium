@@ -1644,7 +1644,7 @@ else:
 def _is_download(f):
     rel = str(f.relative_to(OUT))
     return (f.is_file() and f.suffix in (".json", ".csv") and not rel.startswith("assets/")
-            and not rel.endswith("-data.json") and rel != "provenance.json")
+            and not rel.endswith("-data.json") and rel not in ("provenance.json", "gifts_donors.csv"))
 
 data_files = [f for f in (OUT).rglob("*") if _is_download(f)]
 checked += 1
