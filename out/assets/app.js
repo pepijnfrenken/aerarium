@@ -1271,12 +1271,14 @@
       var darkCls = it.darkText === false ? ' dark-fill' : '';
       var cls = 'bnode' + darkCls + (isSel ? ' selected' : '') + (isCmp ? ' in-compare' : '');
 
-      var nameSize = Math.max(9, Math.min(20, r * 0.34));
-      var valSize = Math.max(8, Math.min(13.5, r * 0.22));
-      var showVal = r >= 28;
-      var showName = r >= 18;
       var labelTxt = it.shortLabel || it.label;
-      if (labelTxt.length > 9 && r < 42) labelTxt = labelTxt.slice(0, 8) + '…';
+      if (r < 25 && labelTxt.length > 5) labelTxt = labelTxt.slice(0, 4) + '.';
+      else if (r < 42 && labelTxt.length > 9) labelTxt = labelTxt.slice(0, 8) + '…';
+      var maxFitSize = labelTxt.length ? ((r * 1.52) / (labelTxt.length * 0.62)) : 12;
+      var nameSize = Math.max(7.2, Math.min(20, r * 0.34, maxFitSize));
+      var valSize = Math.max(7.5, Math.min(13.5, r * 0.22));
+      var showVal = r >= 28;
+      var showName = r >= 17;
 
       svgParts.push(
         '<g class="'+cls+'" data-bid="'+esc(it.id)+'" tabindex="0" role="button" aria-label="'+esc(it.label + ': ' + it.valLabel)+'" data-tip="'+esc(it.tip)+'" transform="translate('+n.x.toFixed(1)+','+n.y.toFixed(1)+')">' +
@@ -2064,6 +2066,8 @@
           row.addEventListener('click', function(){
             selectedCh = row.getAttribute('data-scode');
             refreshStateExplorer();
+            var dEl = document.getElementById('state-dossier');
+            if (dEl && typeof dEl.scrollIntoView === 'function') dEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           });
         });
 
