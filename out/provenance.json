@@ -110,7 +110,7 @@
  "artifacts": [
   {
    "name": "budget-trajectory.json",
-   "bytes": 27563,
+   "bytes": 315137,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/budget-trajectory.json"
   },
   {

@@ -94,6 +94,8 @@ def aggregate_rows(rows: list[dict], target_fase: str) -> dict[str, Any] | None:
     pers_rows = 0
     n_rows = 0
     name = ""
+    by_art: dict[str, dict[str, Any]] = {}
+    by_instr: dict[str, float] = {}
 
     for row in rows:
         if not isinstance(row, dict):
@@ -118,11 +120,22 @@ def aggregate_rows(rows: list[dict], target_fase: str) -> dict[str, Any] | None:
             row.get("instrument_of_uitsplitsing_apparaat_naam")
             or row.get("instrument_naam")
             or ""
-        )
+        ).strip()
         cls = instrument_class(instr)
         axis_k += amt
         if cls == "expenditure":
             prog_k += amt
+            art_nr = str(row.get("artikel_nummer") or "").strip()
+            art_nm = str(row.get("artikel_naam") or "(overig)").strip()
+            art_key = f"{art_nr} · {art_nm}" if art_nr else art_nm
+            if art_key not in by_art:
+                by_art[art_key] = {"nr": art_nr, "name": art_nm, "amount_k": 0.0, "parts": {}}
+            by_art[art_key]["amount_k"] += amt
+            part_nm = str(row.get("artikelonderdeel_naam") or "").strip()
+            if part_nm and part_nm != art_nm:
+                by_art[art_key]["parts"][part_nm] = by_art[art_key]["parts"].get(part_nm, 0.0) + amt
+            instr_lbl = instr or "(niet gespecificeerd)"
+            by_instr[instr_lbl] = by_instr.get(instr_lbl, 0.0) + amt
         elif cls == "financial_transaction":
             fin_k += amt
         elif cls == "inter_chapter_transfer":
@@ -134,6 +147,29 @@ def aggregate_rows(rows: list[dict], target_fase: str) -> dict[str, Any] | None:
 
     if n_rows == 0:
         return None
+
+    articles = []
+    for a in sorted(by_art.values(), key=lambda x: x["amount_k"], reverse=True):
+        if abs(a["amount_k"]) < 100:  # skip tiny <€100k rounding noise
+            continue
+        parts = [
+            {"name": pk, "amount_k": round(pv)}
+            for pk, pv in sorted(a["parts"].items(), key=lambda kv: kv[1], reverse=True)
+            if abs(pv) >= 100
+        ][:6]
+        articles.append({
+            "nr": a["nr"],
+            "name": a["name"],
+            "amount_k": round(a["amount_k"]),
+            "parts": parts,
+        })
+
+    instruments = [
+        {"name": ik, "amount_k": round(iv)}
+        for ik, iv in sorted(by_instr.items(), key=lambda kv: kv[1], reverse=True)
+        if abs(iv) >= 100
+    ][:10]
+
     return {
         "name": name,
         "rows": n_rows,
@@ -143,6 +179,8 @@ def aggregate_rows(rows: list[dict], target_fase: str) -> dict[str, Any] | None:
         "financial_k": round(fin_k),
         "inter_chapter_k": round(inter_k),
         "personnel_k": round(pers_k) if pers_rows > 0 else None,
+        "articles": articles[:12],
+        "instruments": instruments,
     }
 
 
@@ -197,6 +235,8 @@ def main() -> int:
                 "axis_k": agg["axis_k"],
                 "non_spending_k": agg["non_programme_k"],
                 "personnel_k": agg["personnel_k"],
+                "articles": agg["articles"],
+                "instruments": agg["instruments"],
             })
             nat_axis += agg["axis_k"]
             nat_prog += agg["programme_k"]

@@ -1798,6 +1798,8 @@
             spending_k: c.spending_k || 0,
             non_spending_k: c.non_spending_k != null ? c.non_spending_k : null,
             personnel_k: c.personnel_k != null ? c.personnel_k : null,
+            articles: c.articles || [],
+            instruments: c.instruments || [],
             rk_attachments: rkAll[c.chapter] || 0,
             outside_k: outByCh[c.chapter] ? outByCh[c.chapter].total_k : 0,
             outside_rows: outByCh[c.chapter] ? outByCh[c.chapter].rows : []
@@ -1805,6 +1807,8 @@
         });
         return { sd: sd, map: map };
       }
+
+      var dossierBreakMode = 'articles';
 
       function getChapterHistory(code){
         var keys = ['2024_JV', '2025_JV', '2026_OWB', '2027_OWB'];
@@ -1907,6 +1911,59 @@
           ? '<div class="d-note"><b>Accounting scope:</b> From 2025 OWB onward, VWS includes ~€ 100 bn of premium-financed healthcare (Zvw/Wlz) inside OWB, whereas JV reports only the ~€ 16 bn appropriated budget.</div>'
           : '';
 
+        // Interactive spending breakdown: Policy articles (expandable to sub-parts) vs Instruments
+        var breakHtml = '';
+        var arts = c.articles || [], instrs = c.instruments || [];
+        if (arts.length || instrs.length) {
+          var isArt = dossierBreakMode !== 'instruments';
+          var listHtml = '';
+          if (isArt && arts.length) {
+            var maxA = Math.max.apply(null, arts.map(function(a){ return Math.abs(a.amount_k || 0); }).concat([1]));
+            listHtml = arts.slice(0, 8).map(function(a){
+              var pctA = c.spending_k > 0 ? (100 * a.amount_k / c.spending_k) : null;
+              var w = Math.max(2, (Math.abs(a.amount_k) / maxA) * 100);
+              var parts = a.parts || [];
+              var partsHtml = parts.length
+                ? '<ul class="art-parts">' + parts.map(function(pt){
+                    return '<li><span title="'+esc(pt.name)+'">'+esc(pt.name)+'</span><span class="n">'+esc(fmtEurCompact(pt.amount_k * 1000))+'</span></li>';
+                  }).join('') + '</ul>'
+                : '<ul class="art-parts"><li><span class="muted">No further sub-parts published on this article.</span></li></ul>';
+              return '<details class="art-item">' +
+                '<summary>' +
+                  '<div class="art-row">' +
+                    '<span class="art-name" title="'+esc(a.name)+'">'+(a.nr ? '<span class="art-nr">Art. '+esc(a.nr)+'</span>' : '')+esc(a.name)+(parts.length ? '<span class="art-caret">▸</span>' : '')+'</span>' +
+                    '<span class="art-val">'+esc(fmtEurCompact(a.amount_k * 1000))+(pctA != null ? '<span>'+fmtPct(pctA, 1)+'</span>' : '')+'</span>' +
+                  '</div>' +
+                  '<div class="art-bar"><i style="width:'+w.toFixed(1)+'%"></i></div>' +
+                '</summary>' +
+                partsHtml +
+              '</details>';
+            }).join('');
+          } else if (instrs.length) {
+            var maxI = Math.max.apply(null, instrs.map(function(i){ return Math.abs(i.amount_k || 0); }).concat([1]));
+            listHtml = instrs.slice(0, 8).map(function(it){
+              var pctI = c.spending_k > 0 ? (100 * it.amount_k / c.spending_k) : null;
+              var w = Math.max(2, (Math.abs(it.amount_k) / maxI) * 100);
+              return '<div class="art-item">' +
+                '<div class="art-row">' +
+                  '<span class="art-name" title="'+esc(it.name)+'">'+esc(it.name)+'</span>' +
+                  '<span class="art-val">'+esc(fmtEurCompact(it.amount_k * 1000))+(pctI != null ? '<span>'+fmtPct(pctI, 1)+'</span>' : '')+'</span>' +
+                '</div>' +
+                '<div class="art-bar"><i class="instr" style="width:'+w.toFixed(1)+'%"></i></div>' +
+              '</div>';
+            }).join('');
+          }
+          breakHtml = '<div class="d-block">' +
+            '<div class="art-head"><h4>What it spends on ('+sd.year+' '+esc(sd.fase)+')</h4>' +
+              '<div class="art-tabs">' +
+                '<button type="button" class="art-tab'+(isArt?' active':'')+'" data-bmode="articles">Policy articles</button>' +
+                '<button type="button" class="art-tab'+(!isArt?' active':'')+'" data-bmode="instruments">Instruments</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="art-list">'+listHtml+'</div>' +
+          '</div>';
+        }
+
         el.innerHTML =
           '<div class="dossier-head">' +
             '<div><h3 class="dossier-title">'+esc(c.abbr)+' · '+esc(c.name)+'</h3>' +
@@ -1919,7 +1976,14 @@
             '<div class="d-stat"><div class="dl">Personnel Instrument</div><div class="dv">'+esc(c.personnel_k != null ? fmtEurCompact(c.personnel_k * 1000) : 'not published')+'</div><div class="ds">'+(persShare ? persShare + ' of chapter programme' : 'No personnel row')+'</div></div>' +
             '<div class="d-stat"><div class="dl">Rekenkamer Titles</div><div class="dv">'+esc(NF.format(c.rk_attachments))+'</div><div class="ds">Title-vocabulary attachments</div></div>' +
           '</div>' +
-          trajHtml + vwsNote + outHtml;
+          trajHtml + breakHtml + vwsNote + outHtml;
+
+        arr(el.querySelectorAll('.art-tab[data-bmode]')).forEach(function(b){
+          b.addEventListener('click', function(){
+            dossierBreakMode = b.getAttribute('data-bmode');
+            renderStateDossier(code, CH, sd);
+          });
+        });
 
         var cmpToggle = document.getElementById('state-cmp-toggle');
         if (cmpToggle) {

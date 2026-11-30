@@ -710,3 +710,47 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   .srow{grid-template-columns:96px 1fr 8px 1fr 84px;font-size:10.5px}
   .d-traj{grid-template-columns:repeat(2,1fr)}
 }
+
+
+/* ministry dossier spending breakdown (policy articles + expandable sub-parts + instruments) */
+.art-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.art-head h4{margin:0}
+.art-tabs{display:inline-flex;border:1px solid var(--rule);border-radius:3px;overflow:hidden;background:var(--paper)}
+.art-tab{
+  font-family:var(--sans);font-size:10px;font-weight:500;padding:3px 8px;border:0;
+  background:transparent;color:var(--muted);cursor:pointer;transition:all .12s;
+}
+.art-tab:hover{color:var(--ink)}
+.art-tab.active{background:var(--ink);color:#fff;font-weight:600}
+.art-list{display:flex;flex-direction:column;gap:5px}
+.art-item{
+  background:var(--paper);border:1px solid var(--rule2);border-radius:4px;
+  padding:6px 9px;font-family:var(--sans);font-size:11.5px;
+}
+.art-item[open]{border-color:var(--rule);background:#f3efe4}
+.art-item > summary{
+  list-style:none;cursor:pointer;display:block;
+}
+.art-item > summary::-webkit-details-marker{display:none}
+.art-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+}
+.art-name{font-weight:600;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis}
+.art-nr{font-family:var(--num);font-size:9.5px;color:var(--muted);margin-right:5px}
+.art-caret{font-size:9px;color:var(--muted);margin-left:5px}
+.art-val{font-family:var(--num);font-size:11.5px;font-weight:600;white-space:nowrap}
+.art-val span{color:var(--muted);font-weight:400;font-size:10px;margin-left:4px}
+.art-bar{height:5px;background:#e4e0d5;border-radius:2px;overflow:hidden;margin-top:4px}
+.art-bar i{display:block;height:100%;background:var(--sub)}
+.art-bar i.instr{background:var(--teal)}
+.art-parts{
+  list-style:none;margin:7px 0 1px 0;padding:6px 0 0 10px;
+  border-top:1px dashed var(--rule);font-size:11px;
+}
+.art-parts li{
+  display:flex;justify-content:space-between;gap:8px;padding:2px 0;color:#3d4042;
+}
+.art-parts li span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
