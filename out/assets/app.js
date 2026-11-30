@@ -3853,7 +3853,7 @@
           }
           var chB = document.getElementById('ovh-cofog-chart');
           if (chB && cSub.length) {
-            var rowH = 30, mt = 28, mb = 14, padR = 10, W = hasCofogCmp ? 884 : 820, lblW = 328, rightW = hasCofogCmp ? 220 : 138;
+            var rowH = 30, mt = 28, mb = 14, padR = 10, W = hasCofogCmp ? 884 : 832, lblW = 328, rightW = hasCofogCmp ? 220 : 152;
             var barW = W - lblW - rightW - padR - 10;
             var H = mt + cSub.length * rowH + mb;
             var maxOp = 1;
@@ -3869,7 +3869,7 @@
               svg += '<text x="' + (W - padR - 70) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc('Δ vs ' + ovhCmp) + '</text>';
               svg += '<text x="' + (W - padR) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc(nl ? 'TOTAAL' : 'TOTAL') + '</text>';
             } else {
-              svg += '<text x="' + (W - padR - 66) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#1f2326">' + esc(nl ? 'UITVOERING' : 'OPERATING') + '</text>';
+              svg += '<text x="' + (W - padR - 78) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#1f2326">' + esc(nl ? 'UITVOERING' : 'OPERATING') + '</text>';
               svg += '<text x="' + (W - padR) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc(nl ? 'TOTAAL' : 'TOTAL') + '</text>';
             }
             cSub.forEach(function(x, i){
@@ -3891,7 +3891,7 @@
                 svg += '<text x="' + (W - padR - 70) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" font-weight="600" fill="' + (diff >= 0 ? '#9a2c25' : '#2f6c6d') + '">' + esc(fmtOvhSigned(diff, cofogYr)) + '</text>';
                 svg += '<text x="' + (W - padR) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" fill="#6b6f72">' + esc(fmtOvhVal(x.total_m, cofogYr)) + '</text>';
               } else {
-                svg += '<text x="' + (W - padR - 66) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="700" fill="' + (isAdmin ? '#8a6627' : '#1f2326') + '">' + esc(fmtOvhVal(x.operating_m, cofogYr)) + '</text>';
+                svg += '<text x="' + (W - padR - 78) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="700" fill="' + (isAdmin ? '#8a6627' : '#1f2326') + '">' + esc(fmtOvhVal(x.operating_m, cofogYr)) + '</text>';
                 svg += '<text x="' + (W - padR) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" fill="#6b6f72">' + esc(fmtOvhVal(x.total_m, cofogYr)) + '</text>';
               }
               svg += '<title>' + esc((nl ? x.nl : x.en) + ' (' + cofogYr + ') — ' + (nl ? 'Uitvoering D1+P2: ' : 'Operating D1+P2: ') + fmtOvhVal(x.operating_m, cofogYr) + ' (' + (nl ? 'Personeel ' : 'Staff ') + fmtOvhVal(x.staff_m, cofogYr) + ' + ' + (nl ? 'Materieel ' : 'Goods ') + fmtOvhVal(x.goods_m, cofogYr) + ') | ' + (nl ? 'Totaal: ' : 'Total: ') + fmtOvhVal(x.total_m, cofogYr)) + '</title>';
@@ -3994,13 +3994,13 @@
           if (chC && mins.length) {
             var sortedM = mins.slice().sort(function(a, b){ return isBroad ? (b.broad_m - a.broad_m) : (b.own_m - a.own_m); });
             var topM = sortedM.filter(function(m){ return isBroad ? m.broad_m > 0 : m.own_m > 0; }).slice(0, 12);
-            var rowH = 30, mt = 28, mb = 14, padR = 10, W = 780, lblW = 264, rightW = 132;
+            var rowH = 30, mt = 28, mb = 14, padR = 10, W = 804, lblW = 264, rightW = 158;
             var barW = W - lblW - rightW - padR - 10;
             var H = mt + topM.length * rowH + mb;
             var maxB = Math.max.apply(null, topM.map(function(m){ return isBroad ? m.broad_m : m.own_m; })) || 1;
             var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(nl ? 'Apparaatskosten per ministerie' : 'Apparatus costs by ministry') + '">';
             svg += '<text x="' + lblW + '" y="16" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#2f6c6d">' + esc(isBroad ? (nl ? ('EIGEN APPARAAT + AGENTSCHAPPEN + ZBO’S (' + mYr + ' JV)') : ('OWN APPARATUS + AGENCIES + ZBOS (' + mYr + ' JV)')) : (nl ? ('EIGEN MINISTERIE-APPARAAT (' + mYr + ' JV)') : ('OWN MINISTRY APPARATUS (' + mYr + ' JV)'))) + '</text>';
-            svg += '<text x="' + (W - padR - 58) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#1f2326">' + esc(nl ? 'BEDRAG' : 'AMOUNT') + '</text>';
+            svg += '<text x="' + (W - padR - 84) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#1f2326">' + esc(nl ? 'BEDRAG' : 'AMOUNT') + '</text>';
             svg += '<text x="' + (W - padR) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc(nl ? '% VAN BEGR.' : '% OF MIN.') + '</text>';
             topM.forEach(function(m, i){
               var y = mt + i * rowH, cy = y + rowH / 2;
@@ -4018,7 +4018,7 @@
                   cx += w;
                 }
               });
-              svg += '<text x="' + (W - padR - 58) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="700" fill="#1f2326">' + esc(fmtOvhVal(isBroad ? m.broad_m : m.own_m, mYr)) + '</text>';
+              svg += '<text x="' + (W - padR - 84) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="700" fill="#1f2326">' + esc(fmtOvhVal(isBroad ? m.broad_m : m.own_m, mYr)) + '</text>';
               svg += '<text x="' + (W - padR) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" fill="#6b6f72">' + (isBroad ? m.broad_pct : m.own_pct).toFixed(1) + '%</text>';
               svg += '<title>' + esc(m.chapter + ' ' + m.name + ' — ' + (nl ? 'Eigen apparaat: ' : 'Own: ') + fmtOvhVal(m.own_m, mYr) + ' (' + (nl ? 'Personeel ' : 'Staff ') + fmtOvhVal(m.staff_m, mYr) + ', ' + (nl ? 'Materieel ' : 'Material ') + fmtOvhVal(m.material_m, mYr) + ') | ' + (nl ? 'Agentschappen: ' : 'Agencies: ') + fmtOvhVal(m.agencies_m, mYr) + ' | ' + (nl ? 'ZBO’s: ' : 'ZBOs: ') + fmtOvhVal(m.zbos_m, mYr)) + '</title>';
             });
