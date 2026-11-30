@@ -109,6 +109,11 @@
  ],
  "artifacts": [
   {
+   "name": "budget-trajectory.json",
+   "bytes": 27563,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/budget-trajectory.json"
+  },
+  {
    "name": "candidate-gifts-2025.csv",
    "bytes": 141906,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/candidate-gifts-2025.csv"

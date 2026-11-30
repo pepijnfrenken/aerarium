@@ -47,6 +47,8 @@ def main() -> int:
 
     prov_path = OUT / "provenance.json"
     prov = json.loads(prov_path.read_text(encoding="utf-8")) if prov_path.exists() else None
+    traj_path = OUT / "budget-trajectory.json"
+    traj = json.loads(traj_path.read_text(encoding="utf-8")) if traj_path.exists() else None
 
     # Each page declares the sources it draws on. The party page's strip described the party registers only, and this
     # payload carried no provenance of its own, so a reader of the state side had no list of what it was built from.
@@ -68,6 +70,7 @@ def main() -> int:
         # The page's route back to its own documents: findings and probes parsed from docs/INDEX.md, artifacts read
         # off out/. None means the step has not run, which the page renders as an absence rather than an empty list.
         "provenance": prov,
+        "trajectory": traj,
         "year": gov.get("year"),
         "unit": "EUR thousand",
         "spend": {

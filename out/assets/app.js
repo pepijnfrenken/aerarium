@@ -1737,7 +1737,7 @@
   }
 
   /* ==========================================================================================
-     6. MINISTRY / DEPARTMENT BUBBLE EXPLORER + DOSSIER + COMPARISON (state.html)
+     6. MINISTRY / DEPARTMENT BUBBLE EXPLORER + 2024–2027 TRAJECTORY + SHIFTS (state.html)
      ========================================================================================== */
   var statePayloadEl = document.getElementById('state-data');
   if (statePayloadEl && statePayloadEl.textContent && document.getElementById('state-bubbles')) {
@@ -1745,27 +1745,7 @@
     try { S = JSON.parse(statePayloadEl.textContent); } catch (e) { S = null; }
     if (S && S.spend) {
       var sp = S.spend, jn = S.join || {}, out = S.outside || {}, rk = S.rekenkamer || {};
-      var persPct = (sp.personnel_k && sp.programme_k) ? (100 * sp.personnel_k / sp.programme_k) : null;
-
-      // KPI strip
-      var skpi = document.getElementById('state-kpis');
-      if (skpi) {
-        skpi.innerHTML = [
-          { lbl: 'Expenditure Axis (2024)', val: fmtEurCompact((sp.expenditure_axis_k || 0) * 1000), sub: 'vuo = U realised (JV), gross' },
-          { lbl: 'Programme Spending', val: fmtEurCompact((sp.programme_k || 0) * 1000), sub: 'Less loans & inter-chapter transfers', accent: true },
-          { lbl: 'Personnel Instrument', val: fmtEurCompact((sp.personnel_k || 0) * 1000), sub: (persPct != null ? fmtPct(persPct, 2) : 'n/a') + ' of programme (6 chapters omit)' },
-          { lbl: 'Register Join (Vocabulary)', val: jn.joinable_share != null ? fmtPct(jn.joinable_share * 100, 1) : 'n/a', sub: '50.4% policy labels · 0.97% blank/0' }
-        ].map(function(k){
-          return '<div class="kpi'+(k.accent?' accent':'')+'">' +
-            '<div class="kpi-label">'+esc(k.lbl)+'</div>' +
-            '<div class="kpi-val">'+esc(k.val)+'</div>' +
-            '<div class="kpi-sub">'+esc(k.sub)+'</div>' +
-          '</div>';
-        }).join('');
-      }
-
-      // Build unified ministry/chapter index
-      var chapters = (sp.all_chapters && sp.all_chapters.length ? sp.all_chapters : sp.ranked_chapters || []);
+      var trajSeries = (S.trajectory && S.trajectory.series) ? S.trajectory.series : null;
       var rkAll = rk.by_chapter_all || rk.by_chapter || {};
       var outByCh = {};
       (out.rows || []).forEach(function(r){
@@ -1775,32 +1755,96 @@
       });
 
       var CH_ACRONYM = {
-        'XV': 'SZW', 'VIII': 'OCW', 'B': 'Gemeente', 'VI': 'JenV',
-        'IX': 'FIN', 'XVI': 'VWS', 'X': 'DEF', 'VII': 'BZK',
-        'V': 'BZ', 'XIII': 'EZ', 'C': 'Provincie', 'XVII': 'BHOS',
-        'XIV': 'LNV', 'XII': 'IenW', 'A': 'Infra', 'H': 'BES', 'IV': 'KR'
+        'I': 'Koning', 'II': 'Staten-Gen.', 'III': 'AZ', 'IV': 'KR',
+        'V': 'BZ', 'VI': 'JenV', 'VII': 'BZK', 'VIII': 'OCW',
+        'IX': 'FIN', 'X': 'DEF', 'XII': 'IenW', 'XIII': 'EZ',
+        'XIV': 'LNV', 'XV': 'SZW', 'XVI': 'VWS', 'XVII': 'BHOS',
+        'XX': 'AenM', 'XXII': 'VRO', 'XXIII': 'KGG',
+        'A': 'Mobiliteit', 'B': 'Gemeente', 'C': 'Provincie',
+        'F': 'Dierf.', 'H': 'BES', 'J': 'Delta', 'K': 'DMF', 'L': 'NGF', 'M': 'Klimaatf.'
       };
 
-      var CH = {};
-      chapters.forEach(function(c){
-        CH[c.chapter] = {
-          code: c.chapter,
-          abbr: CH_ACRONYM[c.chapter] || c.chapter,
-          name: c.name,
-          spending_k: c.spending_k || 0,
-          non_spending_k: c.non_spending_k != null ? c.non_spending_k : null,
-          personnel_k: c.personnel_k != null ? c.personnel_k : null,
-          rk_attachments: rkAll[c.chapter] || 0,
-          outside_k: outByCh[c.chapter] ? outByCh[c.chapter].total_k : 0,
-          outside_rows: outByCh[c.chapter] ? outByCh[c.chapter].rows : []
-        };
-      });
+      var PHASE_META = {
+        '2025_JV':  { yr: 2025, fase: 'JV',  label: '2025 Realised (JV)',  banner: '<b>2025 Realised (JV):</b> actual annual-account expenditure from Rijksfinanciën (CC-0). Includes new 2025 ministries AenM (XX), VRO (XXII), and KGG (XXIII).' },
+        '2026_OWB': { yr: 2026, fase: 'OWB', label: '2026 Budget (OWB)',   banner: '<b>2026 Proposed Budget (OWB):</b> budgeted ceiling, <b>not</b> realised spending. From 2025 OWB onward, VWS (XVI) includes ~€ 100 bn of premium-financed healthcare (Zvw/Wlz).' },
+        '2027_OWB': { yr: 2027, fase: 'OWB', label: '2027 Plan (OWB)',     banner: '<b>2027 Proposed Plan (OWB):</b> draft budget plan only — subject to parliamentary amendment and supplementary budgets, <b>not</b> realised spending.' },
+        '2024_JV':  { yr: 2024, fase: 'JV',  label: '2024 Realised (JV)',  banner: '<b>2024 Realised (JV):</b> latest year with full recipient-register (Rung 4) overlap (2017–2024) and pre-split ministry structure.' }
+      };
 
+      var activeSKey = (trajSeries && trajSeries['2025_JV']) ? '2025_JV' : '2024_JV';
+      var activeShiftKey = '2024_JV:2025_JV';
       var stateMetric = 'spending';
       var selectedCh = 'XV';
-      var compareChs = ['XV', 'VIII', 'XVI', 'IX'];
+      var compareChs = ['XV', 'VIII', 'XVI', 'X'];
 
-      function buildStateBubbleItems(){
+      function getSeriesData(skey){
+        if (trajSeries && trajSeries[skey]) return trajSeries[skey];
+        return {
+          year: S.year || 2024, fase: 'JV', status: 'realised',
+          national: sp,
+          chapters: (sp.all_chapters && sp.all_chapters.length ? sp.all_chapters : sp.ranked_chapters || [])
+        };
+      }
+
+      function buildChapterMap(skey){
+        var sd = getSeriesData(skey);
+        var map = {};
+        (sd.chapters || []).forEach(function(c){
+          map[c.chapter] = {
+            code: c.chapter,
+            abbr: CH_ACRONYM[c.chapter] || c.chapter,
+            name: c.name,
+            fase: c.fase || sd.fase || 'JV',
+            spending_k: c.spending_k || 0,
+            non_spending_k: c.non_spending_k != null ? c.non_spending_k : null,
+            personnel_k: c.personnel_k != null ? c.personnel_k : null,
+            rk_attachments: rkAll[c.chapter] || 0,
+            outside_k: outByCh[c.chapter] ? outByCh[c.chapter].total_k : 0,
+            outside_rows: outByCh[c.chapter] ? outByCh[c.chapter].rows : []
+          };
+        });
+        return { sd: sd, map: map };
+      }
+
+      function getChapterHistory(code){
+        var keys = ['2024_JV', '2025_JV', '2026_OWB', '2027_OWB'];
+        return keys.map(function(k){
+          var sd = trajSeries && trajSeries[k];
+          var hit = sd ? (sd.chapters || []).filter(function(c){ return c.chapter === code; })[0] : null;
+          return {
+            key: k,
+            year: sd ? sd.year : parseInt(k, 10),
+            fase: sd ? sd.fase : (k.indexOf('OWB') >= 0 ? 'OWB' : 'JV'),
+            spending_k: hit ? hit.spending_k : null
+          };
+        });
+      }
+
+      function renderStateKPIs(sd){
+        var nat = sd.national || sp;
+        var persPct = (nat.personnel_k && nat.programme_k) ? (100 * nat.personnel_k / nat.programme_k) : null;
+        var pm = PHASE_META[activeSKey] || { yr: sd.year, fase: sd.fase };
+        var bannerEl = document.getElementById('state-phase-banner');
+        if (bannerEl) bannerEl.innerHTML = pm.banner || '';
+
+        var skpi = document.getElementById('state-kpis');
+        if (skpi) {
+          skpi.innerHTML = [
+            { lbl: 'Expenditure Axis (' + pm.yr + ' ' + pm.fase + ')', val: fmtEurCompact((nat.expenditure_axis_k || 0) * 1000), sub: 'vuo = U (' + (pm.fase === 'JV' ? 'realised' : 'proposed budget') + '), ' + (sd.chapters ? sd.chapters.length : 0) + ' chapters' },
+            { lbl: 'Programme Spending', val: fmtEurCompact((nat.programme_k || 0) * 1000), sub: 'Less loans & inter-chapter transfers', accent: true },
+            { lbl: 'Personnel Instrument', val: fmtEurCompact((nat.personnel_k || 0) * 1000), sub: (persPct != null ? fmtPct(persPct, 2) : 'n/a') + ' of programme (where reported)' },
+            { lbl: 'Register Join (Vocabulary)', val: jn.joinable_share != null ? fmtPct(jn.joinable_share * 100, 1) : 'n/a', sub: '2016–2025 JV · 50.4% policy labels' }
+          ].map(function(k){
+            return '<div class="kpi'+(k.accent?' accent':'')+'">' +
+              '<div class="kpi-label">'+esc(k.lbl)+'</div>' +
+              '<div class="kpi-val">'+esc(k.val)+'</div>' +
+              '<div class="kpi-sub">'+esc(k.sub)+'</div>' +
+            '</div>';
+          }).join('');
+        }
+      }
+
+      function buildStateBubbleItems(CH, sd){
         return Object.keys(CH).map(function(code){
           var c = CH[code];
           var val = stateMetric === 'rekenkamer' ? c.rk_attachments
@@ -1817,45 +1861,65 @@
             value: val,
             valLabel: valLbl,
             accentShare: stateMetric === 'outside' ? 1 : (hasOutside ? 0.35 : 0),
-            baseStroke: '#39434b',
+            baseStroke: sd.fase === 'OWB' ? '#a8823f' : '#39434b',
             accentStroke: '#9a2c25',
             fill: '#fffdf8',
             tip: c.abbr + ' · Chapter ' + code + ' — ' + c.name + '\n' +
-                 '2024 programme:   ' + fmtEurCompact(c.spending_k * 1000) + '\n' +
+                 sd.year + ' ' + sd.fase + ' programme: ' + fmtEurCompact(c.spending_k * 1000) + '\n' +
                  'Rekenkamer att.:  ' + NF.format(c.rk_attachments) + ' (titles)\n' +
                  'Outside-approp.:  ' + (c.outside_k > 0 ? fmtEurCompact(c.outside_k * 1000) : 'none')
           };
         }).filter(Boolean);
       }
 
-      function renderStateDossier(code){
+      function renderStateDossier(code, CH, sd){
         var el = document.getElementById('state-dossier');
         var c = CH[code];
         if (!el || !c) return;
+        var nat = sd.national || sp;
         var inCmp = compareChs.indexOf(code) >= 0;
-        var natShare = sp.programme_k ? fmtPct(100 * c.spending_k / sp.programme_k, 1) : 'n/a';
+        var natShare = nat.programme_k ? fmtPct(100 * c.spending_k / nat.programme_k, 1) : 'n/a';
         var persShare = (c.personnel_k && c.spending_k) ? fmtPct(100 * c.personnel_k / c.spending_k, 1) : null;
 
+        // 4-year trajectory strip
+        var hist = getChapterHistory(code);
+        var maxH = Math.max.apply(null, hist.map(function(h){ return h.spending_k || 0; }).concat([1]));
+        var trajHtml = '<div class="d-block"><h4>2024–2027 trajectory (JV realised vs OWB plan)</h4><div class="d-traj">' +
+          hist.map(function(h){
+            var w = h.spending_k != null && maxH > 0 ? Math.max(4, (h.spending_k / maxH) * 100) : 0;
+            var isCur = h.key === activeSKey;
+            var cls = 'd-tcol' + (h.fase === 'OWB' ? ' owb' : '') + (isCur ? ' cur' : '');
+            return '<div class="'+cls+'">' +
+              '<div class="dt-y"><span>'+h.year+'</span><span class="phase-tag '+(h.fase==='OWB'?'owb':'jv')+'">'+h.fase+'</span></div>' +
+              '<div class="dt-v">'+esc(h.spending_k != null ? fmtEurCompact(h.spending_k * 1000) : 'absent')+'</div>' +
+              '<div class="dt-bar"><i style="width:'+w.toFixed(1)+'%"></i></div>' +
+            '</div>';
+          }).join('') + '</div></div>';
+
         var outHtml = c.outside_rows.length
-          ? '<div class="d-block"><h4>Outside-appropriation overshoots ('+c.outside_rows.length+' groups)</h4><ul class="d-list">' +
-            c.outside_rows.slice(0, 6).map(function(r){
+          ? '<div class="d-block"><h4>Outside-appropriation overshoots (2017–24, '+c.outside_rows.length+' groups)</h4><ul class="d-list">' +
+            c.outside_rows.slice(0, 5).map(function(r){
               return '<li><span class="d-name">'+r.jaar+' · '+esc(r.instrument)+'</span><span class="n">'+esc(fmtEurCompact(r.overshoot_k * 1000))+'</span></li>';
             }).join('') + '</ul></div>'
-          : '<div class="d-note">No outside-appropriation overshoot groups recorded for '+esc(c.abbr)+' (chapter '+esc(code)+').</div>';
+          : '<div class="d-note">No outside-appropriation overshoot groups recorded for '+esc(c.abbr)+' (chapter '+esc(code)+') in the 2017–2024 register.</div>';
+
+        var vwsNote = (code === 'XVI' && sd.fase === 'OWB')
+          ? '<div class="d-note"><b>Accounting scope:</b> From 2025 OWB onward, VWS includes ~€ 100 bn of premium-financed healthcare (Zvw/Wlz) inside OWB, whereas JV reports only the ~€ 16 bn appropriated budget.</div>'
+          : '';
 
         el.innerHTML =
           '<div class="dossier-head">' +
             '<div><h3 class="dossier-title">'+esc(c.abbr)+' · '+esc(c.name)+'</h3>' +
-            '<div class="dossier-sub">Budget Chapter '+esc(c.code)+' · Rijksbegroting 2024 realised (JV) · '+esc(natShare)+' of national programme spending</div></div>' +
+            '<div class="dossier-sub">Budget Chapter '+esc(c.code)+' · '+sd.year+' '+esc(sd.fase)+' ('+(sd.fase==='JV'?'realised':'proposed')+') · '+esc(natShare)+' of national programme</div></div>' +
             '<button type="button" class="cmp-btn'+(inCmp?' active':'')+'" id="state-cmp-toggle">'+(inCmp ? '✓ Comparing' : '+ Compare')+'</button>' +
           '</div>' +
           '<div class="d-metrics">' +
             '<div class="d-stat"><div class="dl">Programme Spending</div><div class="dv">'+esc(fmtEurCompact(c.spending_k * 1000))+'</div><div class="ds">'+esc(fmtEurExact(c.spending_k * 1000))+'</div></div>' +
             '<div class="d-stat"><div class="dl">Financial &amp; Transfers</div><div class="dv">'+esc(c.non_spending_k != null ? fmtEurCompact(c.non_spending_k * 1000) : 'n/a')+'</div><div class="ds">Excluded from programme</div></div>' +
-            '<div class="d-stat"><div class="dl">Personnel Instrument</div><div class="dv">'+esc(c.personnel_k != null ? fmtEurCompact(c.personnel_k * 1000) : 'not published')+'</div><div class="ds">'+(persShare ? persShare + ' of chapter programme' : 'No personnel row in JV')+'</div></div>' +
+            '<div class="d-stat"><div class="dl">Personnel Instrument</div><div class="dv">'+esc(c.personnel_k != null ? fmtEurCompact(c.personnel_k * 1000) : 'not published')+'</div><div class="ds">'+(persShare ? persShare + ' of chapter programme' : 'No personnel row')+'</div></div>' +
             '<div class="d-stat"><div class="dl">Rekenkamer Titles</div><div class="dv">'+esc(NF.format(c.rk_attachments))+'</div><div class="ds">Title-vocabulary attachments</div></div>' +
           '</div>' +
-          outHtml;
+          trajHtml + vwsNote + outHtml;
 
         var cmpToggle = document.getElementById('state-cmp-toggle');
         if (cmpToggle) {
@@ -1871,9 +1935,91 @@
         }
       }
 
-      function renderStateCompare(){
+      function renderStateShifts(){
+        var rowsEl = document.getElementById('state-shift-rows');
+        var newEl = document.getElementById('state-shift-new');
+        var noteEl = document.getElementById('state-shift-note');
+        if (!rowsEl || !trajSeries) return;
+
+        var parts = activeShiftKey.split(':');
+        var k1 = parts[0], k2 = parts[1];
+        var s1 = trajSeries[k1], s2 = trajSeries[k2];
+        if (!s1 || !s2) return;
+
+        var m1 = {}, m2 = {};
+        (s1.chapters || []).forEach(function(c){ m1[c.chapter] = c; });
+        (s2.chapters || []).forEach(function(c){ m2[c.chapter] = c; });
+
+        var comparable = [], noBaseline = [];
+        var allCodes = Object.keys(m1).concat(Object.keys(m2)).filter(function(v, i, a){ return a.indexOf(v) === i; });
+        allCodes.forEach(function(code){
+          var a = m1[code], b = m2[code];
+          var abbr = CH_ACRONYM[code] || code;
+          var name = (b && b.name) || (a && a.name) || code;
+          if (!a || !b) {
+            if (b && b.spending_k > 0) {
+              noBaseline.push({ code: code, abbr: abbr, name: name, val_k: b.spending_k });
+            }
+            return;
+          }
+          var delta = (b.spending_k || 0) - (a.spending_k || 0);
+          if (Math.abs(delta) < 1000) return; // < €1m noise
+          var pctChg = a.spending_k > 0 ? (100 * delta / a.spending_k) : null;
+          comparable.push({ code: code, abbr: abbr, name: name, v1: a.spending_k, v2: b.spending_k, delta: delta, pct: pctChg });
+        });
+
+        comparable.sort(function(x, y){ return y.delta - x.delta; });
+        var maxAbs = Math.max.apply(null, comparable.map(function(r){ return Math.abs(r.delta); }).concat([1]));
+
+        if (noteEl) {
+          var isOwb = s2.fase === 'OWB';
+          noteEl.innerHTML = 'Comparing <b>' + s1.year + ' ' + s1.fase + '</b> → <b>' + s2.year + ' ' + s2.fase + '</b> (same phase; ' +
+            (isOwb ? 'proposed budget plans, not realised expenditure' : 'realised annual accounts') +
+            '). Chapters absent in ' + s1.year + ' are listed separately below rather than treated as € 0. Click any row to open its dossier.';
+        }
+
+        rowsEl.innerHTML = comparable.map(function(r){
+          var w = Math.max(2, (Math.abs(r.delta) / maxAbs) * 100);
+          var isPos = r.delta >= 0;
+          var sign = isPos ? '+' : '−';
+          var valTxt = sign + fmtEurCompact(Math.abs(r.delta) * 1000);
+          var tip = r.abbr + ' (' + r.code + ') — ' + r.name + '\n' +
+                    s1.year + ' ' + s1.fase + ': ' + fmtEurCompact(r.v1 * 1000) + '\n' +
+                    s2.year + ' ' + s2.fase + ': ' + fmtEurCompact(r.v2 * 1000) + '\n' +
+                    'Change: ' + valTxt + (r.pct != null ? ' (' + (isPos ? '+' : '') + r.pct.toFixed(1) + '%)' : '');
+          return '<div class="srow" data-scode="'+esc(r.code)+'" data-tip="'+esc(tip)+'">' +
+            '<div class="srow-lbl">'+esc(r.abbr)+'<span>'+esc(r.code)+'</span></div>' +
+            '<div class="srow-neg">'+(isPos ? '' : '<div class="sbar-neg" style="width:'+w.toFixed(1)+'%"></div>')+'</div>' +
+            '<div class="srow-axis"></div>' +
+            '<div class="srow-pos">'+(isPos ? '<div class="sbar-pos" style="width:'+w.toFixed(1)+'%"></div>' : '')+'</div>' +
+            '<div class="srow-val '+(isPos?'pos':'neg')+'">'+esc(valTxt)+'</div>' +
+          '</div>';
+        }).join('');
+
+        arr(rowsEl.querySelectorAll('.srow[data-scode]')).forEach(function(row){
+          row.addEventListener('click', function(){
+            selectedCh = row.getAttribute('data-scode');
+            refreshStateExplorer();
+          });
+        });
+
+        if (newEl) {
+          if (noBaseline.length) {
+            noBaseline.sort(function(a,b){ return b.val_k - a.val_k; });
+            newEl.innerHTML = '<span>New or no ' + s1.year + ' ' + s1.fase + ' baseline:</span>' +
+              noBaseline.map(function(nb){
+                return '<span class="shift-new-pill" title="'+esc(nb.name)+'"><b>'+esc(nb.abbr)+'</b> ('+esc(nb.code)+'): '+esc(fmtEurCompact(nb.val_k * 1000))+'</span>';
+              }).join('');
+          } else {
+            newEl.innerHTML = '';
+          }
+        }
+      }
+
+      function renderStateCompare(CH, sd){
         var pickerEl = document.getElementById('state-compare-picker');
         var gridEl = document.getElementById('state-compare-grid');
+        var nat = sd.national || sp;
         var allOpts = Object.keys(CH).sort(function(a,b){ return CH[b].spending_k - CH[a].spending_k; }).map(function(code){
           var c = CH[code];
           return { id: code, label: c.abbr + ' (' + code + ')', title: c.name };
@@ -1904,8 +2050,8 @@
           return;
         }
         var rows = [
-          { label: '2024 Programme Spending', num: function(x){ return x.c.spending_k; }, fmt: function(x){ return fmtEurCompact(x.c.spending_k * 1000); } },
-          { label: 'Share of National', num: function(x){ return sp.programme_k ? (100 * x.c.spending_k / sp.programme_k) : null; }, fmt: function(x){ return sp.programme_k ? fmtPct(100 * x.c.spending_k / sp.programme_k, 1) : 'n/a'; } },
+          { label: sd.year + ' ' + sd.fase + ' Programme', num: function(x){ return x.c.spending_k; }, fmt: function(x){ return fmtEurCompact(x.c.spending_k * 1000); } },
+          { label: 'Share of National', num: function(x){ return nat.programme_k ? (100 * x.c.spending_k / nat.programme_k) : null; }, fmt: function(x){ return nat.programme_k ? fmtPct(100 * x.c.spending_k / nat.programme_k, 1) : 'n/a'; } },
           { label: 'Financial & Transfers', num: function(x){ return x.c.non_spending_k; }, fmt: function(x){ return x.c.non_spending_k != null ? fmtEurCompact(x.c.non_spending_k * 1000) : 'n/a'; } },
           { label: 'Personnel Instrument', num: function(x){ return x.c.personnel_k; }, fmt: function(x){ return x.c.personnel_k != null ? fmtEurCompact(x.c.personnel_k * 1000) : 'not published'; } },
           { label: 'Outside-Appropriation', num: function(x){ return x.c.outside_k; }, fmt: function(x){ return x.c.outside_k > 0 ? fmtEurCompact(x.c.outside_k * 1000) : 'none'; } },
@@ -1947,7 +2093,10 @@
       }
 
       function refreshStateExplorer(){
-        var items = buildStateBubbleItems();
+        var built = buildChapterMap(activeSKey);
+        var sd = built.sd, CH = built.map;
+        renderStateKPIs(sd);
+        var items = buildStateBubbleItems(CH, sd);
         if (!items.some(function(x){ return x.id === selectedCh; }) && items.length) {
           selectedCh = items[0].id;
         }
@@ -1969,10 +2118,18 @@
             });
           });
         }
-        renderStateDossier(selectedCh);
-        renderStateCompare();
+        renderStateDossier(selectedCh, CH, sd);
+        renderStateCompare(CH, sd);
+        renderStateShifts();
       }
 
+      arr(document.querySelectorAll('#state-year-pills .ypill')).forEach(function(b){
+        b.addEventListener('click', function(){
+          activeSKey = b.getAttribute('data-skey');
+          arr(document.querySelectorAll('#state-year-pills .ypill')).forEach(function(x){ x.classList.toggle('active', x === b); });
+          refreshStateExplorer();
+        });
+      });
       arr(document.querySelectorAll('#state-metric-pills .mpill')).forEach(function(b){
         b.addEventListener('click', function(){
           stateMetric = b.getAttribute('data-metric');
@@ -1980,10 +2137,18 @@
           refreshStateExplorer();
         });
       });
+      arr(document.querySelectorAll('#state-shift-pills .mpill')).forEach(function(b){
+        b.addEventListener('click', function(){
+          activeShiftKey = b.getAttribute('data-shift');
+          arr(document.querySelectorAll('#state-shift-pills .mpill')).forEach(function(x){ x.classList.toggle('active', x === b); });
+          renderStateShifts();
+        });
+      });
       arr(document.querySelectorAll('#state-compare-presets .preset-btn')).forEach(function(b){
         b.addEventListener('click', function(){
           var pr = b.getAttribute('data-preset');
-          compareChs = pr === 'clear' ? [] : pr.split(',').filter(function(x){ return CH[x]; });
+          var built = buildChapterMap(activeSKey);
+          compareChs = pr === 'clear' ? [] : pr.split(',').filter(function(x){ return built.map[x]; });
           refreshStateExplorer();
         });
       });
@@ -2052,7 +2217,9 @@
       s_cmp_title: 'Compare ministries side by side',
       spr_top4: 'Top 4 (SZW, OCW, Gem., JenV)',
       spr_out: 'Outside-approp. (SZW, VWS, FIN, DEF)',
-      spr_rk: 'Most Rekenkamer (FIN, BZK, KR, DEF)'
+      spr_new: '2025+ Ministries (AenM, VRO, KGG, DEF)',
+      s_year_lbl: 'Year & phase',
+      s_shifts_title: 'Where money is moving — year-over-year shifts (same phase)'
     },
     nl: {
       tab_parties: 'Partijen en giften',
@@ -2095,7 +2262,7 @@
       snav_rung6: 'Trede 6 (Rekenkamer)',
       snav_limits: 'Grenzen & bronnen',
       s_size_by: 'Grootte ministeries op',
-      sm_spending: 'Programma-uitgaven 2024',
+      sm_spending: 'Programma-uitgaven',
       sm_rk: 'Rekenkamer-titelkoppelingen',
       sm_outside: 'Buiten de begroting (overschrijding)',
       sleg_prog: 'programma-uitgaven',
@@ -2104,7 +2271,9 @@
       s_cmp_title: 'Ministeries naast elkaar vergelijken',
       spr_top4: 'Top 4 (SZW, OCW, Gem., JenV)',
       spr_out: 'Buiten begroting (SZW, VWS, FIN, DEF)',
-      spr_rk: 'Meeste Rekenkamer (FIN, BZK, KR, DEF)'
+      spr_new: 'Ministeries 2025+ (AenM, VRO, KGG, DEF)',
+      s_year_lbl: 'Jaar & fase',
+      s_shifts_title: 'Waar het geld heen beweegt — jaar-op-jaar verschuivingen (zelfde fase)'
     }
   };
 

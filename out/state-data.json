@@ -132,6 +132,11 @@
   ],
   "artifacts": [
    {
+    "name": "budget-trajectory.json",
+    "bytes": 27563,
+    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/budget-trajectory.json"
+   },
+   {
     "name": "candidate-gifts-2025.csv",
     "bytes": 141906,
     "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/candidate-gifts-2025.csv"
@@ -243,6 +248,1215 @@
    }
   ],
   "note": "Findings and probes are parsed from docs/INDEX.md, which is where this project records what each document claims; the artifact list is the contents of out/. Links point at the repository, so a reader can open the document that carries every figure on this page."
+ },
+ "trajectory": {
+  "generated_by": "scripts/fetch_budget_series.py",
+  "retrieved_at": "2026-11-30",
+  "fetch_errors": [],
+  "source": {
+   "url": "https://www.rijksfinancien.nl/open-data/api/json/budgettaire_tabellen",
+   "licence": "CC-0 / publiek domein (Ministerie van Financien)",
+   "unit": "EUR thousand (vuo = U, expenditure axis only)",
+   "note": "2024 and 2025 carry realised accounts (JV). 2025, 2026 and 2027 carry proposed budgets (OWB), which are plans/ceilings and NOT realised expenditure. Note that from 2025 OWB onward, Chapter XVI (VWS) includes premium-financed healthcare (Zvw/Wlz, ~EUR 100 bn) inside OWB while JV still reports only the ~EUR 16 bn appropriated budget, and from 2025 onward new ministries XX (Asiel en Migratie), XXII (VRO) and XXIII (Klimaat en Groene Groei) split off from VI (JenV), VII (BZK) and XIII (EZ). Always compare within the same phase."
+  },
+  "series": {
+   "2024_JV": {
+    "key": "2024_JV",
+    "year": 2024,
+    "fase": "JV",
+    "status": "realised",
+    "chapters_count": 20,
+    "national": {
+     "expenditure_axis_k": 409686579,
+     "programme_k": 339852678,
+     "financial_k": 59267080,
+     "interchapter_k": 10566821,
+     "personnel_k": 17503748
+    },
+    "chapters": [
+     {
+      "chapter": "XV",
+      "name": "Sociale Zaken en Werkgelegenheid",
+      "fase": "JV",
+      "spending_k": 110211151,
+      "axis_k": 110270517,
+      "non_spending_k": 59366,
+      "personnel_k": 511117
+     },
+     {
+      "chapter": "VIII",
+      "name": "Onderwijs, Cultuur en Wetenschap",
+      "fase": "JV",
+      "spending_k": 53448818,
+      "axis_k": 56463783,
+      "non_spending_k": 3014965,
+      "personnel_k": 365321
+     },
+     {
+      "chapter": "B",
+      "name": "Gemeentefonds",
+      "fase": "JV",
+      "spending_k": 43835927,
+      "axis_k": 43835927,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "VI",
+      "name": "Justitie en Veiligheid",
+      "fase": "JV",
+      "spending_k": 25483438,
+      "axis_k": 25483438,
+      "non_spending_k": 0,
+      "personnel_k": 1447008
+     },
+     {
+      "chapter": "IX",
+      "name": "Financiën en Nationale Schuld",
+      "fase": "JV",
+      "spending_k": 21725430,
+      "axis_k": 76312346,
+      "non_spending_k": 54586916,
+      "personnel_k": 4521103
+     },
+     {
+      "chapter": "XVI",
+      "name": "Volksgezondheid, Welzijn en Sport",
+      "fase": "JV",
+      "spending_k": 15729481,
+      "axis_k": 15750919,
+      "non_spending_k": 21438,
+      "personnel_k": 509869
+     },
+     {
+      "chapter": "X",
+      "name": "Defensie",
+      "fase": "JV",
+      "spending_k": 12358734,
+      "axis_k": 12448211,
+      "non_spending_k": 89477,
+      "personnel_k": 8308166
+     },
+     {
+      "chapter": "VII",
+      "name": "Binnenlandse Zaken en Koninkrijksrelaties",
+      "fase": "JV",
+      "spending_k": 10762328,
+      "axis_k": 10925271,
+      "non_spending_k": 162943,
+      "personnel_k": 466542
+     },
+     {
+      "chapter": "V",
+      "name": "Buitenlandse Zaken",
+      "fase": "JV",
+      "spending_k": 10187379,
+      "axis_k": 10187379,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XIII",
+      "name": "Economische Zaken en Klimaat",
+      "fase": "JV",
+      "spending_k": 8775808,
+      "axis_k": 10009670,
+      "non_spending_k": 1233862,
+      "personnel_k": 551702
+     },
+     {
+      "chapter": "K",
+      "name": "Defensiematerieelbegrotingsfonds",
+      "fase": "JV",
+      "spending_k": 7584506,
+      "axis_k": 7584506,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "C",
+      "name": "Provinciefonds",
+      "fase": "JV",
+      "spending_k": 3954345,
+      "axis_k": 3954345,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XVII",
+      "name": "Buitenlandse Handel en Ontwikkelingssamenwerking",
+      "fase": "JV",
+      "spending_k": 3945006,
+      "axis_k": 3985806,
+      "non_spending_k": 40800,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XIV",
+      "name": "Landbouw, Natuur en Voedselkwaliteit",
+      "fase": "JV",
+      "spending_k": 3937436,
+      "axis_k": 4043955,
+      "non_spending_k": 106519,
+      "personnel_k": 196179
+     },
+     {
+      "chapter": "XII",
+      "name": "Infrastructuur en Waterstaat",
+      "fase": "JV",
+      "spending_k": 3510189,
+      "axis_k": 13918645,
+      "non_spending_k": 10408456,
+      "personnel_k": 602353
+     },
+     {
+      "chapter": "A",
+      "name": "Mobiliteitsfonds",
+      "fase": "JV",
+      "spending_k": 3397282,
+      "axis_k": 3397282,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "J",
+      "name": "Deltafonds",
+      "fase": "JV",
+      "spending_k": 777574,
+      "axis_k": 777574,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "H",
+      "name": "BES-fonds",
+      "fase": "JV",
+      "spending_k": 103883,
+      "axis_k": 103883,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "IV",
+      "name": "Koninkrijksrelaties",
+      "fase": "JV",
+      "spending_k": 103039,
+      "axis_k": 212198,
+      "non_spending_k": 109159,
+      "personnel_k": 24388
+     },
+     {
+      "chapter": "L",
+      "name": "Nationaal Groeifonds",
+      "fase": "JV",
+      "spending_k": 20924,
+      "axis_k": 20924,
+      "non_spending_k": 0,
+      "personnel_k": null
+     }
+    ]
+   },
+   "2025_JV": {
+    "key": "2025_JV",
+    "year": 2025,
+    "fase": "JV",
+    "status": "realised",
+    "chapters_count": 24,
+    "national": {
+     "expenditure_axis_k": 418618692,
+     "programme_k": 364520048,
+     "financial_k": 39542123,
+     "interchapter_k": 10697576,
+     "personnel_k": 14524438
+    },
+    "chapters": [
+     {
+      "chapter": "XV",
+      "name": "Sociale Zaken en Werkgelegenheid",
+      "fase": "JV",
+      "spending_k": 119946611,
+      "axis_k": 119947996,
+      "non_spending_k": 1385,
+      "personnel_k": 522536
+     },
+     {
+      "chapter": "VIII",
+      "name": "Onderwijs, Cultuur en Wetenschap",
+      "fase": "JV",
+      "spending_k": 57160779,
+      "axis_k": 59531879,
+      "non_spending_k": 2371100,
+      "personnel_k": 374394
+     },
+     {
+      "chapter": "B",
+      "name": "Gemeentefonds",
+      "fase": "JV",
+      "spending_k": 47701568,
+      "axis_k": 47701568,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "VI",
+      "name": "Justitie en Veiligheid",
+      "fase": "JV",
+      "spending_k": 18821388,
+      "axis_k": 18871912,
+      "non_spending_k": 50524,
+      "personnel_k": 1429538
+     },
+     {
+      "chapter": "IX",
+      "name": "Financiën en Nationale Schuld",
+      "fase": "JV",
+      "spending_k": 17826138,
+      "axis_k": 57019144,
+      "non_spending_k": 39193006,
+      "personnel_k": 778160
+     },
+     {
+      "chapter": "XVI",
+      "name": "Volksgezondheid, Welzijn en Sport",
+      "fase": "JV",
+      "spending_k": 16193745,
+      "axis_k": 16561155,
+      "non_spending_k": 367410,
+      "personnel_k": 517382
+     },
+     {
+      "chapter": "X",
+      "name": "Defensie",
+      "fase": "JV",
+      "spending_k": 15536960,
+      "axis_k": 15645271,
+      "non_spending_k": 108311,
+      "personnel_k": 8905864
+     },
+     {
+      "chapter": "V",
+      "name": "Buitenlandse Zaken",
+      "fase": "JV",
+      "spending_k": 12089341,
+      "axis_k": 12090041,
+      "non_spending_k": 700,
+      "personnel_k": null
+     },
+     {
+      "chapter": "K",
+      "name": "Defensiematerieelbegrotingsfonds",
+      "fase": "JV",
+      "spending_k": 10439990,
+      "axis_k": 10439990,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XXII",
+      "name": "Volkshuisvesting en Ruimtelijke Ordening",
+      "fase": "JV",
+      "spending_k": 8744405,
+      "axis_k": 8779502,
+      "non_spending_k": 35097,
+      "personnel_k": 0
+     },
+     {
+      "chapter": "XX",
+      "name": "Asiel en Migratie",
+      "fase": "JV",
+      "spending_k": 7610774,
+      "axis_k": 7610774,
+      "non_spending_k": 0,
+      "personnel_k": 108343
+     },
+     {
+      "chapter": "XXIII",
+      "name": "Klimaat en Groene Groei",
+      "fase": "JV",
+      "spending_k": 5231543,
+      "axis_k": 6071319,
+      "non_spending_k": 839776,
+      "personnel_k": null
+     },
+     {
+      "chapter": "VII",
+      "name": "Binnenlandse Zaken en Koninkrijksrelaties",
+      "fase": "JV",
+      "spending_k": 4437423,
+      "axis_k": 4437533,
+      "non_spending_k": 110,
+      "personnel_k": 629060
+     },
+     {
+      "chapter": "C",
+      "name": "Provinciefonds",
+      "fase": "JV",
+      "spending_k": 4101755,
+      "axis_k": 4101755,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "A",
+      "name": "Mobiliteitsfonds",
+      "fase": "JV",
+      "spending_k": 3992860,
+      "axis_k": 3992860,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XVII",
+      "name": "Buitenlandse Handel en Ontwikkelingshulp",
+      "fase": "JV",
+      "spending_k": 3769318,
+      "axis_k": 3790318,
+      "non_spending_k": 21000,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XIV",
+      "name": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "fase": "JV",
+      "spending_k": 3637103,
+      "axis_k": 3756876,
+      "non_spending_k": 119773,
+      "personnel_k": 196940
+     },
+     {
+      "chapter": "XII",
+      "name": "Infrastructuur en Waterstaat",
+      "fase": "JV",
+      "spending_k": 3381282,
+      "axis_k": 13905428,
+      "non_spending_k": 10524146,
+      "personnel_k": 616755
+     },
+     {
+      "chapter": "XIII",
+      "name": "Economische Zaken",
+      "fase": "JV",
+      "spending_k": 2769511,
+      "axis_k": 3117482,
+      "non_spending_k": 347971,
+      "personnel_k": 421504
+     },
+     {
+      "chapter": "J",
+      "name": "Deltafonds",
+      "fase": "JV",
+      "spending_k": 919842,
+      "axis_k": 919842,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "IV",
+      "name": "Koninkrijksrelaties",
+      "fase": "JV",
+      "spending_k": 113913,
+      "axis_k": 232248,
+      "non_spending_k": 118335,
+      "personnel_k": 23962
+     },
+     {
+      "chapter": "H",
+      "name": "BES-fonds",
+      "fase": "JV",
+      "spending_k": 93799,
+      "axis_k": 93799,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "L",
+      "name": "Nationaal Groeifonds",
+      "fase": "JV",
+      "spending_k": 0,
+      "axis_k": 0,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "M",
+      "name": "Klimaatfonds",
+      "fase": "JV",
+      "spending_k": 0,
+      "axis_k": 0,
+      "non_spending_k": 0,
+      "personnel_k": null
+     }
+    ]
+   },
+   "2025_OWB": {
+    "key": "2025_OWB",
+    "year": 2025,
+    "fase": "OWB",
+    "status": "proposed_budget",
+    "chapters_count": 26,
+    "national": {
+     "expenditure_axis_k": 446714562,
+     "programme_k": 430642397,
+     "financial_k": 4245222,
+     "interchapter_k": 11826943,
+     "personnel_k": 13183436
+    },
+    "chapters": [
+     {
+      "chapter": "XV",
+      "name": "Sociale Zaken en Werkgelegenheid",
+      "fase": "OWB",
+      "spending_k": 114593418,
+      "axis_k": 114595799,
+      "non_spending_k": 2381,
+      "personnel_k": 488476
+     },
+     {
+      "chapter": "XVI",
+      "name": "Volksgezondheid, Welzijn en Sport",
+      "fase": "OWB",
+      "spending_k": 113484105,
+      "axis_k": 113841803,
+      "non_spending_k": 357698,
+      "personnel_k": 479624
+     },
+     {
+      "chapter": "VIII",
+      "name": "Onderwijs, Cultuur en Wetenschap",
+      "fase": "OWB",
+      "spending_k": 54181674,
+      "axis_k": 57596669,
+      "non_spending_k": 3414995,
+      "personnel_k": 344805
+     },
+     {
+      "chapter": "B",
+      "name": "Gemeentefonds",
+      "fase": "OWB",
+      "spending_k": 44896000,
+      "axis_k": 44896000,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "VI",
+      "name": "Justitie en Veiligheid",
+      "fase": "OWB",
+      "spending_k": 18296430,
+      "axis_k": 18325442,
+      "non_spending_k": 29012,
+      "personnel_k": 1322767
+     },
+     {
+      "chapter": "V",
+      "name": "Buitenlandse Zaken",
+      "fase": "OWB",
+      "spending_k": 12236892,
+      "axis_k": 12262122,
+      "non_spending_k": 25230,
+      "personnel_k": 648207
+     },
+     {
+      "chapter": "X",
+      "name": "Defensie",
+      "fase": "OWB",
+      "spending_k": 12162105,
+      "axis_k": 12244137,
+      "non_spending_k": 82032,
+      "personnel_k": 8206653
+     },
+     {
+      "chapter": "K",
+      "name": "Defensiematerieelbegrotingsfonds",
+      "fase": "OWB",
+      "spending_k": 9775495,
+      "axis_k": 9775495,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XX",
+      "name": "Asiel en Migratie",
+      "fase": "OWB",
+      "spending_k": 9480898,
+      "axis_k": 9480898,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XXII",
+      "name": "Volkshuisvesting en Ruimtelijke Ordening",
+      "fase": "OWB",
+      "spending_k": 9344071,
+      "axis_k": 9387116,
+      "non_spending_k": 43045,
+      "personnel_k": null
+     },
+     {
+      "chapter": "VII",
+      "name": "Binnenlandse Zaken en Koninkrijksrelaties",
+      "fase": "OWB",
+      "spending_k": 5073252,
+      "axis_k": 5083939,
+      "non_spending_k": 10687,
+      "personnel_k": 530783
+     },
+     {
+      "chapter": "XIV",
+      "name": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "fase": "OWB",
+      "spending_k": 4650635,
+      "axis_k": 4731438,
+      "non_spending_k": 80803,
+      "personnel_k": 196062
+     },
+     {
+      "chapter": "XXIII",
+      "name": "Klimaat en Groene Groei",
+      "fase": "OWB",
+      "spending_k": 4491786,
+      "axis_k": 4509390,
+      "non_spending_k": 17604,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XII",
+      "name": "Infrastructuur en Waterstaat",
+      "fase": "OWB",
+      "spending_k": 3637740,
+      "axis_k": 14110978,
+      "non_spending_k": 10473238,
+      "personnel_k": 557088
+     },
+     {
+      "chapter": "C",
+      "name": "Provinciefonds",
+      "fase": "OWB",
+      "spending_k": 3552438,
+      "axis_k": 3552438,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XVII",
+      "name": "Buitenlandse Handel en Ontwikkelingshulp",
+      "fase": "OWB",
+      "spending_k": 3548126,
+      "axis_k": 3598126,
+      "non_spending_k": 50000,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XIII",
+      "name": "Economische Zaken",
+      "fase": "OWB",
+      "spending_k": 2971756,
+      "axis_k": 3251698,
+      "non_spending_k": 279942,
+      "personnel_k": 386034
+     },
+     {
+      "chapter": "A",
+      "name": "Mobiliteitsfonds",
+      "fase": "OWB",
+      "spending_k": 2286831,
+      "axis_k": 2286831,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "J",
+      "name": "Deltafonds",
+      "fase": "OWB",
+      "spending_k": 1722968,
+      "axis_k": 1722968,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "IV",
+      "name": "Koninkrijksrelaties",
+      "fase": "OWB",
+      "spending_k": 102000,
+      "axis_k": 148449,
+      "non_spending_k": 46449,
+      "personnel_k": 22937
+     },
+     {
+      "chapter": "H",
+      "name": "BES-fonds",
+      "fase": "OWB",
+      "spending_k": 88642,
+      "axis_k": 88642,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "I",
+      "name": "De Koning",
+      "fase": "OWB",
+      "spending_k": 50828,
+      "axis_k": 58896,
+      "non_spending_k": 8068,
+      "personnel_k": null
+     },
+     {
+      "chapter": "III",
+      "name": "Algemene Zaken",
+      "fase": "OWB",
+      "spending_k": 7565,
+      "axis_k": 7565,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "F",
+      "name": "Diergezondheidsfonds",
+      "fase": "OWB",
+      "spending_k": 6742,
+      "axis_k": 6742,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "L",
+      "name": "Nationaal Groeifonds",
+      "fase": "OWB",
+      "spending_k": 0,
+      "axis_k": 393158,
+      "non_spending_k": 393158,
+      "personnel_k": null
+     },
+     {
+      "chapter": "M",
+      "name": "Klimaatfonds",
+      "fase": "OWB",
+      "spending_k": 0,
+      "axis_k": 757823,
+      "non_spending_k": 757823,
+      "personnel_k": null
+     }
+    ]
+   },
+   "2026_OWB": {
+    "key": "2026_OWB",
+    "year": 2026,
+    "fase": "OWB",
+    "status": "proposed_budget",
+    "chapters_count": 27,
+    "national": {
+     "expenditure_axis_k": 555110499,
+     "programme_k": 499495299,
+     "financial_k": 54616832,
+     "interchapter_k": 998368,
+     "personnel_k": 23144850
+    },
+    "chapters": [
+     {
+      "chapter": "XV",
+      "name": "Sociale Zaken en Werkgelegenheid",
+      "fase": "OWB",
+      "spending_k": 126382384,
+      "axis_k": 126405063,
+      "non_spending_k": 22679,
+      "personnel_k": 517384
+     },
+     {
+      "chapter": "XVI",
+      "name": "Volksgezondheid, Welzijn en Sport",
+      "fase": "OWB",
+      "spending_k": 118436281,
+      "axis_k": 118681458,
+      "non_spending_k": 245177,
+      "personnel_k": 491218
+     },
+     {
+      "chapter": "VIII",
+      "name": "Onderwijs, Cultuur en Wetenschap",
+      "fase": "OWB",
+      "spending_k": 54551423,
+      "axis_k": 57033064,
+      "non_spending_k": 2481641,
+      "personnel_k": 352999
+     },
+     {
+      "chapter": "B",
+      "name": "Gemeentefonds",
+      "fase": "OWB",
+      "spending_k": 47525903,
+      "axis_k": 47525903,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "IX",
+      "name": "Financiën en Nationale Schuld",
+      "fase": "OWB",
+      "spending_k": 23049634,
+      "axis_k": 66338143,
+      "non_spending_k": 43288509,
+      "personnel_k": 821555
+     },
+     {
+      "chapter": "X",
+      "name": "Defensie",
+      "fase": "OWB",
+      "spending_k": 21325877,
+      "axis_k": 21415229,
+      "non_spending_k": 89352,
+      "personnel_k": 17007880
+     },
+     {
+      "chapter": "VI",
+      "name": "Justitie en Veiligheid",
+      "fase": "OWB",
+      "spending_k": 18596347,
+      "axis_k": 18596347,
+      "non_spending_k": 0,
+      "personnel_k": 1298001
+     },
+     {
+      "chapter": "V",
+      "name": "Buitenlandse Zaken",
+      "fase": "OWB",
+      "spending_k": 16622426,
+      "axis_k": 16647656,
+      "non_spending_k": 25230,
+      "personnel_k": 733480
+     },
+     {
+      "chapter": "K",
+      "name": "Defensiematerieelbegrotingsfonds",
+      "fase": "OWB",
+      "spending_k": 13525299,
+      "axis_k": 13525299,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "A",
+      "name": "Mobiliteitsfonds",
+      "fase": "OWB",
+      "spending_k": 10468556,
+      "axis_k": 10468556,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XXII",
+      "name": "Volkshuisvesting en Ruimtelijke Ordening",
+      "fase": "OWB",
+      "spending_k": 9239242,
+      "axis_k": 9366858,
+      "non_spending_k": 127616,
+      "personnel_k": 87516
+     },
+     {
+      "chapter": "XX",
+      "name": "Asiel en Migratie",
+      "fase": "OWB",
+      "spending_k": 8940024,
+      "axis_k": 8940024,
+      "non_spending_k": 0,
+      "personnel_k": 109588
+     },
+     {
+      "chapter": "XXIII",
+      "name": "Klimaat en Groene Groei",
+      "fase": "OWB",
+      "spending_k": 5768974,
+      "axis_k": 13713962,
+      "non_spending_k": 7944988,
+      "personnel_k": null
+     },
+     {
+      "chapter": "VII",
+      "name": "Binnenlandse Zaken en Koninkrijksrelaties",
+      "fase": "OWB",
+      "spending_k": 4757183,
+      "axis_k": 4757827,
+      "non_spending_k": 644,
+      "personnel_k": 475397
+     },
+     {
+      "chapter": "XIV",
+      "name": "Landbouw, Visserij, Voedselzekerheid en Natuur",
+      "fase": "OWB",
+      "spending_k": 4180993,
+      "axis_k": 4263755,
+      "non_spending_k": 82762,
+      "personnel_k": 208714
+     },
+     {
+      "chapter": "XII",
+      "name": "Infrastructuur en Waterstaat",
+      "fase": "OWB",
+      "spending_k": 3727823,
+      "axis_k": 3759518,
+      "non_spending_k": 31695,
+      "personnel_k": 616713
+     },
+     {
+      "chapter": "C",
+      "name": "Provinciefonds",
+      "fase": "OWB",
+      "spending_k": 3696842,
+      "axis_k": 3696842,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XVII",
+      "name": "Buitenlandse Handel en Ontwikkeling",
+      "fase": "OWB",
+      "spending_k": 3516210,
+      "axis_k": 3572210,
+      "non_spending_k": 56000,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XIII",
+      "name": "Economische Zaken",
+      "fase": "OWB",
+      "spending_k": 2835902,
+      "axis_k": 3320871,
+      "non_spending_k": 484969,
+      "personnel_k": 399856
+     },
+     {
+      "chapter": "J",
+      "name": "Deltafonds",
+      "fase": "OWB",
+      "spending_k": 1924064,
+      "axis_k": 1924064,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "IV",
+      "name": "Koninkrijksrelaties",
+      "fase": "OWB",
+      "spending_k": 126883,
+      "axis_k": 222151,
+      "non_spending_k": 95268,
+      "personnel_k": 24549
+     },
+     {
+      "chapter": "III",
+      "name": "Algemene Zaken",
+      "fase": "OWB",
+      "spending_k": 110711,
+      "axis_k": 110711,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "H",
+      "name": "BES-fonds",
+      "fase": "OWB",
+      "spending_k": 95808,
+      "axis_k": 95808,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "I",
+      "name": "De Koning",
+      "fase": "OWB",
+      "spending_k": 52377,
+      "axis_k": 60792,
+      "non_spending_k": 8415,
+      "personnel_k": null
+     },
+     {
+      "chapter": "F",
+      "name": "Diergezondheidsfonds",
+      "fase": "OWB",
+      "spending_k": 38133,
+      "axis_k": 38133,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "L",
+      "name": "Nationaal Groeifonds",
+      "fase": "OWB",
+      "spending_k": 0,
+      "axis_k": 150192,
+      "non_spending_k": 150192,
+      "personnel_k": null
+     },
+     {
+      "chapter": "M",
+      "name": "Klimaatfonds",
+      "fase": "OWB",
+      "spending_k": 0,
+      "axis_k": 480063,
+      "non_spending_k": 480063,
+      "personnel_k": null
+     }
+    ]
+   },
+   "2027_OWB": {
+    "key": "2027_OWB",
+    "year": 2027,
+    "fase": "OWB",
+    "status": "proposed_plan",
+    "chapters_count": 27,
+    "national": {
+     "expenditure_axis_k": 573457852,
+     "programme_k": 525335777,
+     "financial_k": 46794280,
+     "interchapter_k": 1327795,
+     "personnel_k": 15453475
+    },
+    "chapters": [
+     {
+      "chapter": "XV",
+      "name": "Sociale Zaken en Werkgelegenheid",
+      "fase": "OWB",
+      "spending_k": 134154854,
+      "axis_k": 134189074,
+      "non_spending_k": 34220,
+      "personnel_k": 540589
+     },
+     {
+      "chapter": "XVI",
+      "name": "Volksgezondheid Welzijn en Sport",
+      "fase": "OWB",
+      "spending_k": 124417537,
+      "axis_k": 124752873,
+      "non_spending_k": 335336,
+      "personnel_k": 478862
+     },
+     {
+      "chapter": "VIII",
+      "name": "Onderwijs Cultuur en Wetenschap",
+      "fase": "OWB",
+      "spending_k": 58841657,
+      "axis_k": 60774324,
+      "non_spending_k": 1932667,
+      "personnel_k": 366177
+     },
+     {
+      "chapter": "B",
+      "name": "Gemeentefonds",
+      "fase": "OWB",
+      "spending_k": 49955681,
+      "axis_k": 49955681,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "IX",
+      "name": "Financiën en Nationale Schuld",
+      "fase": "OWB",
+      "spending_k": 29153685,
+      "axis_k": 64823646,
+      "non_spending_k": 35669961,
+      "personnel_k": 717414
+     },
+     {
+      "chapter": "VI",
+      "name": "Justitie en Veiligheid",
+      "fase": "OWB",
+      "spending_k": 19901070,
+      "axis_k": 19901520,
+      "non_spending_k": 450,
+      "personnel_k": 1370625
+     },
+     {
+      "chapter": "V",
+      "name": "Buitenlandse Zaken",
+      "fase": "OWB",
+      "spending_k": 17707806,
+      "axis_k": 17734036,
+      "non_spending_k": 26230,
+      "personnel_k": 764685
+     },
+     {
+      "chapter": "X",
+      "name": "Defensie",
+      "fase": "OWB",
+      "spending_k": 14665833,
+      "axis_k": 14792147,
+      "non_spending_k": 126314,
+      "personnel_k": 9271490
+     },
+     {
+      "chapter": "K",
+      "name": "Defensiematerieelbegrotingsfonds",
+      "fase": "OWB",
+      "spending_k": 13994319,
+      "axis_k": 14131637,
+      "non_spending_k": 137318,
+      "personnel_k": null
+     },
+     {
+      "chapter": "A",
+      "name": "Mobiliteitsfonds",
+      "fase": "OWB",
+      "spending_k": 10737886,
+      "axis_k": 10737886,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XXII",
+      "name": "Volkshuisvesting en Ruimtelijke Ordening",
+      "fase": "OWB",
+      "spending_k": 10076406,
+      "axis_k": 10150279,
+      "non_spending_k": 73873,
+      "personnel_k": 7698
+     },
+     {
+      "chapter": "XX",
+      "name": "Asiel en Migratie",
+      "fase": "OWB",
+      "spending_k": 8198222,
+      "axis_k": 8198222,
+      "non_spending_k": 0,
+      "personnel_k": 71650
+     },
+     {
+      "chapter": "XXIII",
+      "name": "Klimaat en Groene Groei",
+      "fase": "OWB",
+      "spending_k": 6766846,
+      "axis_k": 14881792,
+      "non_spending_k": 8114946,
+      "personnel_k": 0
+     },
+     {
+      "chapter": "VII",
+      "name": "Binnenlandse Zaken en Koninkrijksrelaties",
+      "fase": "OWB",
+      "spending_k": 4808644,
+      "axis_k": 4810993,
+      "non_spending_k": 2349,
+      "personnel_k": 533060
+     },
+     {
+      "chapter": "XII",
+      "name": "Infrastructuur en Waterstaat",
+      "fase": "OWB",
+      "spending_k": 4251379,
+      "axis_k": 4251379,
+      "non_spending_k": 0,
+      "personnel_k": 606073
+     },
+     {
+      "chapter": "XIV",
+      "name": "Landbouw Visserij Voedselzekerheid en Natuur",
+      "fase": "OWB",
+      "spending_k": 4227103,
+      "axis_k": 4308631,
+      "non_spending_k": 81528,
+      "personnel_k": 228118
+     },
+     {
+      "chapter": "C",
+      "name": "Provinciefonds",
+      "fase": "OWB",
+      "spending_k": 4069723,
+      "axis_k": 4069723,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XVII",
+      "name": "Buitenlandse Handel en Ontwikkelingssamenwerking",
+      "fase": "OWB",
+      "spending_k": 3864325,
+      "axis_k": 3925325,
+      "non_spending_k": 61000,
+      "personnel_k": null
+     },
+     {
+      "chapter": "XIII",
+      "name": "Economische Zaken en Klimaat",
+      "fase": "OWB",
+      "spending_k": 3066638,
+      "axis_k": 3485544,
+      "non_spending_k": 418906,
+      "personnel_k": 474915
+     },
+     {
+      "chapter": "J",
+      "name": "Deltafonds",
+      "fase": "OWB",
+      "spending_k": 2065496,
+      "axis_k": 2065496,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "III",
+      "name": "Algemene Zaken",
+      "fase": "OWB",
+      "spending_k": 112663,
+      "axis_k": 112663,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "IV",
+      "name": "Koninkrijksrelaties",
+      "fase": "OWB",
+      "spending_k": 105759,
+      "axis_k": 202148,
+      "non_spending_k": 96389,
+      "personnel_k": 22119
+     },
+     {
+      "chapter": "H",
+      "name": "BES-fonds",
+      "fase": "OWB",
+      "spending_k": 95842,
+      "axis_k": 95842,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "I",
+      "name": "De Koning",
+      "fase": "OWB",
+      "spending_k": 53310,
+      "axis_k": 62060,
+      "non_spending_k": 8750,
+      "personnel_k": null
+     },
+     {
+      "chapter": "F",
+      "name": "Diergezondheidsfonds",
+      "fase": "OWB",
+      "spending_k": 43093,
+      "axis_k": 43093,
+      "non_spending_k": 0,
+      "personnel_k": null
+     },
+     {
+      "chapter": "L",
+      "name": "Nationaal Groeifonds",
+      "fase": "OWB",
+      "spending_k": 0,
+      "axis_k": 229661,
+      "non_spending_k": 229661,
+      "personnel_k": null
+     },
+     {
+      "chapter": "M",
+      "name": "Klimaat- en Energiefonds",
+      "fase": "OWB",
+      "spending_k": 0,
+      "axis_k": 772177,
+      "non_spending_k": 772177,
+      "personnel_k": null
+     }
+    ]
+   }
+  }
  },
  "year": 2024,
  "unit": "EUR thousand",
