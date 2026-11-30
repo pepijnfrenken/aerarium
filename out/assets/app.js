@@ -1603,35 +1603,91 @@
         }
       }
 
-      function renderPartyCompare(){
-        var grid = document.getElementById('party-compare-grid');
-        if (!grid) return;
-        if (!compareParties.length) {
-          grid.innerHTML = '<p class="panelnote" style="margin:0">Click <b>+ Compare</b> inside any party dossier above, or pick a preset, to compare up to 4 parties side by side.</p>';
+      function renderCompareMatrix(pickerEl, gridEl, allOpts, selectedIds, cols, rows, onToggle, onRemove, onInspect){
+        if (pickerEl) {
+          pickerEl.innerHTML = '<span class="compare-picker-lbl">Toggle (up to 4):</span>' +
+            allOpts.map(function(o){
+              var on = selectedIds.indexOf(o.id) >= 0;
+              return '<button type="button" class="cmp-chip'+(on?' active':'')+'" data-cid="'+esc(o.id)+'" title="'+esc(o.title || o.label)+'">'+esc(o.label)+'</button>';
+            }).join('');
+          arr(pickerEl.querySelectorAll('.cmp-chip[data-cid]')).forEach(function(b){
+            b.addEventListener('click', function(){ onToggle(b.getAttribute('data-cid')); });
+          });
+        }
+        if (!gridEl) return;
+        if (!cols.length) {
+          gridEl.innerHTML = '<p class="panelnote" style="margin:4px 0 0">Click any chip above, pick a preset, or click <b>+ Compare</b> in a dossier to compare up to 4 items side by side.</p>';
           return;
         }
-        grid.innerHTML = compareParties.map(function(id){
-          var rec = P[id];
-          if (!rec) return '';
-          var gShare = (rec.subSum != null && rec.giftSum != null && rec.total > 0) ? fmtPct(100 * rec.giftSum / rec.total, 1) : 'n/a';
-          var entShare = rec.typ ? fmtPct(rec.typ.entity_share, 1) : 'n/a';
-          return '<div class="cmp-col">' +
-            '<div class="cmp-col-head"><strong>'+esc(rec.name)+'</strong><button type="button" class="cmp-rm" data-rm="'+esc(id)+'" title="Remove">&times;</button></div>' +
-            '<div class="cmp-row"><span>2022–24 Subtotal</span><span class="n"><b>'+esc(fmtEurCompact(rec.total))+'</b></span></div>' +
-            '<div class="cmp-row"><span>State Subsidy</span><span class="n">'+esc(fmtEurCompact(rec.subSum))+'</span></div>' +
-            '<div class="cmp-row"><span>Private Gifts</span><span class="n">'+esc(fmtEurCompact(rec.giftSum))+'</span></div>' +
-            '<div class="cmp-row"><span>Gift Share (gross)</span><span class="n">'+esc(gShare)+'</span></div>' +
-            '<div class="cmp-row"><span>Entity Share of Gifts</span><span class="n">'+esc(entShare)+'</span></div>' +
-            '<div class="cmp-row"><span>2025 Election Gifts</span><span class="n">'+esc(rec.gifts2025 != null ? fmtEurCompact(rec.gifts2025) : (rec.joint2025Note ? 'GL-PvdA' : 'n/a'))+'</span></div>' +
-            '<div class="cmp-row"><span>2025 Seats</span><span class="n">'+esc(rec.seats2025 != null ? String(rec.seats2025) : '0')+'</span></div>' +
-          '</div>';
-        }).join('');
-        arr(grid.querySelectorAll('.cmp-rm[data-rm]')).forEach(function(b){
-          b.addEventListener('click', function(){
-            compareParties = compareParties.filter(function(x){ return x !== b.getAttribute('data-rm'); });
-            refreshPartyExplorer();
-          });
+        var thead = '<thead><tr><th class="cmp-metric-col">Metric</th>' + cols.map(function(c){
+          return '<th><div class="cmp-col-title">' +
+            '<strong style="cursor:pointer" data-insp="'+esc(c.id)+'" title="Open dossier">'+esc(c.title)+'</strong>' +
+            '<button type="button" class="cmp-rm" data-rm="'+esc(c.id)+'" title="Remove">&times;</button>' +
+          '</div>' + (c.sub ? '<div class="cmp-col-sub">'+esc(c.sub)+'</div>' : '') + '</th>';
+        }).join('') + '</tr></thead>';
+
+        var tbody = '<tbody>' + rows.map(function(row){
+          var vals = cols.map(function(c){ return row.num(c); });
+          var posVals = vals.filter(function(v){ return v != null && v > 0; });
+          var maxV = posVals.length ? Math.max.apply(null, posVals) : 0;
+          return '<tr><td class="cmp-m">'+esc(row.label)+'</td>' + cols.map(function(c, idx){
+            var v = vals[idx];
+            var txt = row.fmt(c);
+            var isBest = maxV > 0 && v != null && v === maxV && posVals.length > 1;
+            var pctW = (maxV > 0 && v != null && v > 0) ? Math.max(3, (v / maxV) * 100) : 0;
+            return '<td>' +
+              '<div class="cmp-cell-val'+(isBest?' best':'')+'"><span>'+esc(txt)+'</span></div>' +
+              (row.bar !== false && maxV > 0
+                ? '<div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:'+pctW.toFixed(1)+'%"></div></div>'
+                : '') +
+            '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody>';
+
+        gridEl.innerHTML = '<table class="cmp-table">' + thead + tbody + '</table>';
+        arr(gridEl.querySelectorAll('.cmp-rm[data-rm]')).forEach(function(b){
+          b.addEventListener('click', function(){ onRemove(b.getAttribute('data-rm')); });
         });
+        arr(gridEl.querySelectorAll('[data-insp]')).forEach(function(el){
+          el.addEventListener('click', function(){ onInspect(el.getAttribute('data-insp')); });
+        });
+      }
+
+      function renderPartyCompare(){
+        var allPartyOpts = Object.keys(P).sort(function(a,b){ return P[b].total - P[a].total; }).map(function(k){
+          return { id: k, label: k, title: k + ' · ' + fmtEurCompact(P[k].total) };
+        });
+        var cols = compareParties.filter(function(id){ return P[id]; }).map(function(id){
+          var rec = P[id];
+          return { id: id, title: rec.name, sub: rec.seats2025 != null ? (rec.seats2025 + ' seats (2025)') : '0 seats (2025)', rec: rec };
+        });
+        var rows = [
+          { label: '2022–24 Subtotal', num: function(c){ return c.rec.total; }, fmt: function(c){ return fmtEurCompact(c.rec.total); } },
+          { label: 'State Subsidy (22–24)', num: function(c){ return c.rec.subSum; }, fmt: function(c){ return fmtEurCompact(c.rec.subSum); } },
+          { label: 'Private Gifts (22–24)', num: function(c){ return c.rec.giftSum; }, fmt: function(c){ return fmtEurCompact(c.rec.giftSum); } },
+          { label: 'Gift Share (gross)', num: function(c){ return (c.rec.subSum != null && c.rec.giftSum != null && c.rec.total > 0) ? (100 * c.rec.giftSum / c.rec.total) : null; }, fmt: function(c){ return (c.rec.subSum != null && c.rec.giftSum != null && c.rec.total > 0) ? fmtPct(100 * c.rec.giftSum / c.rec.total, 1) : 'n/a'; } },
+          { label: 'Entity Share of Gifts', num: function(c){ return c.rec.typ ? c.rec.typ.entity_share : null; }, fmt: function(c){ return c.rec.typ ? fmtPct(c.rec.typ.entity_share, 1) : 'n/a'; } },
+          { label: '2025 Election Gifts', num: function(c){ return c.rec.gifts2025; }, fmt: function(c){ return c.rec.gifts2025 != null ? fmtEurCompact(c.rec.gifts2025) : (c.rec.joint2025Note ? 'GL-PvdA list' : 'n/a'); } }
+        ];
+        renderCompareMatrix(
+          document.getElementById('party-compare-picker'),
+          document.getElementById('party-compare-grid'),
+          allPartyOpts, compareParties, cols, rows,
+          function(id){
+            var idx = compareParties.indexOf(id);
+            if (idx >= 0) compareParties.splice(idx, 1);
+            else { if (compareParties.length >= 4) compareParties.shift(); compareParties.push(id); }
+            refreshPartyExplorer();
+          },
+          function(id){
+            compareParties = compareParties.filter(function(x){ return x !== id; });
+            refreshPartyExplorer();
+          },
+          function(id){
+            selectedParty = id;
+            refreshPartyExplorer();
+          }
+        );
       }
 
       function refreshPartyExplorer(){
@@ -1718,10 +1774,18 @@
         outByCh[r.chapter].rows.push(r);
       });
 
+      var CH_ACRONYM = {
+        'XV': 'SZW', 'VIII': 'OCW', 'B': 'Gemeente', 'VI': 'JenV',
+        'IX': 'FIN', 'XVI': 'VWS', 'X': 'DEF', 'VII': 'BZK',
+        'V': 'BZ', 'XIII': 'EZ', 'C': 'Provincie', 'XVII': 'BHOS',
+        'XIV': 'LNV', 'XII': 'IenW', 'A': 'Infra', 'H': 'BES', 'IV': 'KR'
+      };
+
       var CH = {};
       chapters.forEach(function(c){
         CH[c.chapter] = {
           code: c.chapter,
+          abbr: CH_ACRONYM[c.chapter] || c.chapter,
           name: c.name,
           spending_k: c.spending_k || 0,
           non_spending_k: c.non_spending_k != null ? c.non_spending_k : null,
@@ -1747,15 +1811,16 @@
           var valLbl = stateMetric === 'rekenkamer' ? (NF.format(val) + ' att.') : fmtEurCompact(val * 1000);
           return {
             id: code,
-            label: 'Ch. ' + code + ' · ' + c.name,
-            shortLabel: code,
+            abbr: c.abbr,
+            label: c.abbr + ' (Ch. ' + code + ') — ' + c.name,
+            shortLabel: c.abbr,
             value: val,
             valLabel: valLbl,
             accentShare: stateMetric === 'outside' ? 1 : (hasOutside ? 0.35 : 0),
             baseStroke: '#39434b',
             accentStroke: '#9a2c25',
             fill: '#fffdf8',
-            tip: 'Chapter ' + code + ' — ' + c.name + '\n' +
+            tip: c.abbr + ' · Chapter ' + code + ' — ' + c.name + '\n' +
                  '2024 programme:   ' + fmtEurCompact(c.spending_k * 1000) + '\n' +
                  'Rekenkamer att.:  ' + NF.format(c.rk_attachments) + ' (titles)\n' +
                  'Outside-approp.:  ' + (c.outside_k > 0 ? fmtEurCompact(c.outside_k * 1000) : 'none')
@@ -1776,12 +1841,12 @@
             c.outside_rows.slice(0, 6).map(function(r){
               return '<li><span class="d-name">'+r.jaar+' · '+esc(r.instrument)+'</span><span class="n">'+esc(fmtEurCompact(r.overshoot_k * 1000))+'</span></li>';
             }).join('') + '</ul></div>'
-          : '<div class="d-note">No outside-appropriation overshoot groups recorded for chapter '+esc(code)+'.</div>';
+          : '<div class="d-note">No outside-appropriation overshoot groups recorded for '+esc(c.abbr)+' (chapter '+esc(code)+').</div>';
 
         el.innerHTML =
           '<div class="dossier-head">' +
-            '<div><h3 class="dossier-title">Ch. '+esc(c.code)+' · '+esc(c.name)+'</h3>' +
-            '<div class="dossier-sub">Rijksbegroting 2024 realised (JV) · '+esc(natShare)+' of national programme spending</div></div>' +
+            '<div><h3 class="dossier-title">'+esc(c.abbr)+' · '+esc(c.name)+'</h3>' +
+            '<div class="dossier-sub">Budget Chapter '+esc(c.code)+' · Rijksbegroting 2024 realised (JV) · '+esc(natShare)+' of national programme spending</div></div>' +
             '<button type="button" class="cmp-btn'+(inCmp?' active':'')+'" id="state-cmp-toggle">'+(inCmp ? '✓ Comparing' : '+ Compare')+'</button>' +
           '</div>' +
           '<div class="d-metrics">' +
@@ -1807,30 +1872,75 @@
       }
 
       function renderStateCompare(){
-        var grid = document.getElementById('state-compare-grid');
-        if (!grid) return;
-        if (!compareChs.length) {
-          grid.innerHTML = '<p class="panelnote" style="margin:0">Click <b>+ Compare</b> inside any ministry dossier above, or pick a preset, to compare up to 4 chapters side by side.</p>';
+        var pickerEl = document.getElementById('state-compare-picker');
+        var gridEl = document.getElementById('state-compare-grid');
+        var allOpts = Object.keys(CH).sort(function(a,b){ return CH[b].spending_k - CH[a].spending_k; }).map(function(code){
+          var c = CH[code];
+          return { id: code, label: c.abbr + ' (' + code + ')', title: c.name };
+        });
+        if (pickerEl) {
+          pickerEl.innerHTML = '<span class="compare-picker-lbl">Toggle (up to 4):</span>' +
+            allOpts.map(function(o){
+              var on = compareChs.indexOf(o.id) >= 0;
+              return '<button type="button" class="cmp-chip'+(on?' active':'')+'" data-cid="'+esc(o.id)+'" title="'+esc(o.title)+'">'+esc(o.label)+'</button>';
+            }).join('');
+          arr(pickerEl.querySelectorAll('.cmp-chip[data-cid]')).forEach(function(b){
+            b.addEventListener('click', function(){
+              var id = b.getAttribute('data-cid');
+              var idx = compareChs.indexOf(id);
+              if (idx >= 0) compareChs.splice(idx, 1);
+              else { if (compareChs.length >= 4) compareChs.shift(); compareChs.push(id); }
+              refreshStateExplorer();
+            });
+          });
+        }
+        if (!gridEl) return;
+        var cols = compareChs.filter(function(code){ return CH[code]; }).map(function(code){
+          var c = CH[code];
+          return { id: code, title: c.abbr + ' (Ch. ' + c.code + ')', sub: c.name, c: c };
+        });
+        if (!cols.length) {
+          gridEl.innerHTML = '<p class="panelnote" style="margin:4px 0 0">Click any ministry chip above, pick a preset, or click <b>+ Compare</b> in a dossier to compare up to 4 chapters side by side.</p>';
           return;
         }
-        grid.innerHTML = compareChs.map(function(code){
-          var c = CH[code];
-          if (!c) return '';
-          var natShare = sp.programme_k ? fmtPct(100 * c.spending_k / sp.programme_k, 1) : 'n/a';
-          return '<div class="cmp-col">' +
-            '<div class="cmp-col-head"><strong>Ch. '+esc(c.code)+'</strong><button type="button" class="cmp-rm" data-rm="'+esc(code)+'" title="Remove">&times;</button></div>' +
-            '<div class="muted" style="font-family:var(--sans);font-size:11px;margin:-4px 0 8px">'+esc(c.name)+'</div>' +
-            '<div class="cmp-row"><span>2024 Programme</span><span class="n"><b>'+esc(fmtEurCompact(c.spending_k * 1000))+'</b></span></div>' +
-            '<div class="cmp-row"><span>Share of National</span><span class="n">'+esc(natShare)+'</span></div>' +
-            '<div class="cmp-row"><span>Non-Programme</span><span class="n">'+esc(c.non_spending_k != null ? fmtEurCompact(c.non_spending_k * 1000) : 'n/a')+'</span></div>' +
-            '<div class="cmp-row"><span>Personnel Instr.</span><span class="n">'+esc(c.personnel_k != null ? fmtEurCompact(c.personnel_k * 1000) : 'not published')+'</span></div>' +
-            '<div class="cmp-row"><span>Outside-Approp.</span><span class="n">'+esc(c.outside_k > 0 ? fmtEurCompact(c.outside_k * 1000) : 'none')+'</span></div>' +
-            '<div class="cmp-row"><span>Rekenkamer Att.</span><span class="n">'+esc(NF.format(c.rk_attachments))+'</span></div>' +
-          '</div>';
-        }).join('');
-        arr(grid.querySelectorAll('.cmp-rm[data-rm]')).forEach(function(b){
+        var rows = [
+          { label: '2024 Programme Spending', num: function(x){ return x.c.spending_k; }, fmt: function(x){ return fmtEurCompact(x.c.spending_k * 1000); } },
+          { label: 'Share of National', num: function(x){ return sp.programme_k ? (100 * x.c.spending_k / sp.programme_k) : null; }, fmt: function(x){ return sp.programme_k ? fmtPct(100 * x.c.spending_k / sp.programme_k, 1) : 'n/a'; } },
+          { label: 'Financial & Transfers', num: function(x){ return x.c.non_spending_k; }, fmt: function(x){ return x.c.non_spending_k != null ? fmtEurCompact(x.c.non_spending_k * 1000) : 'n/a'; } },
+          { label: 'Personnel Instrument', num: function(x){ return x.c.personnel_k; }, fmt: function(x){ return x.c.personnel_k != null ? fmtEurCompact(x.c.personnel_k * 1000) : 'not published'; } },
+          { label: 'Outside-Appropriation', num: function(x){ return x.c.outside_k; }, fmt: function(x){ return x.c.outside_k > 0 ? fmtEurCompact(x.c.outside_k * 1000) : 'none'; } },
+          { label: 'Rekenkamer Attachments', num: function(x){ return x.c.rk_attachments; }, fmt: function(x){ return NF.format(x.c.rk_attachments); } }
+        ];
+        var thead = '<thead><tr><th class="cmp-metric-col">Metric</th>' + cols.map(function(col){
+          return '<th><div class="cmp-col-title">' +
+            '<strong style="cursor:pointer" data-insp="'+esc(col.id)+'" title="Open dossier">'+esc(col.title)+'</strong>' +
+            '<button type="button" class="cmp-rm" data-rm="'+esc(col.id)+'" title="Remove">&times;</button>' +
+          '</div><div class="cmp-col-sub">'+esc(col.sub)+'</div></th>';
+        }).join('') + '</tr></thead>';
+        var tbody = '<tbody>' + rows.map(function(row){
+          var vals = cols.map(function(col){ return row.num(col); });
+          var posVals = vals.filter(function(v){ return v != null && v > 0; });
+          var maxV = posVals.length ? Math.max.apply(null, posVals) : 0;
+          return '<tr><td class="cmp-m">'+esc(row.label)+'</td>' + cols.map(function(col, idx){
+            var v = vals[idx];
+            var isBest = maxV > 0 && v != null && v === maxV && posVals.length > 1;
+            var pctW = (maxV > 0 && v != null && v > 0) ? Math.max(3, (v / maxV) * 100) : 0;
+            return '<td>' +
+              '<div class="cmp-cell-val'+(isBest?' best':'')+'"><span>'+esc(row.fmt(col))+'</span></div>' +
+              (maxV > 0 ? '<div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:'+pctW.toFixed(1)+'%"></div></div>' : '') +
+            '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody>';
+        gridEl.innerHTML = '<table class="cmp-table">' + thead + tbody + '</table>';
+        arr(gridEl.querySelectorAll('.cmp-rm[data-rm]')).forEach(function(b){
           b.addEventListener('click', function(){
             compareChs = compareChs.filter(function(x){ return x !== b.getAttribute('data-rm'); });
+            refreshStateExplorer();
+          });
+        });
+        arr(gridEl.querySelectorAll('[data-insp]')).forEach(function(el){
+          el.addEventListener('click', function(){
+            selectedCh = el.getAttribute('data-insp');
             refreshStateExplorer();
           });
         });
@@ -1850,7 +1960,7 @@
         if (pills) {
           pills.innerHTML = items.sort(function(a,b){ return b.value - a.value; }).map(function(it){
             var cls = 'bpill' + (it.id === selectedCh ? ' selected' : '') + (compareChs.indexOf(it.id) >= 0 ? ' in-compare' : '');
-            return '<button type="button" class="'+cls+'" data-cid="'+esc(it.id)+'" title="'+esc(it.label)+'">'+esc(it.id)+'</button>';
+            return '<button type="button" class="'+cls+'" data-cid="'+esc(it.id)+'" title="'+esc(it.label)+'">'+esc(it.abbr)+'<span class="bp-code">'+esc(it.id)+'</span></button>';
           }).join('');
           arr(pills.querySelectorAll('.bpill[data-cid]')).forEach(function(b){
             b.addEventListener('click', function(){
