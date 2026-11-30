@@ -2341,7 +2341,36 @@
       spr_out: 'Buiten begroting (SZW, VWS, FIN, DEF)',
       spr_new: 'Ministeries 2025+ (AenM, VRO, KGG, DEF)',
       s_year_lbl: 'Jaar & fase',
-      s_shifts_title: 'Waar het geld heen beweegt — jaar-op-jaar verschuivingen (zelfde fase)'
+      s_shifts_title: 'Waar het geld heen beweegt — jaar-op-jaar verschuivingen (zelfde fase)',
+      // Shared provenance & legends
+      prov_intro: 'Een cijfer dat de lezer niet kan controleren, moet de lezer op goed vertrouwen aannemen. Deze pagina toont uitsluitend berekende waarden die herleidbaar zijn tot onderstaande bestanden. De bevindingen beschrijven wat de data toonden op hun peildatum; de databestanden zijn de machineleesbare uitvoer; de code staat in de repository.',
+      prov_fp_head: 'Bevindingen en probes',
+      prov_fp_note: 'Uitgelezen uit <code>docs/INDEX.md</code>, waar dit project vastlegt wat elk document aantoont. Een bevinding beschrijft wat de data toonden; een probe beschrijft wat een bron teruggeeft.',
+      prov_art_head: 'Databestanden',
+      prov_art_note: 'Elke machineleesbare uitvoer met bestandsgrootte. Hieruit worden alle cijfers op deze pagina berekend; het overzicht van makers staat in <code>docs/MANIFEST.md</code>.',
+      leg_bnamed: 'gerealiseerd · op naam',
+      leg_brem: 'gerealiseerd · restant',
+      leg_bceil: 'begroot plafond',
+      // Party-side secondary prose
+      p_note_cred: 'Een schuld is een geldschuld van <b>€ 25.000 of meer</b>, uit een afzonderlijke opgave bij de verkiezingsstukken. Kortlopende schulden die binnen veertien dagen zijn afgelost en administratieve schulden hoeven niet te worden gemeld; natuurlijke personen worden alleen met voorletters, achternaam en woonplaats gepubliceerd. Schuld is geen inkomen en wordt nooit bij giften opgeteld.',
+      p_note_media: '<b>Dit is geregistreerde schuld, geen uitgave.</b> Het groepeert gemelde schulden van € 25.000 of meer aan media- en reclameleveranciers op de datum van indiening, over twee aparte periodes: 1 januari 2024 t/m 8 oktober 2025, en 9 t/m 29 oktober 2025. Drie beperkingen gelden: een crediteurnaam wijst op een sector, niet op het doel; het bedrag is wat nog openstond, niet wat al betaald is; en een lege regel bewijst geen tijdige betaling maar enkel dat er geen schuld boven de drempel is gemeld. Dit is dus nadrukkelijk geen ondergrens voor media-uitgaven. Crediteuren zijn op trefwoord ingedeeld; ',
+      p_leg_map: 'Partijen gesorteerd op een <b>tweebronnen-subtotaal</b>: geregistreerde subsidie plus bruto gemelde giften, 2022–2024. Dit is <b>niet het totale partij-inkomen</b> — het omvat alleen deze twee bronnen, exclusief contributies, beleggingen en fractiebudgetten. Balklengte op gedeelde schaal; minibalkjes per jaar binnen elke partij.',
+      p_note_ent: 'Unieke niet-lege <b>entiteit</b>-waarden uit de giftregels, exact zoals gepubliceerd en <b>niet samengevoegd</b>: spellingvarianten van één organisatie staan als aparte rijen. De partij komt uitsluitend uit het veld <b>partij</b> op dezelfde regel.',
+      p_note_nfrp1: 'NFRP is het <b>Nederlands Fonds voor Regionale Partnerschappen</b> (voorheen MATRA). Het onderdeel "Politieke Partijen" staat in hoofdstuk V (Buitenlandse Zaken) onder artikel Veiligheid en stabiliteit. Het is de enige plek in het open register waar de staat een <i>eigen stichting van een partij</i> als ontvanger noemt: de Wfpp-partijsubsidie stopt bij de partij zelf. ',
+      p_note_nfrp2: 'Bedragen in <b>€ duizend</b>. Omdat het register één ontvanger op meerdere manieren spelt, worden rijen gegroepeerd op <b>KvK-nummer</b> waar aanwezig (negen sleutels) en anders op genormaliseerde naam (twee sleutels: GroenLinks International, Forum for Democracy International). De groepering is <b>berekend, niet handmatig vastgesteld</b> — de tabel <code>adjudication</code> is leeg. Negentien spellingen vallen samen tot elf sleutels.',
+      p_note_fn: 'Jaarverslagen noemen deze instellingen en bedragen maar zelden hun doel; deze omschrijvingen komen uit statuten, jaarplannen of websites van de instelling zelf. Waar de naam volstaat, staat dat erbij.',
+      p_note_budget: '<b>Plafond</b> is het begrote bedrag; <b>gerealiseerd</b> is het jaarverslagcijfer. <b>Op naam</b> is wat het register aan een genoemde ontvanger toerekent en <b>anoniem</b> wat zonder naam is gepubliceerd. Het <b>restant</b> is geen gepubliceerd cijfer maar gerealiseerd minus op naam — een verschil tussen twee onafhankelijke publicaties, geen waarneming van ongemeld geld. Waar een component ontbreekt staat dat vermeld in plaats van € 0.',
+      // State-side secondary prose
+      st_lede_1: 'In 2024 bedroeg de uitgaven-as van het Rijk € 401 mld. Zonder leningen en overdrachten tussen hoofdstukken blijft € 331 mld aan programma-uitgaven over, waarvan € 17,5 mld als personeelsinstrument is geboekt. Dat is 5,28% van de programma-uitgaven en een ondergrens (geen loonsom): zes hoofdstukken publiceren helemaal geen personeelsregel.',
+      st_note_1a: 'Cijfers zijn geschaald naar k, m, bn of tn en afgerond op drie significante cijfers; het exacte eurobedrag staat in de tooltip en in de databestanden onder bronnen. Een hoofdstuktotaal is geen uitgave: het bevat ook ontvangsten, leningen en overdrachten naar andere hoofdstukken. De tabel hieronder trekt die af en houdt programma-uitgaven over.',
+      st_note_1b: 'Gerangschikt op programma-uitgaven, niet op het hoofdstuktotaal: op totaalbedrag staat Financiën bovenaan door leningen en schatkistbewegingen alleen.',
+      st_note_1c: 'De begroting en het ontvangersregister gebruiken beide het woord <b>instrument</b>, maar bedoelen iets anders: de begroting gebruikt beleidsregels, het register tien betalingstypes. De eerste tabel splitst de uitgaven naar label. De tweede toont drie filters voor vergelijkbaarheid — van gedeeld woord tot exacte overlap op jaar, hoofdstuk en type. Alles daarbuiten heet <b>niet vergelijkbaar</b>, nooit <b>afwezig</b>.',
+      st_note_1d: 'Deze betalingen aan ontvangers overschrijden de gelijknamige begrotingsregel met een factor die geen beleidskeuze verklaart. Ze zijn premie- en fondsgefinancierd: het geld bereikt een ontvanger, maar liep nooit via de begroting (trede 1). Geclassificeerd als <b>geregistreerd bij ontvanger, buiten de begroting gefinancierd</b>.',
+      st_lede_2: 'De Algemene Rekenkamer heeft 2.677 documenten binnen het bereik; 1.003 daarvan hebben op basis van hun titel een hoofdstukkoppeling (1.202 koppelingen in totaal). Geen enkele koppeling noemt een begrotingsartikel, dus geen enkele euro krijgt trede 6.',
+      st_note_2: 'De laatste trede van de keten is een Rekenkamer-bevinding op een begrotingsregel. Omdat er geen datafeed bestaat, is de hele publicatie-index via de sitemap verzameld. Een publicatie wordt alleen aan een hoofdstuk gekoppeld wanneer <b>de eigen titel</b> dat ministerie noemt; PDF-teksten zijn niet gelezen, dus broodtekst-treffers zijn <b>niet gemeten — niet nul</b>. De aantallen hieronder zijn <b>koppelingen</b> per publicatievorm, geen bevindingen.',
+      st_note_2a: 'Een rapport dat een ministerie noemt, noemt nog geen specifiek artikel. Trede 6 is dus <b>voor geen enkele euro geverifieerd</b>: hier worden uitsluitend titelkoppelingen per hoofdstuk geteld, geen oordelen over een begrotingsregel.',
+      st_limits_intro: 'Deze kant van het project volgt één grootboek vanaf de begroting naar buiten en stopt waar de documenten stoppen. Die grenzen staan hier expliciet benoemd.',
+      st_limits_list: '<li><b>Een plafond is geen betaling.</b> Begroot plafond, gerealiseerd, op naam en anoniem staan in aparte kolommen en worden nooit opgeteld.</li><li><b>Trede 2 ontbreekt.</b> De keten via Voorjaarsnota, Najaarsnota en suppletoire wetten vereist de suppletoire begrotingen, maar de open-data-API levert die niet: <code>phase=O1</code> en <code>phase=O2</code> geven de combinatie van ontwerp en jaarverslag terug.</li><li><b>De helft van de uitgaven is niet koppelbaar.</b> 50,4% van de gerealiseerde uitgaven draagt beleidsinstrumentnamen die het ontvangersregister nooit gebruikt — een naamgevingsverschil, geen geheimhouding.</li><li><b>Trede 4 beslaat 2017 t/m 2024.</b> Het ontvangersregister loopt niet verder door; jaren erbuiten zijn "niet gepubliceerd", nooit nul.</li><li><b>Trede 6 is alleen op titels.</b> Geen enkele PDF is gelezen; een titelvermelding van een ministerie is geen bevinding op een begrotingsartikel.</li><li><b>Alleen de Rijksoverheid.</b> Gemeenten, provincies, waterschappen en EU-fondsen vallen buiten het bereik van deze pagina.</li><li><b>Niets hier meet invloed.</b> Geldstromen worden vastgelegd, nooit op motief beoordeeld.</li>'
     }
   };
 
@@ -2504,10 +2533,33 @@
     'body text read': 'broodtekst gelezen',
     'Realised expenditure (2016–2025) by instrument-label vocabulary': 'Gerealiseerde uitgaven (2016–2025) naar instrumentvocabulaire',
     'AERARIUM · parties and gifts': 'AERARIUM · partijen en giften',
-    'AERARIUM · the Rijk': 'AERARIUM · het Rijk'
+    'AERARIUM · the Rijk': 'AERARIUM · het Rijk',
+    // Unit-bearing table header labels
+    'Gifts to 8 Oct': 'Giften t/m 8 okt',
+    'Final 3 weeks': 'Laatste 3 weken',
+    '2025 to the election': '2025 t/m verkiezing',
+    'Gifts, split': 'Giften, verdeling',
+    'Debts': 'Schulden',
+    'Donor rows': 'Donateurregels',
+    'State subsidy': 'Rijkssubsidie',
+    'Private gifts': 'Particuliere giften',
+    'Gift share, gross': 'Giftaandeel, bruto',
+    'Ceiling': 'Plafond',
+    'Realised': 'Gerealiseerd',
+    'Named': 'Op naam',
+    'Anonymous': 'Anoniem',
+    'Appropriation': 'Begroting',
+    'In the register': 'In het register',
+    'Seats': 'Zetels',
+    'Media creditors': 'Mediacrediteuren',
+    'Creditor records': 'Crediteurregels',
+    'Individual': 'Individu',
+    'Bequest': 'Nalatenschap',
+    'Vehicle': 'Partijvehikel',
+    'Entity share': 'Aandeel rechtspersonen'
   };
 
-  // Pattern replacements for dynamic HTML/text strings (phase banners, subtitles, shift notes, dossier headers)
+  // Pattern replacements for dynamic HTML/text strings (phase banners, subtitles, shift notes, dossier headers, ledes)
   var NL_REGEX = [
     [/^Expenditure Axis \((\d{4}) (JV|OWB)\)$/g, 'Uitgaven-as ($1 $2)'],
     [/^What it spends on \((\d{4}) (JV|OWB)\)$/g, 'Waar het geld heen gaat ($1 $2)'],
@@ -2534,7 +2586,17 @@
     [/<b>Accounting scope:<\/b> From 2025 OWB onward, VWS includes ~€ 100 bn of premium-financed healthcare \(Zvw\/Wlz\) inside OWB, whereas JV reports only the ~€ 16 bn appropriated budget\./g, '<b>Boekingsverschil:</b> Vanaf 2025 OWB neemt VWS ~€ 100 mld premiegefinancierde zorg (Zvw/Wlz) op in de OWB, terwijl het JV alleen de ~€ 16 mld begrote uitgaven toont.'],
     [/<b>Merger note:<\/b> GroenLinks and PvdA campaigned on one list from 2023 and merged into <b>PRO \(Progressief Nederland\)<\/b> on 1 July 2026\. Add both to Compare to see them together\./g, '<b>Fusienoot:</b> GroenLinks en PvdA voerden sinds 2023 gezamenlijk campagne en fuseerden op 1 juli 2026 tot <b>PRO (Progressief Nederland)</b>. Voeg beide toe aan Vergelijk om ze naast elkaar te zien.'],
     [/<b>Disclosure note:<\/b> PVV has no row in the state subsidy table \(its reports state €0 subsidies received\)\. Gift share of a two-source subtotal is suppressed because one component is absent\./g, '<b>Meldingsnoot:</b> PVV staat niet in de subsidietabel (haar jaarverslagen melden € 0 ontvangen subsidie). Het giftaandeel is weggelaten omdat één component ontbreekt.'],
-    [/Click any (party|ministry) chip above, pick a preset, or click <b>\+ Compare<\/b> in a dossier to compare up to 4 (items|chapters) side by side\./g, 'Klik hierboven op een chip, kies een voorbeeld of klik op <b>+ Vergelijk</b> in een dossier om tot 4 naast elkaar te vergelijken.']
+    [/Click any (party|ministry) chip above, pick a preset, or click <b>\+ Compare<\/b> in a dossier to compare up to 4 (items|chapters) side by side\./g, 'Klik hierboven op een chip, kies een voorbeeld of klik op <b>+ Vergelijk</b> in een dossier om tot 4 naast elkaar te vergelijken.'],
+    // Dynamic ledes & provenance footers
+    [/The dashboard stops at 2024\. <b>2025 is published somewhere else:<\/b> BZK released ODS overviews for the Tweede Kamer election of 29 October 2025, covering gifts from 1 January 2024 to 8 October 2025, plus a supplementary set for the final three weeks\. <b>([^<]+)<\/b> in qualifying gift records was disclosed for 2025 up to election day, against ([^ ]+ [^ ]+) in all of 2024\. The register covers parties <i>and<\/i> the entities filed beside them, and it includes items flagged for return, so this is what was disclosed, not what any party kept\./g, 'Het dashboard stopt bij 2024. <b>2025 staat elders:</b> BZK publiceerde ODS-overzichten voor de Tweede Kamerverkiezing van 29 oktober 2025 (1 jan 2024 t/m 8 okt 2025 plus een aanvulling voor de laatste drie weken). In totaal is <b>$1</b> aan giften gemeld voor 2025 t/m verkiezingsdag, tegen $2 in heel 2024. Dit betreft partijen <i>én</i> neveninstellingen, inclusief giften gemarkeerd voor terugbetaling.'],
+    [/Income over 2022–2024 for every party that appears in either source\. Gift share is <b>private gifts ÷ \(private gifts \+ state subsidy\)<\/b>, computed from the embedded JSON; missing years are excluded, never replaced by zero\. <b>GroenLinks and PvdA are one party now:<\/b> they filed separately every year here, but campaigned on one list from 2023 and became PRO on 1 July 2026, so read those two rows together\. Combined they are € 20\.529\.188 over the window, more than VVD\./g, 'Inkomsten over 2022–2024 voor elke partij in een van beide bronnen. Het giftaandeel is <b>particuliere giften ÷ (giften + rijkssubsidie)</b>; ontbrekende jaren worden weggelaten, nooit op nul gezet. <b>GroenLinks en PvdA zijn nu één partij (PRO):</b> samen bedragen ze € 20.529.188 in deze periode, meer dan de VVD.'],
+    [/<b>(\d+) donor-year cases<\/b> in which the same donor gave to more than one <b>filing party<\/b> in the same year; GroenLinks and PvdA filed separately throughout this period and are counted as two filers here, not as PRO\. Together these cases account for <b>(.+?)<\/b>\. Each case appears once, with the amount per party\./g, '<b>$1 donateur-jaargevallen</b> waarin dezelfde donateur in één jaar aan meer dan één <b>indienende partij</b> gaf (GL en PvdA dienden apart in). Samen goed voor <b>$2</b>.'],
+    [/<b>([\d,]+) donors<\/b> gave <b>(.+?)<\/b> in 2022–2024, split into four classes by name and by the register’s own entity tags: (.+)\./g, '<b>$1 donateurlabels</b> gaven <b>$2</b> in 2022–2024, ingedeeld in vier klassen op naam en registertags: $3.'],
+    [/Repository: (<a[^>]+><b>[^<]+<\/b><\/a>) · the code, the findings and every artifact below\. This page is generated from the same commit; what you are reading and what you can check are the same build\./g, 'Repository: $1 · de code, bevindingen en alle databestanden hieronder. Deze pagina komt uit dezelfde commit; wat u leest en wat u kunt controleren zijn dezelfde build.'],
+    [/Basis: realised \(JV\) expenditure, expenditure axis only \(vuo='U'\), 2016-2025; the recipient register covers 2017-2024, so the same-key screen can only draw on the overlap\./g, 'Grondslag: gerealiseerde (JV) uitgaven, alleen uitgaven-as (vuo = U), 2016–2025; het ontvangersregister beslaat 2017–2024, dus de sleutelkoppeling geldt alleen op de overlap.'],
+    [/Join at chapter × instrument type\. ([\d,]+) of ([\d,]+) expenditure rows carry an empty rbv_model, so no field in either register bridges the two vocabularies\./g, 'Koppeling op hoofdstuk × instrumenttype. $1 van de $2 uitgavenregels hebben een leeg rbv_model-veld, dus geen enkel veld slaat een brug tussen beide vocabulaires.'],
+    [/Rijksfinancien open data \(CC-0\) · jaarverslag (\d{4}) · the personnel instrument measures which ministries use the label, not the state wage bill\./g, 'Rijksfinanciën open data (CC-0) · jaarverslag $1 · het personeelsinstrument meet welke ministeries het label gebruiken, niet de totale loonsom.'],
+    [/([\d,]+) of ([\d,]+) in-scope publications enumerated from the Rekenkamer sitemap index · no PDF read, so the body-match count is unmeasured, not zero\./g, '$1 van de $2 publicaties verzameld via de Rekenkamer-sitemap · geen PDF gelezen, dus broodtekst-treffers zijn niet gemeten (niet nul).']
   ];
 
   // Key long prose blocks translated by element ID
@@ -2610,12 +2672,24 @@
       '#st-join-visual > div:first-child'
     ].join(', ');
     Array.prototype.slice.call(root.querySelectorAll(textSels)).forEach(function(el){
-      // Skip th that contain child <span class="unit"> so we don't wipe the unit span
-      if (el.tagName === 'TH' && el.children && el.children.length > 0) return;
+      if (el.tagName === 'TH' && el.children && el.children.length > 0) {
+        // Translate the leading text node inside <th> while keeping <span class="unit"> intact
+        var first = el.firstChild;
+        if (first && first.nodeType === 3) {
+          if (toLang === 'nl') {
+            var orig = el.dataset.enTh || first.textContent;
+            var tr = translateText(orig);
+            if (tr !== orig.trim()) { el.dataset.enTh = orig; first.textContent = tr; }
+          } else if (el.dataset.enTh) {
+            first.textContent = el.dataset.enTh; delete el.dataset.enTh;
+          }
+        }
+        return;
+      }
       translateElement(el, toLang, false);
     });
 
-    var htmlSels = '#state-phase-banner, #state-shift-note, .d-note, #party-compare-grid > .panelnote, #state-compare-grid > .panelnote';
+    var htmlSels = '#state-phase-banner, #state-shift-note, .d-note, #party-compare-grid > .panelnote, #state-compare-grid > .panelnote, #latest-lede, #map-lede, #cross-lede, #typ-lede, #typ-note, #prov-repo, #rk-selected, #st-join-basis, #st-spend-src, #st-join-src, #rk-src';
     Array.prototype.slice.call(root.querySelectorAll(htmlSels)).forEach(function(el){
       translateElement(el, toLang, true);
     });
@@ -2631,11 +2705,23 @@
 
       Array.prototype.slice.call(document.querySelectorAll('[data-i18n]') || []).forEach(function(el){
         var k = el.getAttribute('data-i18n');
-        if (dict[k]) el.textContent = dict[k];
+        if (curLang === 'nl') {
+          if (!el.dataset.enOrig) el.dataset.enOrig = el.textContent;
+          if (dict[k]) el.textContent = dict[k];
+        } else {
+          if (el.dataset.enOrig) el.textContent = el.dataset.enOrig;
+          else if (dict[k]) el.textContent = dict[k];
+        }
       });
       Array.prototype.slice.call(document.querySelectorAll('[data-i18n-html]') || []).forEach(function(el){
         var k = el.getAttribute('data-i18n-html');
-        if (dict[k]) el.innerHTML = dict[k];
+        if (curLang === 'nl') {
+          if (!el.dataset.enOrigHtml) el.dataset.enOrigHtml = el.innerHTML;
+          if (dict[k]) el.innerHTML = dict[k];
+        } else {
+          if (el.dataset.enOrigHtml) el.innerHTML = el.dataset.enOrigHtml;
+          else if (dict[k]) el.innerHTML = dict[k];
+        }
       });
 
       var srcBtn = document.getElementById('src-toggle');
