@@ -3620,7 +3620,7 @@
           renderOriginLabour();
           var srcEl = document.getElementById('rev-src');
           if (srcEl) {
-            srcEl.innerHTML = 'Source: <a href="' + esc(REV.taxes.url) + '" target="_blank" rel="noopener">CBS StatLine 84120NED</a> (2020–2025), <a href="' + esc(REV.society.url) + '" target="_blank" rel="noopener">CBS StatLine 84493NED</a> (' + esc(revSocYears[revSocYears.length - 1] + '–' + revSocYears[0]) + ') &amp; <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85456NED/table" target="_blank" rel="noopener">CBS StatLine 85456NED</a> (' + esc(olYears[olYears.length - 1] + '–' + olYears[0]) + ') · CC-BY 4.0 · <code>out/revenues.json</code>';
+            srcEl.innerHTML = (isRevNl() ? 'Bron: ' : 'Source: ') + '<a href="' + esc(REV.taxes.url) + '" target="_blank" rel="noopener">CBS StatLine 84120NED</a> (2020–2025), <a href="' + esc(REV.society.url) + '" target="_blank" rel="noopener">CBS StatLine 84493NED</a> (' + esc(revSocYears[revSocYears.length - 1] + '–' + revSocYears[0]) + ') &amp; <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85456NED/table" target="_blank" rel="noopener">CBS StatLine 85456NED</a> (' + esc(olYears[olYears.length - 1] + '–' + olYears[0]) + ') · CC-BY 4.0 · <code>out/revenues.json</code>';
           }
           syncRevUrl();
         }
@@ -3798,7 +3798,7 @@
               {
                 lbl: nl ? 'Constitutionele kern (I, IIA, IIB, III)' : 'Constitutional core (I, IIA, IIB, III)',
                 val: fmtOvhVal(constTotM, ovhYear),
-                sub: (nl ? 'Koning, Staten-Generaal, Hoge Colleges & Algemene Zaken' : 'Royal House, Parliament, High Councils & PM’s Office') + (unitSub ? (' · ' + unitSub) : ' · 0.16% of central budget')
+                sub: (nl ? 'Koning, Staten-Generaal, Hoge Colleges & Algemene Zaken' : 'Royal House, Parliament, High Councils & PM’s Office') + (unitSub ? (' · ' + unitSub) : (nl ? ' · 0,16% van de rijksbegroting' : ' · 0.16% of central budget'))
               },
               {
                 lbl: nl ? ('Rijksoverheid eigen apparaat (' + (OVH.ministries.year || 2025) + ' JV)') : ('Central ministries own apparatus (' + (OVH.ministries.year || 2025) + ' JV)'),
@@ -3870,7 +3870,7 @@
               } else {
                 svg += '<text x="' + (W - padR) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11.5" font-weight="700" fill="#1f2326">' + esc(fmtOvhVal(r.operating_m, ovhYear)) + '</text>';
               }
-              svg += '<title>' + esc((nl ? r.nl : r.en) + ' (' + ovhYear + ') — Staff D1: ' + fmtOvhVal(r.staff_m, ovhYear) + ' | Goods/ICT P2: ' + fmtOvhVal(r.goods_m, ovhYear) + ' | Total spending: ' + fmtOvhVal(r.total_m, ovhYear)) + '</title>';
+              svg += '<title>' + esc((nl ? r.nl : r.en) + ' (' + ovhYear + ') — ' + (nl ? 'Personeel D1: ' : 'Staff D1: ') + fmtOvhVal(r.staff_m, ovhYear) + ' | ' + (nl ? 'Materieel/ICT P2: ' : 'Goods/ICT P2: ') + fmtOvhVal(r.goods_m, ovhYear) + ' | ' + (nl ? 'Totaal uitgaven: ' : 'Total spending: ') + fmtOvhVal(r.total_m, ovhYear)) + '</title>';
               svg += '</g>';
             });
             svg += '</svg>';
@@ -3986,7 +3986,7 @@
               svg += '<rect x="' + lblW + '" y="' + (y + 7) + '" width="' + bw.toFixed(1) + '" height="16" rx="2" fill="' + fill + '"/>';
               svg += '<text x="' + (W - padR - 64) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="700" fill="' + (isAdmin ? '#8a6627' : '#1f2326') + '">' + esc(fmtOvhVal(x.operating_m, cofogYr)) + '</text>';
               svg += '<text x="' + (W - padR) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" fill="#6b6f72">' + esc(fmtOvhVal(x.total_m, cofogYr)) + '</text>';
-              svg += '<title>' + esc((nl ? x.nl : x.en) + ' (' + cofogYr + ') — Operating D1+P2: ' + fmtOvhVal(x.operating_m, cofogYr) + ' (Staff ' + fmtOvhVal(x.staff_m, cofogYr) + ' + Goods ' + fmtOvhVal(x.goods_m, cofogYr) + ') | Total: ' + fmtOvhVal(x.total_m, cofogYr)) + '</title>';
+              svg += '<title>' + esc((nl ? x.nl : x.en) + ' (' + cofogYr + ') — ' + (nl ? 'Uitvoering D1+P2: ' : 'Operating D1+P2: ') + fmtOvhVal(x.operating_m, cofogYr) + ' (' + (nl ? 'Personeel ' : 'Staff ') + fmtOvhVal(x.staff_m, cofogYr) + ' + ' + (nl ? 'Materieel ' : 'Goods ') + fmtOvhVal(x.goods_m, cofogYr) + ') | ' + (nl ? 'Totaal: ' : 'Total: ') + fmtOvhVal(x.total_m, cofogYr)) + '</title>';
             });
             svg += '</svg>';
             chB.innerHTML = svg;
@@ -4026,7 +4026,7 @@
           var ccEl = document.getElementById('ovh-const-cards');
           if (ccEl && OVH.constitutional) {
             ccEl.innerHTML = OVH.constitutional.map(function(c){
-              return '<div class="kpi"><div class="kl">' + esc(c.chapter + ' · ' + c.year + ' ' + c.fase) + '</div><div class="kv">' + esc(fmtOvhVal(c.total_m, c.year)) + '</div><div class="ks"><b>' + esc(nl ? c.nl : c.en) + '</b><br>' + esc(c.desc) + '</div></div>';
+              return '<div class="kpi"><div class="kl">' + esc(c.chapter + ' · ' + c.year + ' ' + c.fase) + '</div><div class="kv">' + esc(fmtOvhVal(c.total_m, c.year)) + '</div><div class="ks"><b>' + esc(nl ? c.nl : c.en) + '</b><br>' + esc(nl ? (c.desc_nl || c.desc) : c.desc) + '</div></div>';
             }).join('');
           }
 
@@ -4066,7 +4066,7 @@
               });
               svg += '<text x="' + (W - padR - 58) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="700" fill="#1f2326">' + esc(fmtOvhVal(m.broad_m, mYr)) + '</text>';
               svg += '<text x="' + (W - padR) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" fill="#6b6f72">' + m.own_pct.toFixed(1) + '%</text>';
-              svg += '<title>' + esc(m.chapter + ' ' + m.name + ' — Own: ' + fmtOvhVal(m.own_m, mYr) + ' (Staff ' + fmtOvhVal(m.staff_m, mYr) + ', Material ' + fmtOvhVal(m.material_m, mYr) + ') | Agencies: ' + fmtOvhVal(m.agencies_m, mYr) + ' | ZBOs: ' + fmtOvhVal(m.zbos_m, mYr)) + '</title>';
+              svg += '<title>' + esc(m.chapter + ' ' + m.name + ' — ' + (nl ? 'Eigen apparaat: ' : 'Own: ') + fmtOvhVal(m.own_m, mYr) + ' (' + (nl ? 'Personeel ' : 'Staff ') + fmtOvhVal(m.staff_m, mYr) + ', ' + (nl ? 'Materieel ' : 'Material ') + fmtOvhVal(m.material_m, mYr) + ') | ' + (nl ? 'Agentschappen: ' : 'Agencies: ') + fmtOvhVal(m.agencies_m, mYr) + ' | ' + (nl ? 'ZBO’s: ' : 'ZBOs: ') + fmtOvhVal(m.zbos_m, mYr)) + '</title>';
             });
             svg += '</svg>';
             chC.innerHTML = svg;
@@ -4101,7 +4101,7 @@
 
           var srcO = document.getElementById('ovh-src');
           if (srcO) {
-            srcO.innerHTML = 'Source: <a href="' + esc(OVH.layers.url) + '" target="_blank" rel="noopener">CBS StatLine 84116NED</a> (2015–' + esc(OVH.layers.year) + '), <a href="' + esc(OVH.cofog.url) + '" target="_blank" rel="noopener">CBS StatLine 84122NED</a> (2015–' + esc(OVH.cofog.year) + ') &amp; <a href="https://www.rijksfinancien.nl/open-data" target="_blank" rel="noopener">rijksfinancien.nl open data</a> · CC-BY 4.0 / CC-0 · <code>out/overhead.json</code>';
+            srcO.innerHTML = (nl ? 'Bron: ' : 'Source: ') + '<a href="' + esc(OVH.layers.url) + '" target="_blank" rel="noopener">CBS StatLine 84116NED</a> (2015–' + esc(OVH.layers.year) + '), <a href="' + esc(OVH.cofog.url) + '" target="_blank" rel="noopener">CBS StatLine 84122NED</a> (2015–' + esc(OVH.cofog.year) + ') &amp; <a href="https://www.rijksfinancien.nl/open-data" target="_blank" rel="noopener">rijksfinancien.nl open data</a> · CC-BY 4.0 / CC-0 · <code>out/overhead.json</code>';
           }
           syncOvhUrl();
         }
@@ -4143,7 +4143,7 @@
   var I18N = {
     en: {
       tab_parties: 'Parties and gifts',
-      tab_state: 'The Rijk',
+      tab_state: 'The State',
       src_closed: 'Sources loaded ▾',
       src_open: 'Sources loaded ▴',
       show_all: 'Show all at once',
@@ -4173,7 +4173,7 @@
       pr_top4: 'Top 4',
       pr_models: 'Funding models',
       // State page
-      s_kicker: 'The Rijk: appropriation, instrument, recipient · 2016–2026',
+      s_kicker: 'The State: appropriation, instrument, recipient · 2016–2026',
       s_dek: 'Where the money the Dutch state appropriates actually goes, followed from the begroting chapter outward — and <b>every figure carries its source and the rung of the chain it survives</b>.',
       snav_explore: 'Explore Ministries',
       snav_spending: 'Spending & Chapters',
@@ -4573,7 +4573,40 @@
     'body text read': 'broodtekst gelezen',
     'Realised expenditure (2016–2025) by instrument-label vocabulary': 'Gerealiseerde uitgaven (2016–2025) naar instrumentvocabulaire',
     'AERARIUM · parties and gifts': 'AERARIUM · partijen en giften',
-    'AERARIUM · the Rijk': 'AERARIUM · het Rijk',
+    'AERARIUM · the State': 'AERARIUM · het Rijk',
+    'Rung 6: the audit trail has a corpus, not a verdict': 'Trede 6: het controlespoor heeft een corpus, geen automatisch oordeel',
+    'Algemene Rekenkamer · publications & 2025 verdicts': 'Algemene Rekenkamer · publicaties & oordelen 2025',
+    'Chapter(s)': 'Hoofdstuk(ken)',
+    'Ministry / Report (2025 VO)': 'Ministerie / Rapport (VO 2025)',
+    'Source': 'Bron',
+    'total': 'totaal',
+    'programme spending': 'programma-uitgaven',
+    'total realised expenditure': 'totaal gerealiseerde uitgaven',
+    'realised JV': 'gerealiseerd JV',
+    'Policy instrument names (50.4%)': 'Beleidsinstrumentnamen (50,4%)',
+    'scope of the claim': 'reikwijdte van de claim',
+    'Premium- and fund-financed flows. They reach a named recipient but were never appropriated, so they do not satisfy the chain.': 'Premie- en fondsgefinancierde stromen. Ze bereiken een bekende ontvanger maar stonden nooit op de rijksbegroting en vallen dus buiten de begrotingsketen.',
+    'budget': 'begroting',
+    'subsidy': 'subsidie',
+    'gifts': 'giften',
+    'All parties': 'Alle partijen',
+    'All entities': 'Alle instellingen',
+    'The neveninstellingen layer': 'De laag van neveninstellingen',
+    'On the classes.': 'Over de klassen.',
+    'Window:': 'Venster:',
+    '2023 Election Window (90d lookback)': 'Verkiezingsvenster 2023 (90 dagen)',
+    'Monthly dated private gifts (Jan 2022 – Dec 2024)': 'Maandelijkse gedateerde particuliere giften (jan 2022 – dec 2024)',
+    'In 91-day window (2023)': 'In 91-daags venster (2023)',
+    'Window share of 2023': 'Vensteraandeel van 2023',
+    '13 parties with dated 2023 gifts': '13 partijen met gedateerde giften in 2023',
+    '15 lists with seats': '15 lijsten met zetels',
+    '20 parties': '20 partijen',
+    '9 parties with media debt · rows pool two periods': '9 partijen met mediaschuld · rijen voegen twee perioden samen',
+    '27 display groups · 22 with a positive 2025 amount': '27 weergavegroepen · 22 met een positief bedrag in 2025',
+    'source': 'bron',
+    'A class describes what a donor is, never why it gave. The register has no field for reason, purpose or interest; inferring motive from a donor name is not something this page does.': 'Een klasse beschrijft wat een donateur is, nooit waarom die gaf. Het register bevat geen veld voor reden, doel of belang; motieven afleiden uit een naam doet deze pagina niet.',
+    'One bar per party, sorted by total gifts. Bar length is the party total on a shared scale; each segment is that class’s share. Click a party bar to inspect its donors.': 'Eén balk per partij, gesorteerd op totale giften. De balklengte is het partijtotaal op een gedeelde schaal; elk segment is het aandeel van die klasse. Klik op een partijbalk om de donateurs te bekijken.',
+    'A gift dated inside a campaign window is not proof it was campaign money: the register records a payment date, not a purpose.': 'Een gift met een datum in het campagnevenster is geen bewijs dat het campagnegeld was: het register legt een betaaldatum vast, geen bestedingsdoel.',
     // Unit-bearing table header labels
     'Gifts to 8 Oct': 'Giften t/m 8 okt',
     'Final 3 weeks': 'Laatste 3 weken',
@@ -4636,6 +4669,19 @@
     [/Basis: realised \(JV\) expenditure, expenditure axis only \(vuo='U'\), 2016-2025; the recipient register covers 2017-2024, so the same-key screen can only draw on the overlap\./g, 'Grondslag: gerealiseerde (JV) uitgaven, alleen uitgaven-as (vuo = U), 2016–2025; het ontvangersregister beslaat 2017–2024, dus de sleutelkoppeling geldt alleen op de overlap.'],
     [/Join at chapter × instrument type\. ([\d,]+) of ([\d,]+) expenditure rows carry an empty rbv_model, so no field in either register bridges the two vocabularies\./g, 'Koppeling op hoofdstuk × instrumenttype. $1 van de $2 uitgavenregels hebben een leeg rbv_model-veld, dus geen enkel veld slaat een brug tussen beide vocabulaires.'],
     [/Rijksfinancien open data \(CC-0\) · jaarverslag (\d{4}) · the personnel instrument measures which ministries use the label, not the state wage bill\./g, 'Rijksfinanciën open data (CC-0) · jaarverslag $1 · het personeelsinstrument meet welke ministeries het label gebruiken, niet de totale loonsom.'],
+    [/(\d+) reports · (\d+) chapters · (\d+) serious · (\d+) imperfections · (\d+) resolved/g, '$1 rapporten · $2 hoofdstukken · $3 ernstig · $4 onvolkomenheden · $5 opgelost'],
+    [/\b(\d+) serious\b/g, '$1 ernstig'],
+    [/\b(\d+) resolved\b/g, '$1 opgelost'],
+    [/Parsed directly from the official structured HTML summary pages of the/g, 'Direct uitgelezen van de officiële gestructureerde samenvattingspagina’s van de'],
+    [/\(serious imperfection\),/g, '(ernstige onvolkomenheid),'],
+    [/\(resolved in 2025\)\. This covers only the 20 official 2025 ministry audit summaries; the broader 2,677-document corpus below shows full historical coverage\./g, '(opgelost in 2025). Dit beslaat alleen de 20 officiële verantwoordingsonderzoeken 2025; het bredere corpus van 2.677 documenten hieronder toont de volledige historische dekking.'],
+    [/state side · (\d+) sources · ([^·]+) · realised fase only · no network requests/g, 'rijkszijde · $1 bronnen · $2 · alleen gerealiseerde fase · geen netwerkverzoeken'],
+    [/party side · (\d+) sources · ([^·]+) · no network requests/g, 'partijzijde · $1 bronnen · $2 · geen netwerkverzoeken'],
+    [/(\d+) findings · (\d+) probes/g, '$1 bevindingen · $2 probes'],
+    [/The 2025 column counts gifts received between 1 January and 8 October 2025\./g, 'De kolom 2025 telt giften ontvangen tussen 1 januari en 8 oktober 2025.'],
+    [/Of all 2022–2024 private gifts,/g, 'Van alle particuliere giften in 2022–2024 heeft'],
+    [/carry a payment date\. Comparing the 2023 Tweede Kamer election window \(22 Nov 2023\) against the/g, 'een betaaldatum. Vergelijking van het Tweede Kamer-verkiezingsvenster 2023 (22 nov 2023) met het'],
+    [/separates election spikes from year-end seasonal giving\./g, 'scheidt verkiezingspieken van seizoensgebonden eindejaarsgiften.'],
     [/([\d,]+) of ([\d,]+) in-scope publications enumerated from the Rekenkamer sitemap index · no PDF read, so the body-match count is unmeasured, not zero\./g, '$1 van de $2 publicaties verzameld via de Rekenkamer-sitemap · geen PDF gelezen, dus broodtekst-treffers zijn niet gemeten (niet nul).']
   ];
 

@@ -84,11 +84,19 @@ COFOG_ITEMS: list[tuple[str, str, str, str]] = [
     ("A000770", "10. Social protection", "10. Sociale bescherming", "service"),
 ]
 
-CONSTITUTIONAL_CHAPTERS: list[tuple[str, str, str, str]] = [
-    ("I", "Royal House (De Koning)", "De Koning (Huis van de Koning)", "Allowances, staff & material costs of the Royal House"),
-    ("IIA", "Parliament (Staten-Generaal)", "Staten-Generaal (Eerste & Tweede Kamer)", "MPs, senators, parliamentary staff, committees & building operations"),
-    ("IIB", "High Councils of State & Kiesraad", "Overige Hoge Colleges van Staat & Kiesraad", "Raad van State, Algemene Rekenkamer, Nationale ombudsman, Kiesraad"),
-    ("III", "Prime Minister's Office (Algemene Zaken)", "Algemene Zaken (Minister-President & RVD)", "Cabinet office, Government Information Service (RVD) & WRR"),
+CONSTITUTIONAL_CHAPTERS: list[tuple[str, str, str, str, str]] = [
+    ("I", "Royal House (De Koning)", "De Koning (Huis van de Koning)",
+     "Allowances, staff & material costs of the Royal House",
+     "Uitkeringen, personeel en materiële kosten van het Koninklijk Huis"),
+    ("IIA", "Parliament (Staten-Generaal)", "Staten-Generaal (Eerste & Tweede Kamer)",
+     "MPs, senators, parliamentary staff, committees & building operations",
+     "Kamerleden, senatoren, ambtelijke ondersteuning, commissies en huisvesting"),
+    ("IIB", "High Councils of State & Kiesraad", "Overige Hoge Colleges van Staat & Kiesraad",
+     "Raad van State, Algemene Rekenkamer, Nationale ombudsman, Kiesraad",
+     "Raad van State, Algemene Rekenkamer, Nationale ombudsman en Kiesraad"),
+    ("III", "Prime Minister's Office (Algemene Zaken)", "Algemene Zaken (Minister-President & RVD)",
+     "Cabinet office, Government Information Service (RVD) & WRR",
+     "Kabinet Minister-President, Rijksvoorlichtingsdienst (RVD) en WRR"),
 ]
 
 
@@ -243,7 +251,7 @@ def fetch_cofog(sess: requests.Session) -> dict[str, Any]:
 def fetch_constitutional(sess: requests.Session) -> list[dict[str, Any]]:
     """Fetch constitutional core chapters (I, IIA, IIB, III) from rijksfinancien.nl open data."""
     out: list[dict[str, Any]] = []
-    for code, en_lbl, nl_lbl, desc in CONSTITUTIONAL_CHAPTERS:
+    for code, en_lbl, nl_lbl, desc, desc_nl in CONSTITUTIONAL_CHAPTERS:
         # Prefer 2025 JV; if not published in JV (I and III only publish OWB in API), take 2026 OWB / 2025 OWB
         chosen: dict[str, Any] | None = None
         for yr, target_fase in [(2025, "JV"), (2026, "OWB"), (2025, "OWB")]:
@@ -289,6 +297,7 @@ def fetch_constitutional(sess: requests.Session) -> list[dict[str, Any]]:
                         "en": en_lbl,
                         "nl": nl_lbl,
                         "desc": desc,
+                        "desc_nl": desc_nl,
                         "year": yr,
                         "fase": target_fase,
                         "total_m": round(tot_k / 1000.0, 1),
