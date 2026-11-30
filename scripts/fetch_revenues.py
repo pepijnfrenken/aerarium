@@ -207,7 +207,27 @@ SOCIETY_SLICES: dict[str, list[tuple[str, str, str]]] = {
         ("1016090", "Couple with children", "Paar met kinderen"),
         ("1050190", "Single parent", "Eenoudergezin"),
     ],
+    "housing": [
+        ("1014800", "Homeowner", "Eigen woning"),
+        ("1014950", "Renter (no rent allowance)", "Huurwoning (geen huurtoeslag)"),
+        ("1014900", "Renter (with rent allowance)", "Huurwoning (met huurtoeslag)"),
+    ],
 }
+
+CBS_LABOUR_BASE = "https://opendata.cbs.nl/ODataApi/odata/85456NED"
+LABOUR_YEAR = 2025
+
+ORIGIN_GROUPS: list[tuple[str, str, str, str]] = [
+    ("1012600", "Netherlands", "Nederland", "core"),
+    ("H007933", "Europe (excl. NL)", "Europa (excl. NL)", "core"),
+    ("H008859", "Outside Europe (total)", "Buiten Europa (totaal)", "core"),
+    ("H008632", "Indonesia", "Indonesië", "sub"),
+    ("H008751", "Suriname", "Suriname", "sub"),
+    ("H007119", "Dutch Caribbean", "Nederlandse Cariben", "sub"),
+    ("H008766", "Turkey", "Turkije", "sub"),
+    ("H008673", "Morocco", "Marokko", "sub"),
+    ("2820717", "Outside Europe (other)", "Buiten Europa (overig)", "sub"),
+]
 
 HH_COMPONENTS = [
     "A047903",  # 4 PRIMAIR INKOMEN
@@ -436,6 +456,64 @@ def fetch_society(sess: requests.Session) -> dict[str, Any]:
     }
 
 
+def fetch_origin_labour(sess: requests.Session) -> dict[str, Any]:
+    """Fetch 2025 labour participation & unemployment by origin (CBS 85456NED, 15-75 population)."""
+    orig_filter = " or ".join(f"Herkomstland eq '{k}'" for k, _, _, _ in ORIGIN_GROUPS)
+    gen_keys = ("T001638", "A051736", "A051742")  # Total, Born abroad (1st gen), Born in NL parent(s) abroad (2nd gen)
+    gen_filter = " or ".join(f"GeboortelandOuders eq '{g}'" for g in gen_keys)
+    filt = (
+        f"Perioden eq '{LABOUR_YEAR}JJ00' and Geslacht eq 'T001038' and Startkwalificatie eq 'T001068' "
+        f"and ({orig_filter}) and ({gen_filter})"
+    )
+    rows = odata_get_all(sess, f"{CBS_LABOUR_BASE}/TypedDataSet", {"$format": "json", "$filter": filt})
+
+    grid: dict[tuple[str, str], dict[str, Any]] = {}
+    for r in rows:
+        hk = r["Herkomstland"].strip()
+        gk = r["GeboortelandOuders"].strip()
+        grid[(hk, gk)] = r
+
+    def pack_row(r: dict[str, Any] | None) -> dict[str, Any] | None:
+        if not r or r.get("NettoArbeidsparticipatie_24") is None:
+            return None
+        pop_k = r.get("BeroepsEnNietBeroepsbevolking_1")
+        emp_k = r.get("WerkzameBeroepsbevolking_3")
+        ft_k = r.get("Voltijd_19")
+        ft_share = round(100.0 * ft_k / emp_k, 1) if (ft_k is not None and emp_k) else None
+        return {
+            "pop_15_75_k": round(float(pop_k), 1) if pop_k is not None else None,
+            "employed_k": round(float(emp_k), 1) if emp_k is not None else None,
+            "net_participation_pct": round(float(r["NettoArbeidsparticipatie_24"]), 1),
+            "unemployment_pct": round(float(r["Werkloosheidspercentage_21"]), 1) if r.get("Werkloosheidspercentage_21") is not None else None,
+            "fulltime_share_pct": ft_share,
+        }
+
+    groups_out: list[dict[str, Any]] = []
+    for key, en_lbl, nl_lbl, tier in ORIGIN_GROUPS:
+        tot = pack_row(grid.get((key, "T001638")))
+        gen1 = pack_row(grid.get((key, "A051736")))
+        gen2 = pack_row(grid.get((key, "A051742")))
+        if not tot:
+            continue
+        groups_out.append({
+            "key": key,
+            "en": en_lbl,
+            "nl": nl_lbl,
+            "tier": tier,
+            "total": tot,
+            "gen1": gen1,
+            "gen2": gen2,
+        })
+
+    return {
+        "source_id": "85456NED",
+        "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85456NED/table",
+        "year": LABOUR_YEAR,
+        "population_scope": "Residents aged 15–75",
+        "groups": groups_out,
+    }
+
+
 def main() -> int:
     sess = requests.Session()
     sess.headers.update({"User-Agent": USER_AGENT})
@@ -444,6 +522,8 @@ def main() -> int:
     taxes = fetch_taxes(sess)
     print("Fetching CBS 84493NED (household gives & takes, 2024)...")
     society = fetch_society(sess)
+    print("Fetching CBS 85456NED (labour participation by origin, 2025)...")
+    origin_labour = fetch_origin_labour(sess)
 
     payload = {
         "generated_by": "scripts/fetch_revenues.py",
@@ -451,6 +531,7 @@ def main() -> int:
         "licence": "CC-BY 4.0 (Centraal Bureau voor de Statistiek)",
         "taxes": taxes,
         "society": society,
+        "origin_labour": origin_labour,
     }
     OUT.write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding="utf-8")
 

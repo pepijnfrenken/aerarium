@@ -3060,6 +3060,10 @@
               catchHtml = nl
                 ? '<strong>Huishoudtypes vergeleken:</strong> Werkende paren (met of zonder kinderen) zijn de grootste netto bijdragers (+€ 36k tot +€ 43k per huishouden), omdat twee inkomens samen veel loonbelasting en premies opbrengen. Eenoudergezinnen ontvangen meer kinder- en toeslagen (€ 16,3k), maar betalen gemiddeld toch meer belasting en premies (€ 22,7k) → netto bijdrager (+€ 6,5k). Alleen AOW-huishoudens zijn als groep netto ontvanger.'
                 : '<strong>Comparing household types:</strong> Working-age couples (with or without children) are the largest net contributors (+€ 36k to +€ 43k per household) because dual earners pay substantial payroll tax &amp; premiums. Single parents receive higher child benefits &amp; allowances (€ 16.3k) yet still pay € 22.7k in taxes &amp; premiums on average (+€ 6.5k net). Only pension-age (AOW+) household groups are net receivers overall.';
+            } else if (revSlice === 'housing') {
+              catchHtml = nl
+                ? '<strong>Woningbezit:</strong> Woningeigenaren (4,6 mln huishoudens) zijn gemiddeld sterke netto bijdragers (+€ 30,2k) dankzij hogere inkomens. Huurders zonder huurtoeslag (2,2 mln) zijn eveneens netto bijdragers (+€ 11,9k). Huurders mét huurtoeslag (1,5 mln) ontvangen gemiddeld € 21,5k aan publieke uitkeringen en toeslagen tegen € 8,1k aan directe belasting/premies (−€ 13,3k netto). Let op: de hypotheekrenteaftrek is verwerkt in de lagere inkomstenbelasting van woningeigenaren.'
+                : '<strong>Housing tenure:</strong> Homeowners (4.6M households) are strong net contributors (+€ 30.2k) due to higher average incomes, and renters without rent allowance (2.2M) are also net contributors (+€ 11.9k). Renters receiving <i>huurtoeslag</i> (1.5M) receive € 21.5k in public transfers vs. € 8.1k paid (−€ 13.3k net). Note: mortgage-interest tax relief (<i>hypotheekrenteaftrek</i>) is already reflected inside homeowners’ lower income tax.';
             } else if (revSlice === 'source') {
               catchHtml = nl
                 ? '<strong>Let op bij gepensioneerden:</strong> Alleen het publieke staatspensioen (AOW/Anw) telt hier als publieke uitkering (“Ontvangt”). Aanvullende 2e-pijler pensioenen (ABP, PFZW, enz.) zijn privaat uitgesteld loon en tellen niet als overheidsuitkering, al wordt er wel inkomstenbelasting over betaald.'
@@ -3145,6 +3149,95 @@
           }
         }
 
+        var revOrigGen = 'total';
+
+        function renderOriginLabour(){
+          var OL = REV.origin_labour;
+          var chartEl = document.getElementById('rev-origin-chart');
+          var tblEl = document.getElementById('rev-origin-table');
+          var catchEl = document.getElementById('rev-origin-catch');
+          if (!OL || !OL.groups || !OL.groups.length) return;
+          var nl = isRevNl();
+          arr(document.querySelectorAll('#rev-orig-gen .mpill')).forEach(function(x){
+            x.classList.toggle('active', x.getAttribute('data-ogen') === revOrigGen);
+          });
+
+          // Pick metric object for active generation; for Netherlands (always total), keep Netherlands as benchmark!
+          var rows = OL.groups.map(function(g){
+            var m = (revOrigGen === 'total' || g.key === '1012600') ? g.total : (g[revOrigGen] || null);
+            return { g: g, m: m };
+          }).filter(function(x){ return x.m != null; });
+
+          var nlBench = OL.groups[0] && OL.groups[0].total ? OL.groups[0].total.net_participation_pct : 74.5;
+
+          if (chartEl) {
+            var W = 680, rowH = 32, mt = 28, mb = 14, lblW = 168, unempW = 90, padR = 12;
+            var barW = W - lblW - unempW - padR - 46;
+            var H = mt + rows.length * rowH + mb;
+            var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(nl ? 'Netto arbeidsparticipatie en werkloosheid naar herkomst (CBS 2025)' : 'Net labour participation and unemployment by origin (CBS 2025)') + '">';
+            svg += '<text x="' + lblW + '" y="16" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#2f6c6d">' + esc(nl ? 'NETTO ARBEIDSPARTICIPATIE (% 15–75 jr)' : 'NET EMPLOYMENT RATE (% aged 15–75)') + '</text>';
+            svg += '<text x="' + (W - padR) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#9a2c25">' + esc(nl ? 'WERKLOOS %' : 'UNEMP. %') + '</text>';
+
+            // 74.5% NL benchmark vertical line
+            var bx = lblW + (nlBench / 100) * barW;
+            svg += '<line x1="' + bx.toFixed(1) + '" y1="' + (mt - 4) + '" x2="' + bx.toFixed(1) + '" y2="' + (H - mb + 2) + '" stroke="#1f2326" stroke-width="1" stroke-dasharray="3,3" opacity="0.45"/>';
+
+            rows.forEach(function(item, i){
+              var g = item.g, m = item.m;
+              var y = mt + i * rowH;
+              var cy = y + rowH / 2;
+              var isCore = g.tier === 'core';
+              var lbl = (nl ? g.nl : g.en) + (g.key === '1012600' && revOrigGen !== 'total' ? (nl ? ' (ref.)' : ' (ref.)') : '');
+              var bw = Math.max(2, (m.net_participation_pct / 100) * barW);
+              var fill = g.key === '1012600' ? '#4a5568' : (g.key === 'H007933' ? '#2f6c6d' : (isCore ? '#a8823f' : '#85b8b9'));
+
+              if (i === 3) {
+                svg += '<line x1="0" y1="' + (y - 1) + '" x2="' + W + '" y2="' + (y - 1) + '" stroke="#e4e0d5" stroke-width="1" stroke-dasharray="2,2"/>';
+              }
+              svg += '<text x="' + (isCore ? 4 : 14) + '" y="' + (cy + 4).toFixed(1) + '" font-family="var(--sans)" font-size="' + (isCore ? '11.5' : '11') + '" font-weight="' + (isCore ? '700' : '400') + '" fill="#1f2326">' + esc(lbl) + '</text>';
+              svg += '<rect x="' + lblW + '" y="' + (y + 7) + '" width="' + barW + '" height="16" rx="2" fill="#f1eee4"/>';
+              svg += '<rect x="' + lblW + '" y="' + (y + 7) + '" width="' + bw.toFixed(1) + '" height="16" rx="2" fill="' + fill + '"/>';
+              svg += '<text x="' + (lblW + bw + 6).toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" font-family="var(--num)" font-size="11" font-weight="700" fill="#1f2326">' + m.net_participation_pct.toFixed(1) + '%</text>';
+              var unTxt = m.unemployment_pct != null ? (m.unemployment_pct.toFixed(1) + '%') : '—';
+              svg += '<text x="' + (W - padR) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="600" fill="#9a2c25">' + esc(unTxt) + '</text>';
+            });
+            svg += '</svg>';
+            chartEl.innerHTML = svg;
+          }
+
+          if (catchEl) {
+            catchEl.innerHTML = nl
+              ? '<strong>Let op leeftijdsopbouw (15–75 jaar):</strong> De 2e generatie buiten Europa heeft een hogere netto arbeidsparticipatie (76,7%) dan Nederland totaal (74,5%), mede omdat de 2e generatie gemiddeld veel jonger is en minder 65–75-jarigen telt. Omgekeerd is de 1e generatie uit Indonesië (38,1%) grotendeels op pensioenleeftijd. Werkloosheid ligt voor herkomst buiten Europa (6,6%) en Europa excl. NL (5,5%) hoger dan voor Nederlandse herkomst (2,9%).'
+              : '<strong>Age-structure note (residents aged 15–75):</strong> 2nd-generation residents with origins outside Europe show a higher net employment rate (76.7%) than the Netherlands average (74.5%), partly because the 2nd generation is younger on average with fewer retirees aged 65–75. Conversely, 1st-generation Indonesian-born residents (38.1%) are predominantly retired. Unemployment is higher for Outside-Europe (6.6%) and Europe-excl.-NL (5.5%) origins than for Dutch origin (2.9%).';
+          }
+
+          if (tblEl) {
+            var th = '<thead><tr>' +
+              '<th>' + esc(nl ? 'Herkomstland (CBS 2025)' : 'Origin group (CBS 2025)') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Bevolking 15–75' : 'Pop. aged 15–75') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Netto participatie' : 'Net employment %') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Werkloosheid %' : 'Unemployment %') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Voltijd % werkenden' : 'Full-time % employed') + '</th>' +
+              '<th class="num">' + esc(nl ? '1e gen. participatie' : '1st gen. emp. %') + '</th>' +
+              '<th class="num">' + esc(nl ? '2e gen. participatie' : '2nd gen. emp. %') + '</th>' +
+            '</tr></thead>';
+            var tb = '<tbody>' + OL.groups.map(function(g){
+              var m = (revOrigGen === 'total' || g.key === '1012600') ? g.total : (g[revOrigGen] || g.total);
+              var bold = g.tier === 'core' ? ' style="font-weight:600;background:#faf8f3"' : '';
+              return '<tr' + bold + '>' +
+                '<td>' + (g.tier === 'sub' ? '&nbsp;&nbsp;↳ ' : '') + esc(nl ? g.nl : g.en) + '</td>' +
+                '<td class="num">' + (m.pop_15_75_k != null ? (Math.round(m.pop_15_75_k).toLocaleString('en-US') + 'k') : '—') + '</td>' +
+                '<td class="num" style="color:var(--teal);font-weight:700">' + m.net_participation_pct.toFixed(1) + '%</td>' +
+                '<td class="num" style="color:var(--accent)">' + (m.unemployment_pct != null ? (m.unemployment_pct.toFixed(1) + '%') : '—') + '</td>' +
+                '<td class="num">' + (m.fulltime_share_pct != null ? (m.fulltime_share_pct.toFixed(1) + '%') : '—') + '</td>' +
+                '<td class="num">' + (g.gen1 ? (g.gen1.net_participation_pct.toFixed(1) + '%') : '—') + '</td>' +
+                '<td class="num">' + (g.gen2 ? (g.gen2.net_participation_pct.toFixed(1) + '%') : '—') + '</td>' +
+              '</tr>';
+            }).join('') + '</tbody>';
+            tblEl.innerHTML = '<table>' + th + tb + '</table>';
+          }
+        }
+
         function renderRevenue(){
           arr(document.querySelectorAll('#rev-year-pills .ypill')).forEach(function(x){
             x.classList.toggle('active', x.getAttribute('data-ryear') === revYear);
@@ -3167,9 +3260,10 @@
           renderTopTaxBars();
           renderTaxTable();
           renderSocietySection();
+          renderOriginLabour();
           var srcEl = document.getElementById('rev-src');
           if (srcEl) {
-            srcEl.innerHTML = 'Source: <a href="' + esc(REV.taxes.url) + '" target="_blank" rel="noopener">CBS StatLine 84120NED</a> (2020–2025) &amp; <a href="' + esc(REV.society.url) + '" target="_blank" rel="noopener">CBS StatLine 84493NED</a> (2024) · CC-BY 4.0 · <code>out/revenues.json</code>';
+            srcEl.innerHTML = 'Source: <a href="' + esc(REV.taxes.url) + '" target="_blank" rel="noopener">CBS StatLine 84120NED</a> (2020–2025), <a href="' + esc(REV.society.url) + '" target="_blank" rel="noopener">CBS StatLine 84493NED</a> (2024) &amp; <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85456NED/table" target="_blank" rel="noopener">CBS StatLine 85456NED</a> (2025) · CC-BY 4.0 · <code>out/revenues.json</code>';
           }
           syncRevUrl();
         }
@@ -3188,6 +3282,9 @@
         });
         arr(document.querySelectorAll('#rev-soc-scale .mpill')).forEach(function(b){
           b.addEventListener('click', function(){ revScale = b.getAttribute('data-rscale'); renderRevenue(); });
+        });
+        arr(document.querySelectorAll('#rev-orig-gen .mpill')).forEach(function(b){
+          b.addEventListener('click', function(){ revOrigGen = b.getAttribute('data-ogen'); renderOriginLabour(); });
         });
 
         window.__aerariumRefreshRevenue = renderRevenue;
@@ -3294,10 +3391,18 @@
       rev_sl_inc: 'Income deciles (1–10)',
       rev_sl_wlth: 'Wealth deciles (1–10)',
       rev_sl_hhtype: 'Household type',
+      rev_sl_housing: 'Homeowner vs. renter',
       rev_sl_src: 'Main income source',
       rev_sl_age: 'Age group',
       rev_sc_hh: 'Per household (€)',
       rev_sc_tot: 'Group total (€ bn)',
+      rev_orig_h3: 'd · Labour participation by origin: Netherlands, Europe & Outside Europe (2025)',
+      rev_orig_sub: 'CBS 85456NED · residents aged 15–75 · CC-BY 4.0',
+      rev_orig_note: 'CBS does <b>not</b> publish household tax-vs-benefit balances by migration origin in open data (households are often mixed-origin). What CBS <i>does</i> publish openly through 2025 is <b>labour-force participation and unemployment by origin</b> (Netherlands vs. Europe excl. NL vs. Outside Europe, split by 1st and 2nd generation). For broader economic context, see <a href="https://www.cpb.nl/en/economic-dynamics-and-migration" target="_blank" rel="noopener">CPB (2024), <i>Economic Dynamics and Migration</i></a>.',
+      rev_orig_gen_lbl: 'Generation',
+      rev_og_all: 'All (1st + 2nd gen)',
+      rev_og_g1: '1st gen (born abroad)',
+      rev_og_g2: '2nd gen (born in NL)',
       rev_scope_h4: 'Scope & what is NOT counted here',
       rev_scope_list: '<li><b>All government vs. central Rijksbegroting:</b> CBS 84120NED (€ 454 bn in 2025) covers <i>all</i> Dutch public layers — central government, social security funds (AOW, Zvw, Wlz, WIA, WW), municipalities, provinces, and water boards. The Ministry Explorer on this page covers only the central Rijksbegroting (€ 341 bn in 2025 JV, excluding off-budget social insurance funds).</li><li><b>Private 2nd-pillar pensions excluded:</b> Occupational pension fund premiums and payouts (ABP, PFZW, etc.) are private deferred wages, not state taxes or benefits, and are cleanly excluded from Gives &amp; Takes.</li><li><b>Not in household income microdata (84493NED):</b> Indirect taxes (BTW, fuel/tobacco excise, energy tax — which take a larger percentage of lower incomes), corporate tax (VPB), and <b>in-kind public services</b> (hospitals, schools, universities, roads, defence, policing — which benefit all households) are not allocated per household here.</li>'
     },
@@ -3372,10 +3477,18 @@
       rev_sl_inc: 'Inkomensdecielen (1–10)',
       rev_sl_wlth: 'Vermogensdecielen (1–10)',
       rev_sl_hhtype: 'Huishoudtype',
+      rev_sl_housing: 'Koper vs. huurder',
       rev_sl_src: 'Voornaamste inkomensbron',
       rev_sl_age: 'Leeftijdsgroep',
       rev_sc_hh: 'Per huishouden (€)',
       rev_sc_tot: 'Groepstotaal (€ mld)',
+      rev_orig_h3: 'd · Arbeidsdeelname naar herkomst: Nederland, Europa & Buiten Europa (2025)',
+      rev_orig_sub: 'CBS 85456NED · inwoners 15–75 jaar · CC-BY 4.0',
+      rev_orig_note: 'Het CBS publiceert <b>geen</b> open data over netto belasting- en uitkeringssaldo per herkomstland (huishoudens zijn vaak gemengd). Wat het CBS wél openbaar publiceert tot en met 2025 is <b>arbeidsdeelname en werkloosheid naar herkomst</b> (Nederland vs. Europa excl. NL vs. Buiten Europa, uitgesplitst naar 1e en 2e generatie). Zie voor bredere economische duiding <a href="https://www.cpb.nl/en/economic-dynamics-and-migration" target="_blank" rel="noopener">CPB (2024), <i>Economic Dynamics and Migration</i></a>.',
+      rev_orig_gen_lbl: 'Generatie',
+      rev_og_all: 'Totaal (1e + 2e gen.)',
+      rev_og_g1: '1e gen. (geboren in buitenland)',
+      rev_og_g2: '2e gen. (geboren in NL)',
       rev_scope_h4: 'Afbakening & wat hier NIET in zit',
       rev_scope_list: '<li><b>Hele overheid vs. Rijksbegroting:</b> CBS 84120NED (€ 454 mld in 2025) omvat <i>alle</i> overheidslagen — Rijk, sociale fondsen (AOW, Zvw, Wlz, WIA, WW), gemeenten, provincies en waterschappen. De ministerie-verkenner op deze pagina toont alleen de centrale Rijksbegroting (€ 341 mld in 2025 JV, exclusief sociale fondsen buiten de begroting).</li><li><b>2e-pijler pensioenen uitgesloten:</b> Premies en uitkeringen van pensioenfondsen (ABP, PFZW, enz.) zijn privaat uitgesteld loon, geen rijksbelasting of -uitkering, en zijn daarom zuiver buiten Geeft &amp; Ontvangt gehouden.</li><li><b>Niet in huishoudensmicrodata (84493NED):</b> Indirecte belastingen (btw, accijnzen, energiebelasting — relatief zwaarder voor lagere inkomens), vennootschapsbelasting (vpb) en <b>publieke voorzieningen in natura</b> (ziekenhuizen, scholen, wegen, defensie, politie — waar alle huishoudens gebruik van maken) zijn hier niet per huishouden toegerekend.</li>',
       snav_join: 'Koppeling registers',
