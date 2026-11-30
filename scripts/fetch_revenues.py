@@ -35,8 +35,9 @@ CBS_TAX_BASE = "https://opendata.cbs.nl/ODataApi/odata/84120NED"
 CBS_HH_BASE = "https://opendata.cbs.nl/ODataApi/odata/84493NED"
 
 TAX_YEARS = [2020, 2021, 2022, 2023, 2024, 2025]
-HH_YEARS = [2015, 2020, 2021, 2022, 2023, 2024]
-HH_YEAR = HH_YEARS[-1]
+# Household years are auto-detected from the CBS 84493NED period list at fetch
+# time, so new years (e.g. 2025, typically published ~2 years after year-end)
+# appear without code changes.
 
 # Exact non-overlapping mapping of 84120NED leaf codes into 5 pillars.
 # Sub-excise lines (A045032..A045038) are represented by their subtotal A045031 (Totaal Accijns).
@@ -353,8 +354,10 @@ def fetch_society(sess: requests.Session) -> dict[str, Any]:
     grp_filter = " or ".join(f"KenmerkenVanHuishoudens eq '{k}'" for k in all_group_keys)
     comp_filter = " or ".join(f"Inkomensbestanddelen eq '{c}'" for c in HH_COMPONENTS)
 
+    periods = odata_get_all(sess, f"{CBS_HH_BASE}/Perioden", {"$format": "json"})
+    hh_years = sorted(int(p["Key"][:4]) for p in periods if p["Key"].endswith("JJ00"))
     by_year: dict[str, dict[str, list[dict[str, Any]]]] = {}
-    for yr in HH_YEARS:
+    for yr in hh_years:
         filt = f"Perioden eq '{yr}JJ00' and ({grp_filter}) and ({comp_filter})"
         rows = odata_get_all(sess, f"{CBS_HH_BASE}/TypedDataSet", {"$format": "json", "$filter": filt})
 
@@ -442,17 +445,22 @@ def fetch_society(sess: requests.Session) -> dict[str, Any]:
                     "net_hh": per_hh(net_m),
                 })
             slices_out[slice_id] = arr
-        by_year[str(yr)] = slices_out
+        if all(slices_out.get(sid) for sid in SOCIETY_SLICES):
+            by_year[str(yr)] = slices_out
+        else:
+            print(f"  skip {yr}: incomplete slices")
 
+    years_ok = sorted(int(y) for y in by_year)
+    latest = years_ok[-1]
     return {
         "source_id": "84493NED",
         "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84493NED/table",
-        "year": HH_YEAR,
-        "years": HH_YEARS,
+        "year": latest,
+        "years": years_ok,
         "unit_total": "EUR million",
         "unit_hh": "EUR per household",
         "by_year": by_year,
-        "slices": by_year[str(HH_YEAR)],
+        "slices": by_year[str(latest)],
     }
 
 

@@ -2602,6 +2602,20 @@
           ? revUrl.get('soc_cmp')
           : 'none';
         var revSelectedKey = null;
+        var revSocYears = ((REV.society.years && REV.society.years.length) ? REV.society.years : Object.keys(REV.society.by_year || {}))
+          .map(String).sort(function(a, b){ return Number(b) - Number(a); });
+        (function buildSocYearPills(){
+          var box = document.getElementById('rev-soc-year');
+          if (!box) return;
+          revSocYears.forEach(function(y){
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'ypill';
+            b.setAttribute('data-syear', y);
+            b.textContent = y;
+            box.appendChild(b);
+          });
+        })();
 
         function isRevNl(){ return document.documentElement && document.documentElement.lang === 'nl'; }
         function revPopFor(yr){
@@ -3318,11 +3332,24 @@
           arr(document.querySelectorAll('#rev-soc-year .ypill')).forEach(function(x){
             x.classList.toggle('active', x.getAttribute('data-syear') === revSocYear);
           });
-          arr(document.querySelectorAll('#rev-soc-cmp .mpill')).forEach(function(x){
-            var v = x.getAttribute('data-scmp');
-            x.classList.toggle('active', v === revSocCmp);
-            x.disabled = (v !== 'none' && v === revSocYear);
-          });
+          var cmpSel = document.getElementById('rev-soc-cmp-sel');
+          if (cmpSel) {
+            var nlC = isRevNl();
+            var optHtml = '<option value="none">' + esc(nlC ? 'Uit' : 'Off') + '</option>';
+            revSocYears.forEach(function(y){
+              if (y === revSocYear) return;
+              optHtml += '<option value="' + esc(y) + '">' + esc(y) + '</option>';
+            });
+            cmpSel.innerHTML = optHtml;
+            cmpSel.value = revSocCmp;
+          }
+          var yrNote = document.getElementById('rev-soc-yr-note');
+          if (yrNote) {
+            var yFirst = revSocYears[revSocYears.length - 1], yLast = revSocYears[0];
+            yrNote.textContent = isRevNl()
+              ? ('CBS-huishoudcijfers beschikbaar voor ' + yFirst + '–' + yLast + '. Nieuwere jaren verschijnen zodra CBS ze publiceert (doorgaans ~2 jaar na afloop van het jaar, omdat ze op definitieve belastingaangiften en uitkeringsdata zijn gebaseerd).')
+              : ('CBS household data available for ' + yFirst + '–' + yLast + '. Newer years appear once CBS publishes them (usually ~2 years after year-end, because they are built from final tax returns and benefit records).');
+          }
           renderRevenueKPIs();
           renderPillarBar();
           renderTrendSVG();
@@ -3332,7 +3359,7 @@
           renderOriginLabour();
           var srcEl = document.getElementById('rev-src');
           if (srcEl) {
-            srcEl.innerHTML = 'Source: <a href="' + esc(REV.taxes.url) + '" target="_blank" rel="noopener">CBS StatLine 84120NED</a> (2020–2025), <a href="' + esc(REV.society.url) + '" target="_blank" rel="noopener">CBS StatLine 84493NED</a> (2015, 2020–2024) &amp; <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85456NED/table" target="_blank" rel="noopener">CBS StatLine 85456NED</a> (2025) · CC-BY 4.0 · <code>out/revenues.json</code>';
+            srcEl.innerHTML = 'Source: <a href="' + esc(REV.taxes.url) + '" target="_blank" rel="noopener">CBS StatLine 84120NED</a> (2020–2025), <a href="' + esc(REV.society.url) + '" target="_blank" rel="noopener">CBS StatLine 84493NED</a> (' + esc(revSocYears[revSocYears.length - 1] + '–' + revSocYears[0]) + ') &amp; <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85456NED/table" target="_blank" rel="noopener">CBS StatLine 85456NED</a> (2025) · CC-BY 4.0 · <code>out/revenues.json</code>';
           }
           syncRevUrl();
         }
@@ -3359,12 +3386,13 @@
             renderRevenue();
           });
         });
-        arr(document.querySelectorAll('#rev-soc-cmp .mpill')).forEach(function(b){
-          b.addEventListener('click', function(){
-            var v = b.getAttribute('data-scmp');
+        var revCmpSelEl = document.getElementById('rev-soc-cmp-sel');
+        if (revCmpSelEl) {
+          revCmpSelEl.addEventListener('change', function(){
+            var v = revCmpSelEl.value;
             if (v !== revSocYear) { revSocCmp = v; renderRevenue(); }
           });
-        });
+        }
         arr(document.querySelectorAll('#rev-orig-gen .mpill')).forEach(function(b){
           b.addEventListener('click', function(){ revOrigGen = b.getAttribute('data-ogen'); renderOriginLabour(); });
         });
