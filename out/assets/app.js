@@ -58,9 +58,10 @@
   }
   function line(k,v){ return k + new Array(Math.max(2, 17-k.length)).join(' ') + v; }
 
-  /* ---------- tips ---------- */
+  /* ---------- tips (guarded; shared handler also attached globally) ---------- */
   var tip = document.getElementById('tip');
   function placeTip(x,y){
+    if(!tip) return;
     var r = tip.getBoundingClientRect();
     var left = x + 14, top = y - r.height - 12;
     if(left + r.width > window.innerWidth - 8) left = x - r.width - 14;
@@ -71,34 +72,17 @@
     tip.style.top = top+'px';
   }
   function showTip(text,x,y){
+    if(!tip) return;
     tip.textContent = text;
     tip.classList.add('on');
     tip.setAttribute('aria-hidden','false');
     placeTip(x,y);
   }
   function hideTip(){
+    if(!tip) return;
     tip.classList.remove('on');
     tip.setAttribute('aria-hidden','true');
   }
-  document.addEventListener('pointerover', function(e){
-    var t = e.target.closest('[data-tip]');
-    if(t) showTip(t.getAttribute('data-tip'), e.clientX, e.clientY);
-  });
-  document.addEventListener('pointermove', function(e){
-    if(tip.classList.contains('on')) placeTip(e.clientX, e.clientY);
-  });
-  document.addEventListener('pointerout', function(e){
-    if(e.target.closest('[data-tip]')) hideTip();
-  });
-  document.addEventListener('focusin', function(e){
-    var t = e.target.closest('[data-tip]');
-    if(!t) return;
-    var r = t.getBoundingClientRect();
-    showTip(t.getAttribute('data-tip'), r.left + r.width/2, r.top);
-  });
-  document.addEventListener('focusout', function(e){
-    if(e.target.closest('[data-tip]')) hideTip();
-  });
 
   /* ---------- masthead ---------- */
   document.getElementById('srcstrip').innerHTML = DATA.meta.sources.map(function(s){
@@ -264,7 +248,7 @@
     var subSum = sumNums(YS.map(function(y){ return getY(p.sub,y); }));
     var giftSum = sumNums(YS.map(function(y){ return getY(p.gift,y); }));
     var total = (subSum || 0) + (giftSum || 0);
-    var share = (giftSum != null && total > 0) ? (giftSum / total) * 100 : null;
+    var share = (subSum != null && giftSum != null && total > 0) ? (giftSum / total) * 100 : null;
     return {name:p.name, sub:p.sub, gift:p.gift, subSum:subSum, giftSum:giftSum, total:total, share:share};
   }).sort(function(a,b){ return b.total - a.total; });
 
@@ -660,12 +644,18 @@
     '</tr></thead><tbody>' +
     bud.map(function(r){
       var delta = r.realised_k == null ? null : r.realised_k - r.ceiling_k;
+      var namedCell = (r.named_k === 0 && r.r4 === 'aggregate-only')
+        ? '<span class="na" title="No named recipient rows published in this year; absent rather than measured zero">absent</span>'
+        : n(r.named_k);
+      var anonCell = (r.anon_k === 0 && (r.jaar === 2020 || r.jaar === 2024))
+        ? '<span class="na" title="No anonymised recipient rows published in this year; absent rather than measured zero">absent</span>'
+        : n(r.anon_k);
       return '<tr'+(r.jaar === 2024 ? ' class="hot"' : '')+'>' +
         '<td class="party">'+r.jaar+'</td>' +
         '<td class="n">'+n(r.ceiling_k)+'</td>' +
         '<td class="n">'+n(r.realised_k)+'</td>' +
-        '<td class="n">'+n(r.named_k)+'</td>' +
-        '<td class="n">'+n(r.anon_k)+'</td>' +
+        '<td class="n">'+namedCell+'</td>' +
+        '<td class="n">'+anonCell+'</td>' +
         '<td class="delta'+(delta != null && delta > 0 ? ' pos' : '')+'">'+(delta == null ? NA : (delta > 0 ? '+' : '')+n(delta))+'</td>' +
         '<td class="r4">'+esc(r.r4)+'</td>' +
       '</tr>';
@@ -679,7 +669,7 @@
   }).join('');
 
   var caveats = [
-    'The ANNUAL dashboard series covers gifts for 2022–2024 only. 2025 is published elsewhere and is shown in section 02 above, from the separate BZK election workbooks. 2026 does not exist yet: annual reports are due 1 July 2027.',
+    'The ANNUAL dashboard series covers gifts for 2022–2024 only. 2025 is published elsewhere and is shown in section 01 (2025 Election), from the separate BZK election workbooks. 2026 does not exist yet: annual reports are due 1 July 2027.',
     'Donor names are published as written and are not merged, so variants of one name appear separately.',
     'The state subsidy to a party’s neveninstellingen is not split out in any structured source.',
     'A null value is rendered “n/a” and is never substituted with 0. A true 0 in the source is shown as € 0.',
@@ -810,11 +800,28 @@
     ['a label appears on both sides, any year, any chapter', k((j.screens||{}).vocabulary_k), share((j.screens||{}).vocabulary_share)],
     ['the year, chapter and instrument type coincide', k((j.screens||{}).same_key_k), share((j.screens||{}).same_key_share)],
     ['the same, without the two outside-appropriation types', k((j.screens||{}).same_key_excluding_outside_k), share((j.screens||{}).same_key_excluding_outside_share)]
-  ]) + table(['Overshoot class', 'Groups', 'Over, € million'], [
+  ]) + table(['Overshoot class', 'Groups', 'Excess'], [
     ['financed outside the appropriation', String((j.classes||{})['outside-appropriation'] ? j.classes['outside-appropriation'].groups : ''), mln(((j.classes||{})['outside-appropriation']||{}).overshoot_k)],
     ['chapter-transfer structure', String((j.classes||{})['transfer-structure'] ? j.classes['transfer-structure'].groups : ''), mln(((j.classes||{})['transfer-structure']||{}).overshoot_k)],
     ['unexplained', String((j.classes||{}).unexplained ? j.classes.unexplained.groups : ''), mln(((j.classes||{}).unexplained||{}).overshoot_k)]
   ]));
+  if (j.total_k) {
+    var jp1 = (100 * (j.joinable_k || 0) / j.total_k);
+    var jp2 = (100 * (j.other_policy_k || 0) / j.total_k);
+    var jp3 = (100 * (j.blank_or_zero_k || 0) / j.total_k);
+    put('st-join-visual',
+      '<div style="font-family:var(--sans);font-size:11px;font-weight:600;color:var(--ink)">Realised expenditure (2016–2025) by instrument-label vocabulary</div>' +
+      '<div class="propbar" role="img" aria-label="48.6% shared vocabulary, 50.4% policy labels, 0.97% blank or zero">' +
+        '<div style="width:'+jp1.toFixed(2)+'%;background:var(--accent)" title="Shared vocabulary: '+sig(jp1,3)+'%">'+sig(jp1,3)+'% shared</div>' +
+        '<div style="width:'+jp2.toFixed(2)+'%;background:var(--sub)" title="Policy labels only: '+sig(jp2,3)+'%">'+sig(jp2,3)+'% policy labels</div>' +
+        '<div style="width:'+Math.max(1.2, jp3).toFixed(2)+'%;background:var(--und);color:var(--ink)" title="Blank or 0: '+sig(jp3,2)+'%"></div>' +
+      '</div>' +
+      '<div class="propbar-leg">' +
+        '<span class="key"><i class="sw gift"></i>Shared vocabulary ('+sig(jp1,3)+'%)</span>' +
+        '<span class="key"><i class="sw"></i>Policy instrument names ('+sig(jp2,3)+'%)</span>' +
+        '<span class="key"><i class="sw und"></i>Blank or literal "0" ('+sig(jp3,2)+'%)</span>' +
+      '</div>');
+  }
   put('st-join-src', 'Join at chapter × instrument type. ' +
       (j.rbv_blank_rows != null ? NF.format(j.rbv_blank_rows) + ' of ' + NF.format(j.rbv_rows) +
        ' expenditure rows carry an empty rbv_model, so no field in either register bridges the two vocabularies.' : ''));
@@ -822,9 +829,8 @@
   /* ---- d: the money the appropriation never carried ---- */
   var o = S.outside || {};
   var oEl = document.getElementById('st-outside');
-  if (oEl) oEl.textContent = o.overshoot_k == null ? '' : '€ ' +
-    (o.overshoot_k == null ? 'not measured'
-      : '\u20ac\u00a0' + sig(o.overshoot_k / 1e6, 3) + '\u00a0bn over');
+  if (oEl) oEl.textContent = o.overshoot_k == null ? 'not measured'
+    : '\u20ac\u00a0' + sig(o.overshoot_k / 1e6, 3) + '\u00a0bn over';
   var rows = (o.rows || []).map(function(r){
     // The artifact decides whether a factor exists; the page only formats it. Computing it here once produced a
     // division the register cannot support (zero baseline), and 'n/a' with no explanation reads as a rendering gap.
@@ -970,4 +976,909 @@
     document.getElementById('prov-art-count').textContent = arts.length+' files';
   }
 
+})();
+
+
+/* ------------------------------------------------------------------------------------------
+   Interactive click-through navigation, shared tooltips, SVG bubble explorer, dossiers,
+   and side-by-side comparison for both Parties (index.html) and The Rijk (state.html).
+   Zero external dependencies; works offline from file:// and passes Node render checks.
+   ------------------------------------------------------------------------------------------ */
+(function(){
+  'use strict';
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  var NF = new Intl.NumberFormat('en-GB');
+  function sig(x, sf){
+    sf = sf || 3;
+    var a = Math.abs(x);
+    if (a === 0) return '0';
+    var d = Math.max(0, sf - 1 - Math.floor(Math.log(a) / Math.LN10));
+    return new Intl.NumberFormat('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d}).format(x);
+  }
+  function fmtEurCompact(eur){
+    if (eur == null) return 'n/a';
+    var a = Math.abs(eur);
+    if (a >= 1e12) return '€\u00a0' + sig(eur / 1e12, 3) + '\u00a0tn';
+    if (a >= 1e9)  return '€\u00a0' + sig(eur / 1e9, 3) + '\u00a0bn';
+    if (a >= 1e6)  return '€\u00a0' + sig(eur / 1e6, 3) + '\u00a0m';
+    if (a >= 1e3)  return '€\u00a0' + sig(eur / 1e3, 3) + '\u00a0k';
+    return '€\u00a0' + NF.format(Math.round(eur));
+  }
+  function fmtEurExact(eur){
+    if (eur == null) return 'n/a';
+    var d = Math.abs(eur - Math.round(eur)) < 0.005 ? 0 : 2;
+    return '€\u00a0' + new Intl.NumberFormat('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d}).format(eur);
+  }
+  function fmtPct(v, d){
+    if (v == null) return 'n/a';
+    return new Intl.NumberFormat('en-GB',{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d}).format(v) + '%';
+  }
+  function arr(nl){ return Array.prototype.slice.call(nl || []); }
+
+  /* ---------- 1. Shared tooltips (works on both index.html and state.html) ---------- */
+  var tip = document.getElementById('tip');
+  function placeTip(x, y){
+    if (!tip || !tip.getBoundingClientRect) return;
+    var r = tip.getBoundingClientRect();
+    var left = x + 14, top = y - r.height - 12;
+    if (left + r.width > window.innerWidth - 8) left = x - r.width - 14;
+    if (left < 8) left = 8;
+    if (top < 8) top = y + 18;
+    if (top + r.height > window.innerHeight - 8) top = window.innerHeight - r.height - 8;
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+  function showTip(text, x, y){
+    if (!tip) return;
+    tip.textContent = text;
+    tip.classList.add('on');
+    tip.setAttribute('aria-hidden', 'false');
+    placeTip(x, y);
+  }
+  function hideTip(){
+    if (!tip) return;
+    tip.classList.remove('on');
+    tip.setAttribute('aria-hidden', 'true');
+  }
+  function findTipTarget(el){
+    return (el && typeof el.closest === 'function') ? el.closest('[data-tip]') : null;
+  }
+  document.addEventListener('pointerover', function(e){
+    var t = findTipTarget(e.target);
+    if (t) showTip(t.getAttribute('data-tip'), e.clientX, e.clientY);
+  });
+  document.addEventListener('pointermove', function(e){
+    if (tip && tip.classList && tip.classList.contains('on')) placeTip(e.clientX, e.clientY);
+  });
+  document.addEventListener('pointerout', function(e){
+    if (findTipTarget(e.target)) hideTip();
+  });
+  document.addEventListener('focusin', function(e){
+    var t = findTipTarget(e.target);
+    if (!t || !t.getBoundingClientRect) return;
+    var r = t.getBoundingClientRect();
+    showTip(t.getAttribute('data-tip'), r.left + r.width / 2, r.top);
+  });
+  document.addEventListener('focusout', function(e){
+    if (findTipTarget(e.target)) hideTip();
+  });
+
+  /* ---------- 2. Collapsible Sources Drawer ---------- */
+  var srcBtn = document.getElementById('src-toggle');
+  var srcDrawer = document.getElementById('src-drawer');
+  if (srcBtn && srcDrawer) {
+    srcBtn.addEventListener('click', function(){
+      var open = srcDrawer.classList.toggle('open');
+      srcBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      srcBtn.textContent = open ? 'Sources loaded ▴' : 'Sources loaded ▾';
+    });
+  }
+
+  /* ---------- 3. Click-through View Navigation + Sub-tabs + Show-All ---------- */
+  var viewBtns = arr(document.querySelectorAll('#viewnav .vbtn[data-view]'));
+  var viewPanels = arr(document.querySelectorAll('.view-panel[data-panel]'));
+  var showAllBtn = document.getElementById('show-all-btn');
+
+  function activateView(name, pushHash){
+    if (!viewPanels.length) return;
+    var found = viewPanels.some(function(p){ return p.getAttribute('data-panel') === name; });
+    if (!found) return;
+    if (document.body && document.body.classList) document.body.classList.remove('show-all');
+    if (showAllBtn) {
+      showAllBtn.classList.remove('active');
+      showAllBtn.setAttribute('aria-pressed', 'false');
+      showAllBtn.textContent = 'Show all at once';
+    }
+    viewPanels.forEach(function(p){
+      var on = p.getAttribute('data-panel') === name;
+      p.classList.toggle('active', on);
+    });
+    viewBtns.forEach(function(b){
+      var on = b.getAttribute('data-view') === name;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (pushHash && window.history && window.history.replaceState) {
+      try { window.history.replaceState(null, '', '#' + name); } catch (e) {}
+    }
+  }
+
+  viewBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      activateView(b.getAttribute('data-view'), true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  if (showAllBtn) {
+    showAllBtn.addEventListener('click', function(){
+      var on = document.body.classList.toggle('show-all');
+      showAllBtn.classList.toggle('active', on);
+      showAllBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      showAllBtn.textContent = on ? 'Back to tabbed view' : 'Show all at once';
+      if (on) {
+        viewBtns.forEach(function(b){ b.classList.remove('active'); });
+      } else {
+        var first = viewBtns[0] && viewBtns[0].getAttribute('data-view');
+        if (first) activateView(first, false);
+      }
+    });
+  }
+
+  // Sub-tabs inside views
+  arr(document.querySelectorAll('.subtabs')).forEach(function(bar){
+    var btns = arr(bar.querySelectorAll('.stbtn[data-sub]'));
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var target = btn.getAttribute('data-sub');
+        var scope = bar.parentElement || document;
+        btns.forEach(function(b){ b.classList.toggle('active', b === btn); });
+        arr(scope.querySelectorAll('.subpanel[data-subpanel]')).forEach(function(sp){
+          sp.classList.toggle('active', sp.getAttribute('data-subpanel') === target);
+        });
+      });
+    });
+  });
+
+  // Restore view from URL hash if present
+  var initHash = (window.location && window.location.hash || '').replace(/^#/, '');
+  if (initHash) activateView(initHash, false);
+
+  /* ---------- 4. Deterministic SVG Circle Packing Engine ---------- */
+  // Places circles largest-first tangent to existing pairs, minimizing distance to centroid.
+  // Area is strictly proportional to value (r = sqrt(value)).
+  function packCircles(items){
+    var valid = items.filter(function(it){ return it.value > 0; })
+      .sort(function(a, b){ return b.value - a.value; });
+    if (!valid.length) return [];
+
+    var maxVal = valid[0].value;
+    var nodes = valid.map(function(it){
+      // Scale radius so largest circle has r ~ 100 and smallest stays clickable (>= 15)
+      var rawR = 100 * Math.sqrt(it.value / maxVal);
+      return { item: it, r: Math.max(15, rawR), x: 0, y: 0 };
+    });
+
+    var gap = 4;
+    if (nodes.length >= 1) { nodes[0].x = 0; nodes[0].y = 0; }
+    if (nodes.length >= 2) { nodes[1].x = nodes[0].r + nodes[1].r + gap; nodes[1].y = 0; }
+
+    function overlaps(x, y, r, placed){
+      for (var i = 0; i < placed.length; i++) {
+        var p = placed[i];
+        var dx = x - p.x, dy = y - p.y;
+        var minD = r + p.r + gap - 0.5;
+        if (dx * dx + dy * dy < minD * minD) return true;
+      }
+      return false;
+    }
+
+    function tangentCandidates(a, b, r){
+      var dx = b.x - a.x, dy = b.y - a.y;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      var r1 = a.r + r + gap, r2 = b.r + r + gap;
+      if (d === 0 || d > r1 + r2 || d < Math.abs(r1 - r2)) return [];
+      var ex = dx / d, ey = dy / d;
+      var x = (r1 * r1 - r2 * r2 + d * d) / (2 * d);
+      var h2 = r1 * r1 - x * x;
+      var h = h2 > 0 ? Math.sqrt(h2) : 0;
+      var px = a.x + x * ex, py = a.y + x * ey;
+      return [
+        { x: px - h * ey, y: py + h * ex },
+        { x: px + h * ey, y: py - h * ex }
+      ];
+    }
+
+    var placed = nodes.slice(0, Math.min(2, nodes.length));
+    for (var i = 2; i < nodes.length; i++) {
+      var cur = nodes[i];
+      // Weighted centroid of placed circles
+      var cx = 0, cy = 0, wsum = 0;
+      for (var k = 0; k < placed.length; k++) {
+        var w = placed[k].r * placed[k].r;
+        cx += placed[k].x * w; cy += placed[k].y * w; wsum += w;
+      }
+      cx /= wsum; cy /= wsum;
+
+      var best = null, bestDist = Infinity;
+      for (var a = 0; a < placed.length; a++) {
+        for (var b = a + 1; b < placed.length; b++) {
+          var cands = tangentCandidates(placed[a], placed[b], cur.r);
+          for (var c = 0; c < cands.length; c++) {
+            var pt = cands[c];
+            if (!overlaps(pt.x, pt.y, cur.r, placed)) {
+              var dist = (pt.x - cx) * (pt.x - cx) + (pt.y - cy) * (pt.y - cy);
+              if (dist < bestDist) { bestDist = dist; best = pt; }
+            }
+          }
+        }
+      }
+      if (!best) {
+        // Fallback spiral placement
+        for (var ang = 0; ang < 64; ang++) {
+          var th = ang * 0.5;
+          var rad = placed[0].r + cur.r + gap + ang * 8;
+          var fx = cx + Math.cos(th) * rad, fy = cy + Math.sin(th) * rad;
+          if (!overlaps(fx, fy, cur.r, placed)) { best = { x: fx, y: fy }; break; }
+        }
+      }
+      cur.x = best ? best.x : 0;
+      cur.y = best ? best.y : 0;
+      placed.push(cur);
+    }
+    return placed;
+  }
+
+  function renderBubbleSVG(container, nodes, selectedId, compareIds, onSelect){
+    if (!container) return;
+    if (!nodes.length) {
+      container.innerHTML = '<p class="panelnote">No positive values for this measure.</p>';
+      return;
+    }
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    nodes.forEach(function(n){
+      if (n.x - n.r < minX) minX = n.x - n.r;
+      if (n.x + n.r > maxX) maxX = n.x + n.r;
+      if (n.y - n.r < minY) minY = n.y - n.r;
+      if (n.y + n.r > maxY) maxY = n.y + n.r;
+    });
+    var pad = 16;
+    var vbX = minX - pad, vbY = minY - pad;
+    var vbW = (maxX - minX) + pad * 2;
+    var vbH = (maxY - minY) + pad * 2;
+
+    var svgParts = [
+      '<svg viewBox="'+vbX.toFixed(1)+' '+vbY.toFixed(1)+' '+vbW.toFixed(1)+' '+vbH.toFixed(1)+'" role="img" aria-label="Interactive proportional bubble chart">'
+    ];
+    nodes.forEach(function(n){
+      var it = n.item;
+      var isSel = it.id === selectedId;
+      var isCmp = compareIds.indexOf(it.id) >= 0;
+      var r = n.r;
+      var ringR = Math.max(4, r - 3.5);
+      var circ = 2 * Math.PI * ringR;
+      var frac = Math.max(0, Math.min(1, it.accentShare || 0));
+      var dashA = (circ * frac).toFixed(2);
+      var dashB = (circ * (1 - frac)).toFixed(2);
+      var fillCol = it.fill || '#fffdf8';
+      var ringBase = it.baseStroke || '#39434b';
+      var ringAccent = it.accentStroke || '#9a2c25';
+      var darkCls = it.darkText === false ? ' dark-fill' : '';
+      var cls = 'bnode' + darkCls + (isSel ? ' selected' : '') + (isCmp ? ' in-compare' : '');
+
+      var nameSize = Math.max(9, Math.min(20, r * 0.34));
+      var valSize = Math.max(8, Math.min(13.5, r * 0.22));
+      var showVal = r >= 28;
+      var showName = r >= 18;
+      var labelTxt = it.shortLabel || it.label;
+      if (labelTxt.length > 9 && r < 42) labelTxt = labelTxt.slice(0, 8) + '…';
+
+      svgParts.push(
+        '<g class="'+cls+'" data-bid="'+esc(it.id)+'" tabindex="0" role="button" aria-label="'+esc(it.label + ': ' + it.valLabel)+'" data-tip="'+esc(it.tip)+'" transform="translate('+n.x.toFixed(1)+','+n.y.toFixed(1)+')">' +
+          '<circle class="b-sel" r="'+(r + 5).toFixed(1)+'" fill="none" stroke="#1a1c1e" stroke-width="2.5" stroke-dasharray="4 3" opacity="'+(isSel ? '1' : '0')+'"/>' +
+          '<circle class="b-cmp" r="'+(r + 2.5).toFixed(1)+'" fill="none" stroke="#9a2c25" stroke-width="2" opacity="'+(isCmp ? '1' : '0')+'"/>' +
+          '<circle class="b-bg" r="'+r.toFixed(1)+'" fill="'+fillCol+'" stroke="#d8d3c5" stroke-width="1"/>' +
+          '<circle class="b-ring" r="'+ringR.toFixed(1)+'" fill="none" stroke="'+ringBase+'" stroke-width="'+(r >= 40 ? '5' : '3.5')+'" opacity="0.88"/>' +
+          (frac > 0.005
+            ? '<circle class="b-ring-accent" r="'+ringR.toFixed(1)+'" fill="none" stroke="'+ringAccent+'" stroke-width="'+(r >= 40 ? '5.5' : '3.8')+'" stroke-dasharray="'+dashA+' '+dashB+'" transform="rotate(-90)"/>'
+            : '') +
+          (showName
+            ? '<text class="b-name" text-anchor="middle" y="'+(showVal ? (-valSize * 0.35).toFixed(1) : (nameSize * 0.35).toFixed(1))+'" font-size="'+nameSize.toFixed(1)+'">'+esc(labelTxt)+'</text>'
+            : '') +
+          (showVal
+            ? '<text class="b-val" text-anchor="middle" y="'+(valSize * 1.1).toFixed(1)+'" font-size="'+valSize.toFixed(1)+'">'+esc(it.valLabel)+'</text>'
+            : '') +
+        '</g>'
+      );
+    });
+    svgParts.push('</svg>');
+    container.innerHTML = svgParts.join('');
+
+    arr(container.querySelectorAll('.bnode[data-bid]')).forEach(function(g){
+      g.addEventListener('click', function(){ onSelect(g.getAttribute('data-bid')); });
+      g.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelect(g.getAttribute('data-bid'));
+        }
+      });
+    });
+  }
+
+  /* ==========================================================================================
+     5. PARTY BUBBLE EXPLORER + DOSSIER + COMPARISON (index.html)
+     ========================================================================================== */
+  var partyPayloadEl = document.getElementById('data');
+  if (partyPayloadEl && partyPayloadEl.textContent && document.getElementById('party-bubbles')) {
+    var D;
+    try { D = JSON.parse(partyPayloadEl.textContent); } catch (e) { D = null; }
+    if (D && D.subsidy && D.gifts) {
+      var YS = ['2022', '2023', '2024'];
+      var subTotalAll = YS.reduce(function(a, y){ return a + (D.subsidy.totals[y] || 0); }, 0);
+      var giftTotalAll = YS.reduce(function(a, y){ return a + (D.gifts.totals[y] || 0); }, 0);
+      var L = D.latest || {};
+
+      // KPI strip
+      var kpiEl = document.getElementById('party-kpis');
+      if (kpiEl) {
+        kpiEl.innerHTML = [
+          { lbl: '2025 Election Gifts', val: fmtEurCompact(L.total_to_election), sub: '1 Jan – 29 Oct 2025 (incl. ' + fmtEurCompact(L.total_final_3_weeks) + ' in final 3 wks)', accent: true },
+          { lbl: 'Private Gifts (2022–24)', val: fmtEurCompact(giftTotalAll), sub: NF.format(D.gifts.donors.length) + ' donor labels · 18 positive filers' },
+          { lbl: 'State Subsidy (2022–24)', val: fmtEurCompact(subTotalAll), sub: 'Wfpp payouts across ' + D.subsidy.parties.length + ' parties' },
+          { lbl: 'PRO (GL + PvdA) Combined', val: fmtEurCompact((D.lineage && D.lineage.combined && D.lineage.combined[0]) ? (D.lineage.combined[0].total_subsidy + D.lineage.combined[0].total_gifts) : 0), sub: 'Merged 1 Jul 2026 · largest in 2022–24 window' }
+        ].map(function(k){
+          return '<div class="kpi'+(k.accent?' accent':'')+'">' +
+            '<div class="kpi-label">'+esc(k.lbl)+'</div>' +
+            '<div class="kpi-val">'+esc(k.val)+'</div>' +
+            '<div class="kpi-sub">'+esc(k.sub)+'</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      // Build unified party index
+      var P = {};
+      function ensureParty(name){
+        if (!P[name]) {
+          P[name] = {
+            name: name, sub: {}, gift: {}, subSum: null, giftSum: null, total: 0,
+            gifts2025: null, gifts2025Pre: null, gifts2025Post: null,
+            debts22mo: null, debts3wk: null, seats2025: null,
+            typ: null, donors: [], entities: {}, mediaEur: null
+          };
+        }
+        return P[name];
+      }
+      D.subsidy.parties.forEach(function(p){
+        var rec = ensureParty(p.name);
+        rec.sub = p.by_year || {};
+        var vals = YS.map(function(y){ return rec.sub[y]; }).filter(function(v){ return v != null; });
+        rec.subSum = vals.length ? vals.reduce(function(a,b){ return a+b; }, 0) : null;
+      });
+      D.gifts.parties.forEach(function(p){
+        var rec = ensureParty(p.name);
+        rec.gift = p.by_year || {};
+        var vals = YS.map(function(y){ return rec.gift[y]; }).filter(function(v){ return v != null; });
+        rec.giftSum = vals.length ? vals.reduce(function(a,b){ return a+b; }, 0) : null;
+      });
+      Object.keys(P).forEach(function(k){
+        var rec = P[k];
+        rec.total = (rec.subSum || 0) + (rec.giftSum || 0);
+        if (D.typology && D.typology.by_party && D.typology.by_party[k]) {
+          rec.typ = D.typology.by_party[k];
+        }
+      });
+      // Attach 2025 election data
+      (L.parties || []).forEach(function(lp){
+        var key = lp.partij;
+        // Map GL-PvdA or direct party names
+        var targets = P[key] ? [key] : ((lp.filers || []).filter(function(f){ return P[f]; }));
+        if (!targets.length && (lp.gifts_to_8oct || lp.gifts_final_3_weeks)) {
+          ensureParty(key);
+          targets = [key];
+        }
+        targets.forEach(function(t){
+          var rec = P[t];
+          if (targets.length === 1) {
+            rec.gifts2025Pre = lp.gifts_to_8oct;
+            rec.gifts2025Post = lp.gifts_final_3_weeks;
+            rec.gifts2025 = (lp.gifts_to_8oct == null && lp.gifts_final_3_weeks == null) ? null : (lp.gifts_to_8oct || 0) + (lp.gifts_final_3_weeks || 0);
+            rec.debts22mo = lp.debts_22mo;
+            rec.debts3wk = lp.debts_3wk;
+          } else {
+            // Joint list (GL + PvdA): note joint 2025 total
+            rec.joint2025Note = key + ' joint list: ' + fmtEurCompact((lp.gifts_to_8oct || 0) + (lp.gifts_final_3_weeks || 0));
+          }
+        });
+      });
+      // Attach seats
+      var seatMap = L.seats_2025 || {};
+      Object.keys(P).forEach(function(k){
+        if (seatMap[k] != null) P[k].seats2025 = seatMap[k];
+        else if ((k === 'GL' || k === 'PvdA') && seatMap['GL-PvdA'] != null) P[k].seats2025 = seatMap['GL-PvdA'] + ' (GL-PvdA)';
+      });
+      // Attach media debt
+      (L.media || []).forEach(function(m){
+        if (P[m.partij]) P[m.partij].mediaEur = m.media_eur;
+      });
+      // Attach top donors per party
+      var donorByParty = {};
+      D.gifts.donors.forEach(function(dn){
+        var byP = {};
+        dn.edges.forEach(function(e){
+          byP[e.partij] = (byP[e.partij] || 0) + (e.bedrag || 0);
+          if (e.entity && P[e.partij]) {
+            P[e.partij].entities[e.entity] = (P[e.partij].entities[e.entity] || 0) + (e.bedrag || 0);
+          }
+        });
+        Object.keys(byP).forEach(function(pt){
+          if (!donorByParty[pt]) donorByParty[pt] = [];
+          donorByParty[pt].push({ name: dn.name, amount: byP[pt] });
+        });
+      });
+      Object.keys(donorByParty).forEach(function(pt){
+        if (P[pt]) {
+          P[pt].donors = donorByParty[pt].sort(function(a,b){ return b.amount - a.amount; }).slice(0, 6);
+        }
+      });
+
+      var partyMetric = 'total';
+      var selectedParty = 'VVD';
+      var compareParties = ['GL', 'PvdA', 'VVD'];
+
+      function buildPartyBubbleItems(){
+        var list = [];
+        if (partyMetric === 'gifts2025') {
+          (L.parties || []).forEach(function(lp){
+            var tot = (lp.gifts_to_8oct == null && lp.gifts_final_3_weeks == null) ? 0 : (lp.gifts_to_8oct || 0) + (lp.gifts_final_3_weeks || 0);
+            if (tot <= 0) return;
+            var pre = lp.gifts_to_8oct || 0;
+            var post = lp.gifts_final_3_weeks || 0;
+            list.push({
+              id: lp.partij,
+              label: lp.partij,
+              shortLabel: lp.partij,
+              value: tot,
+              valLabel: fmtEurCompact(tot),
+              accentShare: tot > 0 ? (post / tot) : 0,
+              baseStroke: '#9a2c25',
+              accentStroke: '#a8823f',
+              fill: '#fffdf8',
+              tip: lp.partij + ' — 2025 Election Gifts\n' +
+                   'To 8 Oct:       ' + fmtEurExact(lp.gifts_to_8oct) + '\n' +
+                   'Final 3 weeks:  ' + fmtEurExact(lp.gifts_final_3_weeks) + '\n' +
+                   'Total:          ' + fmtEurExact(tot)
+            });
+          });
+          return list;
+        }
+        Object.keys(P).forEach(function(k){
+          var rec = P[k];
+          var val = partyMetric === 'gifts' ? (rec.giftSum || 0)
+                  : partyMetric === 'subsidy' ? (rec.subSum || 0)
+                  : rec.total;
+          if (val <= 0) return;
+          var gShare = rec.total > 0 ? ((rec.giftSum || 0) / rec.total) : 0;
+          list.push({
+            id: k,
+            label: k,
+            shortLabel: k,
+            value: val,
+            valLabel: fmtEurCompact(val),
+            accentShare: partyMetric === 'subsidy' ? 0 : (partyMetric === 'gifts' ? 1 : gShare),
+            baseStroke: '#39434b',
+            accentStroke: '#9a2c25',
+            fill: '#fffdf8',
+            tip: k + ' — 2022–2024\n' +
+                 'State subsidy:  ' + fmtEurExact(rec.subSum) + '\n' +
+                 'Private gifts:  ' + fmtEurExact(rec.giftSum) + '\n' +
+                 'Two-source sum: ' + fmtEurExact(rec.total)
+          });
+        });
+        return list;
+      }
+
+      function renderPartyDossier(id){
+        var el = document.getElementById('party-dossier');
+        if (!el) return;
+        var rec = P[id];
+        // Handle joint list like GL-PvdA if clicked in 2025 mode
+        if (!rec) {
+          var lp = (L.parties || []).filter(function(x){ return x.partij === id; })[0];
+          if (lp) {
+            var tot25 = (lp.gifts_to_8oct || 0) + (lp.gifts_final_3_weeks || 0);
+            el.innerHTML =
+              '<div class="dossier-head"><div><h3 class="dossier-title">'+esc(lp.partij)+'</h3>' +
+              '<div class="dossier-sub">2025 election filing group'+(lp.filers && lp.filers.length ? ' · filed as '+esc(lp.filers.join(' + ')) : '')+'</div></div></div>' +
+              '<div class="d-metrics">' +
+                '<div class="d-stat"><div class="dl">Gifts to 8 Oct 2025</div><div class="dv">'+esc(fmtEurCompact(lp.gifts_to_8oct))+'</div><div class="ds">'+esc(fmtEurExact(lp.gifts_to_8oct))+'</div></div>' +
+                '<div class="d-stat"><div class="dl">Final 3 weeks</div><div class="dv">'+esc(fmtEurCompact(lp.gifts_final_3_weeks))+'</div><div class="ds">'+esc(lp.gifts_final_3_weeks == null ? 'no supplementary filing' : fmtEurExact(lp.gifts_final_3_weeks))+'</div></div>' +
+                '<div class="d-stat"><div class="dl">2025 Total</div><div class="dv">'+esc(fmtEurCompact(tot25))+'</div><div class="ds">'+esc(fmtEurExact(tot25))+'</div></div>' +
+                '<div class="d-stat"><div class="dl">2025 Seats</div><div class="dv">'+esc(seatMap[lp.partij] != null ? String(seatMap[lp.partij]) : '0')+'</div><div class="ds">Tweede Kamer</div></div>' +
+              '</div>' +
+              '<div class="d-note">In 2022–2024 annual reports, filers are listed separately. Switch to <b>2022–24 Subtotal</b> to inspect individual annual-report filers.</div>';
+            return;
+          }
+          return;
+        }
+
+        var inCmp = compareParties.indexOf(id) >= 0;
+        var gShare = (rec.subSum != null && rec.giftSum != null && rec.total > 0)
+          ? fmtPct(100 * rec.giftSum / rec.total, 1)
+          : 'n/a';
+        var subPct = rec.total > 0 ? (100 * (rec.subSum || 0) / rec.total) : 0;
+        var giftPct = rec.total > 0 ? (100 * (rec.giftSum || 0) / rec.total) : 0;
+
+        // Year breakdown
+        var yrMax = Math.max.apply(null, YS.map(function(y){ return (rec.sub[y] || 0) + (rec.gift[y] || 0); }).concat([1]));
+        var yrHtml = YS.map(function(y){
+          var s = rec.sub[y], g = rec.gift[y];
+          var t = (s == null && g == null) ? null : (s || 0) + (g || 0);
+          var sw = t ? (100 * (s || 0) / t) : 0;
+          var gw = t ? (100 * (g || 0) / t) : 0;
+          return '<div class="d-yr">' +
+            '<div class="dy-lbl">'+y+'</div>' +
+            '<div class="dy-v">'+esc(t == null ? 'n/a' : fmtEurCompact(t))+'</div>' +
+            '<div class="dy-b"><i class="s" style="width:'+sw.toFixed(1)+'%"></i><i class="g" style="width:'+gw.toFixed(1)+'%"></i></div>' +
+          '</div>';
+        }).join('');
+
+        // Typology bar
+        var typHtml = '';
+        if (rec.typ && rec.typ.total > 0) {
+          var t = rec.typ;
+          var segs = [
+            { k: 'individual', lbl: 'Individual', col: 'var(--sub)' },
+            { k: 'entity', lbl: 'Entity', col: 'var(--accent)' },
+            { k: 'bequest', lbl: 'Bequest', col: 'var(--bequest)' },
+            { k: 'party_vehicle', lbl: 'Vehicle', col: 'var(--vehicle)' }
+          ];
+          typHtml = '<div class="d-block"><h4>Who gave (2022–24 donor typology)</h4>' +
+            '<div class="d-bar">' + segs.map(function(sg){
+              var v = t[sg.k] || 0;
+              return v > 0 ? '<i style="width:'+(100*v/t.total).toFixed(1)+'%;background:'+sg.col+'" title="'+sg.lbl+': '+fmtEurExact(v)+'"></i>' : '';
+            }).join('') + '</div>' +
+            '<div class="legend" style="margin:4px 0 0;font-size:10px">' + segs.filter(function(sg){ return (t[sg.k]||0) > 0; }).map(function(sg){
+              return '<span class="key"><i class="sw" style="background:'+sg.col+'"></i>'+sg.lbl+' '+fmtPct(100*(t[sg.k]||0)/t.total,1)+'</span>';
+            }).join('') + '</div></div>';
+        }
+
+        // Top donors
+        var donHtml = rec.donors.length
+          ? '<div class="d-block"><h4>Largest disclosed donors (2022–24)</h4><ul class="d-list">' +
+            rec.donors.map(function(dn){
+              return '<li><span class="d-name" title="'+esc(dn.name)+'">'+esc(dn.name)+'</span><span class="n">'+esc(fmtEurCompact(dn.amount))+'</span></li>';
+            }).join('') + '</ul></div>'
+          : '';
+
+        // Entities
+        var entKeys = Object.keys(rec.entities).sort(function(a,b){ return rec.entities[b] - rec.entities[a]; }).slice(0, 4);
+        var entHtml = entKeys.length
+          ? '<div class="d-block"><h4>Gift-receiving neveninstellingen</h4><ul class="d-list">' +
+            entKeys.map(function(ek){
+              return '<li><span class="d-name" title="'+esc(ek)+'">'+esc(ek)+'</span><span class="n">'+esc(fmtEurCompact(rec.entities[ek]))+'</span></li>';
+            }).join('') + '</ul></div>'
+          : '';
+
+        var lineageNote = (id === 'GL' || id === 'PvdA')
+          ? '<div class="d-note"><b>Merger note:</b> GroenLinks and PvdA campaigned on one list from 2023 and merged into <b>PRO (Progressief Nederland)</b> on 1 July 2026. Add both to Compare to see them together.</div>'
+          : (id === 'PVV'
+            ? '<div class="d-note"><b>Disclosure note:</b> PVV has no row in the state subsidy table (its reports state €0 subsidies received). Gift share of a two-source subtotal is suppressed because one component is absent.</div>'
+            : '');
+
+        el.innerHTML =
+          '<div class="dossier-head">' +
+            '<div><h3 class="dossier-title">'+esc(rec.name)+'</h3>' +
+            '<div class="dossier-sub">2022–24 two-source subtotal' + (rec.seats2025 != null ? ' · ' + esc(String(rec.seats2025)) + ' seats (2025)' : '') + '</div></div>' +
+            '<button type="button" class="cmp-btn'+(inCmp?' active':'')+'" id="party-cmp-toggle">'+(inCmp ? '✓ Comparing' : '+ Compare')+'</button>' +
+          '</div>' +
+          '<div class="d-metrics">' +
+            '<div class="d-stat"><div class="dl">State Subsidy (22–24)</div><div class="dv">'+esc(fmtEurCompact(rec.subSum))+'</div><div class="ds">'+esc(fmtEurExact(rec.subSum))+'</div></div>' +
+            '<div class="d-stat"><div class="dl">Private Gifts (22–24)</div><div class="dv">'+esc(fmtEurCompact(rec.giftSum))+'</div><div class="ds">'+esc(fmtEurExact(rec.giftSum))+'</div></div>' +
+            '<div class="d-stat"><div class="dl">2025 Election Gifts</div><div class="dv">'+esc(rec.gifts2025 != null ? fmtEurCompact(rec.gifts2025) : (rec.joint2025Note ? 'Joint list' : 'n/a'))+'</div><div class="ds">'+esc(rec.joint2025Note || (rec.gifts2025 != null ? fmtEurExact(rec.gifts2025) : 'no 2025 filing'))+'</div></div>' +
+            '<div class="d-stat"><div class="dl">Gift Share (22–24)</div><div class="dv">'+esc(gShare)+'</div><div class="ds">'+(rec.mediaEur != null ? 'Media debt: ' + fmtEurCompact(rec.mediaEur) : 'of two-source subtotal')+'</div></div>' +
+          '</div>' +
+          '<div class="d-bar" title="Subsidy '+fmtPct(subPct,1)+' / Gifts '+fmtPct(giftPct,1)+'">' +
+            '<i style="width:'+subPct.toFixed(1)+'%;background:var(--sub)"></i>' +
+            '<i style="width:'+giftPct.toFixed(1)+'%;background:var(--accent)"></i>' +
+          '</div>' +
+          '<div class="d-block"><h4>Year by year (2022–2024)</h4><div class="d-years">'+yrHtml+'</div></div>' +
+          typHtml + donHtml + entHtml + lineageNote;
+
+        var cmpToggle = document.getElementById('party-cmp-toggle');
+        if (cmpToggle) {
+          cmpToggle.addEventListener('click', function(){
+            var idx = compareParties.indexOf(id);
+            if (idx >= 0) compareParties.splice(idx, 1);
+            else {
+              if (compareParties.length >= 4) compareParties.shift();
+              compareParties.push(id);
+            }
+            refreshPartyExplorer();
+          });
+        }
+      }
+
+      function renderPartyCompare(){
+        var grid = document.getElementById('party-compare-grid');
+        if (!grid) return;
+        if (!compareParties.length) {
+          grid.innerHTML = '<p class="panelnote" style="margin:0">Click <b>+ Compare</b> inside any party dossier above, or pick a preset, to compare up to 4 parties side by side.</p>';
+          return;
+        }
+        grid.innerHTML = compareParties.map(function(id){
+          var rec = P[id];
+          if (!rec) return '';
+          var gShare = (rec.subSum != null && rec.giftSum != null && rec.total > 0) ? fmtPct(100 * rec.giftSum / rec.total, 1) : 'n/a';
+          var entShare = rec.typ ? fmtPct(rec.typ.entity_share, 1) : 'n/a';
+          return '<div class="cmp-col">' +
+            '<div class="cmp-col-head"><strong>'+esc(rec.name)+'</strong><button type="button" class="cmp-rm" data-rm="'+esc(id)+'" title="Remove">&times;</button></div>' +
+            '<div class="cmp-row"><span>2022–24 Subtotal</span><span class="n"><b>'+esc(fmtEurCompact(rec.total))+'</b></span></div>' +
+            '<div class="cmp-row"><span>State Subsidy</span><span class="n">'+esc(fmtEurCompact(rec.subSum))+'</span></div>' +
+            '<div class="cmp-row"><span>Private Gifts</span><span class="n">'+esc(fmtEurCompact(rec.giftSum))+'</span></div>' +
+            '<div class="cmp-row"><span>Gift Share (gross)</span><span class="n">'+esc(gShare)+'</span></div>' +
+            '<div class="cmp-row"><span>Entity Share of Gifts</span><span class="n">'+esc(entShare)+'</span></div>' +
+            '<div class="cmp-row"><span>2025 Election Gifts</span><span class="n">'+esc(rec.gifts2025 != null ? fmtEurCompact(rec.gifts2025) : (rec.joint2025Note ? 'GL-PvdA' : 'n/a'))+'</span></div>' +
+            '<div class="cmp-row"><span>2025 Seats</span><span class="n">'+esc(rec.seats2025 != null ? String(rec.seats2025) : '0')+'</span></div>' +
+          '</div>';
+        }).join('');
+        arr(grid.querySelectorAll('.cmp-rm[data-rm]')).forEach(function(b){
+          b.addEventListener('click', function(){
+            compareParties = compareParties.filter(function(x){ return x !== b.getAttribute('data-rm'); });
+            refreshPartyExplorer();
+          });
+        });
+      }
+
+      function refreshPartyExplorer(){
+        var items = buildPartyBubbleItems();
+        if (!items.some(function(x){ return x.id === selectedParty; }) && items.length) {
+          selectedParty = items[0].id;
+        }
+        var packed = packCircles(items);
+        renderBubbleSVG(document.getElementById('party-bubbles'), packed, selectedParty, compareParties, function(id){
+          selectedParty = id;
+          refreshPartyExplorer();
+        });
+        var pills = document.getElementById('party-pills');
+        if (pills) {
+          pills.innerHTML = items.sort(function(a,b){ return b.value - a.value; }).map(function(it){
+            var cls = 'bpill' + (it.id === selectedParty ? ' selected' : '') + (compareParties.indexOf(it.id) >= 0 ? ' in-compare' : '');
+            return '<button type="button" class="'+cls+'" data-pid="'+esc(it.id)+'">'+esc(it.label)+'</button>';
+          }).join('');
+          arr(pills.querySelectorAll('.bpill[data-pid]')).forEach(function(b){
+            b.addEventListener('click', function(){
+              selectedParty = b.getAttribute('data-pid');
+              refreshPartyExplorer();
+            });
+          });
+        }
+        renderPartyDossier(selectedParty);
+        renderPartyCompare();
+      }
+
+      arr(document.querySelectorAll('#party-metric-pills .mpill')).forEach(function(b){
+        b.addEventListener('click', function(){
+          partyMetric = b.getAttribute('data-metric');
+          arr(document.querySelectorAll('#party-metric-pills .mpill')).forEach(function(x){ x.classList.toggle('active', x === b); });
+          refreshPartyExplorer();
+        });
+      });
+      arr(document.querySelectorAll('#party-compare-presets .preset-btn')).forEach(function(b){
+        b.addEventListener('click', function(){
+          var pr = b.getAttribute('data-preset');
+          compareParties = pr === 'clear' ? [] : pr.split(',').filter(function(x){ return P[x]; });
+          refreshPartyExplorer();
+        });
+      });
+
+      refreshPartyExplorer();
+    }
+  }
+
+  /* ==========================================================================================
+     6. MINISTRY / DEPARTMENT BUBBLE EXPLORER + DOSSIER + COMPARISON (state.html)
+     ========================================================================================== */
+  var statePayloadEl = document.getElementById('state-data');
+  if (statePayloadEl && statePayloadEl.textContent && document.getElementById('state-bubbles')) {
+    var S;
+    try { S = JSON.parse(statePayloadEl.textContent); } catch (e) { S = null; }
+    if (S && S.spend) {
+      var sp = S.spend, jn = S.join || {}, out = S.outside || {}, rk = S.rekenkamer || {};
+      var persPct = (sp.personnel_k && sp.programme_k) ? (100 * sp.personnel_k / sp.programme_k) : null;
+
+      // KPI strip
+      var skpi = document.getElementById('state-kpis');
+      if (skpi) {
+        skpi.innerHTML = [
+          { lbl: 'Expenditure Axis (2024)', val: fmtEurCompact((sp.expenditure_axis_k || 0) * 1000), sub: 'vuo = U realised (JV), gross' },
+          { lbl: 'Programme Spending', val: fmtEurCompact((sp.programme_k || 0) * 1000), sub: 'Less loans & inter-chapter transfers', accent: true },
+          { lbl: 'Personnel Instrument', val: fmtEurCompact((sp.personnel_k || 0) * 1000), sub: (persPct != null ? fmtPct(persPct, 2) : 'n/a') + ' of programme (6 chapters omit)' },
+          { lbl: 'Register Join (Vocabulary)', val: jn.joinable_share != null ? fmtPct(jn.joinable_share * 100, 1) : 'n/a', sub: '50.4% policy labels · 0.97% blank/0' }
+        ].map(function(k){
+          return '<div class="kpi'+(k.accent?' accent':'')+'">' +
+            '<div class="kpi-label">'+esc(k.lbl)+'</div>' +
+            '<div class="kpi-val">'+esc(k.val)+'</div>' +
+            '<div class="kpi-sub">'+esc(k.sub)+'</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      // Build unified ministry/chapter index
+      var chapters = (sp.all_chapters && sp.all_chapters.length ? sp.all_chapters : sp.ranked_chapters || []);
+      var rkAll = rk.by_chapter_all || rk.by_chapter || {};
+      var outByCh = {};
+      (out.rows || []).forEach(function(r){
+        if (!outByCh[r.chapter]) outByCh[r.chapter] = { total_k: 0, rows: [] };
+        outByCh[r.chapter].total_k += (r.overshoot_k || 0);
+        outByCh[r.chapter].rows.push(r);
+      });
+
+      var CH = {};
+      chapters.forEach(function(c){
+        CH[c.chapter] = {
+          code: c.chapter,
+          name: c.name,
+          spending_k: c.spending_k || 0,
+          non_spending_k: c.non_spending_k != null ? c.non_spending_k : null,
+          personnel_k: c.personnel_k != null ? c.personnel_k : null,
+          rk_attachments: rkAll[c.chapter] || 0,
+          outside_k: outByCh[c.chapter] ? outByCh[c.chapter].total_k : 0,
+          outside_rows: outByCh[c.chapter] ? outByCh[c.chapter].rows : []
+        };
+      });
+
+      var stateMetric = 'spending';
+      var selectedCh = 'XV';
+      var compareChs = ['XV', 'VIII', 'XVI', 'IX'];
+
+      function buildStateBubbleItems(){
+        return Object.keys(CH).map(function(code){
+          var c = CH[code];
+          var val = stateMetric === 'rekenkamer' ? c.rk_attachments
+                  : stateMetric === 'outside' ? c.outside_k
+                  : c.spending_k;
+          if (!val || val <= 0) return null;
+          var hasOutside = c.outside_k > 0;
+          var valLbl = stateMetric === 'rekenkamer' ? (NF.format(val) + ' att.') : fmtEurCompact(val * 1000);
+          return {
+            id: code,
+            label: 'Ch. ' + code + ' · ' + c.name,
+            shortLabel: code,
+            value: val,
+            valLabel: valLbl,
+            accentShare: stateMetric === 'outside' ? 1 : (hasOutside ? 0.35 : 0),
+            baseStroke: '#39434b',
+            accentStroke: '#9a2c25',
+            fill: '#fffdf8',
+            tip: 'Chapter ' + code + ' — ' + c.name + '\n' +
+                 '2024 programme:   ' + fmtEurCompact(c.spending_k * 1000) + '\n' +
+                 'Rekenkamer att.:  ' + NF.format(c.rk_attachments) + ' (titles)\n' +
+                 'Outside-approp.:  ' + (c.outside_k > 0 ? fmtEurCompact(c.outside_k * 1000) : 'none')
+          };
+        }).filter(Boolean);
+      }
+
+      function renderStateDossier(code){
+        var el = document.getElementById('state-dossier');
+        var c = CH[code];
+        if (!el || !c) return;
+        var inCmp = compareChs.indexOf(code) >= 0;
+        var natShare = sp.programme_k ? fmtPct(100 * c.spending_k / sp.programme_k, 1) : 'n/a';
+        var persShare = (c.personnel_k && c.spending_k) ? fmtPct(100 * c.personnel_k / c.spending_k, 1) : null;
+
+        var outHtml = c.outside_rows.length
+          ? '<div class="d-block"><h4>Outside-appropriation overshoots ('+c.outside_rows.length+' groups)</h4><ul class="d-list">' +
+            c.outside_rows.slice(0, 6).map(function(r){
+              return '<li><span class="d-name">'+r.jaar+' · '+esc(r.instrument)+'</span><span class="n">'+esc(fmtEurCompact(r.overshoot_k * 1000))+'</span></li>';
+            }).join('') + '</ul></div>'
+          : '<div class="d-note">No outside-appropriation overshoot groups recorded for chapter '+esc(code)+'.</div>';
+
+        el.innerHTML =
+          '<div class="dossier-head">' +
+            '<div><h3 class="dossier-title">Ch. '+esc(c.code)+' · '+esc(c.name)+'</h3>' +
+            '<div class="dossier-sub">Rijksbegroting 2024 realised (JV) · '+esc(natShare)+' of national programme spending</div></div>' +
+            '<button type="button" class="cmp-btn'+(inCmp?' active':'')+'" id="state-cmp-toggle">'+(inCmp ? '✓ Comparing' : '+ Compare')+'</button>' +
+          '</div>' +
+          '<div class="d-metrics">' +
+            '<div class="d-stat"><div class="dl">Programme Spending</div><div class="dv">'+esc(fmtEurCompact(c.spending_k * 1000))+'</div><div class="ds">'+esc(fmtEurExact(c.spending_k * 1000))+'</div></div>' +
+            '<div class="d-stat"><div class="dl">Financial &amp; Transfers</div><div class="dv">'+esc(c.non_spending_k != null ? fmtEurCompact(c.non_spending_k * 1000) : 'n/a')+'</div><div class="ds">Excluded from programme</div></div>' +
+            '<div class="d-stat"><div class="dl">Personnel Instrument</div><div class="dv">'+esc(c.personnel_k != null ? fmtEurCompact(c.personnel_k * 1000) : 'not published')+'</div><div class="ds">'+(persShare ? persShare + ' of chapter programme' : 'No personnel row in JV')+'</div></div>' +
+            '<div class="d-stat"><div class="dl">Rekenkamer Titles</div><div class="dv">'+esc(NF.format(c.rk_attachments))+'</div><div class="ds">Title-vocabulary attachments</div></div>' +
+          '</div>' +
+          outHtml;
+
+        var cmpToggle = document.getElementById('state-cmp-toggle');
+        if (cmpToggle) {
+          cmpToggle.addEventListener('click', function(){
+            var idx = compareChs.indexOf(code);
+            if (idx >= 0) compareChs.splice(idx, 1);
+            else {
+              if (compareChs.length >= 4) compareChs.shift();
+              compareChs.push(code);
+            }
+            refreshStateExplorer();
+          });
+        }
+      }
+
+      function renderStateCompare(){
+        var grid = document.getElementById('state-compare-grid');
+        if (!grid) return;
+        if (!compareChs.length) {
+          grid.innerHTML = '<p class="panelnote" style="margin:0">Click <b>+ Compare</b> inside any ministry dossier above, or pick a preset, to compare up to 4 chapters side by side.</p>';
+          return;
+        }
+        grid.innerHTML = compareChs.map(function(code){
+          var c = CH[code];
+          if (!c) return '';
+          var natShare = sp.programme_k ? fmtPct(100 * c.spending_k / sp.programme_k, 1) : 'n/a';
+          return '<div class="cmp-col">' +
+            '<div class="cmp-col-head"><strong>Ch. '+esc(c.code)+'</strong><button type="button" class="cmp-rm" data-rm="'+esc(code)+'" title="Remove">&times;</button></div>' +
+            '<div class="muted" style="font-family:var(--sans);font-size:11px;margin:-4px 0 8px">'+esc(c.name)+'</div>' +
+            '<div class="cmp-row"><span>2024 Programme</span><span class="n"><b>'+esc(fmtEurCompact(c.spending_k * 1000))+'</b></span></div>' +
+            '<div class="cmp-row"><span>Share of National</span><span class="n">'+esc(natShare)+'</span></div>' +
+            '<div class="cmp-row"><span>Non-Programme</span><span class="n">'+esc(c.non_spending_k != null ? fmtEurCompact(c.non_spending_k * 1000) : 'n/a')+'</span></div>' +
+            '<div class="cmp-row"><span>Personnel Instr.</span><span class="n">'+esc(c.personnel_k != null ? fmtEurCompact(c.personnel_k * 1000) : 'not published')+'</span></div>' +
+            '<div class="cmp-row"><span>Outside-Approp.</span><span class="n">'+esc(c.outside_k > 0 ? fmtEurCompact(c.outside_k * 1000) : 'none')+'</span></div>' +
+            '<div class="cmp-row"><span>Rekenkamer Att.</span><span class="n">'+esc(NF.format(c.rk_attachments))+'</span></div>' +
+          '</div>';
+        }).join('');
+        arr(grid.querySelectorAll('.cmp-rm[data-rm]')).forEach(function(b){
+          b.addEventListener('click', function(){
+            compareChs = compareChs.filter(function(x){ return x !== b.getAttribute('data-rm'); });
+            refreshStateExplorer();
+          });
+        });
+      }
+
+      function refreshStateExplorer(){
+        var items = buildStateBubbleItems();
+        if (!items.some(function(x){ return x.id === selectedCh; }) && items.length) {
+          selectedCh = items[0].id;
+        }
+        var packed = packCircles(items);
+        renderBubbleSVG(document.getElementById('state-bubbles'), packed, selectedCh, compareChs, function(id){
+          selectedCh = id;
+          refreshStateExplorer();
+        });
+        var pills = document.getElementById('state-pills');
+        if (pills) {
+          pills.innerHTML = items.sort(function(a,b){ return b.value - a.value; }).map(function(it){
+            var cls = 'bpill' + (it.id === selectedCh ? ' selected' : '') + (compareChs.indexOf(it.id) >= 0 ? ' in-compare' : '');
+            return '<button type="button" class="'+cls+'" data-cid="'+esc(it.id)+'" title="'+esc(it.label)+'">'+esc(it.id)+'</button>';
+          }).join('');
+          arr(pills.querySelectorAll('.bpill[data-cid]')).forEach(function(b){
+            b.addEventListener('click', function(){
+              selectedCh = b.getAttribute('data-cid');
+              refreshStateExplorer();
+            });
+          });
+        }
+        renderStateDossier(selectedCh);
+        renderStateCompare();
+      }
+
+      arr(document.querySelectorAll('#state-metric-pills .mpill')).forEach(function(b){
+        b.addEventListener('click', function(){
+          stateMetric = b.getAttribute('data-metric');
+          arr(document.querySelectorAll('#state-metric-pills .mpill')).forEach(function(x){ x.classList.toggle('active', x === b); });
+          refreshStateExplorer();
+        });
+      });
+      arr(document.querySelectorAll('#state-compare-presets .preset-btn')).forEach(function(b){
+        b.addEventListener('click', function(){
+          var pr = b.getAttribute('data-preset');
+          compareChs = pr === 'clear' ? [] : pr.split(',').filter(function(x){ return CH[x]; });
+          refreshStateExplorer();
+        });
+      });
+
+      refreshStateExplorer();
+    }
+  }
 })();

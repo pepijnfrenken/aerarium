@@ -82,6 +82,16 @@ def main() -> int:
                 {"chapter": c.get("chapter"), "name": c.get("name"), "spending_k": c.get("expenditure_k")}
                 for c in ranked
             ],
+            "all_chapters": [
+                {
+                    "chapter": c.get("chapter"),
+                    "name": c.get("name"),
+                    "spending_k": c.get("expenditure_k"),
+                    "non_spending_k": c.get("non_expenditure_k"),
+                    "personnel_k": c.get("personnel_k") if (c.get("personnel_k") or 0) > 0 else None,
+                }
+                for c in sorted(per_chapter, key=lambda x: x.get("expenditure_k") or 0, reverse=True)
+            ],
         },
         "join": {
             # The third bucket was in the artifact and missing from the page, so the table stopped at 99.0% before
@@ -142,6 +152,7 @@ def main() -> int:
             "attachments_by_kind": rk.get("attachments_by_kind"),
             "by_kind": rk.get("by_kind"),
             "by_chapter": dict(list(rk.get("by_chapter", {}).items())[:10]),
+            "by_chapter_all": rk.get("by_chapter", {}),
             # null, never 0: no PDF was downloaded, so no body text was read.
             "body_matches": None,
             "note": ("A publication is attached to a chapter only when its own title names that ministry. The "
