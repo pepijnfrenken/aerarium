@@ -43,12 +43,12 @@ MIN_YEAR = 2015
 LAYERS: list[tuple[str, str, str, str]] = [
     ("A044938", "All Dutch government (total)", "Overheid totaal", "total"),
     ("A044940", "Central ministries (Rijksoverheid)", "Rijksoverheid (ministeries)", "layer"),
-    ("A044941", "Other central (universities, ZBOs, ProRail)", "Overige centrale overheid (univ., ZBO's)", "layer"),
+    ("A044941", "Universities, research & national bodies (CBS: 'Other central govt.')", "Universiteiten, NWO/KNAW, ProRail & CBS (CBS: 'Overige centrale overheid')", "layer"),
     ("A028870", "Municipalities (Gemeenten)", "Gemeenten", "layer"),
     ("A028903", "Municipal joint bodies (GR's, veiligheidsregio's)", "Gemeenschappelijke regelingen", "layer"),
     ("A028869", "Provinces (Provincies)", "Provincies", "layer"),
     ("A028902", "Water boards (Waterschappen)", "Waterschappen", "layer"),
-    ("A044943", "Other local (public schools, local bodies)", "Overige lokale overheden (o.a. scholen)", "layer"),
+    ("A044943", "State-funded schools (excl. univ.), libraries & museums (CBS: 'Other local govt.')", "Bekostigd onderwijs (po/vo/mbo/hbo), bibliotheken & musea (CBS: 'Overige lokale overheden')", "layer"),
     ("A044944", "Social security funds (UWV, SVB, ZiN)", "Socialezekerheidsfondsen (UWV, SVB)", "layer"),
 ]
 
