@@ -2595,6 +2595,12 @@
         var revPillar = 'all';
         var revSlice = (revUrl && REV.society.slices[revUrl.get('rev_slice')]) ? revUrl.get('rev_slice') : 'income_deciles';
         var revScale = (revUrl && ['hh','total'].indexOf(revUrl.get('rev_scale')) >= 0) ? revUrl.get('rev_scale') : 'hh';
+        var revSocYear = (revUrl && revUrl.get('soc_year') && REV.society.by_year && REV.society.by_year[revUrl.get('soc_year')])
+          ? revUrl.get('soc_year')
+          : String(REV.society.year || 2024);
+        var revSocCmp = (revUrl && revUrl.get('soc_cmp') && (revUrl.get('soc_cmp') === 'none' || (REV.society.by_year && REV.society.by_year[revUrl.get('soc_cmp')])))
+          ? revUrl.get('soc_cmp')
+          : 'none';
         var revSelectedKey = null;
 
         function isRevNl(){ return document.documentElement && document.documentElement.lang === 'nl'; }
@@ -2643,6 +2649,8 @@
             if (revYear !== String(REV.taxes.latest_year || 2025)) u.searchParams.set('rev_year', revYear); else u.searchParams.delete('rev_year');
             if (revSlice !== 'income_deciles') u.searchParams.set('rev_slice', revSlice); else u.searchParams.delete('rev_slice');
             if (revScale !== 'hh') u.searchParams.set('rev_scale', revScale); else u.searchParams.delete('rev_scale');
+            if (revSocYear !== String(REV.society.year || 2024)) u.searchParams.set('soc_year', revSocYear); else u.searchParams.delete('soc_year');
+            if (revSocCmp !== 'none') u.searchParams.set('soc_cmp', revSocCmp); else u.searchParams.delete('soc_cmp');
             window.history.replaceState(null, '', u.toString());
           } catch (e) {}
         }
@@ -2874,8 +2882,14 @@
         }
 
         function renderSocietySection(){
-          var groups = REV.society.slices[revSlice] || [];
+          var yrSlices = (REV.society.by_year && REV.society.by_year[revSocYear]) ? REV.society.by_year[revSocYear] : REV.society.slices;
+          var groups = (yrSlices && yrSlices[revSlice]) || [];
           if (!groups.length) return;
+          var hasCmp = (revSocCmp !== 'none' && revSocCmp !== revSocYear && REV.society.by_year && REV.society.by_year[revSocCmp] && REV.society.by_year[revSocCmp][revSlice]);
+          var cmpMap = {};
+          if (hasCmp) {
+            REV.society.by_year[revSocCmp][revSlice].forEach(function(cg){ cmpMap[cg.key] = cg; });
+          }
           if (!revSelectedKey || !groups.some(function(g){ return g.key === revSelectedKey; })) {
             revSelectedKey = (revSlice === 'income_deciles' || revSlice === 'wealth_deciles')
               ? groups[groups.length - 1].key
@@ -2884,7 +2898,7 @@
           var nl = isRevNl();
           var isHH = (revScale === 'hh');
 
-          // Key Takeaways 3-card strip (computed directly from active slice)
+          // Key Takeaways 3-card strip (computed directly from active slice & year)
           var tkEl = document.getElementById('rev-soc-takeaways');
           if (tkEl) {
             var receivers = groups.filter(function(x){ return x.net_m < 0; });
@@ -2896,9 +2910,14 @@
             if (revSlice === 'income_deciles') {
               var d10TaxPct = 100 * groups[9].gives.income_tax_m / totIncTax;
               var d910TaxPct = 100 * (groups[8].gives.income_tax_m + groups[9].gives.income_tax_m) / totIncTax;
-              card1Val = nl ? 'D1–D4 ontvangen · D5–D10 betalen' : 'D1–D4 net receivers · D5–D10 net payers';
-              card1Sub = nl ? 'Omslagpunt ligt rond het 40e inkomenspercentiel (primair inkomen ~€ 34k–€ 48k).' : 'Crossover sits around the 40th income percentile (~€ 34k–€ 48k primary income).';
-              card2Lbl = nl ? 'Progressiviteit inkomstenbelasting' : 'Income-tax concentration';
+              var firstPosIdx = groups.findIndex(function(x){ return x.net_m >= 0; });
+              card1Val = firstPosIdx > 0
+                ? ('D1–D' + firstPosIdx + (nl ? ' ontvangen · D' : ' net receivers · D') + (firstPosIdx + 1) + '–D10' + (nl ? ' betalen' : ' net payers'))
+                : (nl ? 'Alle decielen dragen netto bij' : 'All deciles net payers');
+              card1Sub = nl
+                ? ('CBS ' + revSocYear + (hasCmp ? (' vs. ' + revSocCmp) : '') + ' · omslagpunt rond het ' + (firstPosIdx * 10) + 'e percentiel.')
+                : ('CBS ' + revSocYear + (hasCmp ? (' vs. ' + revSocCmp) : '') + ' · crossover near the ' + (firstPosIdx * 10) + 'th percentile.');
+              card2Lbl = nl ? ('Progressiviteit inkomstenbelasting (' + revSocYear + ')') : ('Income-tax concentration (' + revSocYear + ')');
               card2Val = d10TaxPct.toFixed(0) + '% ' + (nl ? 'door top 10%' : 'paid by top 10%');
               card2Sub = nl
                 ? ('Top 20% (D9+D10) betaalt ' + d910TaxPct.toFixed(0) + '% van alle directe inkomstenbelasting (€ ' + ((groups[8].gives.income_tax_m + groups[9].gives.income_tax_m)/1000).toFixed(1) + ' mld).')
@@ -2906,8 +2925,8 @@
             } else {
               card1Val = receivers.length + ' ' + (nl ? 'ontvangen · ' : 'receive · ') + contribs.length + ' ' + (nl ? 'dragen bij' : 'contribute');
               card1Sub = nl
-                ? ('Netto ontvangers: ' + (receivers.length ? receivers.map(function(x){ return x.nl; }).join(', ') : 'geen'))
-                : ('Net receivers: ' + (receivers.length ? receivers.map(function(x){ return x.en; }).join(', ') : 'none'));
+                ? ('CBS ' + revSocYear + ' · netto ontvangers: ' + (receivers.length ? receivers.map(function(x){ return x.nl; }).join(', ') : 'geen'))
+                : ('CBS ' + revSocYear + ' · net receivers: ' + (receivers.length ? receivers.map(function(x){ return x.en; }).join(', ') : 'none'));
               card2Lbl = nl ? 'Grootste netto bijdrager (per hh)' : 'Largest net contributor (per hh)';
               card2Val = (nl ? topContrib.nl : topContrib.en) + ' (' + fmtEurShort(topContrib.net_hh) + ')';
               card2Sub = nl
@@ -2916,7 +2935,7 @@
             }
             var card3Val = (nl ? topRecv.nl : topRecv.en) + ' (' + fmtEurShort(topRecv.net_hh) + ')';
             var card3Sub = nl
-              ? ('Ontvangt ' + fmtRevExact(topRecv.takes.total_hh) + ' (o.a. AOW ' + fmtRevExact(topRecv.takes.aow_hh) + ', bijstand/kind ' + fmtRevExact(topRecv.takes.social_prov_hh) + ', toeslagen ' + fmtRevExact(topRecv.takes.allowances_hh) + ').')
+              ? ('Ontvangt ' + fmtRevExact(topRecv.takes.total_hh) + ' (AOW ' + fmtRevExact(topRecv.takes.aow_hh) + ', bijstand/kind ' + fmtRevExact(topRecv.takes.social_prov_hh) + ', toeslagen ' + fmtRevExact(topRecv.takes.allowances_hh) + ').')
               : ('Takes ' + fmtRevExact(topRecv.takes.total_hh) + ' (AOW ' + fmtRevExact(topRecv.takes.aow_hh) + ', assistance/child ' + fmtRevExact(topRecv.takes.social_prov_hh) + ', allowances ' + fmtRevExact(topRecv.takes.allowances_hh) + ').');
 
             tkEl.innerHTML =
@@ -2938,7 +2957,8 @@
               '<span class="rev-sleg"><i style="background:#c45c54"></i>' + esc(nl ? 'Sociale premies (AOW/WW/WIA)' : 'Social premiums (AOW/WW/WIA)') + '</span>' +
               '<span class="rev-sleg"><i style="background:#de948d"></i>' + esc(nl ? 'Zorgpremies (Zvw + Wlz)' : 'Health premiums (Zvw + Wlz)') + '</span>' +
               '<span style="color:var(--rule)">|</span>' +
-              '<span class="rev-sleg"><i class="diamond" style="background:#1f2326"></i>' + esc(nl ? 'Netto bijdrage (geeft − ontvangt)' : 'Net balance (gives − takes)') + '</span>';
+              '<span class="rev-sleg"><i class="diamond" style="background:#1f2326"></i>' + esc(nl ? ('Netto ' + revSocYear) : ('Net ' + revSocYear)) + '</span>' +
+              (hasCmp ? '<span class="rev-sleg"><i class="diamond" style="background:#ffffff"></i>' + esc(nl ? ('Netto ' + revSocCmp) : ('Net ' + revSocCmp)) + '</span>' : '');
           }
 
           // Diverging Butterfly SVG
@@ -2946,8 +2966,8 @@
           if (chartEl) {
             var rowH = 34;
             var maxLblChars = Math.max.apply(null, groups.map(function(g){ return (nl ? g.nl : g.en).length; }));
-            var mt = 28, mb = 16, lblW = Math.max(152, Math.min(228, Math.round(maxLblChars * 6.8 + 18))), netW = 86, padR = 10;
-            var W = 720;
+            var mt = 28, mb = 16, lblW = Math.max(152, Math.min(228, Math.round(maxLblChars * 6.8 + 18))), netW = hasCmp ? 148 : 86, padR = 10;
+            var W = hasCmp ? 760 : 720;
             var chartW = W - lblW - netW - padR;
             var H = mt + groups.length * rowH + mb;
 
@@ -2957,19 +2977,29 @@
               var gv = isHH ? g.gives.total_hh : g.gives.total_m;
               if (tk > maxTake) maxTake = tk;
               if (gv > maxGive) maxGive = gv;
+              if (hasCmp && cmpMap[g.key]) {
+                var cg = cmpMap[g.key];
+                var ctk = isHH ? cg.takes.total_hh : cg.takes.total_m;
+                var cgv = isHH ? cg.gives.total_hh : cg.gives.total_m;
+                if (ctk > maxTake) maxTake = ctk;
+                if (cgv > maxGive) maxGive = cgv;
+              }
             });
             var totalMax = Math.max(maxTake + maxGive, 1);
             var takeFrac = Math.max(0.24, Math.min(0.62, maxTake / totalMax));
             var zeroX = lblW + chartW * takeFrac;
             var pxPerUnit = (chartW - 16) / totalMax;
 
-            var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(nl ? 'Wie geeft en wie ontvangt in Nederland (CBS 2024)' : 'Who gives and who takes in Dutch society (CBS 2024)') + '">';
-            // Header annotations
-            svg += '<text x="' + (zeroX - 8).toFixed(1) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#2f6c6d">← ' + esc(nl ? 'ONTVANGT (uitkeringen & toeslagen)' : 'TAKES (public benefits & allowances)') + '</text>';
-            svg += '<text x="' + (zeroX + 8).toFixed(1) + '" y="16" text-anchor="start" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#9a2c25">' + esc(nl ? 'GEEFT (belasting & premies)' : 'GIVES (taxes & premiums)') + ' →</text>';
-            svg += '<text x="' + (W - padR).toFixed(1) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc(nl ? 'NETTO' : 'NET') + '</text>';
+            var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(nl ? ('Wie geeft en wie ontvangt in Nederland (CBS ' + revSocYear + ')') : ('Who gives and who takes in Dutch society (CBS ' + revSocYear + ')')) + '">';
+            svg += '<text x="' + (zeroX - 8).toFixed(1) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#2f6c6d">← ' + esc(nl ? 'ONTVANGT' : 'TAKES') + '</text>';
+            svg += '<text x="' + (zeroX + 8).toFixed(1) + '" y="16" text-anchor="start" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#9a2c25">' + esc(nl ? 'GEEFT' : 'GIVES') + ' →</text>';
+            if (hasCmp) {
+              svg += '<text x="' + (W - padR - 68).toFixed(1) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc(revSocYear) + '</text>';
+              svg += '<text x="' + (W - padR).toFixed(1) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">Δ vs ' + esc(revSocCmp) + '</text>';
+            } else {
+              svg += '<text x="' + (W - padR).toFixed(1) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc(nl ? 'NETTO' : 'NET') + '</text>';
+            }
 
-            // Zero line
             svg += '<line x1="' + zeroX.toFixed(1) + '" y1="' + (mt - 4) + '" x2="' + zeroX.toFixed(1) + '" y2="' + (H - mb + 4) + '" stroke="#1f2326" stroke-width="1.2" opacity="0.6"/>';
 
             groups.forEach(function(g, idx){
@@ -2977,6 +3007,7 @@
               var cy = y + rowH / 2;
               var isSel = g.key === revSelectedKey;
               var lbl = nl ? g.nl : g.en;
+              var cg = hasCmp ? cmpMap[g.key] : null;
 
               var tkAow = isHH ? g.takes.aow_hh : g.takes.aow_m;
               var tkIns = isHH ? g.takes.ins_ben_hh : g.takes.ins_ben_m;
@@ -3024,13 +3055,26 @@
                 }
               });
 
-              // Net diamond marker on the axis
+              // Active year net diamond + optional comparison-year hollow diamond & shift connector
               var nx = zeroX + netVal * pxPerUnit;
+              if (cg) {
+                var cNet = isHH ? cg.net_hh : cg.net_m;
+                var cnx = zeroX + cNet * pxPerUnit;
+                svg += '<line x1="' + cnx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + nx.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#1f2326" stroke-width="1.6" stroke-dasharray="2,2" opacity="0.75"/>';
+                svg += '<polygon points="' + cnx.toFixed(1) + ',' + (cy - 5).toFixed(1) + ' ' + (cnx + 5).toFixed(1) + ',' + cy.toFixed(1) + ' ' + cnx.toFixed(1) + ',' + (cy + 5).toFixed(1) + ' ' + (cnx - 5).toFixed(1) + ',' + cy.toFixed(1) + '" fill="#ffffff" stroke="#1f2326" stroke-width="1.5"/>';
+              }
               svg += '<polygon points="' + nx.toFixed(1) + ',' + (cy - 6).toFixed(1) + ' ' + (nx + 6).toFixed(1) + ',' + cy.toFixed(1) + ' ' + nx.toFixed(1) + ',' + (cy + 6).toFixed(1) + ' ' + (nx - 6).toFixed(1) + ',' + cy.toFixed(1) + '" fill="#1f2326" stroke="#ffffff" stroke-width="1.5"/>';
 
-              // Net numeric label on right
-              svg += '<text x="' + (W - padR).toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11.5" font-weight="700" fill="' + netColor + '">' + esc(netTxt) + '</text>';
-              svg += '<title>' + esc(lbl + ' — ' + (nl ? 'Geeft: ' : 'Gives: ') + (isHH ? fmtRevExact(g.gives.total_hh) : fmtEurCompact(g.gives.total_m * 1e6)) + ' | ' + (nl ? 'Ontvangt: ' : 'Takes: ') + (isHH ? fmtRevExact(g.takes.total_hh) : fmtEurCompact(g.takes.total_m * 1e6)) + ' | Net: ' + netTxt) + '</title>';
+              if (cg) {
+                var dNet = netVal - (isHH ? cg.net_hh : cg.net_m);
+                var dTxt = isHH ? fmtEurShort(dNet) : fmtBnSigned(dNet);
+                var dCol = dNet >= 0 ? '#9a2c25' : '#2f6c6d';
+                svg += '<text x="' + (W - padR - 68).toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="700" fill="' + netColor + '">' + esc(netTxt) + '</text>';
+                svg += '<text x="' + (W - padR).toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" font-weight="600" fill="' + dCol + '">' + esc(dTxt) + '</text>';
+              } else {
+                svg += '<text x="' + (W - padR).toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11.5" font-weight="700" fill="' + netColor + '">' + esc(netTxt) + '</text>';
+              }
+              svg += '<title>' + esc(lbl + ' (' + revSocYear + ') — ' + (nl ? 'Geeft: ' : 'Gives: ') + (isHH ? fmtRevExact(g.gives.total_hh) : fmtEurCompact(g.gives.total_m * 1e6)) + ' | ' + (nl ? 'Ontvangt: ' : 'Takes: ') + (isHH ? fmtRevExact(g.takes.total_hh) : fmtEurCompact(g.takes.total_m * 1e6)) + ' | Net: ' + netTxt) + '</title>';
               svg += '</g>';
             });
 
@@ -3051,20 +3095,20 @@
             var catchHtml = '';
             if (revSlice === 'income_deciles') {
               catchHtml = nl
-                ? '<strong>Waarom oogt D1 (laagste 10%) anders dan D2–D3?</strong> Twee bekende CBS-effecten: (1) <b>AOW-gepensioneerden vallen in D2–D3</b> (gem. € 8,2k–€ 10,6k AOW, tegen € 2,0k in D1), terwijl D1 veel studenten en deeltijdhuishoudens telt die minder uitkering ontvangen; (2) <b>ondernemers met een tijdelijk verliesjaar</b> zakken naar D1 qua inkomen, maar betalen nog wel Box 3-/inkomstenbelasting — daardoor ligt de gemiddelde inkomstenbelasting in D1 (€ 1.550) hoger dan in D2 (€ 873) en D3 (€ 1.248).'
-                : '<strong>Why does D1 (bottom 10%) look unusual compared to D2–D3?</strong> Two well-known CBS effects: (1) <b>AOW pensioners sit in D2–D3</b> (€ 8.2k–€ 10.6k avg AOW vs. € 2.0k in D1), whereas D1 contains many students and part-year households receiving far fewer transfers; (2) <b>self-employed &amp; wealthy households with a temporary business loss</b> drop into D1 on income while still paying Box 3 wealth / provisional income tax — pulling D1’s average income tax (€ 1,550) above D2 (€ 873) and D3 (€ 1,248).';
+                ? '<strong>Waarom oogt D1 (laagste 10%) anders dan D2–D3?</strong> Twee bekende CBS-effecten: (1) <b>AOW-gepensioneerden vallen in D2–D3</b> (hoge AOW-uitkering), terwijl D1 veel studenten en deeltijdhuishoudens telt die minder uitkering ontvangen; (2) <b>ondernemers met een tijdelijk verliesjaar</b> zakken naar D1 qua inkomen, maar betalen nog wel Box 3-/inkomstenbelasting — daardoor ligt de gemiddelde inkomstenbelasting in D1 vaak hoger dan in D2.'
+                : '<strong>Why does D1 (bottom 10%) look unusual compared to D2–D3?</strong> Two well-known CBS effects: (1) <b>AOW pensioners sit in D2–D3</b> (high state-pension transfers), whereas D1 contains many students and part-year households receiving far fewer transfers; (2) <b>self-employed &amp; wealthy households with a temporary business loss</b> drop into D1 on income while still paying Box 3 wealth / provisional income tax — pulling D1’s average income tax above D2.';
             } else if (revSlice === 'wealth_deciles') {
               catchHtml = nl
-                ? '<strong>Waarom draagt W1 (laagste 10% vermogen) netto méér bij (+€ 10,6k) dan W2–W4?</strong> In CBS-cijfers bestaat W1 uit huishoudens met een <b>negatief netto vermogen</b>: vooral jonge werkende afgestudeerden met een DUO-studieschuld en recente starters met een hoge hypotheek. Zij hebben een hoog arbeidsinkomen (€ 57,8k gem.) en nauwelijks AOW, terwijl W2–W3 vooral huurders, gepensioneerden en uitkeringsgerechtigden met vrijwel nul vermogen zijn.'
-                : '<strong>Why does W1 (bottom 10% wealth) contribute MORE net (+€ 10.6k) than W2–W4?</strong> In CBS statistics, W1 consists of households with <b>negative net wealth</b> — mostly young working graduates with DUO student debt and recent first-time homebuyers with high mortgages. They earn solid salaries (€ 57.8k avg primary income) and are too young for AOW, whereas W2–W3 are largely zero-wealth renters, pensioners, and benefit recipients.';
+                ? '<strong>Waarom draagt W1 (laagste 10% vermogen) netto méér bij dan W2–W4?</strong> In CBS-cijfers bestaat W1 uit huishoudens met een <b>negatief netto vermogen</b>: vooral jonge werkende afgestudeerden met een DUO-studieschuld en recente starters met een hoge hypotheek. Zij hebben een hoog arbeidsinkomen en nauwelijks AOW, terwijl W2–W3 vooral huurders, gepensioneerden en uitkeringsgerechtigden met vrijwel nul vermogen zijn.'
+                : '<strong>Why does W1 (bottom 10% wealth) contribute MORE net than W2–W4?</strong> In CBS statistics, W1 consists of households with <b>negative net wealth</b> — mostly young working graduates with DUO student debt and recent first-time homebuyers with high mortgages. They earn solid salaries and are too young for AOW, whereas W2–W3 are largely zero-wealth renters, pensioners, and benefit recipients.';
             } else if (revSlice === 'household_type') {
               catchHtml = nl
-                ? '<strong>Huishoudtypes vergeleken:</strong> Werkende paren (met of zonder kinderen) zijn de grootste netto bijdragers (+€ 36k tot +€ 43k per huishouden), omdat twee inkomens samen veel loonbelasting en premies opbrengen. Eenoudergezinnen ontvangen meer kinder- en toeslagen (€ 16,3k), maar betalen gemiddeld toch meer belasting en premies (€ 22,7k) → netto bijdrager (+€ 6,5k). Alleen AOW-huishoudens zijn als groep netto ontvanger.'
-                : '<strong>Comparing household types:</strong> Working-age couples (with or without children) are the largest net contributors (+€ 36k to +€ 43k per household) because dual earners pay substantial payroll tax &amp; premiums. Single parents receive higher child benefits &amp; allowances (€ 16.3k) yet still pay € 22.7k in taxes &amp; premiums on average (+€ 6.5k net). Only pension-age (AOW+) household groups are net receivers overall.';
+                ? '<strong>Huishoudtypes vergeleken:</strong> Werkende paren (met of zonder kinderen) zijn de grootste netto bijdragers omdat twee inkomens samen veel loonbelasting en premies opbrengen. Eenoudergezinnen ontvangen meer kinder- en toeslagen, maar betalen gemiddeld toch meer belasting en premies dan ze ontvangen. Alleen AOW-huishoudens zijn als groep netto ontvanger.'
+                : '<strong>Comparing household types:</strong> Working-age couples (with or without children) are the largest net contributors because dual earners pay substantial payroll tax &amp; premiums. Single parents receive higher child benefits &amp; allowances yet still pay more in taxes &amp; premiums on average. Only pension-age (AOW+) household groups are net receivers overall.';
             } else if (revSlice === 'housing') {
               catchHtml = nl
-                ? '<strong>Woningbezit:</strong> Woningeigenaren (4,6 mln huishoudens) zijn gemiddeld sterke netto bijdragers (+€ 30,2k) dankzij hogere inkomens. Huurders zonder huurtoeslag (2,2 mln) zijn eveneens netto bijdragers (+€ 11,9k). Huurders mét huurtoeslag (1,5 mln) ontvangen gemiddeld € 21,5k aan publieke uitkeringen en toeslagen tegen € 8,1k aan directe belasting/premies (−€ 13,3k netto). Let op: de hypotheekrenteaftrek is verwerkt in de lagere inkomstenbelasting van woningeigenaren.'
-                : '<strong>Housing tenure:</strong> Homeowners (4.6M households) are strong net contributors (+€ 30.2k) due to higher average incomes, and renters without rent allowance (2.2M) are also net contributors (+€ 11.9k). Renters receiving <i>huurtoeslag</i> (1.5M) receive € 21.5k in public transfers vs. € 8.1k paid (−€ 13.3k net). Note: mortgage-interest tax relief (<i>hypotheekrenteaftrek</i>) is already reflected inside homeowners’ lower income tax.';
+                ? '<strong>Woningbezit:</strong> Woningeigenaren zijn gemiddeld sterke netto bijdragers dankzij hogere inkomens, en huurders zonder huurtoeslag zijn eveneens netto bijdragers. Huurders mét huurtoeslag zijn als groep netto ontvanger. Let op: de hypotheekrenteaftrek is verwerkt in de lagere inkomstenbelasting van woningeigenaren.'
+                : '<strong>Housing tenure:</strong> Homeowners are strong net contributors due to higher average incomes, and renters without rent allowance are also net contributors. Renters receiving <i>huurtoeslag</i> are net receivers overall. Note: mortgage-interest tax relief (<i>hypotheekrenteaftrek</i>) is already reflected inside homeowners’ lower income tax.';
             } else if (revSlice === 'source') {
               catchHtml = nl
                 ? '<strong>Let op bij gepensioneerden:</strong> Alleen het publieke staatspensioen (AOW/Anw) telt hier als publieke uitkering (“Ontvangt”). Aanvullende 2e-pijler pensioenen (ABP, PFZW, enz.) zijn privaat uitgesteld loon en tellen niet als overheidsuitkering, al wordt er wel inkomstenbelasting over betaald.'
@@ -3081,7 +3125,14 @@
           var detEl = document.getElementById('rev-group-detail');
           if (detEl) {
             var g = groups.filter(function(x){ return x.key === revSelectedKey; })[0] || groups[0];
+            var cg = hasCmp ? cmpMap[g.key] : null;
             var f = function(hhV, mV){ return isHH ? fmtRevExact(hhV) : fmtEurCompact(mV * 1e6); };
+            var fd = function(hhV, mV, cHh, cM){
+              if (!cg) return '';
+              var diff = isHH ? (hhV - cHh) : (mV - cM);
+              var txt = isHH ? fmtEurShort(diff) : fmtBnSigned(diff);
+              return ' <span style="font-size:10px;font-weight:500;color:var(--muted)">(' + esc(txt) + ')</span>';
+            };
             var netPos = g.net_m >= 0;
             var giveRate = g.gross_m > 0 ? (100 * g.gives.total_m / g.gross_m) : 0;
             var takeRate = g.gross_m > 0 ? (100 * g.takes.total_m / g.gross_m) : 0;
@@ -3091,24 +3142,24 @@
             detEl.innerHTML =
               '<div class="d-head">' +
                 '<div>' +
-                  '<div class="d-kicker">' + esc('CBS 84493NED · 2024') + ' · ' + esc(Math.round(g.households_k).toLocaleString('en-US') + 'k ' + (nl ? 'huishoudens' : 'households')) + '</div>' +
+                  '<div class="d-kicker">' + esc('CBS 84493NED · ' + revSocYear + (cg ? (' vs ' + revSocCmp) : '')) + ' · ' + esc(Math.round(g.households_k).toLocaleString('en-US') + 'k ' + (nl ? 'huishoudens' : 'households')) + '</div>' +
                   '<h3 style="margin:2px 0 0 0">' + esc(nl ? g.nl : g.en) + '</h3>' +
                 '</div>' +
                 '<span class="vbadge ' + (netPos ? 'serious' : 'ok') + '">' + esc(badgeTxt) + '</span>' +
               '</div>' +
               '<div class="rev-wf">' +
-                '<div class="rev-wf-row total"><span>' + esc(nl ? 'Primair inkomen (loon, winst, vermogen)' : 'Primary income (wages, business, capital)') + '</span><span class="rev-wf-val">' + esc(f(g.primary_hh, g.primary_m)) + '</span></div>' +
-                '<div class="rev-wf-row"><span>+ ' + esc(nl ? 'Publieke uitkeringen & toeslagen (' + takeRate.toFixed(0) + '% bruto)' : 'Public benefits & allowances (' + takeRate.toFixed(0) + '% of gross)') + '</span><span class="rev-wf-val neg">+' + esc(f(g.takes.total_hh, g.takes.total_m)) + '</span></div>' +
+                '<div class="rev-wf-row total"><span>' + esc(nl ? 'Primair inkomen (loon, winst, vermogen)' : 'Primary income (wages, business, capital)') + '</span><span class="rev-wf-val">' + esc(f(g.primary_hh, g.primary_m)) + (cg ? fd(g.primary_hh, g.primary_m, cg.primary_hh, cg.primary_m) : '') + '</span></div>' +
+                '<div class="rev-wf-row"><span>+ ' + esc(nl ? 'Publieke uitkeringen & toeslagen (' + takeRate.toFixed(0) + '% bruto)' : 'Public benefits & allowances (' + takeRate.toFixed(0) + '% of gross)') + '</span><span class="rev-wf-val neg">+' + esc(f(g.takes.total_hh, g.takes.total_m)) + (cg ? fd(g.takes.total_hh, g.takes.total_m, cg.takes.total_hh, cg.takes.total_m) : '') + '</span></div>' +
                 '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'AOW / Anw staatspensioen' : 'State pension (AOW / Anw)') + '</span><span>' + esc(f(g.takes.aow_hh, g.takes.aow_m)) + '</span></div>' +
                 '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'WW, ziekte & WIA/WAO' : 'Unemployment, sickness & disability') + '</span><span>' + esc(f(g.takes.ins_ben_hh, g.takes.ins_ben_m)) + '</span></div>' +
                 '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'Bijstand, kinderbijslag, KGB, studie' : 'Assistance, child & student benefits') + '</span><span>' + esc(f(g.takes.social_prov_hh, g.takes.social_prov_m)) + '</span></div>' +
                 '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'Huurtoeslag & zorgtoeslag' : 'Rent & healthcare allowances') + '</span><span>' + esc(f(g.takes.allowances_hh, g.takes.allowances_m)) + '</span></div>' +
-                '<div class="rev-wf-row"><span>− ' + esc(nl ? 'Directe belasting & premies (' + giveRate.toFixed(0) + '% bruto)' : 'Direct tax & premiums (' + giveRate.toFixed(0) + '% of gross)') + '</span><span class="rev-wf-val pos">−' + esc(f(g.gives.total_hh, g.gives.total_m)) + '</span></div>' +
+                '<div class="rev-wf-row"><span>− ' + esc(nl ? 'Directe belasting & premies (' + giveRate.toFixed(0) + '% bruto)' : 'Direct tax & premiums (' + giveRate.toFixed(0) + '% of gross)') + '</span><span class="rev-wf-val pos">−' + esc(f(g.gives.total_hh, g.gives.total_m)) + (cg ? fd(g.gives.total_hh, g.gives.total_m, cg.gives.total_hh, cg.gives.total_m) : '') + '</span></div>' +
                 '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'Belasting op inkomen' : 'Income tax') + '</span><span>' + esc(f(g.gives.income_tax_hh, g.gives.income_tax_m)) + '</span></div>' +
                 '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'Volks- & werknemerspremies (AOW/WW/WIA)' : 'Social insurance premiums (AOW/WW/WIA)') + '</span><span>' + esc(f(g.gives.social_prem_hh, g.gives.social_prem_m)) + '</span></div>' +
                 '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'Zorgpremies bruto (Zvw + Wlz)' : 'Gross health premiums (Zvw + Wlz)') + '</span><span>' + esc(f(g.gives.health_prem_hh, g.gives.health_prem_m)) + '</span></div>' +
-                '<div class="rev-wf-row ' + (netPos ? 'net-pos' : 'net-neg') + '"><span><strong>' + esc(nl ? 'Netto publieke bijdrage (Geeft − Ontvangt)' : 'Net public contribution (Gives − Takes)') + '</strong></span><span class="rev-wf-val ' + (netPos ? 'pos' : 'neg') + '">' + esc((netPos ? '+' : '') + f(g.net_hh, g.net_m)) + '</span></div>' +
-                '<div class="rev-wf-row total"><span>' + esc(nl ? 'Besteedbaar inkomen (incl. 2e-pijler pensioen)' : 'Disposable income (incl. 2nd-pillar pensions)') + '</span><span class="rev-wf-val">' + esc(f(g.disposable_hh, g.disposable_m)) + '</span></div>' +
+                '<div class="rev-wf-row ' + (netPos ? 'net-pos' : 'net-neg') + '"><span><strong>' + esc(nl ? 'Netto publieke bijdrage (Geeft − Ontvangt)' : 'Net public contribution (Gives − Takes)') + '</strong></span><span class="rev-wf-val ' + (netPos ? 'pos' : 'neg') + '">' + esc((netPos ? '+' : '') + f(g.net_hh, g.net_m)) + (cg ? fd(g.net_hh, g.net_m, cg.net_hh, cg.net_m) : '') + '</span></div>' +
+                '<div class="rev-wf-row total"><span>' + esc(nl ? 'Besteedbaar inkomen (incl. 2e-pijler pensioen)' : 'Disposable income (incl. 2nd-pillar pensions)') + '</span><span class="rev-wf-val">' + esc(f(g.disposable_hh, g.disposable_m)) + (cg ? fd(g.disposable_hh, g.disposable_m, cg.disposable_hh, cg.disposable_m) : '') + '</span></div>' +
               '</div>';
           }
 
@@ -3116,19 +3167,27 @@
           var tblEl = document.getElementById('rev-society-table');
           if (tblEl) {
             var th = '<thead><tr>' +
-              '<th>' + esc(nl ? 'Groep' : 'Group') + '</th>' +
+              '<th>' + esc(nl ? ('Groep (' + revSocYear + ')') : ('Group (' + revSocYear + ')')) + '</th>' +
               '<th class="num">' + esc(nl ? 'Huishoudens' : 'Households') + '</th>' +
               '<th class="num">' + esc(nl ? 'Primair inkomen' : 'Primary income') + '</th>' +
               '<th class="num">' + esc(nl ? 'Ontvangt (publiek)' : 'Takes (public)') + '</th>' +
               '<th class="num">' + esc(nl ? 'Geeft (bel. + premie)' : 'Gives (tax + prem.)') + '</th>' +
               '<th class="num">' + esc(nl ? 'Druk % bruto' : 'Gives % gross') + '</th>' +
               '<th class="num">' + esc(nl ? 'Netto bijdrage' : 'Net contribution') + '</th>' +
+              (hasCmp ? ('<th class="num">Δ vs ' + esc(revSocCmp) + '</th>') : '') +
               '<th class="num">' + esc(nl ? 'Besteedbaar' : 'Disposable') + '</th>' +
             '</tr></thead>';
             var tb = '<tbody>' + groups.map(function(g){
               var f = function(hhV, mV){ return isHH ? fmtRevExact(hhV) : fmtEurCompact(mV * 1e6); };
               var netPos = g.net_m >= 0;
               var gPct = g.gross_m > 0 ? (100 * g.gives.total_m / g.gross_m).toFixed(1) + '%' : '—';
+              var cg = hasCmp ? cmpMap[g.key] : null;
+              var dCell = '';
+              if (hasCmp) {
+                var dv = cg ? (isHH ? (g.net_hh - cg.net_hh) : (g.net_m - cg.net_m)) : 0;
+                var dTxt = cg ? (isHH ? fmtEurShort(dv) : fmtBnSigned(dv)) : '—';
+                dCell = '<td class="num" style="font-weight:600;color:' + (dv >= 0 ? 'var(--accent)' : 'var(--teal)') + '">' + esc(dTxt) + '</td>';
+              }
               return '<tr data-rgrp-row="' + esc(g.key) + '" style="cursor:pointer' + (g.key === revSelectedKey ? ';background:#f1eee4;font-weight:600' : '') + '">' +
                 '<td>' + esc(nl ? g.nl : g.en) + '</td>' +
                 '<td class="num">' + Math.round(g.households_k).toLocaleString('en-US') + 'k</td>' +
@@ -3137,6 +3196,7 @@
                 '<td class="num" style="color:var(--accent)">' + esc(f(g.gives.total_hh, g.gives.total_m)) + '</td>' +
                 '<td class="num">' + esc(gPct) + '</td>' +
                 '<td class="num" style="font-weight:700;color:' + (netPos ? 'var(--accent)' : 'var(--teal)') + '">' + esc((netPos ? '+' : '') + f(g.net_hh, g.net_m)) + '</td>' +
+                dCell +
                 '<td class="num">' + esc(f(g.disposable_hh, g.disposable_m)) + '</td>' +
               '</tr>';
             }).join('') + '</tbody>';
@@ -3255,6 +3315,14 @@
           arr(document.querySelectorAll('#rev-soc-scale .mpill')).forEach(function(x){
             x.classList.toggle('active', x.getAttribute('data-rscale') === revScale);
           });
+          arr(document.querySelectorAll('#rev-soc-year .ypill')).forEach(function(x){
+            x.classList.toggle('active', x.getAttribute('data-syear') === revSocYear);
+          });
+          arr(document.querySelectorAll('#rev-soc-cmp .mpill')).forEach(function(x){
+            var v = x.getAttribute('data-scmp');
+            x.classList.toggle('active', v === revSocCmp);
+            x.disabled = (v !== 'none' && v === revSocYear);
+          });
           renderRevenueKPIs();
           renderPillarBar();
           renderTrendSVG();
@@ -3264,7 +3332,7 @@
           renderOriginLabour();
           var srcEl = document.getElementById('rev-src');
           if (srcEl) {
-            srcEl.innerHTML = 'Source: <a href="' + esc(REV.taxes.url) + '" target="_blank" rel="noopener">CBS StatLine 84120NED</a> (2020–2025), <a href="' + esc(REV.society.url) + '" target="_blank" rel="noopener">CBS StatLine 84493NED</a> (2024) &amp; <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85456NED/table" target="_blank" rel="noopener">CBS StatLine 85456NED</a> (2025) · CC-BY 4.0 · <code>out/revenues.json</code>';
+            srcEl.innerHTML = 'Source: <a href="' + esc(REV.taxes.url) + '" target="_blank" rel="noopener">CBS StatLine 84120NED</a> (2020–2025), <a href="' + esc(REV.society.url) + '" target="_blank" rel="noopener">CBS StatLine 84493NED</a> (2015, 2020–2024) &amp; <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85456NED/table" target="_blank" rel="noopener">CBS StatLine 85456NED</a> (2025) · CC-BY 4.0 · <code>out/revenues.json</code>';
           }
           syncRevUrl();
         }
@@ -3283,6 +3351,19 @@
         });
         arr(document.querySelectorAll('#rev-soc-scale .mpill')).forEach(function(b){
           b.addEventListener('click', function(){ revScale = b.getAttribute('data-rscale'); renderRevenue(); });
+        });
+        arr(document.querySelectorAll('#rev-soc-year .ypill')).forEach(function(b){
+          b.addEventListener('click', function(){
+            revSocYear = b.getAttribute('data-syear');
+            if (revSocCmp === revSocYear) revSocCmp = 'none';
+            renderRevenue();
+          });
+        });
+        arr(document.querySelectorAll('#rev-soc-cmp .mpill')).forEach(function(b){
+          b.addEventListener('click', function(){
+            var v = b.getAttribute('data-scmp');
+            if (v !== revSocYear) { revSocCmp = v; renderRevenue(); }
+          });
         });
         arr(document.querySelectorAll('#rev-orig-gen .mpill')).forEach(function(b){
           b.addEventListener('click', function(){ revOrigGen = b.getAttribute('data-ogen'); renderOriginLabour(); });
@@ -3397,6 +3478,9 @@
       rev_sl_age: 'Age group',
       rev_sc_hh: 'Per household (€)',
       rev_sc_tot: 'Group total (€ bn)',
+      rev_soc_yr_lbl: 'Year',
+      rev_soc_cmp_lbl: 'Compare vs.',
+      rev_cmp_none: 'Off',
       rev_orig_h3: 'd · Labour participation by origin: Netherlands, Europe & Outside Europe (2025)',
       rev_orig_sub: 'CBS 85456NED · residents aged 15–75 · CC-BY 4.0',
       rev_orig_note: 'CBS does <b>not</b> publish household tax-vs-benefit balances by migration origin in open data (households are often mixed-origin). What CBS <i>does</i> publish openly through 2025 is <b>labour-force participation and unemployment by origin</b> (Netherlands vs. Europe excl. NL vs. Outside Europe, split by 1st and 2nd generation). For broader economic context, see <a href="https://www.cpb.nl/en/economic-dynamics-and-migration" target="_blank" rel="noopener">CPB (2024), <i>Economic Dynamics and Migration</i></a>.',
@@ -3483,6 +3567,9 @@
       rev_sl_age: 'Leeftijdsgroep',
       rev_sc_hh: 'Per huishouden (€)',
       rev_sc_tot: 'Groepstotaal (€ mld)',
+      rev_soc_yr_lbl: 'Jaar',
+      rev_soc_cmp_lbl: 'Vergelijk met',
+      rev_cmp_none: 'Uit',
       rev_orig_h3: 'd · Arbeidsdeelname naar herkomst: Nederland, Europa & Buiten Europa (2025)',
       rev_orig_sub: 'CBS 85456NED · inwoners 15–75 jaar · CC-BY 4.0',
       rev_orig_note: 'Het CBS publiceert <b>geen</b> open data over netto belasting- en uitkeringssaldo per herkomstland (huishoudens zijn vaak gemengd). Wat het CBS wél openbaar publiceert tot en met 2025 is <b>arbeidsdeelname en werkloosheid naar herkomst</b> (Nederland vs. Europa excl. NL vs. Buiten Europa, uitgesplitst naar 1e en 2e generatie). Zie voor bredere economische duiding <a href="https://www.cpb.nl/en/economic-dynamics-and-migration" target="_blank" rel="noopener">CPB (2024), <i>Economic Dynamics and Migration</i></a>.',

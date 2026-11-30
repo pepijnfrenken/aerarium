@@ -35,7 +35,8 @@ CBS_TAX_BASE = "https://opendata.cbs.nl/ODataApi/odata/84120NED"
 CBS_HH_BASE = "https://opendata.cbs.nl/ODataApi/odata/84493NED"
 
 TAX_YEARS = [2020, 2021, 2022, 2023, 2024, 2025]
-HH_YEAR = 2024
+HH_YEARS = [2015, 2020, 2021, 2022, 2023, 2024]
+HH_YEAR = HH_YEARS[-1]
 
 # Exact non-overlapping mapping of 84120NED leaf codes into 5 pillars.
 # Sub-excise lines (A045032..A045038) are represented by their subtotal A045031 (Totaal Accijns).
@@ -351,108 +352,107 @@ def fetch_society(sess: requests.Session) -> dict[str, Any]:
     all_group_keys = sorted({k for groups in SOCIETY_SLICES.values() for k, _, _ in groups})
     grp_filter = " or ".join(f"KenmerkenVanHuishoudens eq '{k}'" for k in all_group_keys)
     comp_filter = " or ".join(f"Inkomensbestanddelen eq '{c}'" for c in HH_COMPONENTS)
-    filt = f"Perioden eq '{HH_YEAR}JJ00' and ({grp_filter}) and ({comp_filter})"
 
-    rows = odata_get_all(sess, f"{CBS_HH_BASE}/TypedDataSet", {"$format": "json", "$filter": filt})
+    by_year: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    for yr in HH_YEARS:
+        filt = f"Perioden eq '{yr}JJ00' and ({grp_filter}) and ({comp_filter})"
+        rows = odata_get_all(sess, f"{CBS_HH_BASE}/TypedDataSet", {"$format": "json", "$filter": filt})
 
-    # grid[group_key][comp_key] = (total_m, hh_k)
-    grid: dict[str, dict[str, tuple[float, float]]] = {}
-    for r in rows:
-        g = r["KenmerkenVanHuishoudens"].strip()
-        c = r["Inkomensbestanddelen"].strip()
-        tot = float(r["TotaalInkomen_3"]) if r.get("TotaalInkomen_3") is not None else 0.0
-        hh = float(r["ParticuliereHuishoudens_1"]) if r.get("ParticuliereHuishoudens_1") is not None else 0.0
-        grid.setdefault(g, {})[c] = (tot, hh)
+        grid: dict[str, dict[str, tuple[float, float]]] = {}
+        for r in rows:
+            g = r["KenmerkenVanHuishoudens"].strip()
+            c = r["Inkomensbestanddelen"].strip()
+            tot = float(r["TotaalInkomen_3"]) if r.get("TotaalInkomen_3") is not None else 0.0
+            hh = float(r["ParticuliereHuishoudens_1"]) if r.get("ParticuliereHuishoudens_1") is not None else 0.0
+            grid.setdefault(g, {})[c] = (tot, hh)
 
-    def val(g: str, c: str) -> float:
-        return grid.get(g, {}).get(c, (0.0, 0.0))[0]
+        def val(g: str, c: str) -> float:
+            return grid.get(g, {}).get(c, (0.0, 0.0))[0]
 
-    def hh_count(g: str) -> float:
-        # Use Bruto-inkomen (A047930) or Besteedbaar inkomen (A047979) for total households in group.
-        for c in ("A047930", "A047979", "A047903"):
-            hh = grid.get(g, {}).get(c, (0.0, 0.0))[1]
-            if hh > 0:
-                return hh
-        return 0.0
+        def hh_count(g: str) -> float:
+            for c in ("A047930", "A047979", "A047903"):
+                hh = grid.get(g, {}).get(c, (0.0, 0.0))[1]
+                if hh > 0:
+                    return hh
+            return 0.0
 
-    slices_out: dict[str, list[dict[str, Any]]] = {}
-    for slice_id, groups in SOCIETY_SLICES.items():
-        arr: list[dict[str, Any]] = []
-        for key, en_lbl, nl_lbl in groups:
-            hh_k = hh_count(key)
-            if hh_k <= 0:
-                raise RuntimeError(f"Missing household count for {slice_id}/{key}")
+        slices_out: dict[str, list[dict[str, Any]]] = {}
+        for slice_id, groups in SOCIETY_SLICES.items():
+            arr: list[dict[str, Any]] = []
+            for key, en_lbl, nl_lbl in groups:
+                hh_k = hh_count(key)
+                if hh_k <= 0:
+                    raise RuntimeError(f"Missing household count for {yr}/{slice_id}/{key}")
 
-            primary_m = val(key, "A047903")
-            gross_m = val(key, "A047930")
-            disposable_m = val(key, "A047979")
+                primary_m = val(key, "A047903")
+                gross_m = val(key, "A047930")
+                disposable_m = val(key, "A047979")
 
-            # GIVES: direct taxes & statutory public premiums (excluding 2nd-pillar private pensions)
-            income_tax_m = val(key, "A047978")
-            social_prem_m = val(key, "A047965") + val(key, "A047935") + val(key, "A047942") + val(key, "A047951")
-            zorgtoeslag_m = val(key, "A047975")
-            # A047966 is Zvw + Wlz NET of Zorgtoeslag; adding A047975 gives gross statutory health premiums.
-            health_prem_m = val(key, "A047966") + zorgtoeslag_m
-            gives_total_m = income_tax_m + social_prem_m + health_prem_m
+                income_tax_m = val(key, "A047978")
+                social_prem_m = val(key, "A047965") + val(key, "A047935") + val(key, "A047942") + val(key, "A047951")
+                zorgtoeslag_m = val(key, "A047975")
+                health_prem_m = val(key, "A047966") + zorgtoeslag_m
+                gives_total_m = income_tax_m + social_prem_m + health_prem_m
 
-            # TAKES: public cash benefits & allowances (excluding 2nd-pillar private pensions A047915)
-            aow_m = val(key, "A047913") + val(key, "A047914")
-            ins_ben_m = val(key, "A047906") + val(key, "A047907") + val(key, "A047909")
-            social_prov_m = val(key, "A047917")
-            allowances_m = val(key, "A047926") + zorgtoeslag_m
-            takes_total_m = aow_m + ins_ben_m + social_prov_m + allowances_m
+                aow_m = val(key, "A047913") + val(key, "A047914")
+                ins_ben_m = val(key, "A047906") + val(key, "A047907") + val(key, "A047909")
+                social_prov_m = val(key, "A047917")
+                allowances_m = val(key, "A047926") + zorgtoeslag_m
+                takes_total_m = aow_m + ins_ben_m + social_prov_m + allowances_m
 
-            net_m = gives_total_m - takes_total_m
+                net_m = gives_total_m - takes_total_m
 
-            # Convert million EUR / thousand households => thousand EUR per household => * 1000 = EUR per household
-            def per_hh(m: float) -> int:
-                return round((m / hh_k) * 1000.0)
+                def per_hh(m: float) -> int:
+                    return round((m / hh_k) * 1000.0)
 
-            arr.append({
-                "key": key,
-                "en": en_lbl,
-                "nl": nl_lbl,
-                "households_k": round(hh_k, 1),
-                "primary_m": round(primary_m, 1),
-                "gross_m": round(gross_m, 1),
-                "disposable_m": round(disposable_m, 1),
-                "primary_hh": per_hh(primary_m),
-                "gross_hh": per_hh(gross_m),
-                "disposable_hh": per_hh(disposable_m),
-                "gives": {
-                    "total_m": round(gives_total_m, 1),
-                    "income_tax_m": round(income_tax_m, 1),
-                    "social_prem_m": round(social_prem_m, 1),
-                    "health_prem_m": round(health_prem_m, 1),
-                    "total_hh": per_hh(gives_total_m),
-                    "income_tax_hh": per_hh(income_tax_m),
-                    "social_prem_hh": per_hh(social_prem_m),
-                    "health_prem_hh": per_hh(health_prem_m),
-                },
-                "takes": {
-                    "total_m": round(takes_total_m, 1),
-                    "aow_m": round(aow_m, 1),
-                    "ins_ben_m": round(ins_ben_m, 1),
-                    "social_prov_m": round(social_prov_m, 1),
-                    "allowances_m": round(allowances_m, 1),
-                    "total_hh": per_hh(takes_total_m),
-                    "aow_hh": per_hh(aow_m),
-                    "ins_ben_hh": per_hh(ins_ben_m),
-                    "social_prov_hh": per_hh(social_prov_m),
-                    "allowances_hh": per_hh(allowances_m),
-                },
-                "net_m": round(net_m, 1),
-                "net_hh": per_hh(net_m),
-            })
-        slices_out[slice_id] = arr
+                arr.append({
+                    "key": key,
+                    "en": en_lbl,
+                    "nl": nl_lbl,
+                    "households_k": round(hh_k, 1),
+                    "primary_m": round(primary_m, 1),
+                    "gross_m": round(gross_m, 1),
+                    "disposable_m": round(disposable_m, 1),
+                    "primary_hh": per_hh(primary_m),
+                    "gross_hh": per_hh(gross_m),
+                    "disposable_hh": per_hh(disposable_m),
+                    "gives": {
+                        "total_m": round(gives_total_m, 1),
+                        "income_tax_m": round(income_tax_m, 1),
+                        "social_prem_m": round(social_prem_m, 1),
+                        "health_prem_m": round(health_prem_m, 1),
+                        "total_hh": per_hh(gives_total_m),
+                        "income_tax_hh": per_hh(income_tax_m),
+                        "social_prem_hh": per_hh(social_prem_m),
+                        "health_prem_hh": per_hh(health_prem_m),
+                    },
+                    "takes": {
+                        "total_m": round(takes_total_m, 1),
+                        "aow_m": round(aow_m, 1),
+                        "ins_ben_m": round(ins_ben_m, 1),
+                        "social_prov_m": round(social_prov_m, 1),
+                        "allowances_m": round(allowances_m, 1),
+                        "total_hh": per_hh(takes_total_m),
+                        "aow_hh": per_hh(aow_m),
+                        "ins_ben_hh": per_hh(ins_ben_m),
+                        "social_prov_hh": per_hh(social_prov_m),
+                        "allowances_hh": per_hh(allowances_m),
+                    },
+                    "net_m": round(net_m, 1),
+                    "net_hh": per_hh(net_m),
+                })
+            slices_out[slice_id] = arr
+        by_year[str(yr)] = slices_out
 
     return {
         "source_id": "84493NED",
         "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84493NED/table",
         "year": HH_YEAR,
+        "years": HH_YEARS,
         "unit_total": "EUR million",
         "unit_hh": "EUR per household",
-        "slices": slices_out,
+        "by_year": by_year,
+        "slices": by_year[str(HH_YEAR)],
     }
 
 
