@@ -1118,8 +1118,21 @@
   var viewPanels = arr(document.querySelectorAll('.view-panel[data-panel]'));
   var showAllBtn = document.getElementById('show-all-btn');
 
+  var LEGACY_VIEWS = {
+    spending: { view: 'limits', sub: 'st-acct-tab' },
+    join: { view: 'limits', sub: 'st-acct-tab' },
+    outside: { view: 'limits', sub: 'st-acct-tab' },
+    map: { view: 'explore' },
+    budget: { view: 'neven', sub: 'neven-budget' }
+  };
+
   function activateView(name, pushHash){
     if (!viewPanels.length) return;
+    var subTarget = null;
+    if (LEGACY_VIEWS[name]) {
+      subTarget = LEGACY_VIEWS[name].sub || null;
+      name = LEGACY_VIEWS[name].view;
+    }
     var found = viewPanels.some(function(p){ return p.getAttribute('data-panel') === name; });
     if (!found) return;
     if (document.body && document.body.classList) document.body.classList.remove('show-all');
@@ -1137,6 +1150,10 @@
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    if (subTarget) {
+      var stBtn = document.querySelector('.stbtn[data-sub="' + subTarget + '"]');
+      if (stBtn) stBtn.click();
+    }
     if (pushHash && window.history && window.history.replaceState) {
       try { window.history.replaceState(null, '', '#' + name); } catch (e) {}
     }
@@ -4153,11 +4170,11 @@
       // Parties page
       p_kicker: 'Party money in the Netherlands · 2016–2026',
       p_dek: 'Where Dutch party money comes from — state subsidy, private gifts, and the foundations around the parties — and <b>every figure carries its source</b>.',
-      nav_explore: 'Explore Bubbles',
+      nav_explore: 'Explore Parties',
       nav_2025: '2025 Election',
       nav_map: 'Money Map (All)',
-      nav_typ: 'Who Gives & Cross-Party',
-      nav_neven: 'Foundations & NFRP',
+      nav_typ: 'Who Gives',
+      nav_neven: 'Foundations & Subsidies',
       nav_budget: 'Budget 2016–26',
       nav_notes: 'Notes & Sources',
       size_by: 'Size bubbles by',
@@ -4179,8 +4196,18 @@
       snav_spending: 'Spending & Chapters',
       snav_join: 'Register Join',
       snav_outside: 'Outside Appropriation',
-      snav_rung6: 'Rung 6 (Rekenkamer)',
-      snav_limits: 'Limits & Sources',
+      snav_rung6: 'Audits (Rekenkamer)',
+      snav_limits: 'Methodology & Sources',
+      st_sub_acct: 'Accounting & Register Join',
+      neven_sub_budget: 'd · Party subsidy budget (2016–26)',
+      drawer_tax_tbl: 'Show full tax & premium table',
+      drawer_soc_tbl: 'Show full group breakdown table',
+      drawer_orig_tbl: 'Show full origin & generation table',
+      drawer_ovh_layer: 'Show full government-layer table',
+      drawer_ovh_cofog: 'Show full COFOG function table',
+      drawer_ovh_min: 'Show full ministry apparatus table',
+      drawer_rk_corpus: 'Show full Rekenkamer sitemap corpus (2,677 publications, titles only)',
+      drawer_map_tbl: 'Show full 2022–2024 Money Map table (all parties)',
       s_size_by: 'Size ministries by',
       sm_spending: '2024 Programme Spending',
       sm_rk: 'Rekenkamer Title Attachments',
@@ -4285,11 +4312,11 @@
       // Parties page
       p_kicker: 'Partijfinanciering in Nederland · 2016–2026',
       p_dek: 'Waar Nederlands partijgeld vandaan komt — rijkssubsidie, particuliere giften en de stichtingen rond partijen — en <b>elk cijfer draagt zijn eigen bron</b>.',
-      nav_explore: 'Ontdek (bubbels)',
+      nav_explore: 'Verken partijen',
       nav_2025: 'Verkiezing 2025',
       nav_map: 'Geldkaart (alles)',
-      nav_typ: 'Wie geeft & meervoudig',
-      nav_neven: 'Neveninstellingen & NFRP',
+      nav_typ: 'Wie geeft',
+      nav_neven: 'Stichtingen & subsidies',
       nav_budget: 'Begroting 2016–26',
       nav_notes: 'Toelichting & bronnen',
       size_by: 'Grootte bubbels op',
@@ -4367,8 +4394,18 @@
       rev_scope_list: '<li><b>Hele overheid vs. Rijksbegroting:</b> CBS 84120NED (€ 454 mld in 2025) omvat <i>alle</i> overheidslagen — Rijk, sociale fondsen (AOW, Zvw, Wlz, WIA, WW), gemeenten, provincies en waterschappen. De ministerie-verkenner op deze pagina toont alleen de centrale Rijksbegroting (€ 341 mld in 2025 JV, exclusief sociale fondsen buiten de begroting).</li><li><b>2e-pijler pensioenen uitgesloten:</b> Premies en uitkeringen van pensioenfondsen (ABP, PFZW, enz.) zijn privaat uitgesteld loon, geen rijksbelasting of -uitkering, en zijn daarom zuiver buiten Geeft &amp; Ontvangt gehouden.</li><li><b>Niet in huishoudensmicrodata (84493NED):</b> Indirecte belastingen (btw, accijnzen, energiebelasting — relatief zwaarder voor lagere inkomens), vennootschapsbelasting (vpb) en <b>publieke voorzieningen in natura</b> (ziekenhuizen, scholen, wegen, defensie, politie — waar alle huishoudens gebruik van maken) zijn hier niet per huishouden toegerekend.</li>',
       snav_join: 'Koppeling registers',
       snav_outside: 'Buiten de begroting',
-      snav_rung6: 'Trede 6 (Rekenkamer)',
-      snav_limits: 'Grenzen & bronnen',
+      snav_rung6: 'Oordelen (Rekenkamer)',
+      snav_limits: 'Methodiek & bronnen',
+      st_sub_acct: 'Boekhouding & registerkoppeling',
+      neven_sub_budget: 'd · Partij-subsidiebegroting (2016–26)',
+      drawer_tax_tbl: 'Toon volledige belasting- & premietabel',
+      drawer_soc_tbl: 'Toon volledige groepen-tabel',
+      drawer_orig_tbl: 'Toon volledige herkomst- & generatietabel',
+      drawer_ovh_layer: 'Toon volledige tabel per bestuurslaag',
+      drawer_ovh_cofog: 'Toon volledige COFOG-functietabel',
+      drawer_ovh_min: 'Toon volledige tabel per ministerie',
+      drawer_rk_corpus: 'Toon volledig Rekenkamer-sitemapcorpus (2.677 publicaties, alleen titels)',
+      drawer_map_tbl: 'Toon volledige Geldkaart-tabel 2022–2024 (alle partijen)',
       s_size_by: 'Grootte ministeries op',
       sm_spending: 'Programma-uitgaven',
       sm_rk: 'Rekenkamer-titelkoppelingen',
