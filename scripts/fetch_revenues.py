@@ -199,6 +199,14 @@ SOCIETY_SLICES: dict[str, list[tuple[str, str, str]]] = {
         ("A025351", "45 to 65", "45 tot 65 jaar"),
         ("A025359", "65 and older", "65 jaar of ouder"),
     ],
+    "household_type": [
+        ("A043011", "Single (< AOW)", "Alleenstaande (< AOW)"),
+        ("A043012", "Single (AOW+)", "Alleenstaande (AOW+)"),
+        ("1017790", "Couple, no kids (< AOW)", "Paar zonder kind (< AOW)"),
+        ("1017800", "Couple, no kids (AOW+)", "Paar zonder kind (AOW+)"),
+        ("1016090", "Couple with children", "Paar met kinderen"),
+        ("1050190", "Single parent", "Eenoudergezin"),
+    ],
 }
 
 HH_COMPONENTS = [

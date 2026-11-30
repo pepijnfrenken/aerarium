@@ -989,9 +989,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .rev-scope-box h4{margin:0 0 7px 0;font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--ink)}
 .rev-scope-box ul{margin:0;padding-left:18px;font-family:var(--sans);font-size:12px;line-height:1.55;color:#3a3d3f}
 .rev-scope-box li{margin-bottom:5px}
+.rev-catch-note{
+  margin-top:12px;padding:10px 12px;background:var(--paper);
+  border:1px solid var(--rule2);border-left:3px solid var(--bequest);border-radius:4px;
+  font-family:var(--sans);font-size:11.5px;line-height:1.5;color:#343739;
+}
+.rev-catch-note strong{color:var(--ink)}
+.rev-bridge{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 18px 0;
+  padding:11px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;
+}
+.rev-bridge-col{font-family:var(--sans);font-size:11.5px;line-height:1.4;color:#343739}
+.rev-bridge-col strong{display:block;font-family:var(--num);font-size:13px;color:var(--ink);margin-bottom:2px}
+.rev-bridge-tag{
+  display:inline-block;font-family:var(--num);font-size:9.5px;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-bottom:4px;
+}
+.rev-bridge-tag.in{background:rgba(154,44,37,.12);color:#8a231c}
+.rev-bridge-tag.out{background:rgba(47,108,109,.14);color:#1f5253}
+.rev-bridge-tag.fund{background:rgba(168,130,63,.18);color:#6e5018}
+.rev-takeaways{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px 0;
+}
+.rev-tk-card{
+  background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:9px 12px;
+  font-family:var(--sans);
+}
+.rev-tk-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.rev-tk-val{font-family:var(--num);font-size:14px;font-weight:700;color:var(--ink);margin-top:2px}
+.rev-tk-sub{font-size:11px;color:#4a4e52;margin-top:2px;line-height:1.35}
 
 @media (max-width:920px){
-  .rev-two-col,.rev-soc-grid{grid-template-columns:1fr}
+  .rev-two-col,.rev-soc-grid,.rev-bridge,.rev-takeaways{grid-template-columns:1fr}
   .rev-detail-card{position:static}
 }
 
