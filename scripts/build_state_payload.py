@@ -55,6 +55,8 @@ def main() -> int:
     rk_verdicts = json.loads(rk_verdicts_path.read_text(encoding="utf-8")) if rk_verdicts_path.exists() else None
     rev_path = OUT / "revenues.json"
     rev = json.loads(rev_path.read_text(encoding="utf-8")) if rev_path.exists() else None
+    ovh_path = OUT / "overhead.json"
+    ovh = json.loads(ovh_path.read_text(encoding="utf-8")) if ovh_path.exists() else None
 
     # Each page declares the sources it draws on. The party page's strip described the party registers only, and this
     # payload carried no provenance of its own, so a reader of the state side had no list of what it was built from.
@@ -91,6 +93,7 @@ def main() -> int:
         "trajectory": traj,
         "population": cbs,
         "revenue": rev,
+        "overhead": ovh,
         "year": gov.get("year"),
         "unit": "EUR thousand",
         "spend": {

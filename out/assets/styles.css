@@ -1027,7 +1027,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 
 /* Who pays / who gets: year picker (all CBS 84493NED years) + compare dropdown */
-#rev-soc-year .ypill,#rev-orig-year .ypill{padding:4px 8px}
+#rev-soc-year .ypill,#rev-orig-year .ypill,#ovh-year-pills .ypill{padding:4px 8px}
 .rev-cmp-select{
   font-family:var(--sans);font-size:12px;font-weight:500;padding:5px 8px;
   background:var(--paper);border:1px solid var(--rule);border-radius:4px;
