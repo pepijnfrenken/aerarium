@@ -1083,3 +1083,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   padding-left:14px;
   padding-right:14px;
 }
+
+/* Cost of Government: nested 3-step zoom ladder */
+.ovh-ladder{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:14px 0 6px;
+}
+@media (max-width:860px){.ovh-ladder{grid-template-columns:1fr}}
+.ovh-step{
+  background:var(--panel);
+  border:1px solid var(--rule);
+  border-top:3.5px solid var(--ink);
+  border-radius:var(--radius);
+  padding:13px 15px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.ovh-step.s1{border-top-color:#9a2c25}
+.ovh-step.s2{border-top-color:#a8823f;background:rgba(168,130,63,.05)}
+.ovh-step.s3{border-top-color:#2f6c6d}
+.ovh-step-tag{
+  font-family:var(--sans);font-size:10px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+}
+.ovh-step-val{
+  font-family:var(--num);font-size:22px;font-weight:700;color:var(--ink);line-height:1.15;
+}
+.ovh-step-share{
+  font-family:var(--num);font-size:11.5px;font-weight:600;color:#4a4e52;
+}
+.ovh-step-desc{
+  font-size:12px;line-height:1.45;color:#3d4145;margin-top:4px;
+}

@@ -3693,7 +3693,7 @@
         renderRevenue();
       }
 
-      // ── VIEW 0c: COST OF GOVERNMENT / FULL OVERHEAD (CBS 84116NED + 84122NED + Rijksbegroting) ──
+// ── VIEW 0c: COST OF GOVERNMENT / FULL OVERHEAD (Nested 3-level view) ──
       if (S.overhead && S.overhead.layers && document.getElementById('ovh-kpis')) {
         var OVH = S.overhead;
         var ovhUrl = (typeof window !== 'undefined' && window.location) ? new URLSearchParams(window.location.search || '') : null;
@@ -3705,11 +3705,9 @@
           ? ovhUrl.get('ovh_cmp')
           : 'none';
         var ovhUnit = (ovhUrl && ['total','capita','household'].indexOf(ovhUrl.get('ovh_unit')) >= 0) ? ovhUrl.get('ovh_unit') : 'total';
-        var ovhSelLayer = 'A044940';
+        var ovhMinMode = 'own';
 
-        function isOvhNl(){
-          return (document.documentElement.getAttribute('lang') === 'nl');
-        }
+        function isOvhNl(){ return (document.documentElement.getAttribute('lang') === 'nl'); }
         function ovhPopDiv(yr){
           if (ovhUnit === 'total') return 1;
           var yrNum = Number(yr) || 2025;
@@ -3731,7 +3729,7 @@
             var bn = eurM / 1000;
             var s = bn >= 0 ? '+' : '−';
             if (Math.abs(bn) >= 1) return s + '€ ' + Math.abs(bn).toFixed(1) + ' bn';
-            return s + '€ ' + Math.round(Math.abs(eurM)) + ' M';
+            return s + '€ ' + Math.round(Math.abs(eurM)) + ' m';
           }
           var v = eur / ovhPopDiv(yr);
           return (v >= 0 ? '+' : '−') + '€\u00A0' + Math.round(Math.abs(v)).toLocaleString('en-US');
@@ -3769,12 +3767,14 @@
           var cmpMap = {};
           if (hasCmp) OVH.layers.by_year[ovhCmp].forEach(function(x){ cmpMap[x.key] = x; });
 
-          // Controls sync
           arr(document.querySelectorAll('#ovh-year-pills .ypill')).forEach(function(x){
             x.classList.toggle('active', x.getAttribute('data-oyr') === ovhYear);
           });
           arr(document.querySelectorAll('#ovh-unit-pills .upill')).forEach(function(x){
             x.classList.toggle('active', x.getAttribute('data-ounit') === ovhUnit);
+          });
+          arr(document.querySelectorAll('#ovh-min-mode .mpill')).forEach(function(x){
+            x.classList.toggle('active', x.getAttribute('data-omode') === ovhMinMode);
           });
           var cSel = document.getElementById('ovh-cmp-sel');
           if (cSel) {
@@ -3786,223 +3786,114 @@
 
           var totRow = rows[0];
           var cmpTot = hasCmp ? cmpMap[totRow.key] : null;
-          var cofogYrs = (OVH.cofog && OVH.cofog.years) ? OVH.cofog.years.map(String) : [];
           var cofogYr = (OVH.cofog && OVH.cofog.by_year[ovhYear]) ? ovhYear : (OVH.cofog ? String(OVH.cofog.year) : '');
           var cofogRows = (OVH.cofog && OVH.cofog.by_year[cofogYr]) || [];
+          var hasCofogCmp = (hasCmp && OVH.cofog && OVH.cofog.by_year[ovhCmp] && ovhCmp !== cofogYr);
+          var cofogCmpMap = {};
+          if (hasCofogCmp) OVH.cofog.by_year[ovhCmp].forEach(function(x){ cofogCmpMap[x.key] = x; });
+
           var adminRows = cofogRows.filter(function(x){ return x.kind === 'admin'; });
           var adminTotM = adminRows.reduce(function(s, x){ return s + x.total_m; }, 0);
           var adminOpM = adminRows.reduce(function(s, x){ return s + x.operating_m; }, 0);
           var cofogAllM = (cofogRows[0] && cofogRows[0].total_m) || 1;
+          var cofogAllOpM = (cofogRows[0] && cofogRows[0].operating_m) || 1;
           var constTotM = (OVH.constitutional || []).reduce(function(s, x){ return s + x.total_m; }, 0);
-          var minTot = (OVH.ministries && OVH.ministries.totals_m) || {};
-          var unitSub = ovhUnit === 'capita' ? (nl ? 'per inwoner' : 'per resident') : (ovhUnit === 'household' ? (nl ? 'per huishouden' : 'per household') : '');
 
-          // KPIs
+          // NESTED 3-STEP ZOOM LADDER
           var kpiEl = document.getElementById('ovh-kpis');
           if (kpiEl) {
             var opDelta = cmpTot ? (' · ' + fmtOvhSigned(totRow.operating_m - cmpTot.operating_m, ovhYear) + ' vs ' + ovhCmp) : '';
-            var cards = [
+            var steps = [
               {
-                lbl: nl ? ('Directe uitvoeringskosten (' + ovhYear + ')') : ('Direct operating cost (' + ovhYear + ')'),
+                cls: 's1',
+                tag: nl ? '1 · Politieke kern (kleinste cirkel)' : '1 · Political core (narrowest)',
+                val: fmtOvhVal(constTotM, 2025),
+                share: nl ? '0,16% van de rijksbegroting (~€ 36 / inwoner)' : '0.16% of central budget (~€ 36 / resident)',
+                desc: nl
+                  ? 'Alleen Koning, Staten-Generaal, Hoge Colleges van Staat (Raad van State, Rekenkamer, Ombudsman) en Algemene Zaken.'
+                  : 'Only the Royal House, Parliament, High Councils of State (Raad van State, Rekenkamer, Ombudsman) and PM’s Office.'
+              },
+              {
+                cls: 's2',
+                tag: nl ? ('2 · Zuiver bestuur & belastinginning (' + cofogYr + ')') : ('2 · Pure governance & tax admin (' + cofogYr + ')'),
+                val: fmtOvhVal(adminOpM, cofogYr),
+                share: (100 * adminOpM / cofogAllOpM).toFixed(1) + '% ' + (nl ? 'van alle uitvoeringskosten · ' : 'of operating costs · ') + fmtOvhVal(adminTotM, cofogYr) + ' ' + (nl ? 'totaal (' : 'total (') + (100 * adminTotM / cofogAllM).toFixed(1) + '%)',
+                desc: nl
+                  ? 'Bevat cirkel 1 + kernministeries, Belastingdienst, gemeenteraden, CBS, Rijksvastgoed en centrale ICT. Dit is de echte kostprijs van besturen.'
+                  : 'Includes circle 1 + core ministries, tax office (Belastingdienst), municipal councils, CBS & central IT/buildings. The true cost of governing.'
+              },
+              {
+                cls: 's3',
+                tag: nl ? ('3 · Alle publieke personeels- & materiaalkosten (' + ovhYear + ')') : ('3 · All public-sector staff & operations (' + ovhYear + ')'),
                 val: fmtOvhVal(totRow.operating_m, ovhYear),
-                sub: totRow.operating_pct.toFixed(1) + '% ' + (nl ? 'van alle overheidsuitgaven' : 'of all government spending') + ' · ' + (nl ? 'personeel ' : 'staff ') + fmtOvhVal(totRow.staff_m, ovhYear) + ' + ' + (nl ? 'materieel/ICT/inhuur ' : 'goods/ICT/ext. ') + fmtOvhVal(totRow.goods_m, ovhYear) + opDelta
-              },
-              {
-                lbl: nl ? ('Zuiver bestuur & belastinginning (' + cofogYr + ')') : ('Pure governance & tax admin (' + cofogYr + ')'),
-                val: fmtOvhVal(adminTotM, cofogYr),
-                sub: (100 * adminTotM / cofogAllM).toFixed(1) + '% ' + (nl ? 'van overheidsuitgaven · COFOG 1.1+1.3+1.6 (waarvan ' : 'of spending · COFOG 1.1+1.3+1.6 (of which ') + fmtOvhVal(adminOpM, cofogYr) + (nl ? ' personeel + materieel)' : ' staff + goods)')
-              },
-              {
-                lbl: nl ? 'Constitutionele kern (I, IIA, IIB, III)' : 'Constitutional core (I, IIA, IIB, III)',
-                val: fmtOvhVal(constTotM, ovhYear),
-                sub: (nl ? 'Koning, Staten-Generaal, Hoge Colleges & Algemene Zaken' : 'Royal House, Parliament, High Councils & PM’s Office') + (unitSub ? (' · ' + unitSub) : (nl ? ' · 0,16% van de rijksbegroting' : ' · 0.16% of central budget'))
-              },
-              {
-                lbl: nl ? ('Rijksoverheid eigen apparaat (' + (OVH.ministries.year || 2025) + ' JV)') : ('Central ministries own apparatus (' + (OVH.ministries.year || 2025) + ' JV)'),
-                val: fmtOvhVal(minTot.own_m || 0, OVH.ministries.year || 2025),
-                sub: (nl ? 'Personeel ' : 'Staff ') + fmtOvhVal(minTot.staff_m || 0, 2025) + ' + ' + (nl ? 'materieel/RWS ' : 'material/RWS ') + fmtOvhVal(minTot.material_m || 0, 2025) + ' · +' + fmtOvhVal(minTot.agencies_m || 0, 2025) + (nl ? ' agentschappen' : ' agencies')
+                share: totRow.operating_pct.toFixed(1) + '% ' + (nl ? 'van alle € ' + (totRow.total_m/1000).toFixed(0) + ' mld uitgaven' : 'of all € ' + (totRow.total_m/1000).toFixed(0) + ' bn spending') + opDelta,
+                desc: nl
+                  ? 'Bevat cirkel 2 + alle leraren, politie, militairen, rechters, wegenbeheer en gemeentepersoneel. De overige ' + (100 - totRow.operating_pct).toFixed(0) + '% zijn uitkeringen, zorg en subsidies.'
+                  : 'Includes circle 2 + all schoolteachers, police, soldiers, judges, road maintenance & municipal workers. The other ' + (100 - totRow.operating_pct).toFixed(0) + '% is cash benefits, healthcare & subsidies.'
               }
             ];
-            kpiEl.innerHTML = cards.map(function(c){
-              return '<div class="kpi"><div class="kl">' + esc(c.lbl) + '</div><div class="kv">' + esc(c.val) + '</div><div class="ks">' + esc(c.sub) + '</div></div>';
+            kpiEl.innerHTML = steps.map(function(st){
+              return '<div class="ovh-step ' + st.cls + '">' +
+                '<div class="ovh-step-tag">' + esc(st.tag) + '</div>' +
+                '<div class="ovh-step-val">' + esc(st.val) + '</div>' +
+                '<div class="ovh-step-share">' + esc(st.share) + '</div>' +
+                '<div class="ovh-step-desc">' + esc(st.desc) + '</div>' +
+              '</div>';
             }).join('');
           }
 
-          // PART A: Government layers (CBS 84116NED)
-          var layerRows = rows.filter(function(r){ return r.tier === 'layer'; }).slice().sort(function(a, b){ return b.operating_m - a.operating_m; });
-          if (!layerRows.some(function(r){ return r.key === ovhSelLayer; })) ovhSelLayer = layerRows[0].key;
-
-          var legA = document.getElementById('ovh-layer-legend');
-          if (legA) {
-            legA.innerHTML =
-              '<span class="rev-sleg"><i style="background:#2f6c6d"></i>' + esc(nl ? 'D1 Beloning werknemers (personeel)' : 'D1 Compensation of employees (staff)') + '</span>' +
-              '<span class="rev-sleg"><i style="background:#a8823f"></i>' + esc(nl ? 'P2 Intermediair verbruik (ICT, huisvesting, externe inhuur)' : 'P2 Goods & services (ICT, housing, external consultants)') + '</span>' +
-              (hasCmp ? ('<span style="color:var(--rule)">|</span><span class="rev-sleg"><i class="diamond" style="background:#ffffff"></i>' + esc((nl ? 'Totaal ' : 'Total ') + ovhCmp) + '</span>') : '');
-          }
-
-          var chA = document.getElementById('ovh-layer-chart');
-          if (chA) {
-            var rowH = 34, mt = 30, mb = 16, padR = 10;
-            var maxLbl = Math.max.apply(null, layerRows.map(function(r){ return (nl ? r.nl : r.en).length; }));
-            var lblW = Math.max(175, Math.min(248, Math.round(maxLbl * 6.4 + 18)));
-            var W = hasCmp ? 760 : 720;
-            var rightW = hasCmp ? 156 : 92;
-            var barW = W - lblW - rightW - padR - 12;
-            var H = mt + layerRows.length * rowH + mb;
-            var maxV = 1;
-            layerRows.forEach(function(r){
-              if (r.operating_m > maxV) maxV = r.operating_m;
-              var c = cmpMap[r.key];
-              if (c && c.operating_m > maxV) maxV = c.operating_m;
-            });
-
-            var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(nl ? ('Directe overheidsuitvoeringskosten per bestuurslaag (CBS ' + ovhYear + ')') : ('Direct government operating costs by layer (CBS ' + ovhYear + ')')) + '">';
-            svg += '<text x="' + lblW + '" y="16" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#2f6c6d">' + esc(nl ? 'PERSONEEL (D1) + MATERIEEL/ICT/INHUUR (P2)' : 'STAFF (D1) + GOODS/ICT/CONSULTANTS (P2)') + '</text>';
-            if (hasCmp) {
-              svg += '<text x="' + (W - padR - 72) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc(ovhYear) + '</text>';
-              svg += '<text x="' + (W - padR) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc('Δ vs ' + ovhCmp) + '</text>';
-            } else {
-              svg += '<text x="' + (W - padR) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc(nl ? 'OPER. KOSTEN' : 'OPERATING') + '</text>';
-            }
-
-            layerRows.forEach(function(r, i){
-              var y = mt + i * rowH, cy = y + rowH / 2;
-              var isSel = r.key === ovhSelLayer;
-              var c = hasCmp ? cmpMap[r.key] : null;
-              var wStaff = Math.max(0, (r.staff_m / maxV) * barW);
-              var wGoods = Math.max(0, (r.goods_m / maxV) * barW);
-              var endX = lblW + wStaff + wGoods;
-              svg += '<g class="rev-soc-row' + (isSel ? ' selected' : '') + '" data-olayer="' + esc(r.key) + '">';
-              svg += '<rect class="rev-row-bg" x="0" y="' + (y + 1) + '" width="' + W + '" height="' + (rowH - 2) + '" rx="4" fill="' + (isSel ? '#ede8d8' : 'transparent') + '"/>';
-              svg += '<text x="6" y="' + (cy + 4).toFixed(1) + '" font-family="var(--sans)" font-size="11" font-weight="' + (isSel ? '700' : '500') + '" fill="#1f2326">' + esc(nl ? r.nl : r.en) + '</text>';
-              svg += '<rect x="' + lblW + '" y="' + (y + 8) + '" width="' + wStaff.toFixed(1) + '" height="18" fill="#2f6c6d"/>';
-              svg += '<rect x="' + (lblW + wStaff).toFixed(1) + '" y="' + (y + 8) + '" width="' + wGoods.toFixed(1) + '" height="18" fill="#a8823f"/>';
-              if (c) {
-                var cx = lblW + (c.operating_m / maxV) * barW;
-                svg += '<line x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + endX.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#1f2326" stroke-width="1.6" stroke-dasharray="2,2" opacity="0.8"/>';
-                svg += '<polygon points="' + cx.toFixed(1) + ',' + (cy - 5).toFixed(1) + ' ' + (cx + 5).toFixed(1) + ',' + cy.toFixed(1) + ' ' + cx.toFixed(1) + ',' + (cy + 5).toFixed(1) + ' ' + (cx - 5).toFixed(1) + ',' + cy.toFixed(1) + '" fill="#ffffff" stroke="#1f2326" stroke-width="1.5"/>';
-                var diff = r.operating_m - c.operating_m;
-                svg += '<text x="' + (W - padR - 72) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="700" fill="#1f2326">' + esc(fmtOvhVal(r.operating_m, ovhYear)) + '</text>';
-                svg += '<text x="' + (W - padR) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" font-weight="600" fill="' + (diff >= 0 ? '#9a2c25' : '#2f6c6d') + '">' + esc(fmtOvhSigned(diff, ovhYear)) + '</text>';
-              } else {
-                svg += '<text x="' + (W - padR) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11.5" font-weight="700" fill="#1f2326">' + esc(fmtOvhVal(r.operating_m, ovhYear)) + '</text>';
-              }
-              svg += '<title>' + esc((nl ? r.nl : r.en) + ' (' + ovhYear + ') — ' + (nl ? 'Personeel D1: ' : 'Staff D1: ') + fmtOvhVal(r.staff_m, ovhYear) + ' | ' + (nl ? 'Materieel/ICT P2: ' : 'Goods/ICT P2: ') + fmtOvhVal(r.goods_m, ovhYear) + ' | ' + (nl ? 'Totaal uitgaven: ' : 'Total spending: ') + fmtOvhVal(r.total_m, ovhYear)) + '</title>';
-              svg += '</g>';
-            });
-            svg += '</svg>';
-            chA.innerHTML = svg;
-            arr(chA.querySelectorAll('.rev-soc-row[data-olayer]')).forEach(function(row){
-              row.addEventListener('click', function(){ ovhSelLayer = row.getAttribute('data-olayer'); renderOverhead(); });
-            });
-          }
-
-          var catchA = document.getElementById('ovh-layer-catch');
-          if (catchA) {
-            var ssf = rows.filter(function(x){ return x.key === 'A044944'; })[0];
-            catchA.innerHTML = nl
-              ? ('<strong>Waarom is D1+P2 (' + fmtOvhVal(totRow.operating_m, ovhYear) + ') veel hoger dan “ambtenaren op ministeries”?</strong> In de Nationale Rekeningen vallen leraren in het openbaar onderwijs, politieagenten, militairen, rechters, universiteitsmedewerkers en gemeentepersoneel allemaal onder de overheid. Ter vergelijking: de <b>socialezekerheidsfondsen</b> (UWV, SVB, ZiN) keren ' + (ssf ? fmtOvhVal(ssf.social_m, ovhYear) : '') + ' uit met slechts <b>' + (ssf ? ssf.operating_pct.toFixed(1) : '3.0') + '%</b> eigen uitvoeringskosten.')
-              : ('<strong>Why is D1+P2 (' + fmtOvhVal(totRow.operating_m, ovhYear) + ') so much larger than “ministry bureaucrats”?</strong> In National Accounts, public-school teachers, police officers, soldiers, judges, university staff and municipal workers are all counted as government employees. By contrast, <b>social security funds</b> (UWV, SVB, ZiN) pay out ' + (ssf ? fmtOvhVal(ssf.social_m, ovhYear) : '') + ' with just <b>' + (ssf ? ssf.operating_pct.toFixed(1) : '3.0') + '%</b> operating overhead.');
-          }
-
-          // Layer detail card
-          var detA = document.getElementById('ovh-layer-detail');
-          if (detA) {
-            var lr = layerRows.filter(function(r){ return r.key === ovhSelLayer; })[0] || layerRows[0];
-            var lc = hasCmp ? cmpMap[lr.key] : null;
-            var df = function(cur, prev){
-              if (!lc) return '';
-              return ' <span style="font-size:10px;font-weight:500;color:var(--muted)">(' + esc(fmtOvhSigned(cur - prev, ovhYear)) + ')</span>';
-            };
-            detA.innerHTML =
-              '<div class="d-head">' +
-                '<div>' +
-                  '<div class="d-kicker">' + esc('CBS 84116NED · ' + ovhYear + (lc ? (' vs ' + ovhCmp) : '')) + '</div>' +
-                  '<h3 style="margin:2px 0 0 0">' + esc(nl ? lr.nl : lr.en) + '</h3>' +
-                '</div>' +
-                '<span class="vbadge ok">' + esc(lr.operating_pct.toFixed(1) + '% ' + (nl ? 'uitvoering' : 'operating')) + '</span>' +
-              '</div>' +
-              '<div class="rev-wf">' +
-                '<div class="rev-wf-row total"><span>' + esc(nl ? 'Totaal uitgaven deze laag' : 'Total spending (this layer)') + '</span><span class="rev-wf-val">' + esc(fmtOvhVal(lr.total_m, ovhYear)) + df(lr.total_m, lc && lc.total_m) + '</span></div>' +
-                '<div class="rev-wf-row net-pos"><span><strong>' + esc(nl ? 'Directe uitvoeringskosten (D1 + P2)' : 'Direct operating cost (D1 + P2)') + '</strong></span><span class="rev-wf-val pos">' + esc(fmtOvhVal(lr.operating_m, ovhYear)) + df(lr.operating_m, lc && lc.operating_m) + '</span></div>' +
-                '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'D1 Beloning werknemers (' + lr.staff_pct.toFixed(1) + '%)' : 'D1 Employee payroll (' + lr.staff_pct.toFixed(1) + '%)') + '</span><span>' + esc(fmtOvhVal(lr.staff_m, ovhYear)) + df(lr.staff_m, lc && lc.staff_m) + '</span></div>' +
-                '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'P2 Materieel, ICT, huisvesting & inhuur (' + lr.goods_pct.toFixed(1) + '%)' : 'P2 Goods, ICT, housing & consultants (' + lr.goods_pct.toFixed(1) + '%)') + '</span><span>' + esc(fmtOvhVal(lr.goods_m, ovhYear)) + df(lr.goods_m, lc && lc.goods_m) + '</span></div>' +
-                '<div class="rev-wf-row"><span>' + esc(nl ? 'Afschrijving gebouwen & infra (P51c)' : 'Depreciation of buildings & IT (P51c)') + '</span><span class="rev-wf-val">' + esc(fmtOvhVal(lr.depr_m, ovhYear)) + '</span></div>' +
-                '<div class="rev-wf-row"><span>' + esc(nl ? 'Sociale uitkeringen & zorg in natura' : 'Social benefits & healthcare in kind') + '</span><span class="rev-wf-val neg">' + esc(fmtOvhVal(lr.social_m, ovhYear)) + '</span></div>' +
-                '<div class="rev-wf-row"><span>' + esc(nl ? 'Bruto investeringen (P51g)' : 'Capital investment (P51g)') + '</span><span class="rev-wf-val">' + esc(fmtOvhVal(lr.invest_m, ovhYear)) + '</span></div>' +
-                '<div class="rev-wf-row"><span>' + esc(nl ? 'Subsidies & rente (D3 + D41)' : 'Subsidies & interest (D3 + D41)') + '</span><span class="rev-wf-val">' + esc(fmtOvhVal(lr.subsidies_m + lr.interest_m, ovhYear)) + '</span></div>' +
-              '</div>';
-          }
-
-          // Layer table
-          var tblA = document.getElementById('ovh-layer-table');
-          if (tblA) {
-            var th = '<thead><tr>' +
-              '<th>' + esc((nl ? 'Bestuurslaag (' : 'Government layer (') + ovhYear + ')') + '</th>' +
-              '<th class="num">' + esc(nl ? 'Totaal uitgaven' : 'Total spending') + '</th>' +
-              '<th class="num">' + esc(nl ? 'Personeel (D1)' : 'Staff (D1)') + '</th>' +
-              '<th class="num">' + esc(nl ? 'Materieel/ICT/inhuur (P2)' : 'Goods/ICT/ext. (P2)') + '</th>' +
-              '<th class="num">' + esc(nl ? 'Directe uitvoering (D1+P2)' : 'Direct operating (D1+P2)') + '</th>' +
-              '<th class="num">' + esc(nl ? '% van uitgaven' : '% of spend') + '</th>' +
-              (hasCmp ? ('<th class="num">' + esc('Δ vs ' + ovhCmp) + '</th>') : '') +
-              '<th class="num">' + esc(nl ? 'Afschrijving (P51c)' : 'Depr. (P51c)') + '</th>' +
-            '</tr></thead>';
-            var allDisp = [totRow].concat(layerRows);
-            var tb = '<tbody>' + allDisp.map(function(r){
-              var isTot = r.tier === 'total';
-              var isSel = r.key === ovhSelLayer;
-              var c = hasCmp ? cmpMap[r.key] : null;
-              var dCell = '';
-              if (hasCmp) {
-                var dv = c ? (r.operating_m - c.operating_m) : 0;
-                dCell = '<td class="num" style="font-weight:600;color:' + (dv >= 0 ? 'var(--accent)' : 'var(--teal)') + '">' + esc(c ? fmtOvhSigned(dv, ovhYear) : '—') + '</td>';
-              }
-              return '<tr' + (isTot ? ' style="font-weight:700;background:#faf8f3"' : (' data-olayer-row="' + esc(r.key) + '" style="cursor:pointer' + (isSel ? ';background:#f1eee4;font-weight:600' : '') + '"')) + '>' +
-                '<td>' + esc(nl ? r.nl : r.en) + '</td>' +
-                '<td class="num">' + esc(fmtOvhVal(r.total_m, ovhYear)) + '</td>' +
-                '<td class="num" style="color:var(--teal)">' + esc(fmtOvhVal(r.staff_m, ovhYear)) + '</td>' +
-                '<td class="num" style="color:#a8823f">' + esc(fmtOvhVal(r.goods_m, ovhYear)) + '</td>' +
-                '<td class="num" style="font-weight:700">' + esc(fmtOvhVal(r.operating_m, ovhYear)) + '</td>' +
-                '<td class="num">' + r.operating_pct.toFixed(1) + '%</td>' +
-                dCell +
-                '<td class="num">' + esc(fmtOvhVal(r.depr_m, ovhYear)) + '</td>' +
-              '</tr>';
-            }).join('') + '</tbody>';
-            tblA.innerHTML = '<table>' + th + tb + '</table>';
-            arr(tblA.querySelectorAll('tr[data-olayer-row]')).forEach(function(tr){
-              tr.addEventListener('click', function(){ ovhSelLayer = tr.getAttribute('data-olayer-row'); renderOverhead(); });
-            });
-          }
-
-          // PART B: COFOG pure admin vs frontline services (CBS 84122NED)
+          // SECTION A: COFOG — WHY € 173 BN IS SO HIGH (Bureaucracy vs Frontline Services)
           var cSub = cofogRows.filter(function(x){ return x.kind !== 'total'; }).slice().sort(function(a, b){ return b.operating_m - a.operating_m; });
           var legB = document.getElementById('ovh-cofog-legend');
           if (legB) {
             legB.innerHTML =
-              '<span class="rev-sleg"><i style="background:#a8823f"></i>' + esc(nl ? 'Zuiver bestuur & algemene diensten (COFOG 1.1, 1.3, 1.6)' : 'Pure governance & admin (COFOG 1.1, 1.3, 1.6)') + '</span>' +
-              '<span class="rev-sleg"><i style="background:#2f6c6d"></i>' + esc(nl ? 'Uitvoerende publieke taken (onderwijs, politie, defensie, zorg, enz.)' : 'Frontline public services (education, police, defence, health, etc.)') + '</span>' +
-              '<span class="rev-sleg"><i style="background:#e4e0d5"></i>' + esc(nl ? 'Overdrachten, uitkeringen, subsidies & investeringen (totaal)' : 'Transfers, benefits, subsidies & investment (rest of total)') + '</span>';
+              '<span class="rev-sleg"><i style="background:#a8823f"></i>' + esc(nl ? 'Zuiver bestuur & belastinginning (COFOG 1.1, 1.3, 1.6)' : 'Pure governance & tax admin (COFOG 1.1, 1.3, 1.6)') + '</span>' +
+              '<span class="rev-sleg"><i style="background:#2f6c6d"></i>' + esc(nl ? 'Uitvoerende publieke diensten (onderwijs, politie, defensie, zorg, enz.)' : 'Frontline public services (education, police, defence, health, etc.)') + '</span>' +
+              (hasCofogCmp ? ('<span style="color:var(--rule)">|</span><span class="rev-sleg"><i class="diamond" style="background:#ffffff"></i>' + esc(ovhCmp) + '</span>') : '');
           }
           var chB = document.getElementById('ovh-cofog-chart');
           if (chB && cSub.length) {
-            var rowH = 30, mt = 28, mb = 14, padR = 10, W = 820, lblW = 328, rightW = 138;
+            var rowH = 30, mt = 28, mb = 14, padR = 10, W = hasCofogCmp ? 884 : 820, lblW = 328, rightW = hasCofogCmp ? 220 : 138;
             var barW = W - lblW - rightW - padR - 10;
             var H = mt + cSub.length * rowH + mb;
-            var maxOp = Math.max.apply(null, cSub.map(function(x){ return x.operating_m; })) || 1;
+            var maxOp = 1;
+            cSub.forEach(function(x){
+              if (x.operating_m > maxOp) maxOp = x.operating_m;
+              var cc = cofogCmpMap[x.key];
+              if (cc && cc.operating_m > maxOp) maxOp = cc.operating_m;
+            });
             var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(nl ? ('Uitvoeringskosten per overheidsfunctie (COFOG ' + cofogYr + ')') : ('Operating costs by government function (COFOG ' + cofogYr + ')')) + '">';
-            svg += '<text x="' + lblW + '" y="16" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#2f6c6d">' + esc(nl ? ('DIRECTE UITVOERINGSKOSTEN D1+P2 (' + cofogYr + ')') : ('DIRECT OPERATING COST D1+P2 (' + cofogYr + ')')) + '</text>';
-            svg += '<text x="' + (W - padR - 64) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#1f2326">' + esc(nl ? 'D1+P2' : 'OPER.') + '</text>';
-            svg += '<text x="' + (W - padR) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc(nl ? 'TOTAAL' : 'TOTAL') + '</text>';
+            svg += '<text x="' + lblW + '" y="16" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#2f6c6d">' + esc(nl ? ('PERSONEEL + MATERIEEL/ICT (' + cofogYr + ')') : ('STAFF + GOODS/ICT OPERATING COST (' + cofogYr + ')')) + '</text>';
+            if (hasCofogCmp) {
+              svg += '<text x="' + (W - padR - 146) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#1f2326">' + esc(cofogYr) + '</text>';
+              svg += '<text x="' + (W - padR - 70) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc('Δ vs ' + ovhCmp) + '</text>';
+              svg += '<text x="' + (W - padR) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc(nl ? 'TOTAAL' : 'TOTAL') + '</text>';
+            } else {
+              svg += '<text x="' + (W - padR - 66) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#1f2326">' + esc(nl ? 'UITVOERING' : 'OPERATING') + '</text>';
+              svg += '<text x="' + (W - padR) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc(nl ? 'TOTAAL' : 'TOTAL') + '</text>';
+            }
             cSub.forEach(function(x, i){
               var y = mt + i * rowH, cy = y + rowH / 2;
               var isAdmin = x.kind === 'admin';
               var bw = Math.max(2, (x.operating_m / maxOp) * barW);
+              var endX = lblW + bw;
               var fill = isAdmin ? '#a8823f' : (x.kind === 'other_g' ? '#8c9298' : '#2f6c6d');
-              if (isAdmin) svg += '<rect x="0" y="' + (y + 1) + '" width="' + W + '" height="' + (rowH - 2) + '" rx="3" fill="rgba(168,130,63,0.09)"/>';
+              var cc = hasCofogCmp ? cofogCmpMap[x.key] : null;
+              if (isAdmin) svg += '<rect x="0" y="' + (y + 1) + '" width="' + W + '" height="' + (rowH - 2) + '" rx="3" fill="rgba(168,130,63,0.10)"/>';
               svg += '<text x="6" y="' + (cy + 4).toFixed(1) + '" font-family="var(--sans)" font-size="11" font-weight="' + (isAdmin ? '700' : '400') + '" fill="#1f2326">' + esc(nl ? x.nl : x.en) + '</text>';
               svg += '<rect x="' + lblW + '" y="' + (y + 7) + '" width="' + bw.toFixed(1) + '" height="16" rx="2" fill="' + fill + '"/>';
-              svg += '<text x="' + (W - padR - 64) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="700" fill="' + (isAdmin ? '#8a6627' : '#1f2326') + '">' + esc(fmtOvhVal(x.operating_m, cofogYr)) + '</text>';
-              svg += '<text x="' + (W - padR) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" fill="#6b6f72">' + esc(fmtOvhVal(x.total_m, cofogYr)) + '</text>';
+              if (cc) {
+                var cx = lblW + (cc.operating_m / maxOp) * barW;
+                svg += '<line x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + endX.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#1f2326" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.8"/>';
+                svg += '<polygon points="' + cx.toFixed(1) + ',' + (cy - 4.5).toFixed(1) + ' ' + (cx + 4.5).toFixed(1) + ',' + cy.toFixed(1) + ' ' + cx.toFixed(1) + ',' + (cy + 4.5).toFixed(1) + ' ' + (cx - 4.5).toFixed(1) + ',' + cy.toFixed(1) + '" fill="#ffffff" stroke="#1f2326" stroke-width="1.4"/>';
+                var diff = x.operating_m - cc.operating_m;
+                svg += '<text x="' + (W - padR - 146) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="700" fill="' + (isAdmin ? '#8a6627' : '#1f2326') + '">' + esc(fmtOvhVal(x.operating_m, cofogYr)) + '</text>';
+                svg += '<text x="' + (W - padR - 70) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" font-weight="600" fill="' + (diff >= 0 ? '#9a2c25' : '#2f6c6d') + '">' + esc(fmtOvhSigned(diff, cofogYr)) + '</text>';
+                svg += '<text x="' + (W - padR) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" fill="#6b6f72">' + esc(fmtOvhVal(x.total_m, cofogYr)) + '</text>';
+              } else {
+                svg += '<text x="' + (W - padR - 66) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="700" fill="' + (isAdmin ? '#8a6627' : '#1f2326') + '">' + esc(fmtOvhVal(x.operating_m, cofogYr)) + '</text>';
+                svg += '<text x="' + (W - padR) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" fill="#6b6f72">' + esc(fmtOvhVal(x.total_m, cofogYr)) + '</text>';
+              }
               svg += '<title>' + esc((nl ? x.nl : x.en) + ' (' + cofogYr + ') — ' + (nl ? 'Uitvoering D1+P2: ' : 'Operating D1+P2: ') + fmtOvhVal(x.operating_m, cofogYr) + ' (' + (nl ? 'Personeel ' : 'Staff ') + fmtOvhVal(x.staff_m, cofogYr) + ' + ' + (nl ? 'Materieel ' : 'Goods ') + fmtOvhVal(x.goods_m, cofogYr) + ') | ' + (nl ? 'Totaal: ' : 'Total: ') + fmtOvhVal(x.total_m, cofogYr)) + '</title>';
             });
             svg += '</svg>';
@@ -4010,11 +3901,15 @@
           }
           var catchB = document.getElementById('ovh-cofog-catch');
           if (catchB && cofogRows[0]) {
-            var allOp = cofogRows[0].operating_m || 1;
+            var yrNote = (ovhYear !== cofogYr)
+              ? (nl ? (' (CBS COFOG loopt t/m ' + cofogYr + ', 1 jaar achter 84116NED.)') : (' (CBS COFOG runs through ' + cofogYr + ', 1 year behind 84116NED.)'))
+              : '';
             catchB.innerHTML = nl
-              ? ('<strong>Conclusie (' + cofogYr + '):</strong> Van de ' + fmtOvhVal(allOp, cofogYr) + ' aan directe overheids-uitvoeringskosten (personeel + materieel) gaat <b>' + (100 * adminOpM / allOp).toFixed(1) + '%</b> (' + fmtOvhVal(adminOpM, cofogYr) + ') naar zuiver bestuur, belastinginning en algemene diensten (COFOG 1.1, 1.3 & 1.6). De rest betaalt onderwijs, politie, defensie, infrastructuur, zorg en sociale uitvoering.')
-              : ('<strong>Bottom line (' + cofogYr + '):</strong> Out of ' + fmtOvhVal(allOp, cofogYr) + ' in total public-sector operating costs (staff + goods/ICT), <b>' + (100 * adminOpM / allOp).toFixed(1) + '%</b> (' + fmtOvhVal(adminOpM, cofogYr) + ') goes to pure governance, tax collection &amp; general administration (COFOG 1.1, 1.3 &amp; 1.6). The remaining ' + (100 - 100 * adminOpM / allOp).toFixed(1) + '% funds teachers, police, soldiers, roads, health &amp; social services.');
+              ? ('<strong>Samengevat (' + cofogYr + '):</strong> Van de ' + fmtOvhVal(cofogAllOpM, cofogYr) + ' aan publieke uitvoeringskosten gaat <b>' + (100 * adminOpM / cofogAllOpM).toFixed(1) + '%</b> (' + fmtOvhVal(adminOpM, cofogYr) + ') naar zuiver bestuur, belastinginning en algemene diensten. De overige ' + (100 - 100 * adminOpM / cofogAllOpM).toFixed(1) + '% betaalt leraren, politie, militairen, wegen, zorg en sociale uitvoering.' + yrNote)
+              : ('<strong>Takeaway (' + cofogYr + '):</strong> Out of ' + fmtOvhVal(cofogAllOpM, cofogYr) + ' in public-sector operating costs, <b>' + (100 * adminOpM / cofogAllOpM).toFixed(1) + '%</b> (' + fmtOvhVal(adminOpM, cofogYr) + ') goes to pure governance, tax collection &amp; general administration. The remaining ' + (100 - 100 * adminOpM / cofogAllOpM).toFixed(1) + '% pays teachers, police, soldiers, roads, health &amp; social services.' + yrNote);
           }
+
+          // Collapsible COFOG table
           var tblB = document.getElementById('ovh-cofog-table');
           if (tblB && cSub.length) {
             var thB = '<thead><tr>' +
@@ -4022,7 +3917,7 @@
               '<th class="num">' + esc(nl ? 'Totaal uitgaven' : 'Total spending') + '</th>' +
               '<th class="num">' + esc(nl ? 'Personeel (D1)' : 'Staff (D1)') + '</th>' +
               '<th class="num">' + esc(nl ? 'Materieel/ICT (P2)' : 'Goods/ICT (P2)') + '</th>' +
-              '<th class="num">' + esc(nl ? 'Directe uitvoering (D1+P2)' : 'Operating (D1+P2)') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Uitvoering (D1+P2)' : 'Operating (D1+P2)') + '</th>' +
               '<th class="num">' + esc(nl ? 'Overdrachten & overig' : 'Transfers & other') + '</th>' +
             '</tr></thead>';
             var tbB = '<tbody>' + cSub.map(function(x){
@@ -4039,7 +3934,42 @@
             tblB.innerHTML = '<table>' + thB + tbB + '</table>';
           }
 
-          // PART C: Constitutional core + ministry-by-ministry apparatus
+          // Collapsible Layer table (CBS 84116NED)
+          var tblA = document.getElementById('ovh-layer-table');
+          if (tblA) {
+            var layerRows = rows.filter(function(r){ return r.tier === 'layer'; }).slice().sort(function(a, b){ return b.operating_m - a.operating_m; });
+            var th = '<thead><tr>' +
+              '<th>' + esc((nl ? 'Bestuurslaag (' : 'Government layer (') + ovhYear + ')') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Totaal uitgaven' : 'Total spending') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Personeel (D1)' : 'Staff (D1)') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Materieel/ICT/inhuur (P2)' : 'Goods/ICT/ext. (P2)') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Uitvoering (D1+P2)' : 'Operating (D1+P2)') + '</th>' +
+              '<th class="num">' + esc(nl ? '% van uitgaven' : '% of spend') + '</th>' +
+              (hasCmp ? ('<th class="num">' + esc('Δ vs ' + ovhCmp) + '</th>') : '') +
+            '</tr></thead>';
+            var allDisp = [totRow].concat(layerRows);
+            var tb = '<tbody>' + allDisp.map(function(r){
+              var isTot = r.tier === 'total';
+              var c = hasCmp ? cmpMap[r.key] : null;
+              var dCell = '';
+              if (hasCmp) {
+                var dv = c ? (r.operating_m - c.operating_m) : 0;
+                dCell = '<td class="num" style="font-weight:600;color:' + (dv >= 0 ? 'var(--accent)' : 'var(--teal)') + '">' + esc(c ? fmtOvhSigned(dv, ovhYear) : '—') + '</td>';
+              }
+              return '<tr' + (isTot ? ' style="font-weight:700;background:#faf8f3"' : '') + '>' +
+                '<td>' + esc(nl ? r.nl : r.en) + '</td>' +
+                '<td class="num">' + esc(fmtOvhVal(r.total_m, ovhYear)) + '</td>' +
+                '<td class="num" style="color:var(--teal)">' + esc(fmtOvhVal(r.staff_m, ovhYear)) + '</td>' +
+                '<td class="num" style="color:#a8823f">' + esc(fmtOvhVal(r.goods_m, ovhYear)) + '</td>' +
+                '<td class="num" style="font-weight:700">' + esc(fmtOvhVal(r.operating_m, ovhYear)) + '</td>' +
+                '<td class="num">' + r.operating_pct.toFixed(1) + '%</td>' +
+                dCell +
+              '</tr>';
+            }).join('') + '</tbody>';
+            tblA.innerHTML = '<table>' + th + tb + '</table>';
+          }
+
+          // SECTION B: CONSTITUTIONAL CORE & CENTRAL MINISTRY APPARATUS
           var ccEl = document.getElementById('ovh-const-cards');
           if (ccEl && OVH.constitutional) {
             ccEl.innerHTML = OVH.constitutional.map(function(c){
@@ -4049,44 +3979,57 @@
 
           var mins = (OVH.ministries && OVH.ministries.chapters) || [];
           var mYr = (OVH.ministries && OVH.ministries.year) || 2025;
+          var isBroad = (ovhMinMode === 'broad');
           var legC = document.getElementById('ovh-min-legend');
           if (legC) {
             legC.innerHTML =
               '<span class="rev-sleg"><i style="background:#2f6c6d"></i>' + esc(nl ? 'Eigen personeel (Personele uitgaven)' : 'Own staff (Personele uitgaven)') + '</span>' +
               '<span class="rev-sleg"><i style="background:#a8823f"></i>' + esc(nl ? 'Eigen materieel / ICT / RWS' : 'Own material / ICT / RWS') + '</span>' +
-              '<span class="rev-sleg"><i style="background:#5c8ab3"></i>' + esc(nl ? 'Agentschappen (DJI, RVO, IND, RIVM…)' : 'Executive agencies (DJI, RVO, IND, RIVM…)') + '</span>' +
-              '<span class="rev-sleg"><i style="background:#b5a7c9"></i>' + esc(nl ? 'ZBO’s / RWT’s (Politie, UWV, SVB, COA…)' : 'ZBOs / RWTs (Police, UWV, SVB, COA…)') + '</span>';
+              (isBroad ? (
+                '<span class="rev-sleg"><i style="background:#5c8ab3"></i>' + esc(nl ? 'Agentschappen (DJI, RVO, IND, RIVM…)' : 'Executive agencies (DJI, RVO, IND, RIVM…)') + '</span>' +
+                '<span class="rev-sleg"><i style="background:#b5a7c9"></i>' + esc(nl ? 'ZBO’s / RWT’s (Politie, UWV, SVB, COA…)' : 'ZBOs / RWTs (Police, UWV, SVB, COA…)') + '</span>'
+              ) : '');
           }
           var chC = document.getElementById('ovh-min-chart');
           if (chC && mins.length) {
-            var topM = mins.slice(0, 14);
+            var sortedM = mins.slice().sort(function(a, b){ return isBroad ? (b.broad_m - a.broad_m) : (b.own_m - a.own_m); });
+            var topM = sortedM.filter(function(m){ return isBroad ? m.broad_m > 0 : m.own_m > 0; }).slice(0, 12);
             var rowH = 30, mt = 28, mb = 14, padR = 10, W = 780, lblW = 264, rightW = 132;
             var barW = W - lblW - rightW - padR - 10;
             var H = mt + topM.length * rowH + mb;
-            var maxB = Math.max.apply(null, topM.map(function(m){ return m.broad_m; })) || 1;
-            var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(nl ? 'Apparaatskosten, agentschappen en ZBO’s per ministerie' : 'Own apparatus, agencies and ZBOs by ministry') + '">';
-            svg += '<text x="' + lblW + '" y="16" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#2f6c6d">' + esc(nl ? ('EIGEN APPARAAT + AGENTSCHAPPEN + ZBO’S (' + mYr + ' JV)') : ('OWN APPARATUS + AGENCIES + ZBOS (' + mYr + ' JV)')) + '</text>';
-            svg += '<text x="' + (W - padR - 58) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#1f2326">' + esc(nl ? 'TOTAAL' : 'TOTAL') + '</text>';
-            svg += '<text x="' + (W - padR) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc(nl ? 'EIGEN %' : 'OWN %') + '</text>';
+            var maxB = Math.max.apply(null, topM.map(function(m){ return isBroad ? m.broad_m : m.own_m; })) || 1;
+            var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(nl ? 'Apparaatskosten per ministerie' : 'Apparatus costs by ministry') + '">';
+            svg += '<text x="' + lblW + '" y="16" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#2f6c6d">' + esc(isBroad ? (nl ? ('EIGEN APPARAAT + AGENTSCHAPPEN + ZBO’S (' + mYr + ' JV)') : ('OWN APPARATUS + AGENCIES + ZBOS (' + mYr + ' JV)')) : (nl ? ('EIGEN MINISTERIE-APPARAAT (' + mYr + ' JV)') : ('OWN MINISTRY APPARATUS (' + mYr + ' JV)'))) + '</text>';
+            svg += '<text x="' + (W - padR - 58) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#1f2326">' + esc(nl ? 'BEDRAG' : 'AMOUNT') + '</text>';
+            svg += '<text x="' + (W - padR) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc(nl ? '% VAN BEGR.' : '% OF MIN.') + '</text>';
             topM.forEach(function(m, i){
               var y = mt + i * rowH, cy = y + rowH / 2;
               var lbl = m.chapter + ' · ' + m.name;
               if (lbl.length > 36) lbl = lbl.slice(0, 35) + '…';
               svg += '<text x="6" y="' + (cy + 4).toFixed(1) + '" font-family="var(--sans)" font-size="11" fill="#1f2326">' + esc(lbl) + '</text>';
               var cx = lblW;
-              [[m.staff_m, '#2f6c6d'], [m.material_m, '#a8823f'], [m.agencies_m, '#5c8ab3'], [m.zbos_m, '#b5a7c9']].forEach(function(seg){
+              var segs = isBroad
+                ? [[m.staff_m, '#2f6c6d'], [m.material_m, '#a8823f'], [m.agencies_m, '#5c8ab3'], [m.zbos_m, '#b5a7c9']]
+                : [[m.staff_m, '#2f6c6d'], [m.material_m, '#a8823f']];
+              segs.forEach(function(seg){
                 var w = Math.max(0, (seg[0] / maxB) * barW);
                 if (w > 0.4) {
                   svg += '<rect x="' + cx.toFixed(1) + '" y="' + (y + 7) + '" width="' + w.toFixed(1) + '" height="16" fill="' + seg[1] + '"/>';
                   cx += w;
                 }
               });
-              svg += '<text x="' + (W - padR - 58) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="700" fill="#1f2326">' + esc(fmtOvhVal(m.broad_m, mYr)) + '</text>';
-              svg += '<text x="' + (W - padR) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" fill="#6b6f72">' + m.own_pct.toFixed(1) + '%</text>';
+              svg += '<text x="' + (W - padR - 58) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="700" fill="#1f2326">' + esc(fmtOvhVal(isBroad ? m.broad_m : m.own_m, mYr)) + '</text>';
+              svg += '<text x="' + (W - padR) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" fill="#6b6f72">' + (isBroad ? m.broad_pct : m.own_pct).toFixed(1) + '%</text>';
               svg += '<title>' + esc(m.chapter + ' ' + m.name + ' — ' + (nl ? 'Eigen apparaat: ' : 'Own: ') + fmtOvhVal(m.own_m, mYr) + ' (' + (nl ? 'Personeel ' : 'Staff ') + fmtOvhVal(m.staff_m, mYr) + ', ' + (nl ? 'Materieel ' : 'Material ') + fmtOvhVal(m.material_m, mYr) + ') | ' + (nl ? 'Agentschappen: ' : 'Agencies: ') + fmtOvhVal(m.agencies_m, mYr) + ' | ' + (nl ? 'ZBO’s: ' : 'ZBOs: ') + fmtOvhVal(m.zbos_m, mYr)) + '</title>';
             });
             svg += '</svg>';
             chC.innerHTML = svg;
+          }
+          var catchC = document.getElementById('ovh-min-catch');
+          if (catchC) {
+            catchC.innerHTML = nl
+              ? '<strong>Waarom springen Defensie en Justitie eruit?</strong> Bij <b>Defensie</b> (€ 9,6 mld) zijn de eigen personeelskosten grotendeels beroepsmilitairen. Bij <b>Justitie &amp; Veiligheid</b> zit de Nationale Politie en Rechtspraak in ZBO’s (€ 9,5 mld) en gevangenissen/DJI in agentschappen (€ 3,9 mld). Bij <b>Financiën</b> (€ 1,4 mld) is het grotendeels de Belastingdienst.'
+              : '<strong>Why do Defence and Justice stand out?</strong> At <b>Defence</b> (€ 9.6 bn), own staff is mostly armed forces personnel. At <b>Justice &amp; Security</b>, the National Police and courts sit under ZBOs (€ 9.5 bn) and prisons (DJI) under agencies (€ 3.9 bn). At <b>Finance</b> (€ 1.4 bn), own apparatus is mainly the Belastingdienst (tax office).';
           }
 
           var tblC = document.getElementById('ovh-min-table');
@@ -4096,10 +4039,10 @@
               '<th class="num">' + esc(nl ? 'Totaal uitgaven' : 'Total spending') + '</th>' +
               '<th class="num">' + esc(nl ? 'Eigen personeel' : 'Own staff') + '</th>' +
               '<th class="num">' + esc(nl ? 'Eigen materieel' : 'Own material') + '</th>' +
-              '<th class="num">' + esc(nl ? 'Eigen apparaat %' : 'Own %') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Eigen %' : 'Own %') + '</th>' +
               '<th class="num">' + esc(nl ? 'Agentschappen' : 'Agencies') + '</th>' +
               '<th class="num">' + esc(nl ? 'ZBO’s / RWT’s' : 'ZBOs / RWTs') + '</th>' +
-              '<th class="num">' + esc(nl ? 'Breed apparaat' : 'Broad total') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Breed totaal' : 'Broad total') + '</th>' +
             '</tr></thead>';
             var tbC = '<tbody>' + mins.map(function(m){
               return '<tr>' +
@@ -4118,7 +4061,7 @@
 
           var srcO = document.getElementById('ovh-src');
           if (srcO) {
-            srcO.innerHTML = (nl ? 'Bron: ' : 'Source: ') + '<a href="' + esc(OVH.layers.url) + '" target="_blank" rel="noopener">CBS StatLine 84116NED</a> (2015–' + esc(OVH.layers.year) + '), <a href="' + esc(OVH.cofog.url) + '" target="_blank" rel="noopener">CBS StatLine 84122NED</a> (2015–' + esc(OVH.cofog.year) + ') &amp; <a href="https://www.rijksfinancien.nl/open-data" target="_blank" rel="noopener">rijksfinancien.nl open data</a> · CC-BY 4.0 / CC-0 · <code>out/overhead.json</code>';
+            srcO.innerHTML = (nl ? 'Bron: ' : 'Source: ') + '<a href="' + esc(OVH.cofog.url) + '" target="_blank" rel="noopener">CBS StatLine 84122NED</a> (2015–' + esc(OVH.cofog.year) + '), <a href="' + esc(OVH.layers.url) + '" target="_blank" rel="noopener">CBS StatLine 84116NED</a> (2015–' + esc(OVH.layers.year) + ') &amp; <a href="https://www.rijksfinancien.nl/open-data" target="_blank" rel="noopener">rijksfinancien.nl open data</a> · CC-BY 4.0 / CC-0 · <code>out/overhead.json</code>';
           }
           syncOvhUrl();
         }
@@ -4139,6 +4082,9 @@
         }
         arr(document.querySelectorAll('#ovh-unit-pills .upill')).forEach(function(b){
           b.addEventListener('click', function(){ ovhUnit = b.getAttribute('data-ounit'); renderOverhead(); });
+        });
+        arr(document.querySelectorAll('#ovh-min-mode .mpill')).forEach(function(b){
+          b.addEventListener('click', function(){ ovhMinMode = b.getAttribute('data-omode'); renderOverhead(); });
         });
 
         window.__aerariumRefreshOverhead = renderOverhead;
@@ -4234,18 +4180,21 @@
       rk_corpus_h3: 'Full sitemap corpus (2,677 publications, titles only)',
       snav_revenue: 'Revenue & Taxes',
       snav_overhead: 'Cost of Government',
-      ovh_h2: 'What the government itself costs — full overhead across every layer',
+      ovh_h2: 'What does the government itself cost?',
       ovh_meta: 'CBS StatLine 84116NED (2015–2025), 84122NED (2015–2024) & Rijksbegroting 2025 JV · CC-BY 4.0 / CC-0',
-      ovh_lede: '“How much does the government itself cost?” has <b>three very different answers</b> depending on how wide you draw the circle: the <b>constitutional core</b> (King, Parliament, High Councils &amp; PM’s Office: ~€ 0.64 bn), <b>pure political &amp; administrative machinery</b> across all layers (COFOG 1.1+1.3+1.6: € 27.9 bn, or 5.6% of public spending), and <b>all public-sector operating costs</b> — every civil servant’s salary plus ICT, buildings &amp; external consultants (€ 180.6 bn in 2025, which includes teachers, police, soldiers &amp; municipal staff).',
+      ovh_lede: 'Numbers for “the cost of government” range from <b>€ 644 million</b> to <b>€ 181 billion</b> because people mix up three nested circles — <b>each one sits inside the next</b> (they do <i>not</i> add up). The three cards below show exactly what is included at each zoom level.',
       ovh_a_h3: 'a · Full operating overhead by government layer (staff + goods/ICT/consultants)',
       ovh_a_sub: 'CBS 84116NED · D1 compensation + P2 intermediate consumption',
       ovh_a_note: 'Bars show each government layer’s <b>direct operating cost</b>: <b>D1 civil-servant payroll</b> (wages, pensions &amp; employer premiums) stacked with <b>P2 goods &amp; services</b> (ICT, office housing, procurement &amp; external consultants / <i>externe inhuur</i>). Click any layer to inspect its full spending split vs. transfers and investments.',
-      ovh_b_h3: 'b · Pure government machinery vs. frontline public services (COFOG)',
-      ovh_b_sub: 'CBS 84122NED · where the € 173 bn of staff & operating costs actually goes',
-      ovh_b_note: 'Most public-sector payroll and operating spend pays for <b>teachers, police officers, soldiers, judges &amp; road maintenance</b> — not desk bureaucracy. Highlighted in amber below is <b>pure governance &amp; administration</b> (COFOG 1.1 executive/legislative/tax/foreign affairs, 1.3 general services like CBS &amp; government buildings, and 1.6 elections/other admin).',
-      ovh_c_h3: 'c · Constitutional core & central ministry apparatus (Rijksbegroting)',
+      ovh_b_h3: 'a · Why public-sector operating cost is so high: frontline workers vs. bureaucracy',
+      ovh_b_sub: 'CBS 84122NED (COFOG) · staff salaries + ICT/buildings/consultants',
+      ovh_b_note: 'Over <b>91%</b> of public-sector staff and operating costs pays for <b>teachers, police, soldiers, judges, roads &amp; social services</b>. Only <b>8.5%</b> (highlighted in amber) is pure governance, tax collection &amp; general administration.',
+      ovh_c_h3: 'b · Inside the central state: Constitutional core & ministry apparatus',
+      ovh_min_scope_lbl: 'Show',
+      ovh_m_own: 'Own ministry only (€ 18.9 bn)',
+      ovh_m_broad: 'Include agencies & ZBOs (€ 47.6 bn)',
       ovh_c_sub: 'rijksfinancien.nl open data · chapters I, IIA, IIB, III & 2025 JV ministry instruments',
-      ovh_c_note: 'At the central state level, the four constitutional chapters (King, Parliament, High Councils of State &amp; PM’s Office) together cost <b>~€ 644 million</b>. Below them is every ministry’s own <b>Apparaat</b> (staff + material/ICT/RWS), plus its contributions to <b>executive agencies</b> (DJI, RVO, IND, RIVM) and <b>ZBOs/RWTs</b> (Politie, UWV, SVB, COA, Rechtspraak).',
+      ovh_c_note: 'At the narrowest level, the four constitutional chapters (King, Parliament, High Councils &amp; PM’s Office) together cost <b>~€ 644 million</b> (~€ 36 per resident). Below them is every ministry’s own <b>apparatus</b> (staff + ICT/housing/material), with an optional toggle to include <b>executive agencies &amp; ZBOs</b> (like the National Police, UWV, SVB &amp; COA).',
       ovh_scope_h4: 'How to read these three layers without double-counting',
       ovh_scope_list: '<li><b>Layer total vs. All government (84116NED):</b> Individual layers sum to more than the consolidated “All Dutch government” total because inter-government transfers (e.g. Gemeentefonds from Rijk to municipalities) cancel out in consolidation. <b>D1 payroll and P2 goods/services do NOT double-count</b> across layers — they add up cleanly to the national total (€ 103.9 bn + € 76.7 bn = € 180.6 bn in 2025).</li><li><b>COFOG 84122NED latest year:</b> CBS publishes the COFOG functional split through 2024 (1 year behind 84116NED). When 2025 is selected above, section b automatically displays 2024 (the latest available COFOG year).</li><li><b>Constitutional chapters I &amp; III:</b> In the rijksfinancien.nl API, chapters IIA (Parliament) and IIB (High Councils) publish realised 2025 JV accounts, while I (De Koning) and III (Algemene Zaken) publish 2026 OWB budgets; each card labels its exact year &amp; phase.</li>',
       rev_h2: 'Where the money comes from — taxes, premiums & who gives vs. takes',
@@ -4337,18 +4286,21 @@
       snav_explore: 'Ontdek ministeries',
       snav_revenue: 'Inkomsten & belastingen',
       snav_overhead: 'Overheidsapparaat',
-      ovh_h2: 'Wat kost de overheid zelf? — volledige uitvoeringskosten per laag',
+      ovh_h2: 'Wat kost de overheid zelf?',
       ovh_meta: 'CBS StatLine 84116NED (2015–2025), 84122NED (2015–2024) & Rijksbegroting 2025 JV · CC-BY 4.0 / CC-0',
-      ovh_lede: '“Wat kost de overheid zelf?” heeft <b>drie heel verschillende antwoorden</b>, afhankelijk van hoe ruim je de cirkel trekt: de <b>constitutionele kern</b> (Koning, Staten-Generaal, Hoge Colleges &amp; Algemene Zaken: ~€ 0,64 mld), het <b>zuivere bestuurs- en belastingapparaat</b> over alle lagen (COFOG 1.1+1.3+1.6: € 27,9 mld, oftewel 5,6% van de uitgaven), en de <b>totale publieke uitvoeringskosten</b> — alle ambtenarensalarissen plus ICT, huisvesting en externe inhuur (€ 180,6 mld in 2025, inclusief leraren, politie, militairen en gemeentepersoneel).',
+      ovh_lede: 'Cijfers voor “wat de overheid zelf kost” lopen uiteen van <b>€ 644 miljoen</b> tot <b>€ 181 miljard</b> omdat er drie geneste cirkels door elkaar worden gehaald — <b>elke cirkel zit in de volgende</b> (ze tellen <i>niet</i> bij elkaar op). De drie kaarten hieronder tonen precies wat er op elk niveau in zit.',
       ovh_a_h3: 'a · Volledige uitvoeringskosten per bestuurslaag (personeel + materieel/ICT/inhuur)',
       ovh_a_sub: 'CBS 84116NED · D1 beloning werknemers + P2 intermediair verbruik',
       ovh_a_note: 'Elke balk toont de <b>directe uitvoeringskosten</b> per bestuurslaag: <b>D1 personeelsbeloning</b> (lonen, pensioenen &amp; werkgeverslasten) gestapeld met <b>P2 goederen &amp; diensten</b> (ICT, huisvesting, inkoop &amp; <i>externe inhuur</i>). Klik op een laag voor de volledige uitsplitsing ten opzichte van uitkeringen en investeringen.',
-      ovh_b_h3: 'b · Zuiver bestuur versus uitvoerende publieke taken (COFOG)',
-      ovh_b_sub: 'CBS 84122NED · waar de € 173 mld aan personeel en materieel écht naartoe gaat',
-      ovh_b_note: 'Het overgrote deel van de publieke personeels- en materiaalkosten betaalt <b>leraren, politieagenten, militairen, rechters en wegonderhoud</b> — geen beleidskantoren. In geelbruin uitgelicht is het <b>zuivere bestuur &amp; algemene dienstverlening</b> (COFOG 1.1 uitvoerende/wetgevende organen &amp; belastinginning, 1.3 algemene diensten zoals CBS en Rijksvastgoed, en 1.6 verkiezingen/overig bestuur).',
-      ovh_c_h3: 'c · Constitutionele kern & eigen apparaat per ministerie (Rijksbegroting)',
+      ovh_b_h3: 'a · Waarom publieke uitvoeringskosten zo hoog zijn: uitvoerders vs. bureaucratie',
+      ovh_b_sub: 'CBS 84122NED (COFOG) · personeel + ICT/gebouwen/inhuur',
+      ovh_b_note: 'Ruim <b>91%</b> van alle publieke personeels- en uitvoeringskosten betaalt <b>leraren, politie, militairen, rechters, wegen en sociale diensten</b>. Slechts <b>8,5%</b> (geelbruin uitgelicht) is zuiver bestuur, belastinginning en algemene administratie.',
+      ovh_c_h3: 'b · Binnen de Rijksoverheid: Constitutionele kern & ministerie-apparaat',
+      ovh_min_scope_lbl: 'Toon',
+      ovh_m_own: 'Alleen eigen ministerie (€ 18,9 mld)',
+      ovh_m_broad: 'Incl. agentschappen & ZBO’s (€ 47,6 mld)',
       ovh_c_sub: 'rijksfinancien.nl open data · hoofdstukken I, IIA, IIB, III & instrumenten 2025 JV',
-      ovh_c_note: 'Op rijksniveau kosten de vier constitutionele hoofdstukken (Koning, Staten-Generaal, Hoge Colleges van Staat &amp; Algemene Zaken) samen <b>~€ 644 miljoen</b>. Daaronder staat per ministerie het eigen <b>apparaat</b> (personeel + materieel/ICT/RWS), plus de bijdragen aan <b>agentschappen</b> (DJI, RVO, IND, RIVM) en <b>ZBO’s/RWT’s</b> (Politie, UWV, SVB, COA, Rechtspraak).',
+      ovh_c_note: 'Op het smalste niveau kosten de vier constitutionele hoofdstukken (Koning, Staten-Generaal, Hoge Colleges &amp; Algemene Zaken) samen <b>~€ 644 miljoen</b> (~€ 36 per inwoner). Daaronder staat het eigen <b>apparaat</b> per ministerie (personeel + ICT/huisvesting), met een knop om ook <b>agentschappen &amp; ZBO’s</b> (Politie, UWV, SVB, COA) mee te tellen.',
       ovh_scope_h4: 'Hoe je deze drie lagen zonder dubbeltelling leest',
       ovh_scope_list: '<li><b>Lagen vs. Overheid totaal (84116NED):</b> De losse lagen tellen op tot meer dan “Overheid totaal” omdat onderlinge overdrachten (zoals het Gemeentefonds) tegen elkaar wegvallen. <b>D1 personeel en P2 materieel/ICT/inhuur tellen NIET dubbel</b> — zij sluiten exact aan op het landelijk totaal (€ 103,9 mld + € 76,7 mld = € 180,6 mld in 2025).</li><li><b>COFOG 84122NED nieuwste jaar:</b> Het CBS publiceert de COFOG-uitsplitsing tot en met 2024 (1 jaar achter 84116NED). Als 2025 is gekozen, toont onderdeel b automatisch 2024.</li><li><b>Constitutionele hoofdstukken I &amp; III:</b> In de rijksfinancien.nl-API publiceren IIA (Staten-Generaal) en IIB (Hoge Colleges) gerealiseerde 2025 JV-cijfers, terwijl I (De Koning) en III (Algemene Zaken) 2026 OWB-begrotingen tonen; elke kaart vermeldt jaar en fase.</li>',
       snav_spending: 'Uitgaven & hoofdstukken',
