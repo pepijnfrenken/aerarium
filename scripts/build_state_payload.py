@@ -53,6 +53,8 @@ def main() -> int:
     cbs = json.loads(cbs_path.read_text(encoding="utf-8")) if cbs_path.exists() else None
     rk_verdicts_path = OUT / "rekenkamer-verdicts-2025.json"
     rk_verdicts = json.loads(rk_verdicts_path.read_text(encoding="utf-8")) if rk_verdicts_path.exists() else None
+    rev_path = OUT / "revenues.json"
+    rev = json.loads(rev_path.read_text(encoding="utf-8")) if rev_path.exists() else None
 
     # Each page declares the sources it draws on. The party page's strip described the party registers only, and this
     # payload carried no provenance of its own, so a reader of the state side had no list of what it was built from.
@@ -65,6 +67,12 @@ def main() -> int:
          "licence": "Geen licentieverklaring aangetroffen; publicatie is wettelijk voorgeschreven"},
         {"id": "cbs", "label": "CBS StatLine — Bevolking; kerncijfers (85496NED, residents & households)",
          "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85496NED/table",
+         "licence": "CC-BY 4.0 (Centraal Bureau voor de Statistiek)"},
+        {"id": "cbs_taxes", "label": "CBS StatLine — Overheid; ontvangen belastingen en wettelijke premies (84120NED, 2020–2025)",
+         "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84120NED/table",
+         "licence": "CC-BY 4.0 (Centraal Bureau voor de Statistiek)"},
+        {"id": "cbs_hh", "label": "CBS StatLine — Inkomen van huishoudens; inkomensbestanddelen (84493NED, 2024)",
+         "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84493NED/table",
          "licence": "CC-BY 4.0 (Centraal Bureau voor de Statistiek)"},
         {"id": "partijfinanciering", "label": "Dashboard partijfinanciering — uitgekeerde subsidies (chapter VII only)",
          "url": "https://www.partijfinanciering.nl/dashboard/subsidies",
@@ -79,6 +87,7 @@ def main() -> int:
         "provenance": prov,
         "trajectory": traj,
         "population": cbs,
+        "revenue": rev,
         "year": gov.get("year"),
         "unit": "EUR thousand",
         "spend": {

@@ -2574,6 +2574,538 @@
       });
 
       refreshStateExplorer();
+
+      // ------------------------------------------------------------------------------------
+      // Revenue & Taxes + Who Gives & Who Takes in Society (CBS 84120NED & 84493NED)
+      // ------------------------------------------------------------------------------------
+      var REV = S.revenue || null;
+      if (REV && REV.taxes && REV.society) {
+        var PILLAR_COLORS = {
+          social_premiums: '#2f6c6d',
+          consumption_green: '#a8823f',
+          labour_income: '#9a2c25',
+          corporate_capital: '#4a5568',
+          local_other: '#7c6f64'
+        };
+        var revUrl = (typeof window !== 'undefined' && window.location) ? new URLSearchParams(window.location.search || '') : null;
+        var revYear = (revUrl && revUrl.get('rev_year') && REV.taxes.by_year[revUrl.get('rev_year')])
+          ? revUrl.get('rev_year')
+          : String(REV.taxes.latest_year || 2025);
+        var revUnit = (revUrl && ['total','capita','household'].indexOf(revUrl.get('unit')) >= 0) ? revUrl.get('unit') : 'total';
+        var revPillar = 'all';
+        var revSlice = (revUrl && REV.society.slices[revUrl.get('rev_slice')]) ? revUrl.get('rev_slice') : 'income_deciles';
+        var revScale = (revUrl && ['hh','total'].indexOf(revUrl.get('rev_scale')) >= 0) ? revUrl.get('rev_scale') : 'hh';
+        var revSelectedKey = null;
+
+        function isRevNl(){ return document.documentElement && document.documentElement.lang === 'nl'; }
+        function revPopFor(yr){
+          var pop = S.population && S.population.by_year;
+          if (!pop) return { residents: 18044027, households: 8430000 };
+          var y = String(yr);
+          return pop[y] || pop['2025'] || pop['2024'] || { residents: 18044027, households: 8430000 };
+        }
+        function fmtRevMoney(mln, yr, u){
+          if (mln == null || !isFinite(mln)) return '—';
+          var eur = mln * 1e6;
+          if (u === 'capita') {
+            var p = revPopFor(yr);
+            var v = eur / (p.residents || 18044027);
+            return '€\u00A0' + Math.round(v).toLocaleString('en-US');
+          }
+          if (u === 'household') {
+            var p2 = revPopFor(yr);
+            var v2 = eur / (p2.households || 8430000);
+            return '€\u00A0' + Math.round(v2).toLocaleString('en-US');
+          }
+          return fmtEurCompact(eur);
+        }
+        function fmtEurShort(v){
+          var sign = v < 0 ? '−' : (v > 0 ? '+' : '');
+          var av = Math.abs(v);
+          if (av >= 1000) return sign + '€\u00A0' + (av / 1000).toFixed(1) + 'k';
+          return sign + '€\u00A0' + Math.round(av);
+        }
+        function fmtBnSigned(mln){
+          var sign = mln < 0 ? '−' : (mln > 0 ? '+' : '');
+          var av = Math.abs(mln);
+          if (av >= 1000) return sign + '€\u00A0' + (av / 1000).toFixed(1) + '\u00A0bn';
+          return sign + '€\u00A0' + Math.round(av) + '\u00A0m';
+        }
+        function fmtRevExact(v){
+          var sign = v < 0 ? '−' : '';
+          return sign + '€\u00A0' + Math.round(Math.abs(v)).toLocaleString('en-US');
+        }
+
+        function syncRevUrl(){
+          if (typeof window === 'undefined' || !window.history || !window.history.replaceState) return;
+          try {
+            var u = new URL(window.location.href);
+            if (revYear !== String(REV.taxes.latest_year || 2025)) u.searchParams.set('rev_year', revYear); else u.searchParams.delete('rev_year');
+            if (revSlice !== 'income_deciles') u.searchParams.set('rev_slice', revSlice); else u.searchParams.delete('rev_slice');
+            if (revScale !== 'hh') u.searchParams.set('rev_scale', revScale); else u.searchParams.delete('rev_scale');
+            window.history.replaceState(null, '', u.toString());
+          } catch (e) {}
+        }
+
+        function renderRevenueKPIs(){
+          var el = document.getElementById('rev-kpis');
+          if (!el) return;
+          var nl = isRevNl();
+          var yd = REV.taxes.by_year[revYear];
+          var y20 = REV.taxes.by_year['2020'];
+          if (!yd) return;
+          var unitSub = revUnit === 'capita'
+            ? (nl ? 'per inwoner' : 'per resident')
+            : (revUnit === 'household' ? (nl ? 'per huishouden' : 'per household') : (nl ? 'alle overheidslagen' : 'all government layers'));
+          var growthPct = (y20 && y20.total_m) ? ((yd.total_m - y20.total_m) / y20.total_m * 100) : null;
+          var topItem = REV.taxes.items[0];
+          var topVal = topItem ? (topItem.by_year_m[revYear] || 0) : 0;
+          var taxShare = yd.total_m ? (100 * yd.taxes_m / yd.total_m) : 0;
+          var premShare = yd.total_m ? (100 * yd.premiums_m / yd.total_m) : 0;
+
+          el.innerHTML =
+            '<div class="kpi">' +
+              '<div class="kpi-l">' + esc(nl ? ('Totaal belastingen & premies (' + revYear + ')') : ('Total taxes & statutory premiums (' + revYear + ')')) + '</div>' +
+              '<div class="kpi-v">' + esc(fmtRevMoney(yd.total_m, revYear, revUnit)) + '</div>' +
+              '<div class="kpi-s">' + esc(unitSub + (growthPct != null && revYear !== '2020' ? (' · ' + (growthPct >= 0 ? '+' : '') + growthPct.toFixed(1) + '% vs 2020') : '')) + '</div>' +
+            '</div>' +
+            '<div class="kpi">' +
+              '<div class="kpi-l">' + esc(nl ? 'Belastingen (Rijk + lokaal)' : 'Taxes (central + local)') + '</div>' +
+              '<div class="kpi-v">' + esc(fmtRevMoney(yd.taxes_m, revYear, revUnit)) + '</div>' +
+              '<div class="kpi-s">' + esc(taxShare.toFixed(1) + '% ' + (nl ? 'van totaal' : 'of total revenue')) + '</div>' +
+            '</div>' +
+            '<div class="kpi">' +
+              '<div class="kpi-l">' + esc(nl ? 'Wettelijke sociale premies' : 'Statutory social premiums') + '</div>' +
+              '<div class="kpi-v">' + esc(fmtRevMoney(yd.premiums_m, revYear, revUnit)) + '</div>' +
+              '<div class="kpi-s">' + esc(premShare.toFixed(1) + '% ' + (nl ? 'van totaal (Zvw, WIA, AOW, Wlz, WW)' : 'of total (Zvw, WIA, AOW, Wlz, WW)')) + '</div>' +
+            '</div>' +
+            '<div class="kpi">' +
+              '<div class="kpi-l">' + esc(nl ? 'Grootste enkele bron' : 'Single largest source') + '</div>' +
+              '<div class="kpi-v">' + esc(fmtRevMoney(topVal, revYear, revUnit)) + '</div>' +
+              '<div class="kpi-s">' + esc(topItem ? (nl ? topItem.nl : topItem.en) : '—') + '</div>' +
+            '</div>';
+        }
+
+        function renderPillarBar(){
+          var barEl = document.getElementById('rev-pillar-bar');
+          var legEl = document.getElementById('rev-pillar-legend');
+          if (!barEl || !legEl) return;
+          var nl = isRevNl();
+          var yd = REV.taxes.by_year[revYear];
+          if (!yd) return;
+          var tot = yd.total_m || 1;
+
+          barEl.innerHTML = REV.taxes.pillars.map(function(p){
+            var v = yd.pillars_m[p.id] || 0;
+            var pct = (100 * v / tot);
+            var dim = (revPillar !== 'all' && revPillar !== p.id) ? ' dim' : '';
+            var lbl = nl ? p.nl : p.en;
+            return '<button type="button" class="rev-pseg' + dim + '" data-pclick="' + esc(p.id) + '" style="width:' + pct.toFixed(2) + '%;background:' + PILLAR_COLORS[p.id] + '" title="' + esc(lbl + ': ' + fmtRevMoney(v, revYear, revUnit) + ' (' + pct.toFixed(1) + '%)') + '">' +
+              (pct >= 9 ? (pct.toFixed(0) + '%') : '') +
+            '</button>';
+          }).join('');
+
+          legEl.innerHTML = REV.taxes.pillars.map(function(p){
+            var v = yd.pillars_m[p.id] || 0;
+            var pct = (100 * v / tot);
+            var act = (revPillar === p.id) ? ' active' : '';
+            var lbl = nl ? p.nl : p.en;
+            return '<button type="button" class="rev-pleg-item' + act + '" data-pclick="' + esc(p.id) + '">' +
+              '<span class="rev-pleg-dot" style="background:' + PILLAR_COLORS[p.id] + '"></span>' +
+              '<span class="rev-pleg-txt">' +
+                '<div class="rev-pleg-name">' + esc(lbl) + '</div>' +
+                '<div class="rev-pleg-val">' + esc(fmtRevMoney(v, revYear, revUnit)) + '<span>' + pct.toFixed(1) + '%</span></div>' +
+              '</span>' +
+            '</button>';
+          }).join('');
+
+          arr(document.querySelectorAll('[data-pclick]')).forEach(function(b){
+            b.addEventListener('click', function(){
+              var pid = b.getAttribute('data-pclick');
+              revPillar = (revPillar === pid) ? 'all' : pid;
+              renderRevenue();
+            });
+          });
+        }
+
+        function renderTrendSVG(){
+          var el = document.getElementById('rev-trend-chart');
+          if (!el) return;
+          var nl = isRevNl();
+          var yrs = REV.taxes.years;
+          var W = 520, H = 230, ml = 46, mr = 18, mt = 14, mb = 28;
+          var pw = W - ml - mr, ph = H - mt - mb;
+          var maxV = 0;
+          yrs.forEach(function(y){
+            var yd = REV.taxes.by_year[String(y)];
+            if (!yd) return;
+            REV.taxes.pillars.forEach(function(p){
+              var v = (yd.pillars_m[p.id] || 0) / 1000;
+              if (v > maxV) maxV = v;
+            });
+          });
+          maxV = Math.ceil(maxV / 25) * 25;
+          function xAt(i){ return ml + (yrs.length > 1 ? (i / (yrs.length - 1)) * pw : pw / 2); }
+          function yAt(v){ return mt + ph - (v / maxV) * ph; }
+
+          var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(nl ? 'Ontwikkeling overheidsinkomsten 2020-2025' : 'Government revenue evolution 2020-2025') + '">';
+          // Grid lines
+          for (var g = 0; g <= maxV; g += 50) {
+            var gy = yAt(g);
+            svg += '<line x1="' + ml + '" y1="' + gy.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + gy.toFixed(1) + '" stroke="#e4e0d5" stroke-width="1"/>';
+            svg += '<text x="' + (ml - 6) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10" fill="#6b6f72">€' + g + 'bn</text>';
+          }
+          // Highlight active year vertical line
+          var actIdx = yrs.indexOf(parseInt(revYear, 10));
+          if (actIdx >= 0) {
+            var ax = xAt(actIdx);
+            svg += '<line x1="' + ax.toFixed(1) + '" y1="' + mt + '" x2="' + ax.toFixed(1) + '" y2="' + (H - mb) + '" stroke="#1f2326" stroke-width="1" stroke-dasharray="3,3" opacity="0.45"/>';
+          }
+          // X labels
+          yrs.forEach(function(y, i){
+            var x = xAt(i);
+            var isCur = String(y) === revYear;
+            svg += '<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-family="var(--num)" font-size="10.5" font-weight="' + (isCur ? '700' : '400') + '" fill="' + (isCur ? '#1f2326' : '#6b6f72') + '">' + y + '</text>';
+          });
+          // Pillar lines
+          REV.taxes.pillars.forEach(function(p){
+            var col = PILLAR_COLORS[p.id];
+            var dim = (revPillar !== 'all' && revPillar !== p.id);
+            var pts = yrs.map(function(y, i){
+              var yd = REV.taxes.by_year[String(y)];
+              var v = yd ? (yd.pillars_m[p.id] || 0) / 1000 : 0;
+              return xAt(i).toFixed(1) + ',' + yAt(v).toFixed(1);
+            });
+            svg += '<polyline fill="none" stroke="' + col + '" stroke-width="' + (dim ? '1.2' : '2.4') + '" opacity="' + (dim ? '0.25' : '0.95') + '" points="' + pts.join(' ') + '"/>';
+            yrs.forEach(function(y, i){
+              var yd = REV.taxes.by_year[String(y)];
+              var v = yd ? (yd.pillars_m[p.id] || 0) / 1000 : 0;
+              var lbl = (nl ? p.nl : p.en) + ' (' + y + '): € ' + v.toFixed(1) + ' bn';
+              svg += '<circle cx="' + xAt(i).toFixed(1) + '" cy="' + yAt(v).toFixed(1) + '" r="' + (String(y) === revYear ? '4' : '2.6') + '" fill="' + col + '" opacity="' + (dim ? '0.25' : '1') + '"><title>' + esc(lbl) + '</title></circle>';
+            });
+          });
+          svg += '</svg>';
+          el.innerHTML = svg;
+        }
+
+        function renderTopTaxBars(){
+          var el = document.getElementById('rev-top-bars');
+          var tag = document.getElementById('rev-top-year-tag');
+          if (tag) tag.textContent = revYear;
+          if (!el) return;
+          var nl = isRevNl();
+          var list = REV.taxes.items.filter(function(it){
+            return revPillar === 'all' || it.pillar === revPillar;
+          }).slice().sort(function(a, b){
+            return (b.by_year_m[revYear] || 0) - (a.by_year_m[revYear] || 0);
+          }).slice(0, 9);
+          var maxV = list.length ? (list[0].by_year_m[revYear] || 1) : 1;
+          el.innerHTML = list.map(function(it){
+            var v = it.by_year_m[revYear] || 0;
+            var pct = Math.max(2, (v / maxV) * 100);
+            var col = PILLAR_COLORS[it.pillar] || '#4a5568';
+            var name = nl ? it.nl : it.en;
+            return '<div class="rev-tbar-row">' +
+              '<div class="rev-tbar-lbl" title="' + esc(name) + '">' + esc(name) + '</div>' +
+              '<div class="rev-tbar-track"><div class="rev-tbar-fill" style="width:' + pct.toFixed(1) + '%;background:' + col + '"></div></div>' +
+              '<div class="rev-tbar-val">' + esc(fmtRevMoney(v, revYear, revUnit)) + '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        function renderTaxTable(){
+          var el = document.getElementById('rev-tax-table');
+          if (!el) return;
+          var nl = isRevNl();
+          var yd = REV.taxes.by_year[revYear];
+          var tot = yd ? yd.total_m : 1;
+          var pLabels = {};
+          REV.taxes.pillars.forEach(function(p){ pLabels[p.id] = nl ? p.nl : p.en; });
+          var rows = REV.taxes.items.filter(function(it){
+            return revPillar === 'all' || it.pillar === revPillar;
+          }).slice().sort(function(a, b){
+            return (b.by_year_m[revYear] || 0) - (a.by_year_m[revYear] || 0);
+          });
+
+          var th = '<thead><tr>' +
+            '<th>' + esc(nl ? 'Belasting / wettelijke premie' : 'Tax / statutory premium') + '</th>' +
+            '<th>' + esc(nl ? 'Pijler' : 'Pillar') + '</th>' +
+            '<th class="num">' + esc(revYear) + '</th>' +
+            '<th class="num">' + esc(nl ? 'Aandeel' : 'Share') + '</th>' +
+            '<th class="num">' + esc(nl ? 'vs. 2020' : 'vs. 2020') + '</th>' +
+          '</tr></thead>';
+          var tb = '<tbody>' + rows.map(function(it){
+            var v = it.by_year_m[revYear] || 0;
+            var v20 = it.by_year_m['2020'] || 0;
+            var share = tot ? (100 * v / tot) : 0;
+            var chg = (v20 > 0) ? ((v - v20) / v20 * 100) : null;
+            var chgTxt = (chg == null || revYear === '2020') ? '—' : ((chg >= 0 ? '+' : '') + chg.toFixed(0) + '%');
+            return '<tr>' +
+              '<td>' + esc(nl ? it.nl : it.en) + '</td>' +
+              '<td><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:' + PILLAR_COLORS[it.pillar] + ';margin-right:6px"></span>' + esc(pLabels[it.pillar] || it.pillar) + '</td>' +
+              '<td class="num">' + esc(fmtRevMoney(v, revYear, revUnit)) + '</td>' +
+              '<td class="num">' + share.toFixed(1) + '%</td>' +
+              '<td class="num">' + esc(chgTxt) + '</td>' +
+            '</tr>';
+          }).join('') + '</tbody>';
+          el.innerHTML = '<table>' + th + tb + '</table>';
+        }
+
+        function renderSocietySection(){
+          var groups = REV.society.slices[revSlice] || [];
+          if (!groups.length) return;
+          if (!revSelectedKey || !groups.some(function(g){ return g.key === revSelectedKey; })) {
+            revSelectedKey = (revSlice === 'income_deciles' || revSlice === 'wealth_deciles')
+              ? groups[groups.length - 1].key
+              : groups[0].key;
+          }
+          var nl = isRevNl();
+          var isHH = (revScale === 'hh');
+
+          // Legend
+          var legEl = document.getElementById('rev-society-legend');
+          if (legEl) {
+            legEl.innerHTML =
+              '<span class="rev-sleg"><i style="background:#2f6c6d"></i>' + esc(nl ? 'AOW / Anw' : 'State pension (AOW)') + '</span>' +
+              '<span class="rev-sleg"><i style="background:#56999a"></i>' + esc(nl ? 'WW / WIA / Ziekte' : 'WW / WIA / Sickness') + '</span>' +
+              '<span class="rev-sleg"><i style="background:#85b8b9"></i>' + esc(nl ? 'Bijstand, kinder- & studietoelage' : 'Assistance, child & student') + '</span>' +
+              '<span class="rev-sleg"><i style="background:#b5d4d4"></i>' + esc(nl ? 'Huur- & zorgtoeslag' : 'Rent & health allowances') + '</span>' +
+              '<span style="color:var(--rule)">|</span>' +
+              '<span class="rev-sleg"><i style="background:#9a2c25"></i>' + esc(nl ? 'Inkomstenbelasting' : 'Income tax') + '</span>' +
+              '<span class="rev-sleg"><i style="background:#c45c54"></i>' + esc(nl ? 'Sociale premies (AOW/WW/WIA)' : 'Social premiums (AOW/WW/WIA)') + '</span>' +
+              '<span class="rev-sleg"><i style="background:#de948d"></i>' + esc(nl ? 'Zorgpremies (Zvw + Wlz)' : 'Health premiums (Zvw + Wlz)') + '</span>' +
+              '<span style="color:var(--rule)">|</span>' +
+              '<span class="rev-sleg"><i class="diamond" style="background:#1f2326"></i>' + esc(nl ? 'Netto bijdrage (geeft − ontvangt)' : 'Net balance (gives − takes)') + '</span>';
+          }
+
+          // Diverging Butterfly SVG
+          var chartEl = document.getElementById('rev-society-chart');
+          if (chartEl) {
+            var rowH = 34;
+            var mt = 28, mb = 16, lblW = 138, netW = 92, padR = 10;
+            var W = 680;
+            var chartW = W - lblW - netW - padR;
+            var zeroX = lblW + chartW * 0.42; // 42% left for Takes, 58% right for Gives
+            var leftSpan = chartW * 0.40;
+            var rightSpan = chartW * 0.56;
+            var H = mt + groups.length * rowH + mb;
+
+            var maxTake = 0, maxGive = 0;
+            groups.forEach(function(g){
+              var tk = isHH ? g.takes.total_hh : g.takes.total_m;
+              var gv = isHH ? g.gives.total_hh : g.gives.total_m;
+              if (tk > maxTake) maxTake = tk;
+              if (gv > maxGive) maxGive = gv;
+            });
+            var maxSide = Math.max(maxTake, maxGive, 1);
+            // Use unified scale so left & right bars are 100% visually comparable!
+            var scalePx = Math.min(leftSpan / Math.max(maxTake, 1), rightSpan / Math.max(maxGive, 1));
+            // Keep balanced visual scale if one side is much larger
+            var unifiedScale = Math.min(leftSpan, rightSpan) / maxSide;
+            // Actually use unifiedScale when maxTake is large, or proportional zeroX so zero sits cleanly between maxTake and maxGive!
+            var totalMax = Math.max(maxTake + maxGive, 1);
+            var takeFrac = Math.max(0.24, Math.min(0.62, maxTake / totalMax));
+            zeroX = lblW + chartW * takeFrac;
+            var pxPerUnit = (chartW - 16) / totalMax;
+
+            var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(nl ? 'Wie geeft en wie ontvangt in Nederland (CBS 2024)' : 'Who gives and who takes in Dutch society (CBS 2024)') + '">';
+            // Header annotations
+            svg += '<text x="' + (zeroX - 8).toFixed(1) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#2f6c6d">← ' + esc(nl ? 'ONTVANGT (uitkeringen & toeslagen)' : 'TAKES (public benefits & allowances)') + '</text>';
+            svg += '<text x="' + (zeroX + 8).toFixed(1) + '" y="16" text-anchor="start" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#9a2c25">' + esc(nl ? 'GEEFT (belasting & premies)' : 'GIVES (taxes & premiums)') + ' →</text>';
+            svg += '<text x="' + (W - padR).toFixed(1) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc(nl ? 'NETTO' : 'NET') + '</text>';
+
+            // Zero line
+            svg += '<line x1="' + zeroX.toFixed(1) + '" y1="' + (mt - 4) + '" x2="' + zeroX.toFixed(1) + '" y2="' + (H - mb + 4) + '" stroke="#1f2326" stroke-width="1.2" opacity="0.6"/>';
+
+            groups.forEach(function(g, idx){
+              var y = mt + idx * rowH;
+              var cy = y + rowH / 2;
+              var isSel = g.key === revSelectedKey;
+              var lbl = nl ? g.nl : g.en;
+
+              var tkAow = isHH ? g.takes.aow_hh : g.takes.aow_m;
+              var tkIns = isHH ? g.takes.ins_ben_hh : g.takes.ins_ben_m;
+              var tkSoc = isHH ? g.takes.social_prov_hh : g.takes.social_prov_m;
+              var tkAll = isHH ? g.takes.allowances_hh : g.takes.allowances_m;
+
+              var gvTax = isHH ? g.gives.income_tax_hh : g.gives.income_tax_m;
+              var gvSoc = isHH ? g.gives.social_prem_hh : g.gives.social_prem_m;
+              var gvHlt = isHH ? g.gives.health_prem_hh : g.gives.health_prem_m;
+
+              var netVal = isHH ? g.net_hh : g.net_m;
+              var netTxt = isHH ? fmtEurShort(netVal) : fmtBnSigned(netVal);
+              var netColor = netVal >= 0 ? '#9a2c25' : '#2f6c6d';
+
+              svg += '<g class="rev-soc-row' + (isSel ? ' selected' : '') + '" data-rgrp="' + esc(g.key) + '">';
+              svg += '<rect class="rev-row-bg" x="0" y="' + (y + 1) + '" width="' + W + '" height="' + (rowH - 2) + '" rx="4" fill="' + (isSel ? '#ede8d8' : 'transparent') + '"/>';
+              svg += '<text x="6" y="' + (cy + 4).toFixed(1) + '" font-family="var(--sans)" font-size="11.5" font-weight="' + (isSel ? '700' : '500') + '" fill="#1f2326">' + esc(lbl) + '</text>';
+
+              // Left stacked bars (Takes)
+              var curL = zeroX;
+              [
+                [tkAow, '#2f6c6d'],
+                [tkIns, '#56999a'],
+                [tkSoc, '#85b8b9'],
+                [tkAll, '#b5d4d4']
+              ].forEach(function(seg){
+                var w = Math.max(0, seg[0] * pxPerUnit);
+                if (w > 0.3) {
+                  curL -= w;
+                  svg += '<rect x="' + curL.toFixed(1) + '" y="' + (y + 8) + '" width="' + w.toFixed(1) + '" height="18" fill="' + seg[1] + '"/>';
+                }
+              });
+
+              // Right stacked bars (Gives)
+              var curR = zeroX;
+              [
+                [gvTax, '#9a2c25'],
+                [gvSoc, '#c45c54'],
+                [gvHlt, '#de948d']
+              ].forEach(function(seg){
+                var w = Math.max(0, seg[0] * pxPerUnit);
+                if (w > 0.3) {
+                  svg += '<rect x="' + curR.toFixed(1) + '" y="' + (y + 8) + '" width="' + w.toFixed(1) + '" height="18" fill="' + seg[1] + '"/>';
+                  curR += w;
+                }
+              });
+
+              // Net diamond marker on the axis
+              var nx = zeroX + netVal * pxPerUnit;
+              svg += '<polygon points="' + nx.toFixed(1) + ',' + (cy - 6).toFixed(1) + ' ' + (nx + 6).toFixed(1) + ',' + cy.toFixed(1) + ' ' + nx.toFixed(1) + ',' + (cy + 6).toFixed(1) + ' ' + (nx - 6).toFixed(1) + ',' + cy.toFixed(1) + '" fill="#1f2326" stroke="#ffffff" stroke-width="1.5"/>';
+
+              // Net numeric label on right
+              svg += '<text x="' + (W - padR).toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11.5" font-weight="700" fill="' + netColor + '">' + esc(netTxt) + '</text>';
+              svg += '<title>' + esc(lbl + ' — ' + (nl ? 'Geeft: ' : 'Gives: ') + (isHH ? fmtRevExact(g.gives.total_hh) : fmtEurCompact(g.gives.total_m * 1e6)) + ' | ' + (nl ? 'Ontvangt: ' : 'Takes: ') + (isHH ? fmtRevExact(g.takes.total_hh) : fmtEurCompact(g.takes.total_m * 1e6)) + ' | Net: ' + netTxt) + '</title>';
+              svg += '</g>';
+            });
+
+            svg += '</svg>';
+            chartEl.innerHTML = svg;
+
+            arr(chartEl.querySelectorAll('.rev-soc-row[data-rgrp]')).forEach(function(row){
+              row.addEventListener('click', function(){
+                revSelectedKey = row.getAttribute('data-rgrp');
+                renderSocietySection();
+              });
+            });
+          }
+
+          // Detail Waterfall Card
+          var detEl = document.getElementById('rev-group-detail');
+          if (detEl) {
+            var g = groups.filter(function(x){ return x.key === revSelectedKey; })[0] || groups[0];
+            var f = function(hhV, mV){ return isHH ? fmtRevExact(hhV) : fmtEurCompact(mV * 1e6); };
+            var netPos = g.net_m >= 0;
+            var badgeTxt = netPos
+              ? (nl ? 'Netto bijdrager' : 'Net contributor')
+              : (nl ? 'Netto ontvanger' : 'Net receiver');
+            detEl.innerHTML =
+              '<div class="d-head">' +
+                '<div>' +
+                  '<div class="d-kicker">' + esc(nl ? 'CBS 84493NED · 2024' : 'CBS 84493NED · 2024') + ' · ' + esc(Math.round(g.households_k).toLocaleString('en-US') + 'k ' + (nl ? 'huishoudens' : 'households')) + '</div>' +
+                  '<h3 style="margin:2px 0 0 0">' + esc(nl ? g.nl : g.en) + '</h3>' +
+                '</div>' +
+                '<span class="vbadge ' + (netPos ? 'serious' : 'ok') + '">' + esc(badgeTxt) + '</span>' +
+              '</div>' +
+              '<div class="rev-wf">' +
+                '<div class="rev-wf-row total"><span>' + esc(nl ? 'Primair inkomen (loon, winst, vermogen)' : 'Primary income (wages, business, capital)') + '</span><span class="rev-wf-val">' + esc(f(g.primary_hh, g.primary_m)) + '</span></div>' +
+                '<div class="rev-wf-row"><span>+ ' + esc(nl ? 'Publieke uitkeringen & toeslagen (Ontvangt)' : 'Public benefits & allowances (Takes)') + '</span><span class="rev-wf-val neg">+' + esc(f(g.takes.total_hh, g.takes.total_m)) + '</span></div>' +
+                '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'AOW / Anw staatspensioen' : 'State pension (AOW / Anw)') + '</span><span>' + esc(f(g.takes.aow_hh, g.takes.aow_m)) + '</span></div>' +
+                '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'WW, ziekte & WIA/WAO' : 'Unemployment, sickness & disability') + '</span><span>' + esc(f(g.takes.ins_ben_hh, g.takes.ins_ben_m)) + '</span></div>' +
+                '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'Bijstand, kinderbijslag, KGB, studie' : 'Assistance, child & student benefits') + '</span><span>' + esc(f(g.takes.social_prov_hh, g.takes.social_prov_m)) + '</span></div>' +
+                '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'Huurtoeslag & zorgtoeslag' : 'Rent & healthcare allowances') + '</span><span>' + esc(f(g.takes.allowances_hh, g.takes.allowances_m)) + '</span></div>' +
+                '<div class="rev-wf-row"><span>− ' + esc(nl ? 'Directe belasting & wettelijke premies (Geeft)' : 'Direct tax & statutory premiums (Gives)') + '</span><span class="rev-wf-val pos">−' + esc(f(g.gives.total_hh, g.gives.total_m)) + '</span></div>' +
+                '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'Belasting op inkomen' : 'Income tax') + '</span><span>' + esc(f(g.gives.income_tax_hh, g.gives.income_tax_m)) + '</span></div>' +
+                '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'Volks- & werknemerspremies (AOW/WW/WIA)' : 'Social insurance premiums (AOW/WW/WIA)') + '</span><span>' + esc(f(g.gives.social_prem_hh, g.gives.social_prem_m)) + '</span></div>' +
+                '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'Zorgpremies bruto (Zvw + Wlz)' : 'Gross health premiums (Zvw + Wlz)') + '</span><span>' + esc(f(g.gives.health_prem_hh, g.gives.health_prem_m)) + '</span></div>' +
+                '<div class="rev-wf-row ' + (netPos ? 'net-pos' : 'net-neg') + '"><span><strong>' + esc(nl ? 'Netto publieke bijdrage (Geeft − Ontvangt)' : 'Net public contribution (Gives − Takes)') + '</strong></span><span class="rev-wf-val ' + (netPos ? 'pos' : 'neg') + '">' + esc((netPos ? '+' : '') + f(g.net_hh, g.net_m)) + '</span></div>' +
+                '<div class="rev-wf-row total"><span>' + esc(nl ? 'Besteedbaar inkomen (incl. 2e-pijler pensioen)' : 'Disposable income (incl. 2nd-pillar pensions)') + '</span><span class="rev-wf-val">' + esc(f(g.disposable_hh, g.disposable_m)) + '</span></div>' +
+              '</div>';
+          }
+
+          // Society Table
+          var tblEl = document.getElementById('rev-society-table');
+          if (tblEl) {
+            var th = '<thead><tr>' +
+              '<th>' + esc(nl ? 'Groep' : 'Group') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Huishoudens' : 'Households') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Primair inkomen' : 'Primary income') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Ontvangt (publiek)' : 'Takes (public)') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Geeft (bel. + premie)' : 'Gives (tax + prem.)') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Netto bijdrage' : 'Net contribution') + '</th>' +
+              '<th class="num">' + esc(nl ? 'Besteedbaar' : 'Disposable') + '</th>' +
+            '</tr></thead>';
+            var tb = '<tbody>' + groups.map(function(g){
+              var f = function(hhV, mV){ return isHH ? fmtRevExact(hhV) : fmtEurCompact(mV * 1e6); };
+              var netPos = g.net_m >= 0;
+              return '<tr data-rgrp-row="' + esc(g.key) + '" style="cursor:pointer' + (g.key === revSelectedKey ? ';background:#f1eee4;font-weight:600' : '') + '">' +
+                '<td>' + esc(nl ? g.nl : g.en) + '</td>' +
+                '<td class="num">' + Math.round(g.households_k).toLocaleString('en-US') + 'k</td>' +
+                '<td class="num">' + esc(f(g.primary_hh, g.primary_m)) + '</td>' +
+                '<td class="num" style="color:var(--teal)">' + esc(f(g.takes.total_hh, g.takes.total_m)) + '</td>' +
+                '<td class="num" style="color:var(--accent)">' + esc(f(g.gives.total_hh, g.gives.total_m)) + '</td>' +
+                '<td class="num" style="font-weight:700;color:' + (netPos ? 'var(--accent)' : 'var(--teal)') + '">' + esc((netPos ? '+' : '') + f(g.net_hh, g.net_m)) + '</td>' +
+                '<td class="num">' + esc(f(g.disposable_hh, g.disposable_m)) + '</td>' +
+              '</tr>';
+            }).join('') + '</tbody>';
+            tblEl.innerHTML = '<table>' + th + tb + '</table>';
+            arr(tblEl.querySelectorAll('tr[data-rgrp-row]')).forEach(function(tr){
+              tr.addEventListener('click', function(){
+                revSelectedKey = tr.getAttribute('data-rgrp-row');
+                renderSocietySection();
+              });
+            });
+          }
+        }
+
+        function renderRevenue(){
+          arr(document.querySelectorAll('#rev-year-pills .ypill')).forEach(function(x){
+            x.classList.toggle('active', x.getAttribute('data-ryear') === revYear);
+          });
+          arr(document.querySelectorAll('#rev-unit-pills .upill')).forEach(function(x){
+            x.classList.toggle('active', x.getAttribute('data-runit') === revUnit);
+          });
+          arr(document.querySelectorAll('#rev-tax-filter .mpill')).forEach(function(x){
+            x.classList.toggle('active', x.getAttribute('data-pillar') === revPillar);
+          });
+          arr(document.querySelectorAll('#rev-slice-pills .mpill')).forEach(function(x){
+            x.classList.toggle('active', x.getAttribute('data-rslice') === revSlice);
+          });
+          arr(document.querySelectorAll('#rev-soc-scale .mpill')).forEach(function(x){
+            x.classList.toggle('active', x.getAttribute('data-rscale') === revScale);
+          });
+          renderRevenueKPIs();
+          renderPillarBar();
+          renderTrendSVG();
+          renderTopTaxBars();
+          renderTaxTable();
+          renderSocietySection();
+          var srcEl = document.getElementById('rev-src');
+          if (srcEl) {
+            srcEl.innerHTML = 'Source: <a href="' + esc(REV.taxes.url) + '" target="_blank" rel="noopener">CBS StatLine 84120NED</a> (2020–2025) &amp; <a href="' + esc(REV.society.url) + '" target="_blank" rel="noopener">CBS StatLine 84493NED</a> (2024) · CC-BY 4.0 · <code>out/revenues.json</code>';
+          }
+          syncRevUrl();
+        }
+
+        arr(document.querySelectorAll('#rev-year-pills .ypill')).forEach(function(b){
+          b.addEventListener('click', function(){ revYear = b.getAttribute('data-ryear'); renderRevenue(); });
+        });
+        arr(document.querySelectorAll('#rev-unit-pills .upill')).forEach(function(b){
+          b.addEventListener('click', function(){ revUnit = b.getAttribute('data-runit'); renderRevenue(); });
+        });
+        arr(document.querySelectorAll('#rev-tax-filter .mpill')).forEach(function(b){
+          b.addEventListener('click', function(){ revPillar = b.getAttribute('data-pillar'); renderRevenue(); });
+        });
+        arr(document.querySelectorAll('#rev-slice-pills .mpill')).forEach(function(b){
+          b.addEventListener('click', function(){ revSlice = b.getAttribute('data-rslice'); revSelectedKey = null; renderRevenue(); });
+        });
+        arr(document.querySelectorAll('#rev-soc-scale .mpill')).forEach(function(b){
+          b.addEventListener('click', function(){ revScale = b.getAttribute('data-rscale'); renderRevenue(); });
+        });
+
+        window.__aerariumRefreshRevenue = renderRevenue;
+        renderRevenue();
+      }
     }
   }
 })();
@@ -2650,7 +3182,36 @@
       u_capita: 'Per resident',
       u_household: 'Per household',
       rk_v25_h3: 'Official 2025 Verantwoordingsonderzoek verdicts (20 ministry reports, published 20 May 2026)',
-      rk_corpus_h3: 'Full sitemap corpus (2,677 publications, titles only)'
+      rk_corpus_h3: 'Full sitemap corpus (2,677 publications, titles only)',
+      snav_revenue: 'Revenue & Taxes',
+      rev_h2: 'Where the money comes from — taxes, premiums & who gives vs. takes',
+      rev_meta: 'CBS StatLine 84120NED (2020–2025) & 84493NED (2024) · CC-BY 4.0',
+      rev_lede: 'Every euro the Dutch public sector spends is funded by taxes and statutory social premiums — <b>€ 454 bn in 2025</b> across central government, social security funds, municipalities, and water boards. Below is where that money comes from, how it shifted since 2020, and which parts of Dutch society are net contributors vs. net receivers.',
+      rev_year_lbl: 'Revenue year',
+      rev_a_h3: 'a · Where Dutch public revenue comes from (5 pillars)',
+      rev_a_sub: 'Taxes + statutory social premiums',
+      rev_trend_h4: 'Revenue evolution 2020–2025 (by pillar)',
+      rev_trend_unit: '€ bn · CBS 84120NED',
+      rev_top_h4: 'Largest individual taxes & funds',
+      rev_table_h3: 'b · Full tax & statutory premium breakdown',
+      rev_all_pillars: 'All pillars',
+      rev_p_social: 'Social premiums',
+      rev_p_cons: 'Consumption & green',
+      rev_p_labour: 'Labour & income',
+      rev_p_corp: 'Corporate & capital',
+      rev_p_local: 'Local & other',
+      rev_soc_h3: 'c · Who gives & who takes in Dutch society (2024)',
+      rev_soc_sub: 'Direct taxes & statutory premiums vs. public benefits & allowances',
+      rev_soc_note: 'Measured from <b>CBS 84493NED (2024)</b> household microdata across all ~8.3 million private Dutch households. Bars extending <b>left (teal)</b> show public benefits &amp; allowances received (AOW, WW/WIA, bijstand, child/student benefits, huur- &amp; zorgtoeslag). Bars extending <b>right (red)</b> show direct income tax &amp; statutory social/health premiums paid. The <b>diamond marker</b> shows each group’s net public contribution (Gives − Takes). Click any group to inspect its full income waterfall.',
+      rev_slice_lbl: 'Slice society by',
+      rev_sl_inc: 'Income deciles (1–10)',
+      rev_sl_wlth: 'Wealth deciles (1–10)',
+      rev_sl_src: 'Main income source',
+      rev_sl_age: 'Age group',
+      rev_sc_hh: 'Per household (€)',
+      rev_sc_tot: 'Group total (€ bn)',
+      rev_scope_h4: 'Scope & what is NOT counted here',
+      rev_scope_list: '<li><b>All government vs. central Rijksbegroting:</b> CBS 84120NED (€ 454 bn in 2025) covers <i>all</i> Dutch public layers — central government, social security funds (AOW, Zvw, Wlz, WIA, WW), municipalities, provinces, and water boards. The Ministry Explorer on this page covers only the central Rijksbegroting (€ 341 bn in 2025 JV, excluding off-budget social insurance funds).</li><li><b>Private 2nd-pillar pensions excluded:</b> Occupational pension fund premiums and payouts (ABP, PFZW, etc.) are private deferred wages, not state taxes or benefits, and are cleanly excluded from Gives &amp; Takes.</li><li><b>Not in household income microdata (84493NED):</b> Indirect taxes (BTW, fuel/tobacco excise, energy tax — which take a larger percentage of lower incomes), corporate tax (VPB), and <b>in-kind public services</b> (hospitals, schools, universities, roads, defence, policing — which benefit all households) are not allocated per household here.</li>'
     },
     nl: {
       tab_parties: 'Partijen en giften',
@@ -2698,7 +3259,36 @@
       s_kicker: 'Het Rijk: begroting, instrument, ontvanger · 2016–2026',
       s_dek: 'Waar het geld dat de Rijksoverheid begroot werkelijk heen gaat, gevolgd vanaf het begrotingshoofdstuk — en <b>elk cijfer draagt zijn bron en de trede die het haalt</b>.',
       snav_explore: 'Ontdek ministeries',
+      snav_revenue: 'Inkomsten & belastingen',
       snav_spending: 'Uitgaven & hoofdstukken',
+      rev_h2: 'Waar het geld vandaan komt — belastingen, premies & wie geeft en ontvangt',
+      rev_meta: 'CBS StatLine 84120NED (2020–2025) & 84493NED (2024) · CC-BY 4.0',
+      rev_lede: 'Elke euro die de Nederlandse overheid uitgeeft komt uit belastingen en wettelijke sociale premies — <b>€ 454 mld in 2025</b> over Rijk, sociale fondsen, gemeenten en waterschappen. Hieronder zie je waar dat geld vandaan komt, hoe het sinds 2020 verschoof, en welke groepen in Nederland netto bijdragen of ontvangen.',
+      rev_year_lbl: 'Inkomstenjaar',
+      rev_a_h3: 'a · Waar de Nederlandse overheidsinkomsten vandaan komen (5 pijlers)',
+      rev_a_sub: 'Belastingen + wettelijke sociale premies',
+      rev_trend_h4: 'Ontwikkeling inkomsten 2020–2025 (per pijler)',
+      rev_trend_unit: '€ mld · CBS 84120NED',
+      rev_top_h4: 'Grootste afzonderlijke belastingen & fondsen',
+      rev_table_h3: 'b · Volledig overzicht belastingen & wettelijke premies',
+      rev_all_pillars: 'Alle pijlers',
+      rev_p_social: 'Sociale premies',
+      rev_p_cons: 'Consumptie & milieu',
+      rev_p_labour: 'Loon & inkomen',
+      rev_p_corp: 'Winst & vermogen',
+      rev_p_local: 'Lokaal & overig',
+      rev_soc_h3: 'c · Wie geeft en wie ontvangt in Nederland (2024)',
+      rev_soc_sub: 'Directe belastingen & wettelijke premies vs. publieke uitkeringen & toeslagen',
+      rev_soc_note: 'Gemeten uit <b>CBS 84493NED (2024)</b> over alle ~8,3 miljoen particuliere huishoudens. Balken naar <b>links (groenblauw)</b> tonen ontvangen publieke uitkeringen en toeslagen (AOW, WW/WIA, bijstand, kinderbijslag, KGB, studie, huur- en zorgtoeslag). Balken naar <b>rechts (rood)</b> tonen betaalde inkomstenbelasting en wettelijke sociale/zorgpremies. De <b>ruit</b> toont de netto publieke bijdrage (Geeft − Ontvangt). Klik op een groep voor de volledige waterval.',
+      rev_slice_lbl: 'Deel samenleving in op',
+      rev_sl_inc: 'Inkomensdecielen (1–10)',
+      rev_sl_wlth: 'Vermogensdecielen (1–10)',
+      rev_sl_src: 'Voornaamste inkomensbron',
+      rev_sl_age: 'Leeftijdsgroep',
+      rev_sc_hh: 'Per huishouden (€)',
+      rev_sc_tot: 'Groepstotaal (€ mld)',
+      rev_scope_h4: 'Afbakening & wat hier NIET in zit',
+      rev_scope_list: '<li><b>Hele overheid vs. Rijksbegroting:</b> CBS 84120NED (€ 454 mld in 2025) omvat <i>alle</i> overheidslagen — Rijk, sociale fondsen (AOW, Zvw, Wlz, WIA, WW), gemeenten, provincies en waterschappen. De ministerie-verkenner op deze pagina toont alleen de centrale Rijksbegroting (€ 341 mld in 2025 JV, exclusief sociale fondsen buiten de begroting).</li><li><b>2e-pijler pensioenen uitgesloten:</b> Premies en uitkeringen van pensioenfondsen (ABP, PFZW, enz.) zijn privaat uitgesteld loon, geen rijksbelasting of -uitkering, en zijn daarom zuiver buiten Geeft &amp; Ontvangt gehouden.</li><li><b>Niet in huishoudensmicrodata (84493NED):</b> Indirecte belastingen (btw, accijnzen, energiebelasting — relatief zwaarder voor lagere inkomens), vennootschapsbelasting (vpb) en <b>publieke voorzieningen in natura</b> (ziekenhuizen, scholen, wegen, defensie, politie — waar alle huishoudens gebruik van maken) zijn hier niet per huishouden toegerekend.</li>',
       snav_join: 'Koppeling registers',
       snav_outside: 'Buiten de begroting',
       snav_rung6: 'Trede 6 (Rekenkamer)',
@@ -3117,6 +3707,9 @@
       });
 
       translateSubtree(document, curLang);
+      if (typeof window !== 'undefined' && typeof window.__aerariumRefreshRevenue === 'function') {
+        window.__aerariumRefreshRevenue();
+      }
     } finally {
       isApplying = false;
     }
@@ -3173,6 +3766,14 @@
     nfrp: {
       en: { term: 'NFRP (Chapter V, Foreign Affairs)', body: 'Nederlands Fonds voor Regionale Partnerschappen (formerly MATRA). Its "Politieke Partijen" window is the one place in the national recipient register where the state names party-linked international foundations directly.' },
       nl: { term: 'NFRP (Hoofdstuk V, Buitenlandse Zaken)', body: 'Nederlands Fonds voor Regionale Partnerschappen (voorheen MATRA). Het loket "Politieke Partijen" is de enige plek in het rijksregister waar de staat internationale partijstichtingen met naam als ontvanger vermeldt.' }
+    },
+    stat_premiums: {
+      en: { term: 'Statutory Social Premiums (Wettelijke premies)', body: 'Mandatory public social insurance contributions levied on wages and income to fund AOW (state pension), Zvw (healthcare), Wlz (long-term care), WIA/Aof (disability), and WW (unemployment). They are legally distinct from general taxes and flow into dedicated social security funds.' },
+      nl: { term: 'Wettelijke sociale premies', body: 'Verplichte publieke premies op loon en inkomen voor AOW, Zvw (zorg), Wlz (langdurige zorg), WIA/Aof (arbeidsongeschiktheid) en WW. Ze vloeien naar afzonderlijke sociale fondsen en niet naar de algemene rijksbegroting.' }
+    },
+    direct_vs_indirect: {
+      en: { term: 'Direct vs. Indirect Taxes & In-Kind Services', body: 'CBS 84493NED measures direct income taxes, statutory social/health premiums, and cash transfers (benefits & toeslagen) per household. It excludes indirect taxes (BTW, excise, energy tax) and in-kind public services (hospitals, schools, roads, defence).' },
+      nl: { term: 'Directe vs. indirecte belastingen & voorzieningen in natura', body: 'CBS 84493NED meet directe inkomstenbelasting, wettelijke premies en geldoverdrachten (uitkeringen & toeslagen) per huishouden. Indirecte belastingen (btw, accijnzen, energiebelasting) en diensten in natura (zorg, onderwijs, wegen, defensie) zitten hier niet in.' }
     }
   };
 

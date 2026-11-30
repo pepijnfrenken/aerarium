@@ -21,6 +21,18 @@
    "licence": "CC-BY 4.0 (Centraal Bureau voor de Statistiek)"
   },
   {
+   "id": "cbs_taxes",
+   "label": "CBS StatLine — Overheid; ontvangen belastingen en wettelijke premies (84120NED, 2020–2025)",
+   "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84120NED/table",
+   "licence": "CC-BY 4.0 (Centraal Bureau voor de Statistiek)"
+  },
+  {
+   "id": "cbs_hh",
+   "label": "CBS StatLine — Inkomen van huishoudens; inkomensbestanddelen (84493NED, 2024)",
+   "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84493NED/table",
+   "licence": "CC-BY 4.0 (Centraal Bureau voor de Statistiek)"
+  },
+  {
    "id": "partijfinanciering",
    "label": "Dashboard partijfinanciering — uitgekeerde subsidies (chapter VII only)",
    "url": "https://www.partijfinanciering.nl/dashboard/subsidies",
@@ -15032,6 +15044,1833 @@
     "year": 2026,
     "population": 18130208,
     "households": 8475000
+   }
+  }
+ },
+ "revenue": {
+  "generated_by": "scripts/fetch_revenues.py",
+  "generated_at": "2026-11-30",
+  "licence": "CC-BY 4.0 (Centraal Bureau voor de Statistiek)",
+  "taxes": {
+   "source_id": "84120NED",
+   "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84120NED/table",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "latest_year": 2025,
+   "unit": "EUR million",
+   "pillars": [
+    {
+     "id": "social_premiums",
+     "en": "Statutory Social Premiums",
+     "nl": "Wettelijke sociale premies"
+    },
+    {
+     "id": "consumption_green",
+     "en": "Consumption & Green Taxes",
+     "nl": "Consumptie- & milieubelastingen"
+    },
+    {
+     "id": "labour_income",
+     "en": "Labour & Income Taxes",
+     "nl": "Loon- & inkomstenbelasting"
+    },
+    {
+     "id": "corporate_capital",
+     "en": "Corporate & Capital Taxes",
+     "nl": "Vennootschaps- & vermogensbelastingen"
+    },
+    {
+     "id": "local_other",
+     "en": "Municipal, Water & Other",
+     "nl": "Gemeente-, waterschaps- & overige"
+    }
+   ],
+   "by_year": {
+    "2020": {
+     "total_m": 320031.0,
+     "taxes_m": 205718.0,
+     "premiums_m": 114313.0,
+     "pillars_m": {
+      "social_premiums": 114313.0,
+      "consumption_green": 92753.0,
+      "labour_income": 68817.0,
+      "corporate_capital": 34435.0,
+      "local_other": 9713.0
+     },
+     "unmapped_m": 0.0
+    },
+    "2021": {
+     "total_m": 344771.0,
+     "taxes_m": 227930.0,
+     "premiums_m": 116841.0,
+     "pillars_m": {
+      "social_premiums": 116841.0,
+      "consumption_green": 100740.0,
+      "labour_income": 72341.0,
+      "corporate_capital": 44873.0,
+      "local_other": 9976.0
+     },
+     "unmapped_m": 0.0
+    },
+    "2022": {
+     "total_m": 374215.0,
+     "taxes_m": 249974.0,
+     "premiums_m": 124241.0,
+     "pillars_m": {
+      "social_premiums": 124241.0,
+      "consumption_green": 104759.0,
+      "labour_income": 75665.0,
+      "corporate_capital": 58790.0,
+      "local_other": 10760.0
+     },
+     "unmapped_m": 0.0
+    },
+    "2023": {
+     "total_m": 407574.0,
+     "taxes_m": 278344.0,
+     "premiums_m": 129230.0,
+     "pillars_m": {
+      "social_premiums": 129230.0,
+      "consumption_green": 111439.0,
+      "labour_income": 88913.0,
+      "corporate_capital": 66318.0,
+      "local_other": 11674.0
+     },
+     "unmapped_m": 0.0
+    },
+    "2024": {
+     "total_m": 433171.0,
+     "taxes_m": 298282.0,
+     "premiums_m": 134889.0,
+     "pillars_m": {
+      "social_premiums": 134889.0,
+      "consumption_green": 118378.0,
+      "labour_income": 107058.0,
+      "corporate_capital": 60263.0,
+      "local_other": 12583.0
+     },
+     "unmapped_m": 0.0
+    },
+    "2025": {
+     "total_m": 454027.0,
+     "taxes_m": 307671.0,
+     "premiums_m": 146356.0,
+     "pillars_m": {
+      "social_premiums": 146356.0,
+      "consumption_green": 122075.0,
+      "labour_income": 105529.0,
+      "corporate_capital": 66499.0,
+      "local_other": 13568.0
+     },
+     "unmapped_m": 0.0
+    }
+   },
+   "items": [
+    {
+     "code": "A045029",
+     "pillar": "labour_income",
+     "nl": "Loonbelasting",
+     "en": "Wage & payroll tax (Loonbelasting)",
+     "by_year_m": {
+      "2020": 61996.0,
+      "2021": 64865.0,
+      "2022": 69284.0,
+      "2023": 75261.0,
+      "2024": 82311.0,
+      "2025": 89308.0
+     }
+    },
+    {
+     "code": "A045026",
+     "pillar": "consumption_green",
+     "nl": "Belasting over toegevoegde waarde (BTW)",
+     "en": "Value-added tax (BTW / VAT)",
+     "by_year_m": {
+      "2020": 58971.0,
+      "2021": 65400.0,
+      "2022": 70458.0,
+      "2023": 75594.0,
+      "2024": 79022.0,
+      "2025": 83215.0
+     }
+    },
+    {
+     "code": "A045104",
+     "pillar": "social_premiums",
+     "nl": "Zorgverzekeringsfonds",
+     "en": "Health insurance fund premiums (Zvw)",
+     "by_year_m": {
+      "2020": 44379.0,
+      "2021": 47394.0,
+      "2022": 48572.0,
+      "2023": 53366.0,
+      "2024": 56977.0,
+      "2025": 60641.0
+     }
+    },
+    {
+     "code": "A045027",
+     "pillar": "corporate_capital",
+     "nl": "Vennootschapsbelasting",
+     "en": "Corporate income tax (Vennootschapsbelasting)",
+     "by_year_m": {
+      "2020": 21677.0,
+      "2021": 30696.0,
+      "2022": 38275.0,
+      "2023": 47514.0,
+      "2024": 45175.0,
+      "2025": 49858.0
+     }
+    },
+    {
+     "code": "A045095",
+     "pillar": "social_premiums",
+     "nl": "Arbeidsongeschiktheidsfonds",
+     "en": "Disability insurance fund (Aof / WIA)",
+     "by_year_m": {
+      "2020": 17365.0,
+      "2021": 19101.0,
+      "2022": 19458.0,
+      "2023": 21736.0,
+      "2024": 24928.0,
+      "2025": 26940.0
+     }
+    },
+    {
+     "code": "A045097",
+     "pillar": "social_premiums",
+     "nl": "Algemeen Ouderdomsfonds",
+     "en": "State pension fund premiums (AOW)",
+     "by_year_m": {
+      "2020": 24417.0,
+      "2021": 24506.0,
+      "2022": 26096.0,
+      "2023": 24022.0,
+      "2024": 23172.0,
+      "2025": 25619.0
+     }
+    },
+    {
+     "code": "A045099",
+     "pillar": "social_premiums",
+     "nl": "Fonds Langdurige Zorg",
+     "en": "Long-term care fund premiums (Wlz)",
+     "by_year_m": {
+      "2020": 15635.0,
+      "2021": 15774.0,
+      "2022": 16607.0,
+      "2023": 15827.0,
+      "2024": 14890.0,
+      "2025": 16612.0
+     }
+    },
+    {
+     "code": "A045030",
+     "pillar": "labour_income",
+     "nl": "Inkomstenbelasting",
+     "en": "Personal income tax (Inkomstenbelasting)",
+     "by_year_m": {
+      "2020": 5595.0,
+      "2021": 6612.0,
+      "2022": 5611.0,
+      "2023": 12724.0,
+      "2024": 23981.0,
+      "2025": 15466.0
+     }
+    },
+    {
+     "code": "A045031",
+     "pillar": "consumption_green",
+     "nl": "Totaal Accijns",
+     "en": "Excise duties (fuel, tobacco, alcohol)",
+     "by_year_m": {
+      "2020": 11383.0,
+      "2021": 11670.0,
+      "2022": 10870.0,
+      "2023": 11549.0,
+      "2024": 12010.0,
+      "2025": 11451.0
+     }
+    },
+    {
+     "code": "A045098",
+     "pillar": "social_premiums",
+     "nl": "Algemeen Werkloosheidsfonds",
+     "en": "Unemployment insurance fund (WW)",
+     "by_year_m": {
+      "2020": 8470.0,
+      "2021": 5850.0,
+      "2022": 8897.0,
+      "2023": 9503.0,
+      "2024": 10107.0,
+      "2025": 11000.0
+     }
+    },
+    {
+     "code": "A045057",
+     "pillar": "consumption_green",
+     "nl": "Energiebelasting",
+     "en": "Energy tax (Energiebelasting)",
+     "by_year_m": {
+      "2020": 7352.0,
+      "2021": 7682.0,
+      "2022": 6262.0,
+      "2023": 8449.0,
+      "2024": 9981.0,
+      "2025": 10117.0
+     }
+    },
+    {
+     "code": "A045076",
+     "pillar": "consumption_green",
+     "nl": "Motorrijtuigenbelasting",
+     "en": "Motor vehicle tax (MRB)",
+     "by_year_m": {
+      "2020": 5928.0,
+      "2021": 6058.0,
+      "2022": 6135.0,
+      "2023": 6367.0,
+      "2024": 6827.0,
+      "2025": 7220.0
+     }
+    },
+    {
+     "code": "A045070",
+     "pillar": "corporate_capital",
+     "nl": "Dividendbelasting",
+     "en": "Dividend withholding tax",
+     "by_year_m": {
+      "2020": 3938.0,
+      "2021": 4321.0,
+      "2022": 5519.0,
+      "2023": 11394.0,
+      "2024": 6363.0,
+      "2025": 6709.0
+     }
+    },
+    {
+     "code": "A045077",
+     "pillar": "local_other",
+     "nl": "Onroerendezaakbelasting",
+     "en": "Municipal property tax (OZB)",
+     "by_year_m": {
+      "2020": 4399.0,
+      "2021": 4657.0,
+      "2022": 4883.0,
+      "2023": 5263.0,
+      "2024": 5622.0,
+      "2025": 6166.0
+     }
+    },
+    {
+     "code": "A045046",
+     "pillar": "corporate_capital",
+     "nl": "Overdrachtsbelasting",
+     "en": "Property transfer tax (Overdrachtsbelasting)",
+     "by_year_m": {
+      "2020": 3553.0,
+      "2021": 3819.0,
+      "2022": 4602.0,
+      "2023": 3050.0,
+      "2024": 3819.0,
+      "2025": 4691.0
+     }
+    },
+    {
+     "code": "A045044",
+     "pillar": "consumption_green",
+     "nl": "Assurantiebelasting",
+     "en": "Insurance premium tax (Assurantiebelasting)",
+     "by_year_m": {
+      "2020": 3048.0,
+      "2021": 3204.0,
+      "2022": 3401.0,
+      "2023": 3666.0,
+      "2024": 3932.0,
+      "2025": 4164.0
+     }
+    },
+    {
+     "code": "A045066",
+     "pillar": "corporate_capital",
+     "nl": "Erf- en schenkbelasting",
+     "en": "Inheritance & gift tax (Erf- en schenkbelasting)",
+     "by_year_m": {
+      "2020": 2081.0,
+      "2021": 2496.0,
+      "2022": 2614.0,
+      "2023": 3003.0,
+      "2024": 3415.0,
+      "2025": 4100.0
+     }
+    },
+    {
+     "code": "A045102",
+     "pillar": "social_premiums",
+     "nl": "Werkhervattingskas",
+     "en": "Return-to-work fund premiums (Whk)",
+     "by_year_m": {
+      "2020": 1986.0,
+      "2021": 2140.0,
+      "2022": 2475.0,
+      "2023": 2465.0,
+      "2024": 2306.0,
+      "2025": 2813.0
+     }
+    },
+    {
+     "code": "A045053",
+     "pillar": "local_other",
+     "nl": "Omslagheffing waterschappen",
+     "en": "Water board levy (Waterschappen)",
+     "by_year_m": {
+      "2020": 1623.0,
+      "2021": 1679.0,
+      "2022": 1762.0,
+      "2023": 1889.0,
+      "2024": 2083.0,
+      "2025": 2288.0
+     }
+    },
+    {
+     "code": "A045054",
+     "pillar": "local_other",
+     "nl": "Rioolrechten",
+     "en": "Sewerage charges (Rioolrechten)",
+     "by_year_m": {
+      "2020": 1679.0,
+      "2021": 1714.0,
+      "2022": 1761.0,
+      "2023": 1836.0,
+      "2024": 1966.0,
+      "2025": 2082.0
+     }
+    },
+    {
+     "code": "A045051",
+     "pillar": "local_other",
+     "nl": "Heffingen op waterverontreiniging",
+     "en": "Water pollution levy",
+     "by_year_m": {
+      "2020": 1351.0,
+      "2021": 1400.0,
+      "2022": 1437.0,
+      "2023": 1578.0,
+      "2024": 1801.0,
+      "2025": 1920.0
+     }
+    },
+    {
+     "code": "A045103",
+     "pillar": "social_premiums",
+     "nl": "Wet Kinderopvang",
+     "en": "Childcare fund employer levy (Wet Kinderopvang)",
+     "by_year_m": {
+      "2020": 1293.0,
+      "2021": 1348.0,
+      "2022": 1434.0,
+      "2023": 1570.0,
+      "2024": 1702.0,
+      "2025": 1814.0
+     }
+    },
+    {
+     "code": "A045067",
+     "pillar": "consumption_green",
+     "nl": "Belasting personenauto's en motorrij...",
+     "en": "Car purchase tax (BPM)",
+     "by_year_m": {
+      "2020": 1501.0,
+      "2021": 1489.0,
+      "2022": 1477.0,
+      "2023": 1425.0,
+      "2024": 1383.0,
+      "2025": 1331.0
+     }
+    },
+    {
+     "code": "A045074",
+     "pillar": "consumption_green",
+     "nl": "Kansspelbelasting",
+     "en": "Gambling tax (Kansspelbelasting)",
+     "by_year_m": {
+      "2020": 360.0,
+      "2021": 343.0,
+      "2022": 851.0,
+      "2023": 949.0,
+      "2024": 1001.0,
+      "2025": 1012.0
+     }
+    },
+    {
+     "code": "A045048",
+     "pillar": "consumption_green",
+     "nl": "Emissierechten",
+     "en": "CO2 emission allowances (ETS)",
+     "by_year_m": {
+      "2020": 443.0,
+      "2021": 488.0,
+      "2022": 1040.0,
+      "2023": 1159.0,
+      "2024": 1660.0,
+      "2025": 920.0
+     }
+    },
+    {
+     "code": "A045063",
+     "pillar": "consumption_green",
+     "nl": "Vliegbelasting",
+     "en": "Aviation passenger tax (Vliegbelasting)",
+     "by_year_m": {
+      "2020": 0.0,
+      "2021": 69.0,
+      "2022": 164.0,
+      "2023": 639.0,
+      "2024": 745.0,
+      "2025": 769.0
+     }
+    },
+    {
+     "code": "A045075",
+     "pillar": "labour_income",
+     "nl": "Loonkostenheffing",
+     "en": "Employer payroll levy (Loonkostenheffing)",
+     "by_year_m": {
+      "2020": 1226.0,
+      "2021": 864.0,
+      "2022": 770.0,
+      "2023": 928.0,
+      "2024": 766.0,
+      "2025": 755.0
+     }
+    },
+    {
+     "code": "A045101",
+     "pillar": "social_premiums",
+     "nl": "Uitvoeringsfonds voor de Overheid",
+     "en": "Civil service unemployment fund (Ufo)",
+     "by_year_m": {
+      "2020": 614.0,
+      "2021": 561.0,
+      "2022": 528.0,
+      "2023": 572.0,
+      "2024": 651.0,
+      "2025": 745.0
+     }
+    },
+    {
+     "code": "A045081",
+     "pillar": "local_other",
+     "nl": "Toeristenbelasting",
+     "en": "Tourist tax (Toeristenbelasting)",
+     "by_year_m": {
+      "2020": 211.0,
+      "2021": 240.0,
+      "2022": 396.0,
+      "2023": 541.0,
+      "2024": 609.0,
+      "2025": 676.0
+     }
+    },
+    {
+     "code": "A045082",
+     "pillar": "consumption_green",
+     "nl": "Verbruiksbelasting op alcoholvrije dra..",
+     "en": "Soft drinks consumption tax",
+     "by_year_m": {
+      "2020": 269.0,
+      "2021": 268.0,
+      "2022": 291.0,
+      "2023": 283.0,
+      "2024": 612.0,
+      "2025": 633.0
+     }
+    },
+    {
+     "code": "A045040",
+     "pillar": "corporate_capital",
+     "nl": "Bankenbelasting (regulier)",
+     "en": "Bank tax (Bankenbelasting)",
+     "by_year_m": {
+      "2020": 447.0,
+      "2021": 699.0,
+      "2022": 472.0,
+      "2023": 458.0,
+      "2024": 601.0,
+      "2025": 617.0
+     }
+    },
+    {
+     "code": "A045062",
+     "pillar": "consumption_green",
+     "nl": "Verpakkingenbelasting",
+     "en": "Packaging levy",
+     "by_year_m": {
+      "2020": 267.0,
+      "2021": 300.0,
+      "2022": 311.0,
+      "2023": 403.0,
+      "2024": 519.0,
+      "2025": 448.0
+     }
+    },
+    {
+     "code": "A045060",
+     "pillar": "consumption_green",
+     "nl": "Leidingwaterbelasting",
+     "en": "Tap water tax",
+     "by_year_m": {
+      "2020": 302.0,
+      "2021": 320.0,
+      "2022": 309.0,
+      "2023": 313.0,
+      "2024": 344.0,
+      "2025": 364.0
+     }
+    },
+    {
+     "code": "A052711",
+     "pillar": "corporate_capital",
+     "nl": "Heffing op projectontwikkelaars",
+     "en": "Property developer levy",
+     "by_year_m": {
+      "2020": 203.0,
+      "2021": 203.0,
+      "2022": 175.0,
+      "2023": 232.0,
+      "2024": 259.0,
+      "2025": 351.0
+     }
+    },
+    {
+     "code": "A045056",
+     "pillar": "consumption_green",
+     "nl": "Afvalstoffenbelasting",
+     "en": "Waste tax",
+     "by_year_m": {
+      "2020": 230.0,
+      "2021": 241.0,
+      "2022": 240.0,
+      "2023": 253.0,
+      "2024": 258.0,
+      "2025": 290.0
+     }
+    },
+    {
+     "code": "A045068",
+     "pillar": "local_other",
+     "nl": "Belastingontvangsten van Caribisch Ned..",
+     "en": "Caribbean Netherlands tax receipts",
+     "by_year_m": {
+      "2020": 148.0,
+      "2021": 161.0,
+      "2022": 210.0,
+      "2023": 231.0,
+      "2024": 244.0,
+      "2025": 236.0
+     }
+    },
+    {
+     "code": "A045094",
+     "pillar": "social_premiums",
+     "nl": "Algemeen Nabestaandenfonds",
+     "en": "Survivors' pension fund (Anw)",
+     "by_year_m": {
+      "2020": 171.0,
+      "2021": 166.0,
+      "2022": 172.0,
+      "2023": 168.0,
+      "2024": 156.0,
+      "2025": 172.0
+     }
+    },
+    {
+     "code": "A045086",
+     "pillar": "consumption_green",
+     "nl": "Voorraadheffing aardolieproducten",
+     "en": "Voorraadheffing aardolieproducten",
+     "by_year_m": {
+      "2020": 95.0,
+      "2021": 89.0,
+      "2022": 96.0,
+      "2023": 105.0,
+      "2024": 98.0,
+      "2025": 105.0
+     }
+    },
+    {
+     "code": "A045042",
+     "pillar": "corporate_capital",
+     "nl": "Heffing depositogarantiestelsel",
+     "en": "Heffing depositogarantiestelsel",
+     "by_year_m": {
+      "2020": 648.0,
+      "2021": 758.0,
+      "2022": 554.0,
+      "2023": 561.0,
+      "2024": 291.0,
+      "2025": 89.0
+     }
+    },
+    {
+     "code": "A052710",
+     "pillar": "corporate_capital",
+     "nl": "Bronbelasting op rente en royalty's",
+     "en": "Bronbelasting op rente en royalty's",
+     "by_year_m": {
+      "2020": 0.0,
+      "2021": 43.0,
+      "2022": 57.0,
+      "2023": 106.0,
+      "2024": 129.0,
+      "2025": 84.0
+     }
+    },
+    {
+     "code": "A052044",
+     "pillar": "corporate_capital",
+     "nl": "Eenmalige heffingen energiesector",
+     "en": "Eenmalige heffingen energiesector",
+     "by_year_m": {
+      "2020": 0.0,
+      "2021": 0.0,
+      "2022": 5604.0,
+      "2023": 0.0,
+      "2024": 211.0,
+      "2025": 0.0
+     }
+    },
+    {
+     "code": "A045061",
+     "pillar": "consumption_green",
+     "nl": "Opslag duurzame energie",
+     "en": "Opslag duurzame energie",
+     "by_year_m": {
+      "2020": 2565.0,
+      "2021": 3080.0,
+      "2022": 2836.0,
+      "2023": 253.0,
+      "2024": -39.0,
+      "2025": 0.0
+     }
+    },
+    {
+     "code": "A045083",
+     "pillar": "corporate_capital",
+     "nl": "Verhuurderheffing",
+     "en": "Verhuurderheffing",
+     "by_year_m": {
+      "2020": 1888.0,
+      "2021": 1838.0,
+      "2022": 918.0,
+      "2023": 0.0,
+      "2024": 0.0,
+      "2025": 0.0
+     }
+    }
+   ]
+  },
+  "society": {
+   "source_id": "84493NED",
+   "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84493NED/table",
+   "year": 2024,
+   "unit_total": "EUR million",
+   "unit_hh": "EUR per household",
+   "slices": {
+    "income_deciles": [
+     {
+      "key": "1020870",
+      "en": "D1 (lowest 10%)",
+      "nl": "D1 (laagste 10%)",
+      "households_k": 825.9,
+      "primary_m": 5985.0,
+      "gross_m": 16660.0,
+      "disposable_m": 12192.0,
+      "primary_hh": 7247,
+      "gross_hh": 20172,
+      "disposable_hh": 14762,
+      "gives": {
+       "total_m": 5320.0,
+       "income_tax_m": 1280.0,
+       "social_prem_m": 1053.0,
+       "health_prem_m": 2987.0,
+       "total_hh": 6441,
+       "income_tax_hh": 1550,
+       "social_prem_hh": 1275,
+       "health_prem_hh": 3617
+      },
+      "takes": {
+       "total_m": 10978.0,
+       "aow_m": 1619.0,
+       "ins_ben_m": 1184.0,
+       "social_prov_m": 5898.0,
+       "allowances_m": 2277.0,
+       "total_hh": 13292,
+       "aow_hh": 1960,
+       "ins_ben_hh": 1434,
+       "social_prov_hh": 7141,
+       "allowances_hh": 2757
+      },
+      "net_m": -5658.0,
+      "net_hh": -6851
+     },
+     {
+      "key": "1020880",
+      "en": "D2 (10–20%)",
+      "nl": "D2 (10–20%)",
+      "households_k": 825.9,
+      "primary_m": 8965.0,
+      "gross_m": 28093.0,
+      "disposable_m": 22244.0,
+      "primary_hh": 10855,
+      "gross_hh": 34015,
+      "disposable_hh": 26933,
+      "gives": {
+       "total_m": 6626.0,
+       "income_tax_m": 721.0,
+       "social_prem_m": 1907.0,
+       "health_prem_m": 3998.0,
+       "total_hh": 8023,
+       "income_tax_hh": 873,
+       "social_prem_hh": 2309,
+       "health_prem_hh": 4841
+      },
+      "takes": {
+       "total_m": 18080.0,
+       "aow_m": 6747.0,
+       "ins_ben_m": 2825.0,
+       "social_prov_m": 5302.0,
+       "allowances_m": 3206.0,
+       "total_hh": 21891,
+       "aow_hh": 8169,
+       "ins_ben_hh": 3421,
+       "social_prov_hh": 6420,
+       "allowances_hh": 3882
+      },
+      "net_m": -11454.0,
+      "net_hh": -13869
+     },
+     {
+      "key": "1020890",
+      "en": "D3 (20–30%)",
+      "nl": "D3 (20–30%)",
+      "households_k": 825.9,
+      "primary_m": 16879.0,
+      "gross_m": 34978.0,
+      "disposable_m": 26786.0,
+      "primary_hh": 20437,
+      "gross_hh": 42351,
+      "disposable_hh": 32432,
+      "gives": {
+       "total_m": 8015.0,
+       "income_tax_m": 1031.0,
+       "social_prem_m": 2414.0,
+       "health_prem_m": 4570.0,
+       "total_hh": 9705,
+       "income_tax_hh": 1248,
+       "social_prem_hh": 2923,
+       "health_prem_hh": 5533
+      },
+      "takes": {
+       "total_m": 14558.0,
+       "aow_m": 8749.0,
+       "ins_ben_m": 1935.0,
+       "social_prov_m": 1949.0,
+       "allowances_m": 1925.0,
+       "total_hh": 17627,
+       "aow_hh": 10593,
+       "ins_ben_hh": 2343,
+       "social_prov_hh": 2360,
+       "allowances_hh": 2331
+      },
+      "net_m": -6543.0,
+      "net_hh": -7922
+     },
+     {
+      "key": "1020900",
+      "en": "D4 (30–40%)",
+      "nl": "D4 (30–40%)",
+      "households_k": 825.9,
+      "primary_m": 28429.0,
+      "gross_m": 45297.0,
+      "disposable_m": 32366.0,
+      "primary_hh": 34422,
+      "gross_hh": 54846,
+      "disposable_hh": 39189,
+      "gives": {
+       "total_m": 11330.0,
+       "income_tax_m": 1911.0,
+       "social_prem_m": 3856.0,
+       "health_prem_m": 5563.0,
+       "total_hh": 13718,
+       "income_tax_hh": 2314,
+       "social_prem_hh": 4669,
+       "health_prem_hh": 6736
+      },
+      "takes": {
+       "total_m": 11867.0,
+       "aow_m": 6979.0,
+       "ins_ben_m": 2010.0,
+       "social_prov_m": 1922.0,
+       "allowances_m": 956.0,
+       "total_hh": 14369,
+       "aow_hh": 8450,
+       "ins_ben_hh": 2434,
+       "social_prov_hh": 2327,
+       "allowances_hh": 1158
+      },
+      "net_m": -537.0,
+      "net_hh": -650
+     },
+     {
+      "key": "1020910",
+      "en": "D5 (40–50%)",
+      "nl": "D5 (40–50%)",
+      "households_k": 825.9,
+      "primary_m": 40044.0,
+      "gross_m": 56535.0,
+      "disposable_m": 38380.0,
+      "primary_hh": 48485,
+      "gross_hh": 68453,
+      "disposable_hh": 46471,
+      "gives": {
+       "total_m": 15145.0,
+       "income_tax_m": 3304.0,
+       "social_prem_m": 5249.0,
+       "health_prem_m": 6592.0,
+       "total_hh": 18338,
+       "income_tax_hh": 4000,
+       "social_prem_hh": 6355,
+       "health_prem_hh": 7982
+      },
+      "takes": {
+       "total_m": 10239.0,
+       "aow_m": 5876.0,
+       "ins_ben_m": 2067.0,
+       "social_prov_m": 1794.0,
+       "allowances_m": 502.0,
+       "total_hh": 12397,
+       "aow_hh": 7115,
+       "ins_ben_hh": 2503,
+       "social_prov_hh": 2172,
+       "allowances_hh": 608
+      },
+      "net_m": 4906.0,
+      "net_hh": 5940
+     },
+     {
+      "key": "1020920",
+      "en": "D6 (50–60%)",
+      "nl": "D6 (50–60%)",
+      "households_k": 825.9,
+      "primary_m": 52910.0,
+      "gross_m": 69211.0,
+      "disposable_m": 45264.0,
+      "primary_hh": 64063,
+      "gross_hh": 83801,
+      "disposable_hh": 54806,
+      "gives": {
+       "total_m": 19466.0,
+       "income_tax_m": 4956.0,
+       "social_prem_m": 6780.0,
+       "health_prem_m": 7730.0,
+       "total_hh": 23569,
+       "income_tax_hh": 6001,
+       "social_prem_hh": 8209,
+       "health_prem_hh": 9359
+      },
+      "takes": {
+       "total_m": 9127.0,
+       "aow_m": 5094.0,
+       "ins_ben_m": 2041.0,
+       "social_prov_m": 1627.0,
+       "allowances_m": 365.0,
+       "total_hh": 11051,
+       "aow_hh": 6168,
+       "ins_ben_hh": 2471,
+       "social_prov_hh": 1970,
+       "allowances_hh": 442
+      },
+      "net_m": 10339.0,
+      "net_hh": 12518
+     },
+     {
+      "key": "1020930",
+      "en": "D7 (60–70%)",
+      "nl": "D7 (60–70%)",
+      "households_k": 825.9,
+      "primary_m": 66941.0,
+      "gross_m": 82924.0,
+      "disposable_m": 52169.0,
+      "primary_hh": 81052,
+      "gross_hh": 100404,
+      "disposable_hh": 63166,
+      "gives": {
+       "total_m": 24634.0,
+       "income_tax_m": 7290.0,
+       "social_prem_m": 8458.0,
+       "health_prem_m": 8886.0,
+       "total_hh": 29827,
+       "income_tax_hh": 8827,
+       "social_prem_hh": 10241,
+       "health_prem_hh": 10759
+      },
+      "takes": {
+       "total_m": 8129.0,
+       "aow_m": 4442.0,
+       "ins_ben_m": 1968.0,
+       "social_prov_m": 1390.0,
+       "allowances_m": 329.0,
+       "total_hh": 9843,
+       "aow_hh": 5378,
+       "ins_ben_hh": 2383,
+       "social_prov_hh": 1683,
+       "allowances_hh": 398
+      },
+      "net_m": 16505.0,
+      "net_hh": 19984
+     },
+     {
+      "key": "1020940",
+      "en": "D8 (70–80%)",
+      "nl": "D8 (70–80%)",
+      "households_k": 825.9,
+      "primary_m": 85421.0,
+      "gross_m": 100315.0,
+      "disposable_m": 60397.0,
+      "primary_hh": 103428,
+      "gross_hh": 121461,
+      "disposable_hh": 73129,
+      "gives": {
+       "total_m": 31616.0,
+       "income_tax_m": 10699.0,
+       "social_prem_m": 10638.0,
+       "health_prem_m": 10279.0,
+       "total_hh": 38281,
+       "income_tax_hh": 12954,
+       "social_prem_hh": 12880,
+       "health_prem_hh": 12446
+      },
+      "takes": {
+       "total_m": 6986.0,
+       "aow_m": 3505.0,
+       "ins_ben_m": 1984.0,
+       "social_prov_m": 1159.0,
+       "allowances_m": 338.0,
+       "total_hh": 8459,
+       "aow_hh": 4244,
+       "ins_ben_hh": 2402,
+       "social_prov_hh": 1403,
+       "allowances_hh": 409
+      },
+      "net_m": 24630.0,
+      "net_hh": 29822
+     },
+     {
+      "key": "1020950",
+      "en": "D9 (80–90%)",
+      "nl": "D9 (80–90%)",
+      "households_k": 825.9,
+      "primary_m": 110325.0,
+      "gross_m": 124662.0,
+      "disposable_m": 71643.0,
+      "primary_hh": 133582,
+      "gross_hh": 150941,
+      "disposable_hh": 86745,
+      "gives": {
+       "total_m": 41696.0,
+       "income_tax_m": 16649.0,
+       "social_prem_m": 13133.0,
+       "health_prem_m": 11914.0,
+       "total_hh": 50486,
+       "income_tax_hh": 20159,
+       "social_prem_hh": 15901,
+       "health_prem_hh": 14425
+      },
+      "takes": {
+       "total_m": 6105.0,
+       "aow_m": 2805.0,
+       "ins_ben_m": 1996.0,
+       "social_prov_m": 946.0,
+       "allowances_m": 358.0,
+       "total_hh": 7392,
+       "aow_hh": 3396,
+       "ins_ben_hh": 2417,
+       "social_prov_hh": 1145,
+       "allowances_hh": 433
+      },
+      "net_m": 35591.0,
+      "net_hh": 43094
+     },
+     {
+      "key": "1020960",
+      "en": "D10 (top 10%)",
+      "nl": "D10 (hoogste 10%)",
+      "households_k": 825.9,
+      "primary_m": 218027.0,
+      "gross_m": 235925.0,
+      "disposable_m": 135988.0,
+      "primary_hh": 263987,
+      "gross_hh": 285658,
+      "disposable_hh": 164654,
+      "gives": {
+       "total_m": 83653.0,
+       "income_tax_m": 55414.0,
+       "social_prem_m": 14779.0,
+       "health_prem_m": 13460.0,
+       "total_hh": 101287,
+       "income_tax_hh": 67095,
+       "social_prem_hh": 17894,
+       "health_prem_hh": 16297
+      },
+      "takes": {
+       "total_m": 5737.0,
+       "aow_m": 2487.0,
+       "ins_ben_m": 2137.0,
+       "social_prov_m": 799.0,
+       "allowances_m": 314.0,
+       "total_hh": 6946,
+       "aow_hh": 3011,
+       "ins_ben_hh": 2587,
+       "social_prov_hh": 967,
+       "allowances_hh": 380
+      },
+      "net_m": 77916.0,
+      "net_hh": 94341
+     }
+    ],
+    "wealth_deciles": [
+     {
+      "key": "1021060",
+      "en": "W1 (lowest 10%)",
+      "nl": "W1 (laagste 10%)",
+      "households_k": 825.9,
+      "primary_m": 47697.0,
+      "gross_m": 57046.0,
+      "disposable_m": 36274.0,
+      "primary_hh": 57752,
+      "gross_hh": 69071,
+      "disposable_hh": 43921,
+      "gives": {
+       "total_m": 17542.0,
+       "income_tax_m": 4831.0,
+       "social_prem_m": 6445.0,
+       "health_prem_m": 6266.0,
+       "total_hh": 21240,
+       "income_tax_hh": 5849,
+       "social_prem_hh": 7804,
+       "health_prem_hh": 7587
+      },
+      "takes": {
+       "total_m": 8819.0,
+       "aow_m": 824.0,
+       "ins_ben_m": 2216.0,
+       "social_prov_m": 3977.0,
+       "allowances_m": 1802.0,
+       "total_hh": 10678,
+       "aow_hh": 998,
+       "ins_ben_hh": 2683,
+       "social_prov_hh": 4815,
+       "allowances_hh": 2182
+      },
+      "net_m": 8723.0,
+      "net_hh": 10562
+     },
+     {
+      "key": "1021070",
+      "en": "W2 (10–20%)",
+      "nl": "W2 (10–20%)",
+      "households_k": 825.9,
+      "primary_m": 20242.0,
+      "gross_m": 33537.0,
+      "disposable_m": 23539.0,
+      "primary_hh": 24509,
+      "gross_hh": 40607,
+      "disposable_hh": 28501,
+      "gives": {
+       "total_m": 9321.0,
+       "income_tax_m": 1524.0,
+       "social_prem_m": 3472.0,
+       "health_prem_m": 4325.0,
+       "total_hh": 11286,
+       "income_tax_hh": 1845,
+       "social_prem_hh": 4204,
+       "health_prem_hh": 5237
+      },
+      "takes": {
+       "total_m": 12843.0,
+       "aow_m": 2471.0,
+       "ins_ben_m": 2104.0,
+       "social_prov_m": 5820.0,
+       "allowances_m": 2448.0,
+       "total_hh": 15550,
+       "aow_hh": 2992,
+       "ins_ben_hh": 2548,
+       "social_prov_hh": 7047,
+       "allowances_hh": 2964
+      },
+      "net_m": -3522.0,
+      "net_hh": -4264
+     },
+     {
+      "key": "1021080",
+      "en": "W3 (20–30%)",
+      "nl": "W3 (20–30%)",
+      "households_k": 825.9,
+      "primary_m": 25956.0,
+      "gross_m": 40417.0,
+      "disposable_m": 27726.0,
+      "primary_hh": 31428,
+      "gross_hh": 48937,
+      "disposable_hh": 33571,
+      "gives": {
+       "total_m": 11292.0,
+       "income_tax_m": 2239.0,
+       "social_prem_m": 4043.0,
+       "health_prem_m": 5010.0,
+       "total_hh": 13672,
+       "income_tax_hh": 2711,
+       "social_prem_hh": 4895,
+       "health_prem_hh": 6066
+      },
+      "takes": {
+       "total_m": 12699.0,
+       "aow_m": 4591.0,
+       "ins_ben_m": 2055.0,
+       "social_prov_m": 3791.0,
+       "allowances_m": 2262.0,
+       "total_hh": 15376,
+       "aow_hh": 5559,
+       "ins_ben_hh": 2488,
+       "social_prov_hh": 4590,
+       "allowances_hh": 2739
+      },
+      "net_m": -1407.0,
+      "net_hh": -1704
+     },
+     {
+      "key": "1021090",
+      "en": "W4 (30–40%)",
+      "nl": "W4 (30–40%)",
+      "households_k": 825.9,
+      "primary_m": 36355.0,
+      "gross_m": 51110.0,
+      "disposable_m": 33625.0,
+      "primary_hh": 44019,
+      "gross_hh": 61884,
+      "disposable_hh": 40713,
+      "gives": {
+       "total_m": 14733.0,
+       "income_tax_m": 3842.0,
+       "social_prem_m": 4960.0,
+       "health_prem_m": 5931.0,
+       "total_hh": 17839,
+       "income_tax_hh": 4652,
+       "social_prem_hh": 6006,
+       "health_prem_hh": 7181
+      },
+      "takes": {
+       "total_m": 11225.0,
+       "aow_m": 6268.0,
+       "ins_ben_m": 1695.0,
+       "social_prov_m": 1692.0,
+       "allowances_m": 1570.0,
+       "total_hh": 13591,
+       "aow_hh": 7589,
+       "ins_ben_hh": 2052,
+       "social_prov_hh": 2049,
+       "allowances_hh": 1901
+      },
+      "net_m": 3508.0,
+      "net_hh": 4247
+     },
+     {
+      "key": "1021100",
+      "en": "W5 (40–50%)",
+      "nl": "W5 (40–50%)",
+      "households_k": 825.9,
+      "primary_m": 64773.0,
+      "gross_m": 76668.0,
+      "disposable_m": 46877.0,
+      "primary_hh": 78427,
+      "gross_hh": 92830,
+      "disposable_hh": 56759,
+      "gives": {
+       "total_m": 23649.0,
+       "income_tax_m": 7379.0,
+       "social_prem_m": 8265.0,
+       "health_prem_m": 8005.0,
+       "total_hh": 28634,
+       "income_tax_hh": 8934,
+       "social_prem_hh": 10007,
+       "health_prem_hh": 9692
+      },
+      "takes": {
+       "total_m": 7946.0,
+       "aow_m": 3852.0,
+       "ins_ben_m": 2085.0,
+       "social_prov_m": 1479.0,
+       "allowances_m": 530.0,
+       "total_hh": 9621,
+       "aow_hh": 4664,
+       "ins_ben_hh": 2525,
+       "social_prov_hh": 1791,
+       "allowances_hh": 642
+      },
+      "net_m": 15703.0,
+      "net_hh": 19013
+     },
+     {
+      "key": "1021110",
+      "en": "W6 (50–60%)",
+      "nl": "W6 (50–60%)",
+      "households_k": 825.9,
+      "primary_m": 75644.0,
+      "gross_m": 87666.0,
+      "disposable_m": 53080.0,
+      "primary_hh": 91590,
+      "gross_hh": 106146,
+      "disposable_hh": 64269,
+      "gives": {
+       "total_m": 27173.0,
+       "income_tax_m": 8932.0,
+       "social_prem_m": 9423.0,
+       "health_prem_m": 8818.0,
+       "total_hh": 32901,
+       "income_tax_hh": 10815,
+       "social_prem_hh": 11409,
+       "health_prem_hh": 10677
+      },
+      "takes": {
+       "total_m": 7571.0,
+       "aow_m": 3247.0,
+       "ins_ben_m": 2309.0,
+       "social_prov_m": 1627.0,
+       "allowances_m": 388.0,
+       "total_hh": 9167,
+       "aow_hh": 3931,
+       "ins_ben_hh": 2796,
+       "social_prov_hh": 1970,
+       "allowances_hh": 470
+      },
+      "net_m": 19602.0,
+      "net_hh": 23734
+     },
+     {
+      "key": "1021120",
+      "en": "W7 (60–70%)",
+      "nl": "W7 (60–70%)",
+      "households_k": 825.9,
+      "primary_m": 73203.0,
+      "gross_m": 89009.0,
+      "disposable_m": 54483.0,
+      "primary_hh": 88634,
+      "gross_hh": 107772,
+      "disposable_hh": 65968,
+      "gives": {
+       "total_m": 27468.0,
+       "income_tax_m": 9790.0,
+       "social_prem_m": 8737.0,
+       "health_prem_m": 8941.0,
+       "total_hh": 33258,
+       "income_tax_hh": 11854,
+       "social_prem_hh": 10579,
+       "health_prem_hh": 10826
+      },
+      "takes": {
+       "total_m": 9080.0,
+       "aow_m": 5145.0,
+       "ins_ben_m": 2131.0,
+       "social_prov_m": 1375.0,
+       "allowances_m": 429.0,
+       "total_hh": 10994,
+       "aow_hh": 6230,
+       "ins_ben_hh": 2580,
+       "social_prov_hh": 1665,
+       "allowances_hh": 519
+      },
+      "net_m": 18388.0,
+      "net_hh": 22264
+     },
+     {
+      "key": "1021130",
+      "en": "W8 (70–80%)",
+      "nl": "W8 (70–80%)",
+      "households_k": 825.9,
+      "primary_m": 70481.0,
+      "gross_m": 90340.0,
+      "disposable_m": 55906.0,
+      "primary_hh": 85338,
+      "gross_hh": 109384,
+      "disposable_hh": 67691,
+      "gives": {
+       "total_m": 27808.0,
+       "income_tax_m": 10857.0,
+       "social_prem_m": 7924.0,
+       "health_prem_m": 9027.0,
+       "total_hh": 33670,
+       "income_tax_hh": 13146,
+       "social_prem_hh": 9594,
+       "health_prem_hh": 10930
+      },
+      "takes": {
+       "total_m": 10435.0,
+       "aow_m": 6967.0,
+       "ins_ben_m": 1926.0,
+       "social_prov_m": 1106.0,
+       "allowances_m": 436.0,
+       "total_hh": 12635,
+       "aow_hh": 8436,
+       "ins_ben_hh": 2332,
+       "social_prov_hh": 1339,
+       "allowances_hh": 528
+      },
+      "net_m": 17373.0,
+      "net_hh": 21035
+     },
+     {
+      "key": "1021140",
+      "en": "W9 (80–90%)",
+      "nl": "W9 (80–90%)",
+      "households_k": 825.9,
+      "primary_m": 75642.0,
+      "gross_m": 98977.0,
+      "disposable_m": 60977.0,
+      "primary_hh": 91587,
+      "gross_hh": 119841,
+      "disposable_hh": 73831,
+      "gives": {
+       "total_m": 31097.0,
+       "income_tax_m": 13960.0,
+       "social_prem_m": 7681.0,
+       "health_prem_m": 9456.0,
+       "total_hh": 37652,
+       "income_tax_hh": 16903,
+       "social_prem_hh": 9300,
+       "health_prem_hh": 11449
+      },
+      "takes": {
+       "total_m": 10939.0,
+       "aow_m": 7747.0,
+       "ins_ben_m": 1847.0,
+       "social_prov_m": 962.0,
+       "allowances_m": 383.0,
+       "total_hh": 13245,
+       "aow_hh": 9380,
+       "ins_ben_hh": 2236,
+       "social_prov_hh": 1165,
+       "allowances_hh": 464
+      },
+      "net_m": 20158.0,
+      "net_hh": 24407
+     },
+     {
+      "key": "1021150",
+      "en": "W10 (top 10%)",
+      "nl": "W10 (hoogste 10%)",
+      "households_k": 825.9,
+      "primary_m": 143932.0,
+      "gross_m": 169830.0,
+      "disposable_m": 104941.0,
+      "primary_hh": 174273,
+      "gross_hh": 205630,
+      "disposable_hh": 127063,
+      "gives": {
+       "total_m": 57418.0,
+       "income_tax_m": 39902.0,
+       "social_prem_m": 7318.0,
+       "health_prem_m": 10198.0,
+       "total_hh": 69522,
+       "income_tax_hh": 48313,
+       "social_prem_hh": 8861,
+       "health_prem_hh": 12348
+      },
+      "takes": {
+       "total_m": 10249.0,
+       "aow_m": 7190.0,
+       "ins_ben_m": 1782.0,
+       "social_prov_m": 957.0,
+       "allowances_m": 320.0,
+       "total_hh": 12409,
+       "aow_hh": 8706,
+       "ins_ben_hh": 2158,
+       "social_prov_hh": 1159,
+       "allowances_hh": 387
+      },
+      "net_m": 47169.0,
+      "net_hh": 57112
+     }
+    ],
+    "source": [
+     {
+      "key": "1013400",
+      "en": "Employees",
+      "nl": "Werknemers",
+      "households_k": 4401.5,
+      "primary_m": 475963.0,
+      "gross_m": 506598.0,
+      "disposable_m": 289894.0,
+      "primary_hh": 108137,
+      "gross_hh": 115097,
+      "disposable_hh": 65863,
+      "gives": {
+       "total_m": 168136.0,
+       "income_tax_m": 61825.0,
+       "social_prem_m": 58496.0,
+       "health_prem_m": 47815.0,
+       "total_hh": 38200,
+       "income_tax_hh": 14046,
+       "social_prem_hh": 13290,
+       "health_prem_hh": 10863
+      },
+      "takes": {
+       "total_m": 23899.0,
+       "aow_m": 2676.0,
+       "ins_ben_m": 7625.0,
+       "social_prov_m": 9818.0,
+       "allowances_m": 3780.0,
+       "total_hh": 5430,
+       "aow_hh": 608,
+       "ins_ben_hh": 1732,
+       "social_prov_hh": 2231,
+       "allowances_hh": 859
+      },
+      "net_m": 144237.0,
+      "net_hh": 32770
+     },
+     {
+      "key": "1013601",
+      "en": "Self-employed",
+      "nl": "Zelfstandigen",
+      "households_k": 829.2,
+      "primary_m": 113760.0,
+      "gross_m": 119927.0,
+      "disposable_m": 81078.0,
+      "primary_hh": 137192,
+      "gross_hh": 144630,
+      "disposable_hh": 97779,
+      "gives": {
+       "total_m": 35726.0,
+       "income_tax_m": 22118.0,
+       "social_prem_m": 5123.0,
+       "health_prem_m": 8485.0,
+       "total_hh": 43085,
+       "income_tax_hh": 26674,
+       "social_prem_hh": 6178,
+       "health_prem_hh": 10233
+      },
+      "takes": {
+       "total_m": 5187.0,
+       "aow_m": 1058.0,
+       "ins_ben_m": 1385.0,
+       "social_prov_m": 1959.0,
+       "allowances_m": 785.0,
+       "total_hh": 6255,
+       "aow_hh": 1276,
+       "ins_ben_hh": 1670,
+       "social_prov_hh": 2363,
+       "allowances_hh": 947
+      },
+      "net_m": 30539.0,
+      "net_hh": 36829
+     },
+     {
+      "key": "1013850",
+      "en": "Pensioners",
+      "nl": "Gepensioneerden",
+      "households_k": 2234.2,
+      "primary_m": 40167.0,
+      "gross_m": 139126.0,
+      "disposable_m": 105650.0,
+      "primary_hh": 17978,
+      "gross_hh": 62271,
+      "disposable_hh": 47288,
+      "gives": {
+       "total_m": 34491.0,
+       "income_tax_m": 17806.0,
+       "social_prem_m": 1401.0,
+       "health_prem_m": 15284.0,
+       "total_hh": 15438,
+       "income_tax_hh": 7970,
+       "social_prem_hh": 627,
+       "health_prem_hh": 6841
+      },
+      "takes": {
+       "total_m": 49397.0,
+       "aow_m": 44248.0,
+       "ins_ben_m": 1456.0,
+       "social_prov_m": 612.0,
+       "allowances_m": 3081.0,
+       "total_hh": 22109,
+       "aow_hh": 19805,
+       "ins_ben_hh": 652,
+       "social_prov_hh": 274,
+       "allowances_hh": 1379
+      },
+      "net_m": -14906.0,
+      "net_hh": -6672
+     },
+     {
+      "key": "1013800",
+      "en": "Disability benefits",
+      "nl": "Arbeidsongeschiktheid",
+      "households_k": 283.0,
+      "primary_m": 2600.0,
+      "gross_m": 14977.0,
+      "disposable_m": 9726.0,
+      "primary_hh": 9187,
+      "gross_hh": 52922,
+      "disposable_hh": 34367,
+      "gives": {
+       "total_m": 5449.0,
+       "income_tax_m": 1053.0,
+       "social_prem_m": 2256.0,
+       "health_prem_m": 2140.0,
+       "total_hh": 19254,
+       "income_tax_hh": 3721,
+       "social_prem_hh": 7972,
+       "health_prem_hh": 7562
+      },
+      "takes": {
+       "total_m": 10331.0,
+       "aow_m": 218.0,
+       "ins_ben_m": 8614.0,
+       "social_prov_m": 777.0,
+       "allowances_m": 722.0,
+       "total_hh": 36505,
+       "aow_hh": 770,
+       "ins_ben_hh": 30438,
+       "social_prov_hh": 2746,
+       "allowances_hh": 2551
+      },
+      "net_m": -4882.0,
+      "net_hh": -17251
+     },
+     {
+      "key": "1013750",
+      "en": "Unemployment benefits",
+      "nl": "Werkloosheid",
+      "households_k": 33.8,
+      "primary_m": 428.0,
+      "gross_m": 1654.0,
+      "disposable_m": 1074.0,
+      "primary_hh": 12663,
+      "gross_hh": 48935,
+      "disposable_hh": 31775,
+      "gives": {
+       "total_m": 596.0,
+       "income_tax_m": 122.0,
+       "social_prem_m": 243.0,
+       "health_prem_m": 231.0,
+       "total_hh": 17633,
+       "income_tax_hh": 3609,
+       "social_prem_hh": 7189,
+       "health_prem_hh": 6834
+      },
+      "takes": {
+       "total_m": 1024.0,
+       "aow_m": 18.0,
+       "ins_ben_m": 850.0,
+       "social_prov_m": 90.0,
+       "allowances_m": 66.0,
+       "total_hh": 30296,
+       "aow_hh": 533,
+       "ins_ben_hh": 25148,
+       "social_prov_hh": 2663,
+       "allowances_hh": 1953
+      },
+      "net_m": -428.0,
+      "net_hh": -12663
+     },
+     {
+      "key": "1013950",
+      "en": "Social assistance",
+      "nl": "Bijstand",
+      "households_k": 273.5,
+      "primary_m": 478.0,
+      "gross_m": 7876.0,
+      "disposable_m": 6420.0,
+      "primary_hh": 1748,
+      "gross_hh": 28797,
+      "disposable_hh": 23473,
+      "gives": {
+       "total_m": 1968.0,
+       "income_tax_m": 211.0,
+       "social_prem_m": 478.0,
+       "health_prem_m": 1279.0,
+       "total_hh": 7196,
+       "income_tax_hh": 771,
+       "social_prem_hh": 1748,
+       "health_prem_hh": 4676
+      },
+      "takes": {
+       "total_m": 7867.0,
+       "aow_m": 26.0,
+       "ins_ben_m": 88.0,
+       "social_prov_m": 6242.0,
+       "allowances_m": 1511.0,
+       "total_hh": 28764,
+       "aow_hh": 95,
+       "ins_ben_hh": 322,
+       "social_prov_hh": 22823,
+       "allowances_hh": 5525
+      },
+      "net_m": -5899.0,
+      "net_hh": -21569
+     }
+    ],
+    "age": [
+     {
+      "key": "A025340",
+      "en": "Under 25",
+      "nl": "Tot 25 jaar",
+      "households_k": 399.7,
+      "primary_m": 10743.0,
+      "gross_m": 12804.0,
+      "disposable_m": 8944.0,
+      "primary_hh": 26878,
+      "gross_hh": 32034,
+      "disposable_hh": 22377,
+      "gives": {
+       "total_m": 3630.0,
+       "income_tax_m": 555.0,
+       "social_prem_m": 1425.0,
+       "health_prem_m": 1650.0,
+       "total_hh": 9082,
+       "income_tax_hh": 1389,
+       "social_prem_hh": 3565,
+       "health_prem_hh": 4128
+      },
+      "takes": {
+       "total_m": 2440.0,
+       "aow_m": 16.0,
+       "ins_ben_m": 156.0,
+       "social_prov_m": 1552.0,
+       "allowances_m": 716.0,
+       "total_hh": 6105,
+       "aow_hh": 40,
+       "ins_ben_hh": 390,
+       "social_prov_hh": 3883,
+       "allowances_hh": 1791
+      },
+      "net_m": 1190.0,
+      "net_hh": 2977
+     },
+     {
+      "key": "A025343",
+      "en": "25 to 45",
+      "nl": "25 tot 45 jaar",
+      "households_k": 2563.4,
+      "primary_m": 239582.0,
+      "gross_m": 258931.0,
+      "disposable_m": 153824.0,
+      "primary_hh": 93463,
+      "gross_hh": 101011,
+      "disposable_hh": 60008,
+      "gives": {
+       "total_m": 82696.0,
+       "income_tax_m": 30421.0,
+       "social_prem_m": 28269.0,
+       "health_prem_m": 24006.0,
+       "total_hh": 32260,
+       "income_tax_hh": 11867,
+       "social_prem_hh": 11028,
+       "health_prem_hh": 9365
+      },
+      "takes": {
+       "total_m": 18136.0,
+       "aow_m": 326.0,
+       "ins_ben_m": 4924.0,
+       "social_prov_m": 10273.0,
+       "allowances_m": 2613.0,
+       "total_hh": 7075,
+       "aow_hh": 127,
+       "ins_ben_hh": 1921,
+       "social_prov_hh": 4008,
+       "allowances_hh": 1019
+      },
+      "net_m": 64560.0,
+      "net_hh": 25185
+     },
+     {
+      "key": "A025351",
+      "en": "45 to 65",
+      "nl": "45 tot 65 jaar",
+      "households_k": 2915.1,
+      "primary_m": 333393.0,
+      "gross_m": 371621.0,
+      "disposable_m": 220977.0,
+      "primary_hh": 114368,
+      "gross_hh": 127481,
+      "disposable_hh": 75804,
+      "gives": {
+       "total_m": 123456.0,
+       "income_tax_m": 54374.0,
+       "social_prem_m": 35935.0,
+       "health_prem_m": 33147.0,
+       "total_hh": 42351,
+       "income_tax_hh": 18653,
+       "social_prem_hh": 12327,
+       "health_prem_hh": 11371
+      },
+      "takes": {
+       "total_m": 28293.0,
+       "aow_m": 1563.0,
+       "ins_ben_m": 12886.0,
+       "social_prov_m": 9890.0,
+       "allowances_m": 3954.0,
+       "total_hh": 9706,
+       "aow_hh": 536,
+       "ins_ben_hh": 4420,
+       "social_prov_hh": 3393,
+       "allowances_hh": 1356
+      },
+      "net_m": 95163.0,
+      "net_hh": 32645
+     },
+     {
+      "key": "A025359",
+      "en": "65 and older",
+      "nl": "65 jaar of ouder",
+      "households_k": 2380.8,
+      "primary_m": 50206.0,
+      "gross_m": 151243.0,
+      "disposable_m": 113684.0,
+      "primary_hh": 21088,
+      "gross_hh": 63526,
+      "disposable_hh": 47750,
+      "gives": {
+       "total_m": 37720.0,
+       "income_tax_m": 17906.0,
+       "social_prem_m": 2637.0,
+       "health_prem_m": 17177.0,
+       "total_hh": 15843,
+       "income_tax_hh": 7521,
+       "social_prem_hh": 1108,
+       "health_prem_hh": 7215
+      },
+      "takes": {
+       "total_m": 52940.0,
+       "aow_m": 46398.0,
+       "ins_ben_m": 2184.0,
+       "social_prov_m": 1069.0,
+       "allowances_m": 3289.0,
+       "total_hh": 22236,
+       "aow_hh": 19488,
+       "ins_ben_hh": 917,
+       "social_prov_hh": 449,
+       "allowances_hh": 1381
+      },
+      "net_m": -15220.0,
+      "net_hh": -6393
+     }
+    ]
    }
   }
  },

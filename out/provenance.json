@@ -219,6 +219,11 @@
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/rekenkamer.json"
   },
   {
+   "name": "revenues.json",
+   "bytes": 42204,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/revenues.json"
+  },
+  {
    "name": "seats.json",
    "bytes": 1688,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/seats.json"
