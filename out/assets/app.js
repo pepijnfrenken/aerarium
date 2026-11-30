@@ -2341,68 +2341,202 @@
     }
   };
 
-  // Exact text-node / label translations for dynamic cards, dossiers, sub-tabs, and section headings
-  var NL_PHRASES = [
-    ['Toggle (up to 4):', 'Kies (max. 4):'],
-    ['Metric', 'Maatstaf'],
-    ['2025 Election Gifts', 'Giften verkiezing 2025'],
-    ['Private Gifts (2022–24)', 'Particuliere giften (2022–24)'],
-    ['State Subsidy (2022–24)', 'Rijkssubsidie (2022–24)'],
-    ['PRO (GL + PvdA) Combined', 'PRO (GL + PvdA) samen'],
-    ['State Subsidy (22–24)', 'Rijkssubsidie (22–24)'],
-    ['Private Gifts (22–24)', 'Particuliere giften (22–24)'],
-    ['Gift Share (22–24)', 'Giftaandeel (22–24)'],
-    ['Gift Share (gross)', 'Giftaandeel (bruto)'],
-    ['Entity Share of Gifts', 'Aandeel rechtspersonen'],
-    ['2022–24 Subtotal', 'Subtotaal 2022–24'],
-    ['Year by year (2022–2024)', 'Per jaar (2022–2024)'],
-    ['Who gave (2022–24 donor typology)', 'Wie gaf (donortypologie 2022–24)'],
-    ['Largest disclosed donors (2022–24)', 'Grootste gemelde donateurs (2022–24)'],
-    ['Gift-receiving neveninstellingen', 'Neveninstellingen met giften'],
-    ['+ Compare', '+ Vergelijk'],
-    ['✓ Comparing', '✓ In vergelijking'],
-    ['Expenditure Axis (2024)', 'Uitgaven-as (2024)'],
-    ['Programme Spending', 'Programma-uitgaven'],
-    ['2024 Programme Spending', 'Programma-uitgaven 2024'],
-    ['Personnel Instrument', 'Personeelsinstrument'],
-    ['Register Join (Vocabulary)', 'Koppeling registers (vocabulaire)'],
-    ['Financial & Transfers', 'Financieel & overdrachten'],
-    ['Rekenkamer Titles', 'Rekenkamer-titels'],
-    ['Rekenkamer Attachments', 'Rekenkamer-koppelingen'],
-    ['Share of National', 'Aandeel nationaal'],
-    ['Outside-Appropriation', 'Buiten begroting'],
-    ['Gifts & Debts', 'Giften & schulden'],
-    ['Per Seat', 'Per zetel'],
-    ['Creditors', 'Schuldeisers'],
-    ['Media & Advertising', 'Media & reclame'],
-    ['Who Gives (Typology)', 'Wie geeft (typologie)'],
-    ['Donors in More Than One Place', 'Donateurs bij meerdere partijen'],
-    ['a · Entities receiving gifts', 'a · Instellingen die giften ontvingen'],
-    ['b · NFRP state money (ch. V)', 'b · NFRP-rijksgeld (hfdst. V)'],
-    ['c · What they actually do', 'c · Wat ze feitelijk doen'],
-    ['How to read / What is missing', 'Leeswijzer / Wat ontbreekt'],
-    ['Findings & Probes', 'Bevindingen & probes'],
-    ['Data Artifacts', 'Databestanden'],
-    ['What this page does not show', 'Wat deze pagina niet toont'],
-    ['The latest year: 2025', 'Het meest recente jaar: 2025'],
-    ['The money map, per party', 'De geldkaart, per partij'],
-    ['Who gives', 'Wie geeft'],
-    ['Donors in more than one place', 'Donateurs bij meerdere partijen'],
-    ['The neveninstellingen layer', 'De laag van neveninstellingen'],
-    ['Budget context, 2016–2026', 'Begrotingscontext, 2016–2026'],
-    ['How to read this / what is missing', 'Leeswijzer / wat ontbreekt'],
-    ['Where every number on this page comes from', 'Waar elk getal op deze pagina vandaan komt'],
-    ['What a ministry spends, and what the register cannot see', 'Wat een ministerie uitgeeft en wat het register niet ziet'],
-    ['Where the two registers can and cannot be joined', 'Waar de twee registers wel en niet aansluiten'],
-    ['The money the appropriation never carried', 'Het geld dat nooit op de begroting stond'],
-    ['Rung 6: the audit trail has a corpus, not a verdict', 'Trede 6: de controleketen heeft een corpus, geen oordeel']
+  // Exact text translations for labels, headers, buttons, and table cells
+  var NL_EXACT = {
+    'Toggle (up to 4):': 'Kies (max. 4):',
+    'Metric': 'Maatstaf',
+    '2025 Election Gifts': 'Giften verkiezing 2025',
+    'Private Gifts (2022–24)': 'Particuliere giften (2022–24)',
+    'State Subsidy (2022–24)': 'Rijkssubsidie (2022–24)',
+    'PRO (GL + PvdA) Combined': 'PRO (GL + PvdA) samen',
+    'State Subsidy (22–24)': 'Rijkssubsidie (22–24)',
+    'Private Gifts (22–24)': 'Particuliere giften (22–24)',
+    'Gift Share (22–24)': 'Giftaandeel (22–24)',
+    'Gift Share (gross)': 'Giftaandeel (bruto)',
+    'Entity Share of Gifts': 'Aandeel rechtspersonen',
+    '2022–24 Subtotal': 'Subtotaal 2022–24',
+    'Year by year (2022–2024)': 'Per jaar (2022–2024)',
+    'Who gave (2022–24 donor typology)': 'Wie gaf (donortypologie 2022–24)',
+    'Largest disclosed donors (2022–24)': 'Grootste gemelde donateurs (2022–24)',
+    'Gift-receiving neveninstellingen': 'Neveninstellingen met giften',
+    '+ Compare': '+ Vergelijk',
+    '✓ Comparing': '✓ In vergelijking',
+    'Programme Spending': 'Programma-uitgaven',
+    'Programme spending': 'Programma-uitgaven',
+    'Personnel Instrument': 'Personeelsinstrument',
+    'Register Join (Vocabulary)': 'Koppeling registers (vocabulaire)',
+    'Financial & Transfers': 'Financieel & overdrachten',
+    'Rekenkamer Titles': 'Rekenkamer-titels',
+    'Rekenkamer Attachments': 'Rekenkamer-koppelingen',
+    'Share of National': 'Aandeel nationaal',
+    'Outside-Appropriation': 'Buiten begroting',
+    'Policy articles': 'Beleidsartikelen',
+    'Instruments': 'Instrumenten',
+    '2024–2027 trajectory (JV realised vs OWB plan)': 'Verloop 2024–2027 (JV gerealiseerd vs. OWB plan)',
+    'Less loans & inter-chapter transfers': 'Excl. leningen & overdrachten tussen hoofdstukken',
+    'Excluded from programme': 'Uitgesloten van programma-uitgaven',
+    'Title-vocabulary attachments': 'Koppelingen op titelwoordenschat',
+    'No personnel row': 'Geen personeelsregel',
+    'No personnel row in JV': 'Geen personeelsregel in JV',
+    'not published': 'niet gepubliceerd',
+    'not measured': 'niet gemeten',
+    'none': 'geen',
+    'absent': 'afwezig',
+    'no seat': 'geen zetel',
+    'partial': 'deels',
+    'no filing': 'geen opgave',
+    'of two-source subtotal': 'van tweebronnen-subtotaal',
+    'no 2025 filing': 'geen opgave 2025',
+    'Joint list': 'Gezamenlijke lijst',
+    'Realised JV': 'Gerealiseerd JV',
+    'Budget OWB': 'Begroting OWB',
+    'Plan OWB': 'Plan OWB',
+    '2024 → 2025 (Realised JV)': '2024 → 2025 (Gerealiseerd JV)',
+    '2025 → 2026 (Budget OWB)': '2025 → 2026 (Begroting OWB)',
+    '2026 → 2027 (Plan OWB)': '2026 → 2027 (Plan OWB)',
+    '2025 → 2027 (2-yr Plan OWB)': '2025 → 2027 (2-jaarsplan OWB)',
+    'No further sub-parts published on this article.': 'Geen nadere artikelonderdelen gepubliceerd.',
+    'Gifts & Debts': 'Giften & schulden',
+    'Per Seat': 'Per zetel',
+    'Creditors': 'Schuldeisers',
+    'Media & Advertising': 'Media & reclame',
+    'Who Gives (Typology)': 'Wie geeft (typologie)',
+    'Donors in More Than One Place': 'Donateurs bij meerdere partijen',
+    'a · Entities receiving gifts': 'a · Instellingen die giften ontvingen',
+    'b · NFRP state money (ch. V)': 'b · NFRP-rijksgeld (hfdst. V)',
+    'c · What they actually do': 'c · Wat ze feitelijk doen',
+    'How to read / What is missing': 'Leeswijzer / Wat ontbreekt',
+    'Findings & Probes': 'Bevindingen & probes',
+    'Data Artifacts': 'Databestanden',
+    'What this page does not show': 'Wat deze pagina niet toont',
+    'The latest year: 2025': 'Het meest recente jaar: 2025',
+    'The money map, per party': 'De geldkaart, per partij',
+    'Who gives': 'Wie geeft',
+    'Donors in more than one place': 'Donateurs bij meerdere partijen',
+    'The neveninstellingen layer': 'De laag van neveninstellingen',
+    'Budget context, 2016–2026': 'Begrotingscontext, 2016–2026',
+    'How to read this / what is missing': 'Leeswijzer / wat ontbreekt',
+    'Where every number on this page comes from': 'Waar elk getal op deze pagina vandaan komt',
+    'What a ministry spends, and what the register cannot see': 'Wat een ministerie uitgeeft en wat het register niet ziet',
+    'Where the two registers can and cannot be joined': 'Waar de twee registers wel en niet aansluiten',
+    'The money the appropriation never carried': 'Het geld dat nooit op de begroting stond',
+    'Rung 6: the audit trail has a corpus, not a verdict': 'Trede 6: de controleketen heeft een corpus, geen oordeel',
+    'a · Spending, not the chapter total': 'a · Uitgaven, niet het hoofdstuktotaal',
+    'b · The largest chapters by programme spending': 'b · De grootste hoofdstukken naar programma-uitgaven',
+    'a · Which chapters the title rule reaches': 'a · Welke hoofdstukken de titelregel bereikt',
+    'a · What it comes to per seat': 'a · Wat het neerkomt per zetel',
+    'b · What the debt is owed to': 'b · Aan wie de schuld openstaat',
+    'c · What is owed to media and advertising suppliers': 'c · Wat openstaat bij media- en reclameleveranciers',
+    'a · Entities that received gifts': 'a · Instellingen die giften ontvingen',
+    'b · NFRP state money, chapter V': 'b · NFRP-rijksgeld, hoofdstuk V',
+    'c · What the named entities actually do': 'c · Wat de genoemde instellingen doen',
+    // Table headers & row labels
+    'Party': 'Partij',
+    'List': 'Lijst',
+    'Creditor': 'Schuldeiser',
+    'Owed': 'Openstaand',
+    'Period covered': 'Periode',
+    'Filed as': 'Ingediend als',
+    'Gifts, 2025 to election': 'Giften 2025 t/m verkiezing',
+    'Gifts per seat': 'Giften per zetel',
+    'Largest single creditor': 'Grootste schuldeiser',
+    'Share of its disclosed debt': 'Aandeel gemelde schuld',
+    'Income, stacked': 'Inkomsten, gestapeld',
+    'Donor (as published)': 'Donateur (zoals gepubliceerd)',
+    'Year': 'Jaar',
+    'Parties': 'Partijen',
+    'Amount per party': 'Bedrag per partij',
+    'Total': 'Totaal',
+    'All parties': 'Alle partijen',
+    'All entities': 'Alle instellingen',
+    'Entity (as published)': 'Instelling (zoals gepubliceerd)',
+    'Party on the edge': 'Partij op de regel',
+    'Relative total': 'Relatief totaal',
+    'Gifts received': 'Ontvangen giften',
+    'Gift edges': 'Giftregels',
+    'Entity': 'Instelling',
+    'Filed by': 'Gemeld door',
+    'What it does': 'Wat het doet',
+    'Type': 'Type',
+    'Basis': 'Bron',
+    'r4 status': 'r4-status',
+    'Line': 'Post',
+    'Chapter': 'Hoofdstuk',
+    'Instrument label': 'Instrumentlabel',
+    'Expenditure': 'Uitgaven',
+    'Share': 'Aandeel',
+    'How much of expenditure can be compared': 'Welk deel van de uitgaven vergelijkbaar is',
+    'Overshoot class': 'Overschrijdingsklasse',
+    'Groups': 'Groepen',
+    'Excess': 'Overschrijding',
+    'Chapter and instrument': 'Hoofdstuk en instrument',
+    'Factor': 'Factor',
+    'Publication form': 'Publicatievorm',
+    'Publications': 'Publicaties',
+    'Chapter attachments': 'Hoofdstukkoppelingen',
+    'Title-vocabulary attachments': 'Koppelingen op titelwoordenschat',
+    'Finding': 'Bevinding',
+    'Probe': 'Probe',
+    'What it establishes': 'Wat het vaststelt',
+    'Artifact': 'Bestand',
+    'Size': 'Grootte',
+    'Expenditure axis (vuo = U)': 'Uitgaven-as (vuo = U)',
+    'less financial transactions': 'minus financiële transacties',
+    'less inter-chapter transfers': 'minus overdrachten tussen hoofdstukken',
+    'programme spending': 'programma-uitgaven',
+    'of which personnel instrument': 'waarvan personeelsinstrument',
+    'carries a type the recipient register also prints': 'heeft een type dat ook in het ontvangersregister staat',
+    'policy instrument name the register never prints': 'beleidsinstrumentnaam die het register nooit gebruikt',
+    'blank, or the literal "0"': 'leeg, of letterlijk "0"',
+    'total realised expenditure': 'totale gerealiseerde uitgaven',
+    'a label appears on both sides, any year, any chapter': 'een label komt aan beide kanten voor (elk jaar/hoofdstuk)',
+    'the year, chapter and instrument type coincide': 'jaar, hoofdstuk en instrumenttype komen overeen',
+    'the same, without the two outside-appropriation types': 'idem, zonder de twee buiten-begrotingstypes',
+    'financed outside the appropriation': 'buiten de begroting gefinancierd',
+    'chapter-transfer structure': 'overdrachtsstructuur tussen hoofdstukken',
+    'unexplained': 'onverklaard',
+    'total': 'totaal',
+    'publications carrying at least one attachment': 'publicaties met minstens één koppeling',
+    'body text read': 'broodtekst gelezen',
+    'Realised expenditure (2016–2025) by instrument-label vocabulary': 'Gerealiseerde uitgaven (2016–2025) naar instrumentvocabulaire',
+    'AERARIUM · parties and gifts': 'AERARIUM · partijen en giften',
+    'AERARIUM · the Rijk': 'AERARIUM · het Rijk'
+  };
+
+  // Pattern replacements for dynamic HTML/text strings (phase banners, subtitles, shift notes, dossier headers)
+  var NL_REGEX = [
+    [/^Expenditure Axis \((\d{4}) (JV|OWB)\)$/g, 'Uitgaven-as ($1 $2)'],
+    [/^What it spends on \((\d{4}) (JV|OWB)\)$/g, 'Waar het geld heen gaat ($1 $2)'],
+    [/^Outside-appropriation overshoots \(2017–24, (\d+) groups\)$/g, 'Buiten-begroting overschrijdingen (2017–24, $1 groepen)'],
+    [/^(\d{4}) (JV|OWB) Programme$/g, 'Programma-uitgaven $1 $2'],
+    [/^vuo = U \((realised|proposed budget)\), (\d+) chapters$/g, function(_, m, n){ return 'vuo = U (' + (m === 'realised' ? 'gerealiseerd' : 'begrotingsvoorstel') + '), ' + n + ' hoofdstukken'; }],
+    [/^([\d.,]+%|n\/a) of programme \(where reported\)$/g, '$1 van programma-uitgaven (waar gemeld)'],
+    [/^2016–2025 JV · 50\.4% policy labels$/g, '2016–2025 JV · 50,4% beleidslabels'],
+    [/^1 Jan – 29 Oct 2025 \(incl\. (.+) in final 3 wks\)$/g, '1 jan – 29 okt 2025 (incl. $1 laatste 3 wkn)'],
+    [/^([\d,]+) donor labels · 18 positive filers$/g, '$1 donateurlabels · 18 partijen met giften'],
+    [/^Wfpp payouts across (\d+) parties$/g, 'Wfpp-uitkeringen aan $1 partijen'],
+    [/^Merged 1 Jul 2026 · largest in 2022–24 window$/g, 'Gefuseerd 1 jul 2026 · grootste in 2022–24'],
+    [/^Budget Chapter ([^·]+) · (\d{4}) (JV|OWB) \((realised|proposed)\) · ([^ ]+) of national programme$/g, function(_, ch, y, f, st, sh){ return 'Begrotingshoofdstuk ' + ch.trim() + ' · ' + y + ' ' + f + ' (' + (st === 'realised' ? 'gerealiseerd' : 'voorgesteld') + ') · ' + sh + ' van programma-uitgaven'; }],
+    [/^2022–24 two-source subtotal(.*)$/g, function(_, rest){ return 'Tweebronnen-subtotaal 2022–24' + rest.replace(/seats \(2025\)/g, 'zetels (2025)'); }],
+    [/^(\d+(?: \([^)]+\))?) seats \(2025\)$/g, '$1 zetels (2025)'],
+    [/^([\d.,]+%) of chapter programme$/g, '$1 van programma-uitgaven hoofdstuk'],
+    [/^New or no (\d{4}) (JV|OWB) baseline:$/g, 'Nieuw of geen $1 $2-basis:'],
+    [/^No outside-appropriation overshoot groups recorded for (.+) \(chapter ([^)]+)\) in the 2017–2024 register\.$/g, 'Geen buiten-begroting overschrijdingen geregistreerd voor $1 (hoofdstuk $2) in het ontvangersregister 2017–2024.'],
+    [/<b>2025 Realised \(JV\):<\/b> actual annual-account expenditure from Rijksfinanciën \(CC-0\)\. Includes new 2025 ministries AenM \(XX\), VRO \(XXII\), and KGG \(XXIII\)\./g, '<b>2025 Gerealiseerd (JV):</b> werkelijke jaarverslaguitgaven van Rijksfinanciën (CC-0). Inclusief de nieuwe 2025-ministeries AenM (XX), VRO (XXII) en KGG (XXIII).'],
+    [/<b>2026 Proposed Budget \(OWB\):<\/b> budgeted ceiling, <b>not<\/b> realised spending\. From 2025 OWB onward, VWS \(XVI\) includes ~€ 100 bn of premium-financed healthcare \(Zvw\/Wlz\)\./g, '<b>2026 Begroting (OWB):</b> begroot plafond, <b>geen</b> gerealiseerde uitgaven. Vanaf 2025 OWB bevat VWS (XVI) ~€ 100 mld premiegefinancierde zorg (Zvw/Wlz).'],
+    [/<b>2027 Proposed Plan \(OWB\):<\/b> draft budget plan only — subject to parliamentary amendment and supplementary budgets, <b>not<\/b> realised spending\./g, '<b>2027 Plan (OWB):</b> uitsluitend ontwerpbegroting — onder voorbehoud van amendementen en suppletoire wetten, <b>geen</b> gerealiseerde uitgaven.'],
+    [/<b>2024 Realised \(JV\):<\/b> latest year with full recipient-register \(Rung 4\) overlap \(2017–2024\) and pre-split ministry structure\./g, '<b>2024 Gerealiseerd (JV):</b> laatste jaar met volledige overlap met het ontvangersregister (Trede 4, 2017–2024) en de oude ministerie-indeling.'],
+    [/Comparing <b>(\d{4}) (JV|OWB)<\/b> → <b>(\d{4}) (JV|OWB)<\/b> \(same phase; (proposed budget plans, not realised expenditure|realised annual accounts)\)\. Chapters absent in (\d{4}) are listed separately below rather than treated as € 0\. Click any row to open its dossier\./g, function(_, y1, f1, y2, f2, kind, y1b){ return 'Vergelijking <b>' + y1 + ' ' + f1 + '</b> → <b>' + y2 + ' ' + f2 + '</b> (zelfde fase; ' + (kind.indexOf('proposed') >= 0 ? 'begrotingsplannen, geen gerealiseerde uitgaven' : 'gerealiseerde jaarverslagen') + '). Hoofdstukken zonder ' + y1b + '-basis staan hieronder apart in plaats van als € 0. Klik op een rij voor het dossier.'; }],
+    [/<b>Accounting scope:<\/b> From 2025 OWB onward, VWS includes ~€ 100 bn of premium-financed healthcare \(Zvw\/Wlz\) inside OWB, whereas JV reports only the ~€ 16 bn appropriated budget\./g, '<b>Boekingsverschil:</b> Vanaf 2025 OWB neemt VWS ~€ 100 mld premiegefinancierde zorg (Zvw/Wlz) op in de OWB, terwijl het JV alleen de ~€ 16 mld begrote uitgaven toont.'],
+    [/<b>Merger note:<\/b> GroenLinks and PvdA campaigned on one list from 2023 and merged into <b>PRO \(Progressief Nederland\)<\/b> on 1 July 2026\. Add both to Compare to see them together\./g, '<b>Fusienoot:</b> GroenLinks en PvdA voerden sinds 2023 gezamenlijk campagne en fuseerden op 1 juli 2026 tot <b>PRO (Progressief Nederland)</b>. Voeg beide toe aan Vergelijk om ze naast elkaar te zien.'],
+    [/<b>Disclosure note:<\/b> PVV has no row in the state subsidy table \(its reports state €0 subsidies received\)\. Gift share of a two-source subtotal is suppressed because one component is absent\./g, '<b>Meldingsnoot:</b> PVV staat niet in de subsidietabel (haar jaarverslagen melden € 0 ontvangen subsidie). Het giftaandeel is weggelaten omdat één component ontbreekt.'],
+    [/Click any (party|ministry) chip above, pick a preset, or click <b>\+ Compare<\/b> in a dossier to compare up to 4 (items|chapters) side by side\./g, 'Klik hierboven op een chip, kies een voorbeeld of klik op <b>+ Vergelijk</b> in een dossier om tot 4 naast elkaar te vergelijken.']
   ];
 
-  var NL_MAP = {}, EN_MAP = {};
-  NL_PHRASES.forEach(function(pair){
-    NL_MAP[pair[0]] = pair[1];
-    EN_MAP[pair[1]] = pair[0];
-  });
+  // Key long prose blocks translated by element ID
+  var NL_BY_ID = {
+    'st-join-src': null
+  };
 
   function getSavedLang(){
     var q = (window.location && window.location.search) || '';
@@ -2416,64 +2550,126 @@
   }
 
   var curLang = 'en';
+  var isApplying = false;
 
-  function swapLabelsInSubtree(root, toLang){
+  function translateText(s){
+    if (!s) return s;
+    var trimmed = s.trim();
+    if (NL_EXACT[trimmed]) return NL_EXACT[trimmed];
+    var out = trimmed;
+    for (var i = 0; i < NL_REGEX.length; i++) {
+      out = out.replace(NL_REGEX[i][0], NL_REGEX[i][1]);
+    }
+    return out;
+  }
+
+  function translateElement(el, toLang, useHtml){
+    if (!el || !el.dataset) return;
+    if (toLang === 'nl') {
+      if (useHtml) {
+        var curH = el.innerHTML;
+        var origH = el.dataset.enHtml || curH;
+        var nextH = translateText(origH);
+        if (nextH !== origH) {
+          el.dataset.enHtml = origH;
+          if (curH !== nextH) el.innerHTML = nextH;
+        }
+      } else {
+        var curT = el.textContent;
+        var origT = el.dataset.enText || curT;
+        var nextT = translateText(origT);
+        if (nextT !== origT) {
+          el.dataset.enText = origT;
+          if (curT !== nextT) el.textContent = nextT;
+        }
+      }
+    } else {
+      if (useHtml && el.dataset.enHtml) {
+        el.innerHTML = el.dataset.enHtml;
+        delete el.dataset.enHtml;
+      } else if (!useHtml && el.dataset.enText) {
+        el.textContent = el.dataset.enText;
+        delete el.dataset.enText;
+      }
+    }
+  }
+
+  function translateSubtree(root, toLang){
     if (!root || !root.querySelectorAll) return;
-    var map = toLang === 'nl' ? NL_MAP : EN_MAP;
-    var sels = '.kpi-label, .dl, .d-block h4, .cmp-btn, .compare-picker-lbl, .cmp-metric-col, .cmp-m, .stbtn, .sec-head h2';
-    Array.prototype.slice.call(root.querySelectorAll(sels)).forEach(function(el){
-      var txt = (el.textContent || '').trim();
-      if (map[txt]) el.textContent = map[txt];
+    var textSels = [
+      '.kpi-label', '.kpi-sub', '.dl', '.ds', '.dv', '.d-block h4', '.dossier-sub',
+      '.cmp-btn', '.compare-picker-lbl', '.cmp-metric-col', '.cmp-m', '.cmp-col-sub',
+      '.cmp-cell-val span', '.stbtn', '.sec-head h2', '.subhead h3', '.phase-tag',
+      '#state-shift-pills .mpill', '#state-shift-new > span:first-child',
+      '.art-tab', '.art-parts .muted', '.d-tcol .dt-v',
+      'th', 'tbody th', 'td .na', 'td .muted', 'footer span:first-child',
+      '#st-join-visual > div:first-child'
+    ].join(', ');
+    Array.prototype.slice.call(root.querySelectorAll(textSels)).forEach(function(el){
+      // Skip th that contain child <span class="unit"> so we don't wipe the unit span
+      if (el.tagName === 'TH' && el.children && el.children.length > 0) return;
+      translateElement(el, toLang, false);
+    });
+
+    var htmlSels = '#state-phase-banner, #state-shift-note, .d-note, #party-compare-grid > .panelnote, #state-compare-grid > .panelnote';
+    Array.prototype.slice.call(root.querySelectorAll(htmlSels)).forEach(function(el){
+      translateElement(el, toLang, true);
     });
   }
 
   function applyLang(lang){
-    curLang = (lang === 'nl') ? 'nl' : 'en';
-    var dict = I18N[curLang];
-    if (document.documentElement) document.documentElement.lang = curLang;
-    try { if (window.localStorage) window.localStorage.setItem('aerarium_lang', curLang); } catch (e) {}
+    isApplying = true;
+    try {
+      curLang = (lang === 'nl') ? 'nl' : 'en';
+      var dict = I18N[curLang];
+      if (document.documentElement) document.documentElement.lang = curLang;
+      try { if (window.localStorage) window.localStorage.setItem('aerarium_lang', curLang); } catch (e) {}
 
-    Array.prototype.slice.call(document.querySelectorAll('[data-i18n]') || []).forEach(function(el){
-      var k = el.getAttribute('data-i18n');
-      if (dict[k]) el.textContent = dict[k];
-    });
-    Array.prototype.slice.call(document.querySelectorAll('[data-i18n-html]') || []).forEach(function(el){
-      var k = el.getAttribute('data-i18n-html');
-      if (dict[k]) el.innerHTML = dict[k];
-    });
+      Array.prototype.slice.call(document.querySelectorAll('[data-i18n]') || []).forEach(function(el){
+        var k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      Array.prototype.slice.call(document.querySelectorAll('[data-i18n-html]') || []).forEach(function(el){
+        var k = el.getAttribute('data-i18n-html');
+        if (dict[k]) el.innerHTML = dict[k];
+      });
 
-    // Keep toggle button labels synced with open/show-all state
-    var srcBtn = document.getElementById('src-toggle');
-    var srcDrawer = document.getElementById('src-drawer');
-    if (srcBtn && srcDrawer) {
-      var isOpen = srcDrawer.classList && srcDrawer.classList.contains('open');
-      srcBtn.textContent = isOpen ? dict.src_open : dict.src_closed;
+      var srcBtn = document.getElementById('src-toggle');
+      var srcDrawer = document.getElementById('src-drawer');
+      if (srcBtn && srcDrawer) {
+        var isOpen = srcDrawer.classList && srcDrawer.classList.contains('open');
+        srcBtn.textContent = isOpen ? dict.src_open : dict.src_closed;
+      }
+      var allBtn = document.getElementById('show-all-btn');
+      if (allBtn && document.body && document.body.classList) {
+        var isAll = document.body.classList.contains('show-all');
+        allBtn.textContent = isAll ? dict.back_tabs : dict.show_all;
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll('.lang-btn[data-lang]') || []).forEach(function(b){
+        var on = b.getAttribute('data-lang') === curLang;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      translateSubtree(document, curLang);
+    } finally {
+      isApplying = false;
     }
-    var allBtn = document.getElementById('show-all-btn');
-    if (allBtn && document.body && document.body.classList) {
-      var isAll = document.body.classList.contains('show-all');
-      allBtn.textContent = isAll ? dict.back_tabs : dict.show_all;
-    }
-
-    Array.prototype.slice.call(document.querySelectorAll('.lang-btn[data-lang]') || []).forEach(function(b){
-      var on = b.getAttribute('data-lang') === curLang;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-
-    swapLabelsInSubtree(document, curLang);
   }
 
-  // Re-apply dynamic label translations whenever explorer dossiers/compare re-render
+  // Re-apply NL translations whenever any interactive explorer panel updates
   if (typeof MutationObserver === 'function') {
-    ['party-dossier', 'party-compare-box', 'state-dossier', 'state-compare-box'].forEach(function(id){
-      var node = document.getElementById(id);
-      if (!node) return;
+    var mainEl = document.querySelector('main');
+    if (mainEl) {
       var obs = new MutationObserver(function(){
-        if (curLang === 'nl') swapLabelsInSubtree(node, 'nl');
+        if (curLang === 'nl' && !isApplying) {
+          isApplying = true;
+          try { translateSubtree(mainEl, 'nl'); } finally { isApplying = false; }
+        }
       });
-      obs.observe(node, { childList: true, subtree: true });
-    });
+      obs.observe(mainEl, { childList: true, subtree: true });
+    }
   }
 
   Array.prototype.slice.call(document.querySelectorAll('.lang-btn[data-lang]') || []).forEach(function(b){
