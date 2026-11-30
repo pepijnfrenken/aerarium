@@ -217,7 +217,6 @@ SOCIETY_SLICES: dict[str, list[tuple[str, str, str]]] = {
 }
 
 CBS_LABOUR_BASE = "https://opendata.cbs.nl/ODataApi/odata/85456NED"
-LABOUR_YEAR = 2025
 
 ORIGIN_GROUPS: list[tuple[str, str, str, str]] = [
     ("1012600", "Netherlands", "Nederland", "core"),
@@ -465,60 +464,109 @@ def fetch_society(sess: requests.Session) -> dict[str, Any]:
 
 
 def fetch_origin_labour(sess: requests.Session) -> dict[str, Any]:
-    """Fetch 2025 labour participation & unemployment by origin (CBS 85456NED, 15-75 population)."""
+    """Fetch labour participation & unemployment by origin for every CBS 85456NED year (15-75 population).
+
+    Full calendar years use the CBS annual figure (``YYYYJJ00``). If the newest year
+    has no annual figure yet, its published quarters are averaged and the year is
+    flagged as partial (e.g. ``2026`` = mean of 2026 Q1-Q3).
+    """
     orig_filter = " or ".join(f"Herkomstland eq '{k}'" for k, _, _, _ in ORIGIN_GROUPS)
     gen_keys = ("T001638", "A051736", "A051742")  # Total, Born abroad (1st gen), Born in NL parent(s) abroad (2nd gen)
     gen_filter = " or ".join(f"GeboortelandOuders eq '{g}'" for g in gen_keys)
     filt = (
-        f"Perioden eq '{LABOUR_YEAR}JJ00' and Geslacht eq 'T001038' and Startkwalificatie eq 'T001068' "
+        f"Geslacht eq 'T001038' and Startkwalificatie eq 'T001068' "
         f"and ({orig_filter}) and ({gen_filter})"
     )
     rows = odata_get_all(sess, f"{CBS_LABOUR_BASE}/TypedDataSet", {"$format": "json", "$filter": filt})
 
-    grid: dict[tuple[str, str], dict[str, Any]] = {}
+    # grid[period][(origin, gen)] = row
+    grid: dict[str, dict[tuple[str, str], dict[str, Any]]] = {}
     for r in rows:
-        hk = r["Herkomstland"].strip()
-        gk = r["GeboortelandOuders"].strip()
-        grid[(hk, gk)] = r
+        grid.setdefault(r["Perioden"].strip(), {})[(r["Herkomstland"].strip(), r["GeboortelandOuders"].strip())] = r
 
-    def pack_row(r: dict[str, Any] | None) -> dict[str, Any] | None:
-        if not r or r.get("NettoArbeidsparticipatie_24") is None:
+    fields = {
+        "pop": "BeroepsEnNietBeroepsbevolking_1",
+        "emp": "WerkzameBeroepsbevolking_3",
+        "ft": "Voltijd_19",
+        "netp": "NettoArbeidsparticipatie_24",
+        "unemp": "Werkloosheidspercentage_21",
+    }
+
+    def raw(r: dict[str, Any] | None) -> dict[str, float | None] | None:
+        if not r or r.get(fields["netp"]) is None:
             return None
-        pop_k = r.get("BeroepsEnNietBeroepsbevolking_1")
-        emp_k = r.get("WerkzameBeroepsbevolking_3")
-        ft_k = r.get("Voltijd_19")
-        ft_share = round(100.0 * ft_k / emp_k, 1) if (ft_k is not None and emp_k) else None
+        return {k: (float(r[f]) if r.get(f) is not None else None) for k, f in fields.items()}
+
+    def mean_q(qs: list[dict[str, float | None] | None]) -> dict[str, float | None] | None:
+        qs = [q for q in qs if q]
+        if not qs:
+            return None
+        out: dict[str, float | None] = {}
+        for k in fields:
+            vals = [q[k] for q in qs if q[k] is not None]
+            out[k] = sum(vals) / len(vals) if vals else None
+        return out
+
+    def pack(v: dict[str, float | None] | None) -> dict[str, Any] | None:
+        if not v:
+            return None
+        ft_share = round(100.0 * v["ft"] / v["emp"], 1) if (v["ft"] is not None and v["emp"]) else None
         return {
-            "pop_15_75_k": round(float(pop_k), 1) if pop_k is not None else None,
-            "employed_k": round(float(emp_k), 1) if emp_k is not None else None,
-            "net_participation_pct": round(float(r["NettoArbeidsparticipatie_24"]), 1),
-            "unemployment_pct": round(float(r["Werkloosheidspercentage_21"]), 1) if r.get("Werkloosheidspercentage_21") is not None else None,
+            "pop_15_75_k": round(v["pop"], 1) if v["pop"] is not None else None,
+            "employed_k": round(v["emp"], 1) if v["emp"] is not None else None,
+            "net_participation_pct": round(v["netp"], 1),
+            "unemployment_pct": round(v["unemp"], 1) if v["unemp"] is not None else None,
             "fulltime_share_pct": ft_share,
         }
 
-    groups_out: list[dict[str, Any]] = []
-    for key, en_lbl, nl_lbl, tier in ORIGIN_GROUPS:
-        tot = pack_row(grid.get((key, "T001638")))
-        gen1 = pack_row(grid.get((key, "A051736")))
-        gen2 = pack_row(grid.get((key, "A051742")))
-        if not tot:
-            continue
-        groups_out.append({
-            "key": key,
-            "en": en_lbl,
-            "nl": nl_lbl,
-            "tier": tier,
-            "total": tot,
-            "gen1": gen1,
-            "gen2": gen2,
-        })
+    annual_years = sorted({int(p[:4]) for p in grid if p.endswith("JJ00")})
+    quarter_years = sorted({int(p[:4]) for p in grid if "KW" in p})
+    partial: dict[str, list[str]] = {}
+    years: list[int] = list(annual_years)
+    for qy in quarter_years:
+        if qy not in annual_years:
+            partial[str(qy)] = sorted(p[-2:] for p in grid if p.startswith(f"{qy}KW"))
+            years.append(qy)
+    years.sort()
 
+    def cell(yr: int, key: str, gen: str) -> dict[str, Any] | None:
+        if str(yr) in partial:
+            return pack(mean_q([raw(grid[f"{yr}KW{q}"].get((key, gen))) for q in partial[str(yr)]]))
+        return pack(raw(grid.get(f"{yr}JJ00", {}).get((key, gen))))
+
+    by_year: dict[str, list[dict[str, Any]]] = {}
+    for yr in years:
+        groups_out: list[dict[str, Any]] = []
+        for key, en_lbl, nl_lbl, tier in ORIGIN_GROUPS:
+            tot = cell(yr, key, "T001638")
+            if not tot:
+                continue
+            groups_out.append({
+                "key": key,
+                "en": en_lbl,
+                "nl": nl_lbl,
+                "tier": tier,
+                "total": tot,
+                "gen1": cell(yr, key, "A051736"),
+                "gen2": cell(yr, key, "A051742"),
+            })
+        if len(groups_out) == len(ORIGIN_GROUPS):
+            by_year[str(yr)] = groups_out
+        else:
+            print(f"  skip origin year {yr}: {len(groups_out)}/{len(ORIGIN_GROUPS)} groups")
+
+    years_ok = sorted(int(y) for y in by_year)
+    full_years = [y for y in years_ok if str(y) not in partial]
+    latest_full = full_years[-1]
     return {
         "source_id": "85456NED",
         "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85456NED/table",
-        "year": LABOUR_YEAR,
+        "year": latest_full,
+        "years": years_ok,
+        "partial_years": {y: q for y, q in partial.items() if y in by_year},
         "population_scope": "Residents aged 15–75",
-        "groups": groups_out,
+        "by_year": by_year,
+        "groups": by_year[str(latest_full)],
     }
 
 
@@ -530,7 +578,7 @@ def main() -> int:
     taxes = fetch_taxes(sess)
     print("Fetching CBS 84493NED (household gives & takes, 2024)...")
     society = fetch_society(sess)
-    print("Fetching CBS 85456NED (labour participation by origin, 2025)...")
+    print("Fetching CBS 85456NED (labour participation by origin, all years)...")
     origin_labour = fetch_origin_labour(sess)
 
     payload = {
@@ -555,6 +603,11 @@ def main() -> int:
     print(f"    D1 : gives EUR {d1['gives']['total_hh']:>7,}, takes EUR {d1['takes']['total_hh']:>7,}, net EUR {d1['net_hh']:>+8,}")
     print(f"    D5 : gives EUR {d5['gives']['total_hh']:>7,}, takes EUR {d5['takes']['total_hh']:>7,}, net EUR {d5['net_hh']:>+8,}")
     print(f"    D10: gives EUR {d10['gives']['total_hh']:>7,}, takes EUR {d10['takes']['total_hh']:>7,}, net EUR {d10['net_hh']:>+8,}")
+    ol = origin_labour
+    print(f"  origin labour years: {ol['years'][0]}-{ol['years'][-1]} (partial: {ol['partial_years'] or 'none'})")
+    for y in (str(ol["years"][0]), str(ol["year"])):
+        g = {x["key"]: x["total"] for x in ol["by_year"][y]}
+        print(f"    {y}: NL {g['1012600']['net_participation_pct']}% | Europe {g['H007933']['net_participation_pct']}% | Outside Europe {g['H008859']['net_participation_pct']}%")
     return 0
 
 

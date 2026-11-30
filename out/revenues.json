@@ -22026,7 +22026,3294 @@
   "source_id": "85456NED",
   "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85456NED/table",
   "year": 2025,
+  "years": [
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "partial_years": {
+   "2026": [
+    "01",
+    "02",
+    "03"
+   ]
+  },
   "population_scope": "Residents aged 15–75",
+  "by_year": {
+   "2013": [
+    {
+     "key": "1012600",
+     "en": "Netherlands",
+     "nl": "Nederland",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 9878.0,
+      "employed_k": 6716.0,
+      "net_participation_pct": 68.0,
+      "unemployment_pct": 6.9,
+      "fulltime_share_pct": 53.1
+     },
+     "gen1": null,
+     "gen2": null
+    },
+    {
+     "key": "H007933",
+     "en": "Europe (excl. NL)",
+     "nl": "Europa (excl. NL)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 863.0,
+      "employed_k": 547.0,
+      "net_participation_pct": 63.3,
+      "unemployment_pct": 9.6,
+      "fulltime_share_pct": 54.3
+     },
+     "gen1": {
+      "pop_15_75_k": 421.0,
+      "employed_k": 281.0,
+      "net_participation_pct": 66.7,
+      "unemployment_pct": 9.8,
+      "fulltime_share_pct": 57.7
+     },
+     "gen2": {
+      "pop_15_75_k": 442.0,
+      "employed_k": 266.0,
+      "net_participation_pct": 60.1,
+      "unemployment_pct": 9.4,
+      "fulltime_share_pct": 50.4
+     }
+    },
+    {
+     "key": "H008859",
+     "en": "Outside Europe (total)",
+     "nl": "Buiten Europa (totaal)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 1871.0,
+      "employed_k": 1153.0,
+      "net_participation_pct": 61.6,
+      "unemployment_pct": 14.5,
+      "fulltime_share_pct": 51.2
+     },
+     "gen1": {
+      "pop_15_75_k": 1105.0,
+      "employed_k": 635.0,
+      "net_participation_pct": 57.5,
+      "unemployment_pct": 15.3,
+      "fulltime_share_pct": 54.3
+     },
+     "gen2": {
+      "pop_15_75_k": 766.0,
+      "employed_k": 518.0,
+      "net_participation_pct": 67.6,
+      "unemployment_pct": 13.5,
+      "fulltime_share_pct": 47.3
+     }
+    },
+    {
+     "key": "H008632",
+     "en": "Indonesia",
+     "nl": "Indonesië",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 352.0,
+      "employed_k": 239.0,
+      "net_participation_pct": 67.8,
+      "unemployment_pct": 8.6,
+      "fulltime_share_pct": 55.6
+     },
+     "gen1": {
+      "pop_15_75_k": 92.0,
+      "employed_k": 42.0,
+      "net_participation_pct": 46.0,
+      "unemployment_pct": 11.4,
+      "fulltime_share_pct": 47.6
+     },
+     "gen2": {
+      "pop_15_75_k": 260.0,
+      "employed_k": 196.0,
+      "net_participation_pct": 75.5,
+      "unemployment_pct": 8.0,
+      "fulltime_share_pct": 57.7
+     }
+    },
+    {
+     "key": "H008751",
+     "en": "Suriname",
+     "nl": "Suriname",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 274.0,
+      "employed_k": 173.0,
+      "net_participation_pct": 63.1,
+      "unemployment_pct": 15.6,
+      "fulltime_share_pct": 51.4
+     },
+     "gen1": {
+      "pop_15_75_k": 166.0,
+      "employed_k": 99.0,
+      "net_participation_pct": 59.7,
+      "unemployment_pct": 14.9,
+      "fulltime_share_pct": 55.6
+     },
+     "gen2": {
+      "pop_15_75_k": 107.0,
+      "employed_k": 73.0,
+      "net_participation_pct": 68.5,
+      "unemployment_pct": 16.5,
+      "fulltime_share_pct": 46.6
+     }
+    },
+    {
+     "key": "H007119",
+     "en": "Dutch Caribbean",
+     "nl": "Nederlandse Cariben",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 116.0,
+      "employed_k": 73.0,
+      "net_participation_pct": 62.9,
+      "unemployment_pct": 17.7,
+      "fulltime_share_pct": 50.7
+     },
+     "gen1": {
+      "pop_15_75_k": 80.0,
+      "employed_k": 47.0,
+      "net_participation_pct": 59.1,
+      "unemployment_pct": 19.9,
+      "fulltime_share_pct": 53.2
+     },
+     "gen2": {
+      "pop_15_75_k": 36.0,
+      "employed_k": 25.0,
+      "net_participation_pct": 71.4,
+      "unemployment_pct": 13.3,
+      "fulltime_share_pct": 48.0
+     }
+    },
+    {
+     "key": "H008766",
+     "en": "Turkey",
+     "nl": "Turkije",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 283.0,
+      "employed_k": 163.0,
+      "net_participation_pct": 57.6,
+      "unemployment_pct": 15.1,
+      "fulltime_share_pct": 52.1
+     },
+     "gen1": {
+      "pop_15_75_k": 168.0,
+      "employed_k": 98.0,
+      "net_participation_pct": 57.9,
+      "unemployment_pct": 12.9,
+      "fulltime_share_pct": 60.2
+     },
+     "gen2": {
+      "pop_15_75_k": 114.0,
+      "employed_k": 65.0,
+      "net_participation_pct": 57.2,
+      "unemployment_pct": 18.1,
+      "fulltime_share_pct": 40.0
+     }
+    },
+    {
+     "key": "H008673",
+     "en": "Morocco",
+     "nl": "Marokko",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 235.0,
+      "employed_k": 132.0,
+      "net_participation_pct": 56.1,
+      "unemployment_pct": 17.5,
+      "fulltime_share_pct": 47.7
+     },
+     "gen1": {
+      "pop_15_75_k": 144.0,
+      "employed_k": 79.0,
+      "net_participation_pct": 54.6,
+      "unemployment_pct": 14.9,
+      "fulltime_share_pct": 58.2
+     },
+     "gen2": {
+      "pop_15_75_k": 91.0,
+      "employed_k": 53.0,
+      "net_participation_pct": 58.4,
+      "unemployment_pct": 21.1,
+      "fulltime_share_pct": 32.1
+     }
+    },
+    {
+     "key": "2820717",
+     "en": "Outside Europe (other)",
+     "nl": "Buiten Europa (overig)",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 612.0,
+      "employed_k": 374.0,
+      "net_participation_pct": 61.1,
+      "unemployment_pct": 15.6,
+      "fulltime_share_pct": 48.9
+     },
+     "gen1": {
+      "pop_15_75_k": 455.0,
+      "employed_k": 270.0,
+      "net_participation_pct": 59.4,
+      "unemployment_pct": 16.2,
+      "fulltime_share_pct": 52.2
+     },
+     "gen2": {
+      "pop_15_75_k": 157.0,
+      "employed_k": 104.0,
+      "net_participation_pct": 66.1,
+      "unemployment_pct": 14.1,
+      "fulltime_share_pct": 41.3
+     }
+    }
+   ],
+   "2014": [
+    {
+     "key": "1012600",
+     "en": "Netherlands",
+     "nl": "Nederland",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 9885.0,
+      "employed_k": 6663.0,
+      "net_participation_pct": 67.4,
+      "unemployment_pct": 7.0,
+      "fulltime_share_pct": 52.9
+     },
+     "gen1": null,
+     "gen2": null
+    },
+    {
+     "key": "H007933",
+     "en": "Europe (excl. NL)",
+     "nl": "Europa (excl. NL)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 867.0,
+      "employed_k": 544.0,
+      "net_participation_pct": 62.7,
+      "unemployment_pct": 9.4,
+      "fulltime_share_pct": 55.1
+     },
+     "gen1": {
+      "pop_15_75_k": 445.0,
+      "employed_k": 304.0,
+      "net_participation_pct": 68.5,
+      "unemployment_pct": 9.4,
+      "fulltime_share_pct": 57.6
+     },
+     "gen2": {
+      "pop_15_75_k": 423.0,
+      "employed_k": 240.0,
+      "net_participation_pct": 56.7,
+      "unemployment_pct": 9.4,
+      "fulltime_share_pct": 52.1
+     }
+    },
+    {
+     "key": "H008859",
+     "en": "Outside Europe (total)",
+     "nl": "Buiten Europa (totaal)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 1889.0,
+      "employed_k": 1159.0,
+      "net_participation_pct": 61.4,
+      "unemployment_pct": 14.8,
+      "fulltime_share_pct": 51.7
+     },
+     "gen1": {
+      "pop_15_75_k": 1073.0,
+      "employed_k": 624.0,
+      "net_participation_pct": 58.2,
+      "unemployment_pct": 15.2,
+      "fulltime_share_pct": 55.4
+     },
+     "gen2": {
+      "pop_15_75_k": 816.0,
+      "employed_k": 535.0,
+      "net_participation_pct": 65.6,
+      "unemployment_pct": 14.4,
+      "fulltime_share_pct": 47.3
+     }
+    },
+    {
+     "key": "H008632",
+     "en": "Indonesia",
+     "nl": "Indonesië",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 354.0,
+      "employed_k": 236.0,
+      "net_participation_pct": 66.7,
+      "unemployment_pct": 9.4,
+      "fulltime_share_pct": 55.5
+     },
+     "gen1": {
+      "pop_15_75_k": 84.0,
+      "employed_k": 38.0,
+      "net_participation_pct": 45.3,
+      "unemployment_pct": 13.1,
+      "fulltime_share_pct": 52.6
+     },
+     "gen2": {
+      "pop_15_75_k": 270.0,
+      "employed_k": 198.0,
+      "net_participation_pct": 73.3,
+      "unemployment_pct": 8.7,
+      "fulltime_share_pct": 55.6
+     }
+    },
+    {
+     "key": "H008751",
+     "en": "Suriname",
+     "nl": "Suriname",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 272.0,
+      "employed_k": 174.0,
+      "net_participation_pct": 64.2,
+      "unemployment_pct": 16.0,
+      "fulltime_share_pct": 51.1
+     },
+     "gen1": {
+      "pop_15_75_k": 153.0,
+      "employed_k": 96.0,
+      "net_participation_pct": 62.5,
+      "unemployment_pct": 14.6,
+      "fulltime_share_pct": 56.2
+     },
+     "gen2": {
+      "pop_15_75_k": 118.0,
+      "employed_k": 79.0,
+      "net_participation_pct": 66.5,
+      "unemployment_pct": 17.6,
+      "fulltime_share_pct": 45.6
+     }
+    },
+    {
+     "key": "H007119",
+     "en": "Dutch Caribbean",
+     "nl": "Nederlandse Cariben",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 113.0,
+      "employed_k": 69.0,
+      "net_participation_pct": 61.0,
+      "unemployment_pct": 18.7,
+      "fulltime_share_pct": 53.6
+     },
+     "gen1": {
+      "pop_15_75_k": 76.0,
+      "employed_k": 44.0,
+      "net_participation_pct": 57.7,
+      "unemployment_pct": 18.4,
+      "fulltime_share_pct": 54.5
+     },
+     "gen2": {
+      "pop_15_75_k": 37.0,
+      "employed_k": 25.0,
+      "net_participation_pct": 67.8,
+      "unemployment_pct": 19.3,
+      "fulltime_share_pct": 52.0
+     }
+    },
+    {
+     "key": "H008766",
+     "en": "Turkey",
+     "nl": "Turkije",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 287.0,
+      "employed_k": 165.0,
+      "net_participation_pct": 57.5,
+      "unemployment_pct": 15.2,
+      "fulltime_share_pct": 51.5
+     },
+     "gen1": {
+      "pop_15_75_k": 165.0,
+      "employed_k": 97.0,
+      "net_participation_pct": 59.0,
+      "unemployment_pct": 11.9,
+      "fulltime_share_pct": 59.8
+     },
+     "gen2": {
+      "pop_15_75_k": 123.0,
+      "employed_k": 68.0,
+      "net_participation_pct": 55.5,
+      "unemployment_pct": 19.4,
+      "fulltime_share_pct": 39.7
+     }
+    },
+    {
+     "key": "H008673",
+     "en": "Morocco",
+     "nl": "Marokko",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 239.0,
+      "employed_k": 131.0,
+      "net_participation_pct": 54.7,
+      "unemployment_pct": 18.9,
+      "fulltime_share_pct": 49.6
+     },
+     "gen1": {
+      "pop_15_75_k": 138.0,
+      "employed_k": 74.0,
+      "net_participation_pct": 53.3,
+      "unemployment_pct": 16.1,
+      "fulltime_share_pct": 60.8
+     },
+     "gen2": {
+      "pop_15_75_k": 101.0,
+      "employed_k": 57.0,
+      "net_participation_pct": 56.7,
+      "unemployment_pct": 22.2,
+      "fulltime_share_pct": 35.1
+     }
+    },
+    {
+     "key": "2820717",
+     "en": "Outside Europe (other)",
+     "nl": "Buiten Europa (overig)",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 624.0,
+      "employed_k": 384.0,
+      "net_participation_pct": 61.5,
+      "unemployment_pct": 15.1,
+      "fulltime_share_pct": 50.0
+     },
+     "gen1": {
+      "pop_15_75_k": 456.0,
+      "employed_k": 275.0,
+      "net_participation_pct": 60.3,
+      "unemployment_pct": 15.9,
+      "fulltime_share_pct": 52.7
+     },
+     "gen2": {
+      "pop_15_75_k": 168.0,
+      "employed_k": 108.0,
+      "net_participation_pct": 64.6,
+      "unemployment_pct": 12.8,
+      "fulltime_share_pct": 43.5
+     }
+    }
+   ],
+   "2015": [
+    {
+     "key": "1012600",
+     "en": "Netherlands",
+     "nl": "Nederland",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 9869.0,
+      "employed_k": 6714.0,
+      "net_participation_pct": 68.0,
+      "unemployment_pct": 6.6,
+      "fulltime_share_pct": 52.6
+     },
+     "gen1": null,
+     "gen2": null
+    },
+    {
+     "key": "H007933",
+     "en": "Europe (excl. NL)",
+     "nl": "Europa (excl. NL)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 879.0,
+      "employed_k": 556.0,
+      "net_participation_pct": 63.2,
+      "unemployment_pct": 9.5,
+      "fulltime_share_pct": 57.4
+     },
+     "gen1": {
+      "pop_15_75_k": 451.0,
+      "employed_k": 302.0,
+      "net_participation_pct": 67.0,
+      "unemployment_pct": 9.8,
+      "fulltime_share_pct": 59.3
+     },
+     "gen2": {
+      "pop_15_75_k": 428.0,
+      "employed_k": 254.0,
+      "net_participation_pct": 59.3,
+      "unemployment_pct": 9.1,
+      "fulltime_share_pct": 55.5
+     }
+    },
+    {
+     "key": "H008859",
+     "en": "Outside Europe (total)",
+     "nl": "Buiten Europa (totaal)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 1918.0,
+      "employed_k": 1174.0,
+      "net_participation_pct": 61.2,
+      "unemployment_pct": 13.9,
+      "fulltime_share_pct": 50.8
+     },
+     "gen1": {
+      "pop_15_75_k": 1093.0,
+      "employed_k": 623.0,
+      "net_participation_pct": 57.0,
+      "unemployment_pct": 14.0,
+      "fulltime_share_pct": 53.9
+     },
+     "gen2": {
+      "pop_15_75_k": 824.0,
+      "employed_k": 551.0,
+      "net_participation_pct": 66.9,
+      "unemployment_pct": 13.8,
+      "fulltime_share_pct": 47.2
+     }
+    },
+    {
+     "key": "H008632",
+     "en": "Indonesia",
+     "nl": "Indonesië",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 348.0,
+      "employed_k": 239.0,
+      "net_participation_pct": 68.7,
+      "unemployment_pct": 8.0,
+      "fulltime_share_pct": 55.2
+     },
+     "gen1": {
+      "pop_15_75_k": 77.0,
+      "employed_k": 35.0,
+      "net_participation_pct": 45.1,
+      "unemployment_pct": 9.3,
+      "fulltime_share_pct": 51.4
+     },
+     "gen2": {
+      "pop_15_75_k": 271.0,
+      "employed_k": 204.0,
+      "net_participation_pct": 75.4,
+      "unemployment_pct": 7.7,
+      "fulltime_share_pct": 55.4
+     }
+    },
+    {
+     "key": "H008751",
+     "en": "Suriname",
+     "nl": "Suriname",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 278.0,
+      "employed_k": 177.0,
+      "net_participation_pct": 63.6,
+      "unemployment_pct": 15.2,
+      "fulltime_share_pct": 53.1
+     },
+     "gen1": {
+      "pop_15_75_k": 162.0,
+      "employed_k": 100.0,
+      "net_participation_pct": 61.7,
+      "unemployment_pct": 13.2,
+      "fulltime_share_pct": 56.0
+     },
+     "gen2": {
+      "pop_15_75_k": 116.0,
+      "employed_k": 77.0,
+      "net_participation_pct": 66.1,
+      "unemployment_pct": 17.7,
+      "fulltime_share_pct": 48.1
+     }
+    },
+    {
+     "key": "H007119",
+     "en": "Dutch Caribbean",
+     "nl": "Nederlandse Cariben",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 114.0,
+      "employed_k": 71.0,
+      "net_participation_pct": 62.4,
+      "unemployment_pct": 16.6,
+      "fulltime_share_pct": 54.9
+     },
+     "gen1": {
+      "pop_15_75_k": 70.0,
+      "employed_k": 41.0,
+      "net_participation_pct": 58.6,
+      "unemployment_pct": 17.7,
+      "fulltime_share_pct": 53.7
+     },
+     "gen2": {
+      "pop_15_75_k": 44.0,
+      "employed_k": 30.0,
+      "net_participation_pct": 68.5,
+      "unemployment_pct": 15.1,
+      "fulltime_share_pct": 56.7
+     }
+    },
+    {
+     "key": "H008766",
+     "en": "Turkey",
+     "nl": "Turkije",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 295.0,
+      "employed_k": 167.0,
+      "net_participation_pct": 56.5,
+      "unemployment_pct": 14.3,
+      "fulltime_share_pct": 50.9
+     },
+     "gen1": {
+      "pop_15_75_k": 164.0,
+      "employed_k": 90.0,
+      "net_participation_pct": 55.1,
+      "unemployment_pct": 10.3,
+      "fulltime_share_pct": 63.3
+     },
+     "gen2": {
+      "pop_15_75_k": 131.0,
+      "employed_k": 76.0,
+      "net_participation_pct": 58.2,
+      "unemployment_pct": 18.6,
+      "fulltime_share_pct": 36.8
+     }
+    },
+    {
+     "key": "H008673",
+     "en": "Morocco",
+     "nl": "Marokko",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 244.0,
+      "employed_k": 129.0,
+      "net_participation_pct": 52.7,
+      "unemployment_pct": 18.5,
+      "fulltime_share_pct": 47.3
+     },
+     "gen1": {
+      "pop_15_75_k": 145.0,
+      "employed_k": 73.0,
+      "net_participation_pct": 50.5,
+      "unemployment_pct": 15.7,
+      "fulltime_share_pct": 57.5
+     },
+     "gen2": {
+      "pop_15_75_k": 99.0,
+      "employed_k": 55.0,
+      "net_participation_pct": 55.9,
+      "unemployment_pct": 22.0,
+      "fulltime_share_pct": 36.4
+     }
+    },
+    {
+     "key": "2820717",
+     "en": "Outside Europe (other)",
+     "nl": "Buiten Europa (overig)",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 638.0,
+      "employed_k": 392.0,
+      "net_participation_pct": 61.4,
+      "unemployment_pct": 14.4,
+      "fulltime_share_pct": 47.4
+     },
+     "gen1": {
+      "pop_15_75_k": 475.0,
+      "employed_k": 283.0,
+      "net_participation_pct": 59.6,
+      "unemployment_pct": 14.8,
+      "fulltime_share_pct": 49.8
+     },
+     "gen2": {
+      "pop_15_75_k": 163.0,
+      "employed_k": 109.0,
+      "net_participation_pct": 66.5,
+      "unemployment_pct": 13.1,
+      "fulltime_share_pct": 41.3
+     }
+    }
+   ],
+   "2016": [
+    {
+     "key": "1012600",
+     "en": "Netherlands",
+     "nl": "Nederland",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 9890.0,
+      "employed_k": 6761.0,
+      "net_participation_pct": 68.4,
+      "unemployment_pct": 6.0,
+      "fulltime_share_pct": 52.9
+     },
+     "gen1": null,
+     "gen2": null
+    },
+    {
+     "key": "H007933",
+     "en": "Europe (excl. NL)",
+     "nl": "Europa (excl. NL)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 907.0,
+      "employed_k": 586.0,
+      "net_participation_pct": 64.7,
+      "unemployment_pct": 7.6,
+      "fulltime_share_pct": 56.1
+     },
+     "gen1": {
+      "pop_15_75_k": 471.0,
+      "employed_k": 317.0,
+      "net_participation_pct": 67.3,
+      "unemployment_pct": 7.7,
+      "fulltime_share_pct": 58.4
+     },
+     "gen2": {
+      "pop_15_75_k": 436.0,
+      "employed_k": 269.0,
+      "net_participation_pct": 61.8,
+      "unemployment_pct": 7.6,
+      "fulltime_share_pct": 53.5
+     }
+    },
+    {
+     "key": "H008859",
+     "en": "Outside Europe (total)",
+     "nl": "Buiten Europa (totaal)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 1948.0,
+      "employed_k": 1206.0,
+      "net_participation_pct": 61.9,
+      "unemployment_pct": 12.1,
+      "fulltime_share_pct": 51.7
+     },
+     "gen1": {
+      "pop_15_75_k": 1105.0,
+      "employed_k": 624.0,
+      "net_participation_pct": 56.5,
+      "unemployment_pct": 12.8,
+      "fulltime_share_pct": 55.3
+     },
+     "gen2": {
+      "pop_15_75_k": 843.0,
+      "employed_k": 582.0,
+      "net_participation_pct": 69.0,
+      "unemployment_pct": 11.5,
+      "fulltime_share_pct": 47.9
+     }
+    },
+    {
+     "key": "H008632",
+     "en": "Indonesia",
+     "nl": "Indonesië",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 335.0,
+      "employed_k": 227.0,
+      "net_participation_pct": 67.7,
+      "unemployment_pct": 8.1,
+      "fulltime_share_pct": 56.4
+     },
+     "gen1": {
+      "pop_15_75_k": 78.0,
+      "employed_k": 30.0,
+      "net_participation_pct": 38.0,
+      "unemployment_pct": 14.2,
+      "fulltime_share_pct": 46.7
+     },
+     "gen2": {
+      "pop_15_75_k": 256.0,
+      "employed_k": 197.0,
+      "net_participation_pct": 76.8,
+      "unemployment_pct": 7.1,
+      "fulltime_share_pct": 58.4
+     }
+    },
+    {
+     "key": "H008751",
+     "en": "Suriname",
+     "nl": "Suriname",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 283.0,
+      "employed_k": 175.0,
+      "net_participation_pct": 61.8,
+      "unemployment_pct": 14.1,
+      "fulltime_share_pct": 53.7
+     },
+     "gen1": {
+      "pop_15_75_k": 165.0,
+      "employed_k": 97.0,
+      "net_participation_pct": 59.0,
+      "unemployment_pct": 12.9,
+      "fulltime_share_pct": 60.8
+     },
+     "gen2": {
+      "pop_15_75_k": 118.0,
+      "employed_k": 78.0,
+      "net_participation_pct": 65.9,
+      "unemployment_pct": 15.6,
+      "fulltime_share_pct": 46.2
+     }
+    },
+    {
+     "key": "H007119",
+     "en": "Dutch Caribbean",
+     "nl": "Nederlandse Cariben",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 119.0,
+      "employed_k": 74.0,
+      "net_participation_pct": 62.6,
+      "unemployment_pct": 14.8,
+      "fulltime_share_pct": 55.4
+     },
+     "gen1": {
+      "pop_15_75_k": 73.0,
+      "employed_k": 41.0,
+      "net_participation_pct": 56.4,
+      "unemployment_pct": 18.0,
+      "fulltime_share_pct": 58.5
+     },
+     "gen2": {
+      "pop_15_75_k": 46.0,
+      "employed_k": 33.0,
+      "net_participation_pct": 72.5,
+      "unemployment_pct": 10.5,
+      "fulltime_share_pct": 54.5
+     }
+    },
+    {
+     "key": "H008766",
+     "en": "Turkey",
+     "nl": "Turkije",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 293.0,
+      "employed_k": 179.0,
+      "net_participation_pct": 61.3,
+      "unemployment_pct": 12.1,
+      "fulltime_share_pct": 52.5
+     },
+     "gen1": {
+      "pop_15_75_k": 159.0,
+      "employed_k": 97.0,
+      "net_participation_pct": 61.0,
+      "unemployment_pct": 9.1,
+      "fulltime_share_pct": 60.8
+     },
+     "gen2": {
+      "pop_15_75_k": 134.0,
+      "employed_k": 82.0,
+      "net_participation_pct": 61.6,
+      "unemployment_pct": 15.4,
+      "fulltime_share_pct": 41.5
+     }
+    },
+    {
+     "key": "H008673",
+     "en": "Morocco",
+     "nl": "Marokko",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 252.0,
+      "employed_k": 145.0,
+      "net_participation_pct": 57.5,
+      "unemployment_pct": 13.0,
+      "fulltime_share_pct": 46.9
+     },
+     "gen1": {
+      "pop_15_75_k": 142.0,
+      "employed_k": 75.0,
+      "net_participation_pct": 52.9,
+      "unemployment_pct": 11.6,
+      "fulltime_share_pct": 56.0
+     },
+     "gen2": {
+      "pop_15_75_k": 110.0,
+      "employed_k": 69.0,
+      "net_participation_pct": 63.3,
+      "unemployment_pct": 14.5,
+      "fulltime_share_pct": 37.7
+     }
+    },
+    {
+     "key": "2820717",
+     "en": "Outside Europe (other)",
+     "nl": "Buiten Europa (overig)",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 667.0,
+      "employed_k": 406.0,
+      "net_participation_pct": 60.9,
+      "unemployment_pct": 12.7,
+      "fulltime_share_pct": 49.0
+     },
+     "gen1": {
+      "pop_15_75_k": 488.0,
+      "employed_k": 284.0,
+      "net_participation_pct": 58.3,
+      "unemployment_pct": 13.3,
+      "fulltime_share_pct": 52.1
+     },
+     "gen2": {
+      "pop_15_75_k": 179.0,
+      "employed_k": 122.0,
+      "net_participation_pct": 68.2,
+      "unemployment_pct": 11.1,
+      "fulltime_share_pct": 41.8
+     }
+    }
+   ],
+   "2017": [
+    {
+     "key": "1012600",
+     "en": "Netherlands",
+     "nl": "Nederland",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 9911.0,
+      "employed_k": 6862.0,
+      "net_participation_pct": 69.2,
+      "unemployment_pct": 4.9,
+      "fulltime_share_pct": 52.6
+     },
+     "gen1": null,
+     "gen2": null
+    },
+    {
+     "key": "H007933",
+     "en": "Europe (excl. NL)",
+     "nl": "Europa (excl. NL)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 932.0,
+      "employed_k": 613.0,
+      "net_participation_pct": 65.8,
+      "unemployment_pct": 6.2,
+      "fulltime_share_pct": 56.4
+     },
+     "gen1": {
+      "pop_15_75_k": 490.0,
+      "employed_k": 340.0,
+      "net_participation_pct": 69.4,
+      "unemployment_pct": 5.5,
+      "fulltime_share_pct": 60.9
+     },
+     "gen2": {
+      "pop_15_75_k": 441.0,
+      "employed_k": 273.0,
+      "net_participation_pct": 61.8,
+      "unemployment_pct": 7.0,
+      "fulltime_share_pct": 50.9
+     }
+    },
+    {
+     "key": "H008859",
+     "en": "Outside Europe (total)",
+     "nl": "Buiten Europa (totaal)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 2002.0,
+      "employed_k": 1253.0,
+      "net_participation_pct": 62.6,
+      "unemployment_pct": 10.6,
+      "fulltime_share_pct": 53.2
+     },
+     "gen1": {
+      "pop_15_75_k": 1139.0,
+      "employed_k": 662.0,
+      "net_participation_pct": 58.1,
+      "unemployment_pct": 11.4,
+      "fulltime_share_pct": 57.6
+     },
+     "gen2": {
+      "pop_15_75_k": 863.0,
+      "employed_k": 591.0,
+      "net_participation_pct": 68.5,
+      "unemployment_pct": 9.7,
+      "fulltime_share_pct": 48.4
+     }
+    },
+    {
+     "key": "H008632",
+     "en": "Indonesia",
+     "nl": "Indonesië",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 333.0,
+      "employed_k": 225.0,
+      "net_participation_pct": 67.6,
+      "unemployment_pct": 6.4,
+      "fulltime_share_pct": 56.9
+     },
+     "gen1": {
+      "pop_15_75_k": 70.0,
+      "employed_k": 32.0,
+      "net_participation_pct": 44.9,
+      "unemployment_pct": 10.1,
+      "fulltime_share_pct": 50.0
+     },
+     "gen2": {
+      "pop_15_75_k": 262.0,
+      "employed_k": 193.0,
+      "net_participation_pct": 73.7,
+      "unemployment_pct": 5.7,
+      "fulltime_share_pct": 58.0
+     }
+    },
+    {
+     "key": "H008751",
+     "en": "Suriname",
+     "nl": "Suriname",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 282.0,
+      "employed_k": 180.0,
+      "net_participation_pct": 63.8,
+      "unemployment_pct": 12.5,
+      "fulltime_share_pct": 52.2
+     },
+     "gen1": {
+      "pop_15_75_k": 157.0,
+      "employed_k": 94.0,
+      "net_participation_pct": 59.8,
+      "unemployment_pct": 11.9,
+      "fulltime_share_pct": 57.4
+     },
+     "gen2": {
+      "pop_15_75_k": 124.0,
+      "employed_k": 86.0,
+      "net_participation_pct": 68.9,
+      "unemployment_pct": 13.1,
+      "fulltime_share_pct": 46.5
+     }
+    },
+    {
+     "key": "H007119",
+     "en": "Dutch Caribbean",
+     "nl": "Nederlandse Cariben",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 122.0,
+      "employed_k": 74.0,
+      "net_participation_pct": 61.0,
+      "unemployment_pct": 13.9,
+      "fulltime_share_pct": 51.4
+     },
+     "gen1": {
+      "pop_15_75_k": 80.0,
+      "employed_k": 47.0,
+      "net_participation_pct": 58.6,
+      "unemployment_pct": 16.4,
+      "fulltime_share_pct": 51.1
+     },
+     "gen2": {
+      "pop_15_75_k": 42.0,
+      "employed_k": 28.0,
+      "net_participation_pct": 65.7,
+      "unemployment_pct": 9.3,
+      "fulltime_share_pct": 50.0
+     }
+    },
+    {
+     "key": "H008766",
+     "en": "Turkey",
+     "nl": "Turkije",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 296.0,
+      "employed_k": 180.0,
+      "net_participation_pct": 60.7,
+      "unemployment_pct": 10.4,
+      "fulltime_share_pct": 55.6
+     },
+     "gen1": {
+      "pop_15_75_k": 158.0,
+      "employed_k": 93.0,
+      "net_participation_pct": 58.8,
+      "unemployment_pct": 9.6,
+      "fulltime_share_pct": 65.6
+     },
+     "gen2": {
+      "pop_15_75_k": 138.0,
+      "employed_k": 87.0,
+      "net_participation_pct": 62.8,
+      "unemployment_pct": 11.2,
+      "fulltime_share_pct": 44.8
+     }
+    },
+    {
+     "key": "H008673",
+     "en": "Morocco",
+     "nl": "Marokko",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 258.0,
+      "employed_k": 148.0,
+      "net_participation_pct": 57.4,
+      "unemployment_pct": 11.2,
+      "fulltime_share_pct": 56.1
+     },
+     "gen1": {
+      "pop_15_75_k": 153.0,
+      "employed_k": 83.0,
+      "net_participation_pct": 54.2,
+      "unemployment_pct": 9.9,
+      "fulltime_share_pct": 66.3
+     },
+     "gen2": {
+      "pop_15_75_k": 105.0,
+      "employed_k": 66.0,
+      "net_participation_pct": 62.2,
+      "unemployment_pct": 12.7,
+      "fulltime_share_pct": 42.4
+     }
+    },
+    {
+     "key": "2820717",
+     "en": "Outside Europe (other)",
+     "nl": "Buiten Europa (overig)",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 711.0,
+      "employed_k": 446.0,
+      "net_participation_pct": 62.7,
+      "unemployment_pct": 11.1,
+      "fulltime_share_pct": 50.4
+     },
+     "gen1": {
+      "pop_15_75_k": 521.0,
+      "employed_k": 314.0,
+      "net_participation_pct": 60.3,
+      "unemployment_pct": 11.5,
+      "fulltime_share_pct": 54.8
+     },
+     "gen2": {
+      "pop_15_75_k": 190.0,
+      "employed_k": 132.0,
+      "net_participation_pct": 69.4,
+      "unemployment_pct": 10.3,
+      "fulltime_share_pct": 39.4
+     }
+    }
+   ],
+   "2018": [
+    {
+     "key": "1012600",
+     "en": "Netherlands",
+     "nl": "Nederland",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 9900.0,
+      "employed_k": 6915.0,
+      "net_participation_pct": 69.9,
+      "unemployment_pct": 4.2,
+      "fulltime_share_pct": 52.4
+     },
+     "gen1": null,
+     "gen2": null
+    },
+    {
+     "key": "H007933",
+     "en": "Europe (excl. NL)",
+     "nl": "Europa (excl. NL)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 946.0,
+      "employed_k": 639.0,
+      "net_participation_pct": 67.6,
+      "unemployment_pct": 6.1,
+      "fulltime_share_pct": 57.1
+     },
+     "gen1": {
+      "pop_15_75_k": 511.0,
+      "employed_k": 359.0,
+      "net_participation_pct": 70.3,
+      "unemployment_pct": 6.0,
+      "fulltime_share_pct": 62.7
+     },
+     "gen2": {
+      "pop_15_75_k": 435.0,
+      "employed_k": 280.0,
+      "net_participation_pct": 64.4,
+      "unemployment_pct": 6.2,
+      "fulltime_share_pct": 50.0
+     }
+    },
+    {
+     "key": "H008859",
+     "en": "Outside Europe (total)",
+     "nl": "Buiten Europa (totaal)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 2067.0,
+      "employed_k": 1368.0,
+      "net_participation_pct": 66.2,
+      "unemployment_pct": 7.8,
+      "fulltime_share_pct": 52.3
+     },
+     "gen1": {
+      "pop_15_75_k": 1156.0,
+      "employed_k": 707.0,
+      "net_participation_pct": 61.2,
+      "unemployment_pct": 8.3,
+      "fulltime_share_pct": 56.3
+     },
+     "gen2": {
+      "pop_15_75_k": 911.0,
+      "employed_k": 660.0,
+      "net_participation_pct": 72.5,
+      "unemployment_pct": 7.1,
+      "fulltime_share_pct": 48.0
+     }
+    },
+    {
+     "key": "H008632",
+     "en": "Indonesia",
+     "nl": "Indonesië",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 338.0,
+      "employed_k": 234.0,
+      "net_participation_pct": 69.0,
+      "unemployment_pct": 4.8,
+      "fulltime_share_pct": 56.0
+     },
+     "gen1": {
+      "pop_15_75_k": 70.0,
+      "employed_k": 31.0,
+      "net_participation_pct": 43.6,
+      "unemployment_pct": 5.7,
+      "fulltime_share_pct": 48.4
+     },
+     "gen2": {
+      "pop_15_75_k": 268.0,
+      "employed_k": 203.0,
+      "net_participation_pct": 75.7,
+      "unemployment_pct": 4.6,
+      "fulltime_share_pct": 57.1
+     }
+    },
+    {
+     "key": "H008751",
+     "en": "Suriname",
+     "nl": "Suriname",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 284.0,
+      "employed_k": 197.0,
+      "net_participation_pct": 69.4,
+      "unemployment_pct": 8.2,
+      "fulltime_share_pct": 53.3
+     },
+     "gen1": {
+      "pop_15_75_k": 154.0,
+      "employed_k": 101.0,
+      "net_participation_pct": 65.9,
+      "unemployment_pct": 7.8,
+      "fulltime_share_pct": 57.4
+     },
+     "gen2": {
+      "pop_15_75_k": 130.0,
+      "employed_k": 96.0,
+      "net_participation_pct": 73.5,
+      "unemployment_pct": 8.6,
+      "fulltime_share_pct": 49.0
+     }
+    },
+    {
+     "key": "H007119",
+     "en": "Dutch Caribbean",
+     "nl": "Nederlandse Cariben",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 124.0,
+      "employed_k": 81.0,
+      "net_participation_pct": 65.3,
+      "unemployment_pct": 9.7,
+      "fulltime_share_pct": 50.6
+     },
+     "gen1": {
+      "pop_15_75_k": 81.0,
+      "employed_k": 49.0,
+      "net_participation_pct": 60.1,
+      "unemployment_pct": 10.9,
+      "fulltime_share_pct": 49.0
+     },
+     "gen2": {
+      "pop_15_75_k": 43.0,
+      "employed_k": 32.0,
+      "net_participation_pct": 74.9,
+      "unemployment_pct": 7.8,
+      "fulltime_share_pct": 50.0
+     }
+    },
+    {
+     "key": "H008766",
+     "en": "Turkey",
+     "nl": "Turkije",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 303.0,
+      "employed_k": 195.0,
+      "net_participation_pct": 64.5,
+      "unemployment_pct": 8.2,
+      "fulltime_share_pct": 56.9
+     },
+     "gen1": {
+      "pop_15_75_k": 157.0,
+      "employed_k": 96.0,
+      "net_participation_pct": 61.3,
+      "unemployment_pct": 6.8,
+      "fulltime_share_pct": 64.6
+     },
+     "gen2": {
+      "pop_15_75_k": 146.0,
+      "employed_k": 99.0,
+      "net_participation_pct": 67.9,
+      "unemployment_pct": 9.5,
+      "fulltime_share_pct": 50.5
+     }
+    },
+    {
+     "key": "H008673",
+     "en": "Morocco",
+     "nl": "Marokko",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 265.0,
+      "employed_k": 163.0,
+      "net_participation_pct": 61.7,
+      "unemployment_pct": 7.2,
+      "fulltime_share_pct": 49.1
+     },
+     "gen1": {
+      "pop_15_75_k": 152.0,
+      "employed_k": 87.0,
+      "net_participation_pct": 56.8,
+      "unemployment_pct": 6.6,
+      "fulltime_share_pct": 62.1
+     },
+     "gen2": {
+      "pop_15_75_k": 112.0,
+      "employed_k": 77.0,
+      "net_participation_pct": 68.5,
+      "unemployment_pct": 7.9,
+      "fulltime_share_pct": 35.1
+     }
+    },
+    {
+     "key": "2820717",
+     "en": "Outside Europe (other)",
+     "nl": "Buiten Europa (overig)",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 753.0,
+      "employed_k": 498.0,
+      "net_participation_pct": 66.1,
+      "unemployment_pct": 8.6,
+      "fulltime_share_pct": 49.6
+     },
+     "gen1": {
+      "pop_15_75_k": 542.0,
+      "employed_k": 344.0,
+      "net_participation_pct": 63.5,
+      "unemployment_pct": 9.2,
+      "fulltime_share_pct": 53.8
+     },
+     "gen2": {
+      "pop_15_75_k": 211.0,
+      "employed_k": 153.0,
+      "net_participation_pct": 72.6,
+      "unemployment_pct": 7.3,
+      "fulltime_share_pct": 40.5
+     }
+    }
+   ],
+   "2019": [
+    {
+     "key": "1012600",
+     "en": "Netherlands",
+     "nl": "Nederland",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 9877.0,
+      "employed_k": 7010.0,
+      "net_participation_pct": 71.0,
+      "unemployment_pct": 3.7,
+      "fulltime_share_pct": 52.1
+     },
+     "gen1": null,
+     "gen2": null
+    },
+    {
+     "key": "H007933",
+     "en": "Europe (excl. NL)",
+     "nl": "Europa (excl. NL)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 981.0,
+      "employed_k": 677.0,
+      "net_participation_pct": 69.0,
+      "unemployment_pct": 5.6,
+      "fulltime_share_pct": 56.1
+     },
+     "gen1": {
+      "pop_15_75_k": 537.0,
+      "employed_k": 385.0,
+      "net_participation_pct": 71.8,
+      "unemployment_pct": 5.7,
+      "fulltime_share_pct": 59.7
+     },
+     "gen2": {
+      "pop_15_75_k": 444.0,
+      "employed_k": 292.0,
+      "net_participation_pct": 65.7,
+      "unemployment_pct": 5.6,
+      "fulltime_share_pct": 51.0
+     }
+    },
+    {
+     "key": "H008859",
+     "en": "Outside Europe (total)",
+     "nl": "Buiten Europa (totaal)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 2133.0,
+      "employed_k": 1414.0,
+      "net_participation_pct": 66.3,
+      "unemployment_pct": 7.5,
+      "fulltime_share_pct": 52.2
+     },
+     "gen1": {
+      "pop_15_75_k": 1201.0,
+      "employed_k": 744.0,
+      "net_participation_pct": 61.9,
+      "unemployment_pct": 7.7,
+      "fulltime_share_pct": 57.0
+     },
+     "gen2": {
+      "pop_15_75_k": 932.0,
+      "employed_k": 670.0,
+      "net_participation_pct": 71.9,
+      "unemployment_pct": 7.1,
+      "fulltime_share_pct": 46.9
+     }
+    },
+    {
+     "key": "H008632",
+     "en": "Indonesia",
+     "nl": "Indonesië",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 334.0,
+      "employed_k": 227.0,
+      "net_participation_pct": 68.0,
+      "unemployment_pct": 4.6,
+      "fulltime_share_pct": 55.9
+     },
+     "gen1": {
+      "pop_15_75_k": 72.0,
+      "employed_k": 30.0,
+      "net_participation_pct": 41.6,
+      "unemployment_pct": 7.1,
+      "fulltime_share_pct": 50.0
+     },
+     "gen2": {
+      "pop_15_75_k": 261.0,
+      "employed_k": 197.0,
+      "net_participation_pct": 75.3,
+      "unemployment_pct": 4.2,
+      "fulltime_share_pct": 57.4
+     }
+    },
+    {
+     "key": "H008751",
+     "en": "Suriname",
+     "nl": "Suriname",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 288.0,
+      "employed_k": 201.0,
+      "net_participation_pct": 69.9,
+      "unemployment_pct": 7.6,
+      "fulltime_share_pct": 53.7
+     },
+     "gen1": {
+      "pop_15_75_k": 155.0,
+      "employed_k": 102.0,
+      "net_participation_pct": 65.5,
+      "unemployment_pct": 7.3,
+      "fulltime_share_pct": 58.8
+     },
+     "gen2": {
+      "pop_15_75_k": 132.0,
+      "employed_k": 99.0,
+      "net_participation_pct": 75.1,
+      "unemployment_pct": 8.0,
+      "fulltime_share_pct": 48.5
+     }
+    },
+    {
+     "key": "H007119",
+     "en": "Dutch Caribbean",
+     "nl": "Nederlandse Cariben",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 128.0,
+      "employed_k": 89.0,
+      "net_participation_pct": 69.7,
+      "unemployment_pct": 7.6,
+      "fulltime_share_pct": 50.6
+     },
+     "gen1": {
+      "pop_15_75_k": 83.0,
+      "employed_k": 55.0,
+      "net_participation_pct": 66.2,
+      "unemployment_pct": 6.9,
+      "fulltime_share_pct": 52.7
+     },
+     "gen2": {
+      "pop_15_75_k": 45.0,
+      "employed_k": 35.0,
+      "net_participation_pct": 76.0,
+      "unemployment_pct": 8.6,
+      "fulltime_share_pct": 45.7
+     }
+    },
+    {
+     "key": "H008766",
+     "en": "Turkey",
+     "nl": "Turkije",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 308.0,
+      "employed_k": 207.0,
+      "net_participation_pct": 67.4,
+      "unemployment_pct": 5.9,
+      "fulltime_share_pct": 54.1
+     },
+     "gen1": {
+      "pop_15_75_k": 157.0,
+      "employed_k": 101.0,
+      "net_participation_pct": 64.1,
+      "unemployment_pct": 4.3,
+      "fulltime_share_pct": 64.4
+     },
+     "gen2": {
+      "pop_15_75_k": 151.0,
+      "employed_k": 107.0,
+      "net_participation_pct": 70.8,
+      "unemployment_pct": 7.4,
+      "fulltime_share_pct": 43.9
+     }
+    },
+    {
+     "key": "H008673",
+     "en": "Morocco",
+     "nl": "Marokko",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 269.0,
+      "employed_k": 160.0,
+      "net_participation_pct": 59.4,
+      "unemployment_pct": 8.3,
+      "fulltime_share_pct": 51.2
+     },
+     "gen1": {
+      "pop_15_75_k": 141.0,
+      "employed_k": 82.0,
+      "net_participation_pct": 57.7,
+      "unemployment_pct": 5.5,
+      "fulltime_share_pct": 59.8
+     },
+     "gen2": {
+      "pop_15_75_k": 127.0,
+      "employed_k": 78.0,
+      "net_participation_pct": 61.3,
+      "unemployment_pct": 11.1,
+      "fulltime_share_pct": 42.3
+     }
+    },
+    {
+     "key": "2820717",
+     "en": "Outside Europe (other)",
+     "nl": "Buiten Europa (overig)",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 807.0,
+      "employed_k": 529.0,
+      "net_participation_pct": 65.6,
+      "unemployment_pct": 8.8,
+      "fulltime_share_pct": 49.9
+     },
+     "gen1": {
+      "pop_15_75_k": 592.0,
+      "employed_k": 375.0,
+      "net_participation_pct": 63.3,
+      "unemployment_pct": 9.4,
+      "fulltime_share_pct": 55.2
+     },
+     "gen2": {
+      "pop_15_75_k": 215.0,
+      "employed_k": 155.0,
+      "net_participation_pct": 71.8,
+      "unemployment_pct": 7.5,
+      "fulltime_share_pct": 36.8
+     }
+    }
+   ],
+   "2020": [
+    {
+     "key": "1012600",
+     "en": "Netherlands",
+     "nl": "Nederland",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 9840.0,
+      "employed_k": 6950.0,
+      "net_participation_pct": 70.6,
+      "unemployment_pct": 4.1,
+      "fulltime_share_pct": 52.0
+     },
+     "gen1": null,
+     "gen2": null
+    },
+    {
+     "key": "H007933",
+     "en": "Europe (excl. NL)",
+     "nl": "Europa (excl. NL)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 1019.0,
+      "employed_k": 705.0,
+      "net_participation_pct": 69.3,
+      "unemployment_pct": 5.3,
+      "fulltime_share_pct": 54.6
+     },
+     "gen1": {
+      "pop_15_75_k": 550.0,
+      "employed_k": 395.0,
+      "net_participation_pct": 71.7,
+      "unemployment_pct": 5.2,
+      "fulltime_share_pct": 59.0
+     },
+     "gen2": {
+      "pop_15_75_k": 469.0,
+      "employed_k": 311.0,
+      "net_participation_pct": 66.3,
+      "unemployment_pct": 5.4,
+      "fulltime_share_pct": 48.9
+     }
+    },
+    {
+     "key": "H008859",
+     "en": "Outside Europe (total)",
+     "nl": "Buiten Europa (totaal)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 2214.0,
+      "employed_k": 1445.0,
+      "net_participation_pct": 65.3,
+      "unemployment_pct": 8.3,
+      "fulltime_share_pct": 51.7
+     },
+     "gen1": {
+      "pop_15_75_k": 1216.0,
+      "employed_k": 732.0,
+      "net_participation_pct": 60.2,
+      "unemployment_pct": 8.6,
+      "fulltime_share_pct": 55.9
+     },
+     "gen2": {
+      "pop_15_75_k": 998.0,
+      "employed_k": 713.0,
+      "net_participation_pct": 71.4,
+      "unemployment_pct": 8.0,
+      "fulltime_share_pct": 47.4
+     }
+    },
+    {
+     "key": "H008632",
+     "en": "Indonesia",
+     "nl": "Indonesië",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 333.0,
+      "employed_k": 226.0,
+      "net_participation_pct": 67.8,
+      "unemployment_pct": 4.1,
+      "fulltime_share_pct": 53.1
+     },
+     "gen1": {
+      "pop_15_75_k": 67.0,
+      "employed_k": 28.0,
+      "net_participation_pct": 42.1,
+      "unemployment_pct": 4.8,
+      "fulltime_share_pct": 46.4
+     },
+     "gen2": {
+      "pop_15_75_k": 266.0,
+      "employed_k": 198.0,
+      "net_participation_pct": 74.3,
+      "unemployment_pct": 4.0,
+      "fulltime_share_pct": 54.0
+     }
+    },
+    {
+     "key": "H008751",
+     "en": "Suriname",
+     "nl": "Suriname",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 293.0,
+      "employed_k": 200.0,
+      "net_participation_pct": 68.4,
+      "unemployment_pct": 8.7,
+      "fulltime_share_pct": 52.5
+     },
+     "gen1": {
+      "pop_15_75_k": 155.0,
+      "employed_k": 100.0,
+      "net_participation_pct": 64.8,
+      "unemployment_pct": 6.3,
+      "fulltime_share_pct": 56.0
+     },
+     "gen2": {
+      "pop_15_75_k": 138.0,
+      "employed_k": 100.0,
+      "net_participation_pct": 72.6,
+      "unemployment_pct": 11.0,
+      "fulltime_share_pct": 49.0
+     }
+    },
+    {
+     "key": "H007119",
+     "en": "Dutch Caribbean",
+     "nl": "Nederlandse Cariben",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 133.0,
+      "employed_k": 87.0,
+      "net_participation_pct": 65.2,
+      "unemployment_pct": 10.1,
+      "fulltime_share_pct": 49.4
+     },
+     "gen1": {
+      "pop_15_75_k": 82.0,
+      "employed_k": 50.0,
+      "net_participation_pct": 61.1,
+      "unemployment_pct": 9.8,
+      "fulltime_share_pct": 50.0
+     },
+     "gen2": {
+      "pop_15_75_k": 51.0,
+      "employed_k": 37.0,
+      "net_participation_pct": 71.7,
+      "unemployment_pct": 10.5,
+      "fulltime_share_pct": 48.6
+     }
+    },
+    {
+     "key": "H008766",
+     "en": "Turkey",
+     "nl": "Turkije",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 314.0,
+      "employed_k": 205.0,
+      "net_participation_pct": 65.4,
+      "unemployment_pct": 6.7,
+      "fulltime_share_pct": 59.0
+     },
+     "gen1": {
+      "pop_15_75_k": 148.0,
+      "employed_k": 91.0,
+      "net_participation_pct": 61.4,
+      "unemployment_pct": 6.3,
+      "fulltime_share_pct": 69.2
+     },
+     "gen2": {
+      "pop_15_75_k": 166.0,
+      "employed_k": 114.0,
+      "net_participation_pct": 68.9,
+      "unemployment_pct": 7.0,
+      "fulltime_share_pct": 50.9
+     }
+    },
+    {
+     "key": "H008673",
+     "en": "Morocco",
+     "nl": "Marokko",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 275.0,
+      "employed_k": 166.0,
+      "net_participation_pct": 60.3,
+      "unemployment_pct": 8.4,
+      "fulltime_share_pct": 49.4
+     },
+     "gen1": {
+      "pop_15_75_k": 144.0,
+      "employed_k": 75.0,
+      "net_participation_pct": 52.5,
+      "unemployment_pct": 7.6,
+      "fulltime_share_pct": 61.3
+     },
+     "gen2": {
+      "pop_15_75_k": 132.0,
+      "employed_k": 91.0,
+      "net_participation_pct": 68.9,
+      "unemployment_pct": 9.0,
+      "fulltime_share_pct": 39.6
+     }
+    },
+    {
+     "key": "2820717",
+     "en": "Outside Europe (other)",
+     "nl": "Buiten Europa (overig)",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 865.0,
+      "employed_k": 560.0,
+      "net_participation_pct": 64.7,
+      "unemployment_pct": 10.0,
+      "fulltime_share_pct": 49.5
+     },
+     "gen1": {
+      "pop_15_75_k": 620.0,
+      "employed_k": 387.0,
+      "net_participation_pct": 62.4,
+      "unemployment_pct": 10.0,
+      "fulltime_share_pct": 53.5
+     },
+     "gen2": {
+      "pop_15_75_k": 245.0,
+      "employed_k": 173.0,
+      "net_participation_pct": 70.7,
+      "unemployment_pct": 10.0,
+      "fulltime_share_pct": 40.5
+     }
+    }
+   ],
+   "2021": [
+    {
+     "key": "1012600",
+     "en": "Netherlands",
+     "nl": "Nederland",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 9688.0,
+      "employed_k": 6984.0,
+      "net_participation_pct": 72.1,
+      "unemployment_pct": 3.2,
+      "fulltime_share_pct": 50.8
+     },
+     "gen1": null,
+     "gen2": null
+    },
+    {
+     "key": "H007933",
+     "en": "Europe (excl. NL)",
+     "nl": "Europa (excl. NL)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 1090.0,
+      "employed_k": 751.0,
+      "net_participation_pct": 68.9,
+      "unemployment_pct": 5.9,
+      "fulltime_share_pct": 57.9
+     },
+     "gen1": {
+      "pop_15_75_k": 641.0,
+      "employed_k": 445.0,
+      "net_participation_pct": 69.5,
+      "unemployment_pct": 6.3,
+      "fulltime_share_pct": 62.5
+     },
+     "gen2": {
+      "pop_15_75_k": 449.0,
+      "employed_k": 306.0,
+      "net_participation_pct": 68.1,
+      "unemployment_pct": 5.3,
+      "fulltime_share_pct": 51.3
+     }
+    },
+    {
+     "key": "H008859",
+     "en": "Outside Europe (total)",
+     "nl": "Buiten Europa (totaal)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 2368.0,
+      "employed_k": 1520.0,
+      "net_participation_pct": 64.2,
+      "unemployment_pct": 7.7,
+      "fulltime_share_pct": 53.6
+     },
+     "gen1": {
+      "pop_15_75_k": 1385.0,
+      "employed_k": 789.0,
+      "net_participation_pct": 57.0,
+      "unemployment_pct": 8.7,
+      "fulltime_share_pct": 57.5
+     },
+     "gen2": {
+      "pop_15_75_k": 983.0,
+      "employed_k": 731.0,
+      "net_participation_pct": 74.3,
+      "unemployment_pct": 6.6,
+      "fulltime_share_pct": 49.4
+     }
+    },
+    {
+     "key": "H008632",
+     "en": "Indonesia",
+     "nl": "Indonesië",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 321.0,
+      "employed_k": 210.0,
+      "net_participation_pct": 65.3,
+      "unemployment_pct": 3.6,
+      "fulltime_share_pct": 51.4
+     },
+     "gen1": {
+      "pop_15_75_k": 70.0,
+      "employed_k": 23.0,
+      "net_participation_pct": 32.8,
+      "unemployment_pct": 8.4,
+      "fulltime_share_pct": 39.1
+     },
+     "gen2": {
+      "pop_15_75_k": 251.0,
+      "employed_k": 187.0,
+      "net_participation_pct": 74.4,
+      "unemployment_pct": 3.0,
+      "fulltime_share_pct": 53.5
+     }
+    },
+    {
+     "key": "H008751",
+     "en": "Suriname",
+     "nl": "Suriname",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 296.0,
+      "employed_k": 191.0,
+      "net_participation_pct": 64.7,
+      "unemployment_pct": 5.9,
+      "fulltime_share_pct": 58.1
+     },
+     "gen1": {
+      "pop_15_75_k": 173.0,
+      "employed_k": 99.0,
+      "net_participation_pct": 57.5,
+      "unemployment_pct": 5.5,
+      "fulltime_share_pct": 62.6
+     },
+     "gen2": {
+      "pop_15_75_k": 123.0,
+      "employed_k": 92.0,
+      "net_participation_pct": 74.7,
+      "unemployment_pct": 6.3,
+      "fulltime_share_pct": 54.3
+     }
+    },
+    {
+     "key": "H007119",
+     "en": "Dutch Caribbean",
+     "nl": "Nederlandse Cariben",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 142.0,
+      "employed_k": 97.0,
+      "net_participation_pct": 68.3,
+      "unemployment_pct": 8.6,
+      "fulltime_share_pct": 58.8
+     },
+     "gen1": {
+      "pop_15_75_k": 86.0,
+      "employed_k": 53.0,
+      "net_participation_pct": 61.9,
+      "unemployment_pct": 9.6,
+      "fulltime_share_pct": 58.5
+     },
+     "gen2": {
+      "pop_15_75_k": 56.0,
+      "employed_k": 44.0,
+      "net_participation_pct": 78.2,
+      "unemployment_pct": 7.4,
+      "fulltime_share_pct": 59.1
+     }
+    },
+    {
+     "key": "H008766",
+     "en": "Turkey",
+     "nl": "Turkije",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 349.0,
+      "employed_k": 223.0,
+      "net_participation_pct": 63.9,
+      "unemployment_pct": 8.5,
+      "fulltime_share_pct": 54.7
+     },
+     "gen1": {
+      "pop_15_75_k": 182.0,
+      "employed_k": 102.0,
+      "net_participation_pct": 56.3,
+      "unemployment_pct": 7.6,
+      "fulltime_share_pct": 61.8
+     },
+     "gen2": {
+      "pop_15_75_k": 167.0,
+      "employed_k": 121.0,
+      "net_participation_pct": 72.3,
+      "unemployment_pct": 9.4,
+      "fulltime_share_pct": 48.8
+     }
+    },
+    {
+     "key": "H008673",
+     "en": "Morocco",
+     "nl": "Marokko",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 311.0,
+      "employed_k": 195.0,
+      "net_participation_pct": 62.8,
+      "unemployment_pct": 8.0,
+      "fulltime_share_pct": 50.8
+     },
+     "gen1": {
+      "pop_15_75_k": 168.0,
+      "employed_k": 90.0,
+      "net_participation_pct": 53.9,
+      "unemployment_pct": 6.3,
+      "fulltime_share_pct": 58.9
+     },
+     "gen2": {
+      "pop_15_75_k": 143.0,
+      "employed_k": 105.0,
+      "net_participation_pct": 73.2,
+      "unemployment_pct": 9.4,
+      "fulltime_share_pct": 43.8
+     }
+    },
+    {
+     "key": "2820717",
+     "en": "Outside Europe (other)",
+     "nl": "Buiten Europa (overig)",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 949.0,
+      "employed_k": 603.0,
+      "net_participation_pct": 63.6,
+      "unemployment_pct": 9.1,
+      "fulltime_share_pct": 52.6
+     },
+     "gen1": {
+      "pop_15_75_k": 706.0,
+      "employed_k": 421.0,
+      "net_participation_pct": 59.6,
+      "unemployment_pct": 10.2,
+      "fulltime_share_pct": 56.1
+     },
+     "gen2": {
+      "pop_15_75_k": 242.0,
+      "employed_k": 183.0,
+      "net_participation_pct": 75.3,
+      "unemployment_pct": 6.5,
+      "fulltime_share_pct": 44.3
+     }
+    }
+   ],
+   "2022": [
+    {
+     "key": "1012600",
+     "en": "Netherlands",
+     "nl": "Nederland",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 9620.0,
+      "employed_k": 7064.0,
+      "net_participation_pct": 73.4,
+      "unemployment_pct": 2.8,
+      "fulltime_share_pct": 51.3
+     },
+     "gen1": null,
+     "gen2": null
+    },
+    {
+     "key": "H007933",
+     "en": "Europe (excl. NL)",
+     "nl": "Europa (excl. NL)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 1156.0,
+      "employed_k": 831.0,
+      "net_participation_pct": 71.9,
+      "unemployment_pct": 3.8,
+      "fulltime_share_pct": 58.1
+     },
+     "gen1": {
+      "pop_15_75_k": 668.0,
+      "employed_k": 495.0,
+      "net_participation_pct": 74.1,
+      "unemployment_pct": 3.6,
+      "fulltime_share_pct": 63.2
+     },
+     "gen2": {
+      "pop_15_75_k": 488.0,
+      "employed_k": 336.0,
+      "net_participation_pct": 68.9,
+      "unemployment_pct": 4.1,
+      "fulltime_share_pct": 50.6
+     }
+    },
+    {
+     "key": "H008859",
+     "en": "Outside Europe (total)",
+     "nl": "Buiten Europa (totaal)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 2452.0,
+      "employed_k": 1652.0,
+      "net_participation_pct": 67.4,
+      "unemployment_pct": 6.4,
+      "fulltime_share_pct": 53.3
+     },
+     "gen1": {
+      "pop_15_75_k": 1369.0,
+      "employed_k": 828.0,
+      "net_participation_pct": 60.5,
+      "unemployment_pct": 7.1,
+      "fulltime_share_pct": 57.6
+     },
+     "gen2": {
+      "pop_15_75_k": 1083.0,
+      "employed_k": 824.0,
+      "net_participation_pct": 76.2,
+      "unemployment_pct": 5.6,
+      "fulltime_share_pct": 49.0
+     }
+    },
+    {
+     "key": "H008632",
+     "en": "Indonesia",
+     "nl": "Indonesië",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 315.0,
+      "employed_k": 206.0,
+      "net_participation_pct": 65.2,
+      "unemployment_pct": 3.5,
+      "fulltime_share_pct": 51.9
+     },
+     "gen1": {
+      "pop_15_75_k": 67.0,
+      "employed_k": 25.0,
+      "net_participation_pct": 37.6,
+      "unemployment_pct": 4.7,
+      "fulltime_share_pct": 40.0
+     },
+     "gen2": {
+      "pop_15_75_k": 249.0,
+      "employed_k": 180.0,
+      "net_participation_pct": 72.6,
+      "unemployment_pct": 3.3,
+      "fulltime_share_pct": 53.9
+     }
+    },
+    {
+     "key": "H008751",
+     "en": "Suriname",
+     "nl": "Suriname",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 299.0,
+      "employed_k": 197.0,
+      "net_participation_pct": 66.1,
+      "unemployment_pct": 6.5,
+      "fulltime_share_pct": 55.8
+     },
+     "gen1": {
+      "pop_15_75_k": 168.0,
+      "employed_k": 99.0,
+      "net_participation_pct": 59.2,
+      "unemployment_pct": 5.6,
+      "fulltime_share_pct": 59.6
+     },
+     "gen2": {
+      "pop_15_75_k": 130.0,
+      "employed_k": 98.0,
+      "net_participation_pct": 75.0,
+      "unemployment_pct": 7.4,
+      "fulltime_share_pct": 52.0
+     }
+    },
+    {
+     "key": "H007119",
+     "en": "Dutch Caribbean",
+     "nl": "Nederlandse Cariben",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 145.0,
+      "employed_k": 97.0,
+      "net_participation_pct": 67.1,
+      "unemployment_pct": 8.1,
+      "fulltime_share_pct": 54.6
+     },
+     "gen1": {
+      "pop_15_75_k": 91.0,
+      "employed_k": 55.0,
+      "net_participation_pct": 60.9,
+      "unemployment_pct": 9.6,
+      "fulltime_share_pct": 56.4
+     },
+     "gen2": {
+      "pop_15_75_k": 54.0,
+      "employed_k": 42.0,
+      "net_participation_pct": 77.5,
+      "unemployment_pct": 6.2,
+      "fulltime_share_pct": 52.4
+     }
+    },
+    {
+     "key": "H008766",
+     "en": "Turkey",
+     "nl": "Turkije",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 358.0,
+      "employed_k": 246.0,
+      "net_participation_pct": 68.8,
+      "unemployment_pct": 5.8,
+      "fulltime_share_pct": 54.5
+     },
+     "gen1": {
+      "pop_15_75_k": 157.0,
+      "employed_k": 92.0,
+      "net_participation_pct": 58.4,
+      "unemployment_pct": 6.6,
+      "fulltime_share_pct": 64.1
+     },
+     "gen2": {
+      "pop_15_75_k": 201.0,
+      "employed_k": 155.0,
+      "net_participation_pct": 76.8,
+      "unemployment_pct": 5.2,
+      "fulltime_share_pct": 49.0
+     }
+    },
+    {
+     "key": "H008673",
+     "en": "Morocco",
+     "nl": "Marokko",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 320.0,
+      "employed_k": 217.0,
+      "net_participation_pct": 67.7,
+      "unemployment_pct": 6.1,
+      "fulltime_share_pct": 50.2
+     },
+     "gen1": {
+      "pop_15_75_k": 159.0,
+      "employed_k": 91.0,
+      "net_participation_pct": 57.2,
+      "unemployment_pct": 6.5,
+      "fulltime_share_pct": 58.2
+     },
+     "gen2": {
+      "pop_15_75_k": 162.0,
+      "employed_k": 126.0,
+      "net_participation_pct": 78.0,
+      "unemployment_pct": 5.8,
+      "fulltime_share_pct": 44.4
+     }
+    },
+    {
+     "key": "2820717",
+     "en": "Outside Europe (other)",
+     "nl": "Buiten Europa (overig)",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 1015.0,
+      "employed_k": 689.0,
+      "net_participation_pct": 67.9,
+      "unemployment_pct": 7.2,
+      "fulltime_share_pct": 53.4
+     },
+     "gen1": {
+      "pop_15_75_k": 728.0,
+      "employed_k": 466.0,
+      "net_participation_pct": 64.0,
+      "unemployment_pct": 7.4,
+      "fulltime_share_pct": 57.1
+     },
+     "gen2": {
+      "pop_15_75_k": 286.0,
+      "employed_k": 223.0,
+      "net_participation_pct": 78.0,
+      "unemployment_pct": 6.8,
+      "fulltime_share_pct": 45.7
+     }
+    }
+   ],
+   "2023": [
+    {
+     "key": "1012600",
+     "en": "Netherlands",
+     "nl": "Nederland",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 9538.0,
+      "employed_k": 7085.0,
+      "net_participation_pct": 74.3,
+      "unemployment_pct": 2.8,
+      "fulltime_share_pct": 51.2
+     },
+     "gen1": null,
+     "gen2": null
+    },
+    {
+     "key": "H007933",
+     "en": "Europe (excl. NL)",
+     "nl": "Europa (excl. NL)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 1243.0,
+      "employed_k": 914.0,
+      "net_participation_pct": 73.6,
+      "unemployment_pct": 4.5,
+      "fulltime_share_pct": 57.0
+     },
+     "gen1": {
+      "pop_15_75_k": 762.0,
+      "employed_k": 573.0,
+      "net_participation_pct": 75.2,
+      "unemployment_pct": 4.9,
+      "fulltime_share_pct": 62.3
+     },
+     "gen2": {
+      "pop_15_75_k": 481.0,
+      "employed_k": 341.0,
+      "net_participation_pct": 70.9,
+      "unemployment_pct": 3.8,
+      "fulltime_share_pct": 48.1
+     }
+    },
+    {
+     "key": "H008859",
+     "en": "Outside Europe (total)",
+     "nl": "Buiten Europa (totaal)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 2545.0,
+      "employed_k": 1738.0,
+      "net_participation_pct": 68.3,
+      "unemployment_pct": 6.1,
+      "fulltime_share_pct": 52.8
+     },
+     "gen1": {
+      "pop_15_75_k": 1405.0,
+      "employed_k": 863.0,
+      "net_participation_pct": 61.4,
+      "unemployment_pct": 6.3,
+      "fulltime_share_pct": 56.5
+     },
+     "gen2": {
+      "pop_15_75_k": 1140.0,
+      "employed_k": 874.0,
+      "net_participation_pct": 76.7,
+      "unemployment_pct": 5.9,
+      "fulltime_share_pct": 49.1
+     }
+    },
+    {
+     "key": "H008632",
+     "en": "Indonesia",
+     "nl": "Indonesië",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 304.0,
+      "employed_k": 207.0,
+      "net_participation_pct": 68.1,
+      "unemployment_pct": 3.8,
+      "fulltime_share_pct": 53.1
+     },
+     "gen1": {
+      "pop_15_75_k": 55.0,
+      "employed_k": 22.0,
+      "net_participation_pct": 40.8,
+      "unemployment_pct": 3.0,
+      "fulltime_share_pct": 40.9
+     },
+     "gen2": {
+      "pop_15_75_k": 249.0,
+      "employed_k": 185.0,
+      "net_participation_pct": 74.2,
+      "unemployment_pct": 3.9,
+      "fulltime_share_pct": 54.6
+     }
+    },
+    {
+     "key": "H008751",
+     "en": "Suriname",
+     "nl": "Suriname",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 297.0,
+      "employed_k": 199.0,
+      "net_participation_pct": 66.9,
+      "unemployment_pct": 5.6,
+      "fulltime_share_pct": 53.3
+     },
+     "gen1": {
+      "pop_15_75_k": 157.0,
+      "employed_k": 92.0,
+      "net_participation_pct": 58.7,
+      "unemployment_pct": 4.9,
+      "fulltime_share_pct": 55.4
+     },
+     "gen2": {
+      "pop_15_75_k": 141.0,
+      "employed_k": 107.0,
+      "net_participation_pct": 75.9,
+      "unemployment_pct": 6.2,
+      "fulltime_share_pct": 51.4
+     }
+    },
+    {
+     "key": "H007119",
+     "en": "Dutch Caribbean",
+     "nl": "Nederlandse Cariben",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 148.0,
+      "employed_k": 102.0,
+      "net_participation_pct": 68.6,
+      "unemployment_pct": 6.9,
+      "fulltime_share_pct": 52.9
+     },
+     "gen1": {
+      "pop_15_75_k": 91.0,
+      "employed_k": 57.0,
+      "net_participation_pct": 63.1,
+      "unemployment_pct": 7.2,
+      "fulltime_share_pct": 56.1
+     },
+     "gen2": {
+      "pop_15_75_k": 57.0,
+      "employed_k": 44.0,
+      "net_participation_pct": 77.3,
+      "unemployment_pct": 6.6,
+      "fulltime_share_pct": 47.7
+     }
+    },
+    {
+     "key": "H008766",
+     "en": "Turkey",
+     "nl": "Turkije",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 371.0,
+      "employed_k": 258.0,
+      "net_participation_pct": 69.6,
+      "unemployment_pct": 5.9,
+      "fulltime_share_pct": 57.4
+     },
+     "gen1": {
+      "pop_15_75_k": 168.0,
+      "employed_k": 99.0,
+      "net_participation_pct": 59.0,
+      "unemployment_pct": 6.7,
+      "fulltime_share_pct": 68.7
+     },
+     "gen2": {
+      "pop_15_75_k": 202.0,
+      "employed_k": 159.0,
+      "net_participation_pct": 78.5,
+      "unemployment_pct": 5.4,
+      "fulltime_share_pct": 50.3
+     }
+    },
+    {
+     "key": "H008673",
+     "en": "Morocco",
+     "nl": "Marokko",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 324.0,
+      "employed_k": 217.0,
+      "net_participation_pct": 67.1,
+      "unemployment_pct": 7.1,
+      "fulltime_share_pct": 49.8
+     },
+     "gen1": {
+      "pop_15_75_k": 139.0,
+      "employed_k": 81.0,
+      "net_participation_pct": 58.3,
+      "unemployment_pct": 3.7,
+      "fulltime_share_pct": 56.8
+     },
+     "gen2": {
+      "pop_15_75_k": 185.0,
+      "employed_k": 136.0,
+      "net_participation_pct": 73.8,
+      "unemployment_pct": 9.0,
+      "fulltime_share_pct": 45.6
+     }
+    },
+    {
+     "key": "2820717",
+     "en": "Outside Europe (other)",
+     "nl": "Buiten Europa (overig)",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 1101.0,
+      "employed_k": 755.0,
+      "net_participation_pct": 68.6,
+      "unemployment_pct": 6.4,
+      "fulltime_share_pct": 51.9
+     },
+     "gen1": {
+      "pop_15_75_k": 795.0,
+      "employed_k": 511.0,
+      "net_participation_pct": 64.3,
+      "unemployment_pct": 6.9,
+      "fulltime_share_pct": 55.4
+     },
+     "gen2": {
+      "pop_15_75_k": 306.0,
+      "employed_k": 244.0,
+      "net_participation_pct": 79.6,
+      "unemployment_pct": 5.6,
+      "fulltime_share_pct": 45.1
+     }
+    }
+   ],
+   "2024": [
+    {
+     "key": "1012600",
+     "en": "Netherlands",
+     "nl": "Nederland",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 9505.0,
+      "employed_k": 7073.0,
+      "net_participation_pct": 74.4,
+      "unemployment_pct": 2.9,
+      "fulltime_share_pct": 51.0
+     },
+     "gen1": null,
+     "gen2": null
+    },
+    {
+     "key": "H007933",
+     "en": "Europe (excl. NL)",
+     "nl": "Europa (excl. NL)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 1257.0,
+      "employed_k": 915.0,
+      "net_participation_pct": 72.8,
+      "unemployment_pct": 4.8,
+      "fulltime_share_pct": 58.3
+     },
+     "gen1": {
+      "pop_15_75_k": 760.0,
+      "employed_k": 570.0,
+      "net_participation_pct": 74.9,
+      "unemployment_pct": 5.0,
+      "fulltime_share_pct": 62.8
+     },
+     "gen2": {
+      "pop_15_75_k": 497.0,
+      "employed_k": 345.0,
+      "net_participation_pct": 69.4,
+      "unemployment_pct": 4.4,
+      "fulltime_share_pct": 50.4
+     }
+    },
+    {
+     "key": "H008859",
+     "en": "Outside Europe (total)",
+     "nl": "Buiten Europa (totaal)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 2625.0,
+      "employed_k": 1809.0,
+      "net_participation_pct": 68.9,
+      "unemployment_pct": 6.0,
+      "fulltime_share_pct": 52.2
+     },
+     "gen1": {
+      "pop_15_75_k": 1461.0,
+      "employed_k": 914.0,
+      "net_participation_pct": 62.5,
+      "unemployment_pct": 6.3,
+      "fulltime_share_pct": 55.7
+     },
+     "gen2": {
+      "pop_15_75_k": 1164.0,
+      "employed_k": 896.0,
+      "net_participation_pct": 76.9,
+      "unemployment_pct": 5.7,
+      "fulltime_share_pct": 48.5
+     }
+    },
+    {
+     "key": "H008632",
+     "en": "Indonesia",
+     "nl": "Indonesië",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 292.0,
+      "employed_k": 194.0,
+      "net_participation_pct": 66.4,
+      "unemployment_pct": 3.0,
+      "fulltime_share_pct": 55.7
+     },
+     "gen1": {
+      "pop_15_75_k": 52.0,
+      "employed_k": 20.0,
+      "net_participation_pct": 38.0,
+      "unemployment_pct": 2.9,
+      "fulltime_share_pct": 40.0
+     },
+     "gen2": {
+      "pop_15_75_k": 240.0,
+      "employed_k": 174.0,
+      "net_participation_pct": 72.5,
+      "unemployment_pct": 3.0,
+      "fulltime_share_pct": 56.9
+     }
+    },
+    {
+     "key": "H008751",
+     "en": "Suriname",
+     "nl": "Suriname",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 306.0,
+      "employed_k": 216.0,
+      "net_participation_pct": 70.7,
+      "unemployment_pct": 5.2,
+      "fulltime_share_pct": 52.3
+     },
+     "gen1": {
+      "pop_15_75_k": 155.0,
+      "employed_k": 94.0,
+      "net_participation_pct": 60.7,
+      "unemployment_pct": 4.2,
+      "fulltime_share_pct": 54.3
+     },
+     "gen2": {
+      "pop_15_75_k": 150.0,
+      "employed_k": 122.0,
+      "net_participation_pct": 81.0,
+      "unemployment_pct": 5.9,
+      "fulltime_share_pct": 50.8
+     }
+    },
+    {
+     "key": "H007119",
+     "en": "Dutch Caribbean",
+     "nl": "Nederlandse Cariben",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 153.0,
+      "employed_k": 105.0,
+      "net_participation_pct": 69.0,
+      "unemployment_pct": 6.2,
+      "fulltime_share_pct": 52.4
+     },
+     "gen1": {
+      "pop_15_75_k": 95.0,
+      "employed_k": 59.0,
+      "net_participation_pct": 61.7,
+      "unemployment_pct": 6.3,
+      "fulltime_share_pct": 55.9
+     },
+     "gen2": {
+      "pop_15_75_k": 57.0,
+      "employed_k": 47.0,
+      "net_participation_pct": 81.3,
+      "unemployment_pct": 6.0,
+      "fulltime_share_pct": 46.8
+     }
+    },
+    {
+     "key": "H008766",
+     "en": "Turkey",
+     "nl": "Turkije",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 379.0,
+      "employed_k": 268.0,
+      "net_participation_pct": 70.8,
+      "unemployment_pct": 5.3,
+      "fulltime_share_pct": 56.3
+     },
+     "gen1": {
+      "pop_15_75_k": 167.0,
+      "employed_k": 105.0,
+      "net_participation_pct": 63.2,
+      "unemployment_pct": 5.3,
+      "fulltime_share_pct": 63.8
+     },
+     "gen2": {
+      "pop_15_75_k": 213.0,
+      "employed_k": 163.0,
+      "net_participation_pct": 76.7,
+      "unemployment_pct": 5.3,
+      "fulltime_share_pct": 51.5
+     }
+    },
+    {
+     "key": "H008673",
+     "en": "Morocco",
+     "nl": "Marokko",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 331.0,
+      "employed_k": 219.0,
+      "net_participation_pct": 66.1,
+      "unemployment_pct": 6.4,
+      "fulltime_share_pct": 47.9
+     },
+     "gen1": {
+      "pop_15_75_k": 147.0,
+      "employed_k": 82.0,
+      "net_participation_pct": 55.7,
+      "unemployment_pct": 5.0,
+      "fulltime_share_pct": 56.1
+     },
+     "gen2": {
+      "pop_15_75_k": 184.0,
+      "employed_k": 137.0,
+      "net_participation_pct": 74.4,
+      "unemployment_pct": 7.2,
+      "fulltime_share_pct": 42.3
+     }
+    },
+    {
+     "key": "2820717",
+     "en": "Outside Europe (other)",
+     "nl": "Buiten Europa (overig)",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 1165.0,
+      "employed_k": 807.0,
+      "net_participation_pct": 69.3,
+      "unemployment_pct": 7.0,
+      "fulltime_share_pct": 51.1
+     },
+     "gen1": {
+      "pop_15_75_k": 845.0,
+      "employed_k": 554.0,
+      "net_participation_pct": 65.5,
+      "unemployment_pct": 7.2,
+      "fulltime_share_pct": 54.5
+     },
+     "gen2": {
+      "pop_15_75_k": 320.0,
+      "employed_k": 253.0,
+      "net_participation_pct": 79.1,
+      "unemployment_pct": 6.6,
+      "fulltime_share_pct": 43.1
+     }
+    }
+   ],
+   "2025": [
+    {
+     "key": "1012600",
+     "en": "Netherlands",
+     "nl": "Nederland",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 9421.0,
+      "employed_k": 7019.0,
+      "net_participation_pct": 74.5,
+      "unemployment_pct": 2.9,
+      "fulltime_share_pct": 50.4
+     },
+     "gen1": null,
+     "gen2": null
+    },
+    {
+     "key": "H007933",
+     "en": "Europe (excl. NL)",
+     "nl": "Europa (excl. NL)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 1307.0,
+      "employed_k": 954.0,
+      "net_participation_pct": 72.9,
+      "unemployment_pct": 5.5,
+      "fulltime_share_pct": 57.5
+     },
+     "gen1": {
+      "pop_15_75_k": 802.0,
+      "employed_k": 594.0,
+      "net_participation_pct": 74.0,
+      "unemployment_pct": 6.0,
+      "fulltime_share_pct": 62.8
+     },
+     "gen2": {
+      "pop_15_75_k": 505.0,
+      "employed_k": 360.0,
+      "net_participation_pct": 71.3,
+      "unemployment_pct": 4.8,
+      "fulltime_share_pct": 48.9
+     }
+    },
+    {
+     "key": "H008859",
+     "en": "Outside Europe (total)",
+     "nl": "Buiten Europa (totaal)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 2698.0,
+      "employed_k": 1861.0,
+      "net_participation_pct": 69.0,
+      "unemployment_pct": 6.6,
+      "fulltime_share_pct": 51.9
+     },
+     "gen1": {
+      "pop_15_75_k": 1500.0,
+      "employed_k": 942.0,
+      "net_participation_pct": 62.8,
+      "unemployment_pct": 6.7,
+      "fulltime_share_pct": 55.3
+     },
+     "gen2": {
+      "pop_15_75_k": 1198.0,
+      "employed_k": 918.0,
+      "net_participation_pct": 76.7,
+      "unemployment_pct": 6.4,
+      "fulltime_share_pct": 48.4
+     }
+    },
+    {
+     "key": "H008632",
+     "en": "Indonesia",
+     "nl": "Indonesië",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 285.0,
+      "employed_k": 185.0,
+      "net_participation_pct": 65.1,
+      "unemployment_pct": 3.9,
+      "fulltime_share_pct": 53.0
+     },
+     "gen1": {
+      "pop_15_75_k": 47.0,
+      "employed_k": 18.0,
+      "net_participation_pct": 38.1,
+      "unemployment_pct": 2.4,
+      "fulltime_share_pct": 44.4
+     },
+     "gen2": {
+      "pop_15_75_k": 237.0,
+      "employed_k": 167.0,
+      "net_participation_pct": 70.4,
+      "unemployment_pct": 4.1,
+      "fulltime_share_pct": 53.9
+     }
+    },
+    {
+     "key": "H008751",
+     "en": "Suriname",
+     "nl": "Suriname",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 310.0,
+      "employed_k": 218.0,
+      "net_participation_pct": 70.5,
+      "unemployment_pct": 6.7,
+      "fulltime_share_pct": 53.7
+     },
+     "gen1": {
+      "pop_15_75_k": 152.0,
+      "employed_k": 94.0,
+      "net_participation_pct": 61.8,
+      "unemployment_pct": 5.4,
+      "fulltime_share_pct": 54.3
+     },
+     "gen2": {
+      "pop_15_75_k": 158.0,
+      "employed_k": 125.0,
+      "net_participation_pct": 78.8,
+      "unemployment_pct": 7.7,
+      "fulltime_share_pct": 52.8
+     }
+    },
+    {
+     "key": "H007119",
+     "en": "Dutch Caribbean",
+     "nl": "Nederlandse Cariben",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 151.0,
+      "employed_k": 109.0,
+      "net_participation_pct": 71.8,
+      "unemployment_pct": 6.3,
+      "fulltime_share_pct": 49.5
+     },
+     "gen1": {
+      "pop_15_75_k": 91.0,
+      "employed_k": 61.0,
+      "net_participation_pct": 66.5,
+      "unemployment_pct": 6.3,
+      "fulltime_share_pct": 50.8
+     },
+     "gen2": {
+      "pop_15_75_k": 60.0,
+      "employed_k": 48.0,
+      "net_participation_pct": 79.9,
+      "unemployment_pct": 6.3,
+      "fulltime_share_pct": 47.9
+     }
+    },
+    {
+     "key": "H008766",
+     "en": "Turkey",
+     "nl": "Turkije",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 389.0,
+      "employed_k": 265.0,
+      "net_participation_pct": 68.1,
+      "unemployment_pct": 6.9,
+      "fulltime_share_pct": 56.6
+     },
+     "gen1": {
+      "pop_15_75_k": 173.0,
+      "employed_k": 100.0,
+      "net_participation_pct": 57.9,
+      "unemployment_pct": 7.0,
+      "fulltime_share_pct": 65.0
+     },
+     "gen2": {
+      "pop_15_75_k": 216.0,
+      "employed_k": 165.0,
+      "net_participation_pct": 76.3,
+      "unemployment_pct": 6.8,
+      "fulltime_share_pct": 51.5
+     }
+    },
+    {
+     "key": "H008673",
+     "en": "Morocco",
+     "nl": "Marokko",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 338.0,
+      "employed_k": 223.0,
+      "net_participation_pct": 66.1,
+      "unemployment_pct": 6.6,
+      "fulltime_share_pct": 49.3
+     },
+     "gen1": {
+      "pop_15_75_k": 149.0,
+      "employed_k": 78.0,
+      "net_participation_pct": 52.4,
+      "unemployment_pct": 5.5,
+      "fulltime_share_pct": 57.7
+     },
+     "gen2": {
+      "pop_15_75_k": 189.0,
+      "employed_k": 145.0,
+      "net_participation_pct": 77.0,
+      "unemployment_pct": 7.3,
+      "fulltime_share_pct": 44.1
+     }
+    },
+    {
+     "key": "2820717",
+     "en": "Outside Europe (other)",
+     "nl": "Buiten Europa (overig)",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 1226.0,
+      "employed_k": 861.0,
+      "net_participation_pct": 70.2,
+      "unemployment_pct": 7.0,
+      "fulltime_share_pct": 50.8
+     },
+     "gen1": {
+      "pop_15_75_k": 888.0,
+      "employed_k": 592.0,
+      "net_participation_pct": 66.6,
+      "unemployment_pct": 7.2,
+      "fulltime_share_pct": 54.2
+     },
+     "gen2": {
+      "pop_15_75_k": 338.0,
+      "employed_k": 269.0,
+      "net_participation_pct": 79.5,
+      "unemployment_pct": 6.6,
+      "fulltime_share_pct": 43.1
+     }
+    }
+   ],
+   "2026": [
+    {
+     "key": "1012600",
+     "en": "Netherlands",
+     "nl": "Nederland",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 9394.3,
+      "employed_k": 6996.3,
+      "net_participation_pct": 74.5,
+      "unemployment_pct": 3.0,
+      "fulltime_share_pct": 50.2
+     },
+     "gen1": null,
+     "gen2": null
+    },
+    {
+     "key": "H007933",
+     "en": "Europe (excl. NL)",
+     "nl": "Europa (excl. NL)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 1304.0,
+      "employed_k": 955.3,
+      "net_participation_pct": 73.2,
+      "unemployment_pct": 5.8,
+      "fulltime_share_pct": 57.4
+     },
+     "gen1": {
+      "pop_15_75_k": 813.7,
+      "employed_k": 609.0,
+      "net_participation_pct": 74.8,
+      "unemployment_pct": 6.6,
+      "fulltime_share_pct": 62.8
+     },
+     "gen2": {
+      "pop_15_75_k": 490.3,
+      "employed_k": 346.7,
+      "net_participation_pct": 70.6,
+      "unemployment_pct": 4.4,
+      "fulltime_share_pct": 47.9
+     }
+    },
+    {
+     "key": "H008859",
+     "en": "Outside Europe (total)",
+     "nl": "Buiten Europa (totaal)",
+     "tier": "core",
+     "total": {
+      "pop_15_75_k": 2749.0,
+      "employed_k": 1879.3,
+      "net_participation_pct": 68.4,
+      "unemployment_pct": 6.8,
+      "fulltime_share_pct": 51.9
+     },
+     "gen1": {
+      "pop_15_75_k": 1543.3,
+      "employed_k": 969.7,
+      "net_participation_pct": 62.8,
+      "unemployment_pct": 7.0,
+      "fulltime_share_pct": 55.8
+     },
+     "gen2": {
+      "pop_15_75_k": 1205.3,
+      "employed_k": 909.3,
+      "net_participation_pct": 75.4,
+      "unemployment_pct": 6.5,
+      "fulltime_share_pct": 47.8
+     }
+    },
+    {
+     "key": "H008632",
+     "en": "Indonesia",
+     "nl": "Indonesië",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 273.3,
+      "employed_k": 186.0,
+      "net_participation_pct": 68.0,
+      "unemployment_pct": 2.9,
+      "fulltime_share_pct": 50.5
+     },
+     "gen1": {
+      "pop_15_75_k": 40.0,
+      "employed_k": 19.0,
+      "net_participation_pct": 47.1,
+      "unemployment_pct": null,
+      "fulltime_share_pct": 45.6
+     },
+     "gen2": {
+      "pop_15_75_k": 233.7,
+      "employed_k": 167.0,
+      "net_participation_pct": 71.5,
+      "unemployment_pct": 3.1,
+      "fulltime_share_pct": 50.9
+     }
+    },
+    {
+     "key": "H008751",
+     "en": "Suriname",
+     "nl": "Suriname",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 313.0,
+      "employed_k": 217.7,
+      "net_participation_pct": 69.6,
+      "unemployment_pct": 5.7,
+      "fulltime_share_pct": 52.4
+     },
+     "gen1": {
+      "pop_15_75_k": 153.3,
+      "employed_k": 96.3,
+      "net_participation_pct": 62.8,
+      "unemployment_pct": 3.4,
+      "fulltime_share_pct": 55.0
+     },
+     "gen2": {
+      "pop_15_75_k": 159.3,
+      "employed_k": 121.3,
+      "net_participation_pct": 76.1,
+      "unemployment_pct": 7.5,
+      "fulltime_share_pct": 50.0
+     }
+    },
+    {
+     "key": "H007119",
+     "en": "Dutch Caribbean",
+     "nl": "Nederlandse Cariben",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 151.7,
+      "employed_k": 106.3,
+      "net_participation_pct": 70.1,
+      "unemployment_pct": 7.4,
+      "fulltime_share_pct": 51.1
+     },
+     "gen1": {
+      "pop_15_75_k": 89.7,
+      "employed_k": 56.7,
+      "net_participation_pct": 63.3,
+      "unemployment_pct": 8.0,
+      "fulltime_share_pct": 54.1
+     },
+     "gen2": {
+      "pop_15_75_k": 62.0,
+      "employed_k": 49.7,
+      "net_participation_pct": 80.0,
+      "unemployment_pct": 6.8,
+      "fulltime_share_pct": 47.7
+     }
+    },
+    {
+     "key": "H008766",
+     "en": "Turkey",
+     "nl": "Turkije",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 400.3,
+      "employed_k": 265.0,
+      "net_participation_pct": 66.2,
+      "unemployment_pct": 7.3,
+      "fulltime_share_pct": 56.4
+     },
+     "gen1": {
+      "pop_15_75_k": 187.7,
+      "employed_k": 105.0,
+      "net_participation_pct": 56.0,
+      "unemployment_pct": 7.1,
+      "fulltime_share_pct": 65.1
+     },
+     "gen2": {
+      "pop_15_75_k": 213.0,
+      "employed_k": 160.0,
+      "net_participation_pct": 75.2,
+      "unemployment_pct": 7.4,
+      "fulltime_share_pct": 50.4
+     }
+    },
+    {
+     "key": "H008673",
+     "en": "Morocco",
+     "nl": "Marokko",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 342.0,
+      "employed_k": 215.0,
+      "net_participation_pct": 62.9,
+      "unemployment_pct": 6.1,
+      "fulltime_share_pct": 49.1
+     },
+     "gen1": {
+      "pop_15_75_k": 157.7,
+      "employed_k": 83.3,
+      "net_participation_pct": 52.8,
+      "unemployment_pct": 3.1,
+      "fulltime_share_pct": 55.6
+     },
+     "gen2": {
+      "pop_15_75_k": 183.7,
+      "employed_k": 131.7,
+      "net_participation_pct": 71.6,
+      "unemployment_pct": 7.8,
+      "fulltime_share_pct": 45.1
+     }
+    },
+    {
+     "key": "2820717",
+     "en": "Outside Europe (other)",
+     "nl": "Buiten Europa (overig)",
+     "tier": "sub",
+     "total": {
+      "pop_15_75_k": 1268.3,
+      "employed_k": 889.0,
+      "net_participation_pct": 70.1,
+      "unemployment_pct": 7.7,
+      "fulltime_share_pct": 51.6
+     },
+     "gen1": {
+      "pop_15_75_k": 915.0,
+      "employed_k": 609.7,
+      "net_participation_pct": 66.6,
+      "unemployment_pct": 8.0,
+      "fulltime_share_pct": 54.7
+     },
+     "gen2": {
+      "pop_15_75_k": 353.3,
+      "employed_k": 279.3,
+      "net_participation_pct": 79.1,
+      "unemployment_pct": 6.9,
+      "fulltime_share_pct": 44.9
+     }
+    }
+   ]
+  },
   "groups": [
    {
     "key": "1012600",

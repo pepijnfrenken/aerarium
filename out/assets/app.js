@@ -2665,6 +2665,11 @@
             if (revScale !== 'hh') u.searchParams.set('rev_scale', revScale); else u.searchParams.delete('rev_scale');
             if (revSocYear !== String(REV.society.year || 2024)) u.searchParams.set('soc_year', revSocYear); else u.searchParams.delete('soc_year');
             if (revSocCmp !== 'none') u.searchParams.set('soc_cmp', revSocCmp); else u.searchParams.delete('soc_cmp');
+            if (typeof revOrigYear !== 'undefined') {
+              if (revOrigYear !== String(OLD.year || '')) u.searchParams.set('orig_year', revOrigYear); else u.searchParams.delete('orig_year');
+              if (revOrigCmp !== 'none') u.searchParams.set('orig_cmp', revOrigCmp); else u.searchParams.delete('orig_cmp');
+              if (revOrigGen !== 'total') u.searchParams.set('orig_gen', revOrigGen); else u.searchParams.delete('orig_gen');
+            }
             window.history.replaceState(null, '', u.toString());
           } catch (e) {}
         }
@@ -3224,93 +3229,349 @@
           }
         }
 
-        var revOrigGen = 'total';
+        // ── Section d: labour participation by origin (CBS 85456NED, all years) ──
+        var OLD = REV.origin_labour || {};
+        var olPartial = OLD.partial_years || {};
+        var olYears = ((OLD.years && OLD.years.length) ? OLD.years : Object.keys(OLD.by_year || {}))
+          .map(String).sort(function(a, b){ return Number(b) - Number(a); });
+        var revOrigGen = (revUrl && ['total','gen1','gen2'].indexOf(revUrl.get('orig_gen')) >= 0) ? revUrl.get('orig_gen') : 'total';
+        var revOrigYear = (revUrl && revUrl.get('orig_year') && OLD.by_year && OLD.by_year[revUrl.get('orig_year')])
+          ? revUrl.get('orig_year')
+          : String(OLD.year || (olYears[0] || '2025'));
+        var revOrigCmp = (revUrl && revUrl.get('orig_cmp') && OLD.by_year && OLD.by_year[revUrl.get('orig_cmp')] && revUrl.get('orig_cmp') !== revOrigYear)
+          ? revUrl.get('orig_cmp')
+          : 'none';
+        var revOrigSel = 'H008859';
+
+        function olYrLbl(y){
+          var q = olPartial[y];
+          return q ? (y + ' (Q' + Number(q[0]) + '–Q' + Number(q[q.length - 1]) + ')') : String(y);
+        }
+        function olMetric(g){
+          if (!g) return null;
+          return (revOrigGen === 'total' || g.key === '1012600') ? g.total : (g[revOrigGen] || null);
+        }
+        function olPts(v, nl){
+          return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + (nl ? ' %-pt' : ' pp');
+        }
+        function olFill(g){
+          if (g.key === '1012600') return '#4a5568';
+          if (g.key === 'H007933') return '#2f6c6d';
+          return g.tier === 'core' ? '#a8823f' : '#d4b97a';
+        }
+
+        (function buildOrigYearPills(){
+          var box = document.getElementById('rev-orig-year');
+          if (!box) return;
+          olYears.forEach(function(y){
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'ypill';
+            b.setAttribute('data-oyear', y);
+            b.textContent = olPartial[y] ? (y + '*') : y;
+            if (olPartial[y]) b.title = olYrLbl(y) + ' — provisional (average of published quarters)';
+            box.appendChild(b);
+          });
+        })();
 
         function renderOriginLabour(){
-          var OL = REV.origin_labour;
           var chartEl = document.getElementById('rev-origin-chart');
           var tblEl = document.getElementById('rev-origin-table');
           var catchEl = document.getElementById('rev-origin-catch');
-          if (!OL || !OL.groups || !OL.groups.length) return;
+          var groups = (OLD.by_year && OLD.by_year[revOrigYear]) || OLD.groups || [];
+          if (!groups.length) return;
           var nl = isRevNl();
+          var hasCmp = (revOrigCmp !== 'none' && revOrigCmp !== revOrigYear && OLD.by_year && OLD.by_year[revOrigCmp]);
+          var cmpMap = {};
+          if (hasCmp) OLD.by_year[revOrigCmp].forEach(function(cg){ cmpMap[cg.key] = cg; });
+          var yLbl = olYrLbl(revOrigYear), cLbl = hasCmp ? olYrLbl(revOrigCmp) : '';
+          var genLbl = revOrigGen === 'gen1' ? (nl ? '1e generatie' : '1st generation')
+            : (revOrigGen === 'gen2' ? (nl ? '2e generatie' : '2nd generation') : (nl ? '1e + 2e generatie' : '1st + 2nd generation'));
+
+          // Controls state
           arr(document.querySelectorAll('#rev-orig-gen .mpill')).forEach(function(x){
             x.classList.toggle('active', x.getAttribute('data-ogen') === revOrigGen);
           });
+          arr(document.querySelectorAll('#rev-orig-year .ypill')).forEach(function(x){
+            x.classList.toggle('active', x.getAttribute('data-oyear') === revOrigYear);
+          });
+          var cSel = document.getElementById('rev-orig-cmp-sel');
+          if (cSel) {
+            var oh = '<option value="none">' + esc(nl ? 'Uit' : 'Off') + '</option>';
+            olYears.forEach(function(y){ if (y !== revOrigYear) oh += '<option value="' + esc(y) + '">' + esc(olYrLbl(y)) + '</option>'; });
+            cSel.innerHTML = oh;
+            cSel.value = hasCmp ? revOrigCmp : 'none';
+          }
+          var noteEl = document.getElementById('rev-orig-yr-note');
+          if (noteEl) {
+            var fullYrs = olYears.filter(function(y){ return !olPartial[y]; });
+            var partTxt = Object.keys(olPartial).map(function(y){ return olYrLbl(y); }).join(', ');
+            noteEl.textContent = nl
+              ? ('CBS-jaarcijfers ' + fullYrs[fullYrs.length - 1] + '–' + fullYrs[0] + (partTxt ? ('; * ' + partTxt + ' = voorlopig gemiddelde van de gepubliceerde kwartalen (seizoensinvloeden mogelijk).') : '.'))
+              : ('CBS annual figures ' + fullYrs[fullYrs.length - 1] + '–' + fullYrs[0] + (partTxt ? ('; * ' + partTxt + ' = provisional average of the quarters published so far (may include seasonal effects).') : '.'));
+          }
 
-          // Pick metric object for active generation; for Netherlands (always total), keep Netherlands as benchmark!
-          var rows = OL.groups.map(function(g){
-            var m = (revOrigGen === 'total' || g.key === '1012600') ? g.total : (g[revOrigGen] || null);
-            return { g: g, m: m };
+          var rows = groups.map(function(g){
+            return { g: g, m: olMetric(g), c: hasCmp ? olMetric(cmpMap[g.key]) : null };
           }).filter(function(x){ return x.m != null; });
+          if (!rows.length) return;
+          if (!rows.some(function(r){ return r.g.key === revOrigSel; })) revOrigSel = rows[0].g.key;
+          var byKey = {};
+          rows.forEach(function(r){ byKey[r.g.key] = r; });
+          var nlRow = byKey['1012600'];
+          var nlP = nlRow ? nlRow.m.net_participation_pct : null;
 
-          var nlBench = OL.groups[0] && OL.groups[0].total ? OL.groups[0].total.net_participation_pct : 74.5;
-
-          if (chartEl) {
-            var W = 720, rowH = 32, mt = 28, mb = 14, lblW = 192, unempW = 86, padR = 12;
-            var barW = W - lblW - unempW - padR - 46;
-            var H = mt + rows.length * rowH + mb;
-            var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(nl ? 'Netto arbeidsparticipatie en werkloosheid naar herkomst (CBS 2025)' : 'Net labour participation and unemployment by origin (CBS 2025)') + '">';
-            svg += '<text x="' + lblW + '" y="16" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#2f6c6d">' + esc(nl ? 'NETTO ARBEIDSPARTICIPATIE (% 15–75 jr)' : 'NET EMPLOYMENT RATE (% aged 15–75)') + '</text>';
-            svg += '<text x="' + (W - padR) + '" y="16" text-anchor="end" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#9a2c25">' + esc(nl ? 'WERKLOOS %' : 'UNEMP. %') + '</text>';
-
-            // 74.5% NL benchmark vertical line
-            var bx = lblW + (nlBench / 100) * barW;
-            svg += '<line x1="' + bx.toFixed(1) + '" y1="' + (mt - 4) + '" x2="' + bx.toFixed(1) + '" y2="' + (H - mb + 2) + '" stroke="#1f2326" stroke-width="1" stroke-dasharray="3,3" opacity="0.45"/>';
-
-            rows.forEach(function(item, i){
-              var g = item.g, m = item.m;
-              var y = mt + i * rowH;
-              var cy = y + rowH / 2;
-              var isCore = g.tier === 'core';
-              var lbl = (nl ? g.nl : g.en) + (g.key === '1012600' && revOrigGen !== 'total' ? (nl ? ' (ref.)' : ' (ref.)') : '');
-              var bw = Math.max(2, (m.net_participation_pct / 100) * barW);
-              var fill = g.key === '1012600' ? '#4a5568' : (g.key === 'H007933' ? '#2f6c6d' : (isCore ? '#a8823f' : '#85b8b9'));
-
-              if (i === 3) {
-                svg += '<line x1="0" y1="' + (y - 1) + '" x2="' + W + '" y2="' + (y - 1) + '" stroke="#e4e0d5" stroke-width="1" stroke-dasharray="2,2"/>';
+          // Key takeaways
+          var tkEl = document.getElementById('rev-orig-takeaways');
+          if (tkEl && nlRow) {
+            var oe = byKey['H008859'], eu = byKey['H007933'];
+            var cards = [];
+            if (oe) {
+              var gap = oe.m.net_participation_pct - nlP;
+              var gapC = (oe.c && nlRow.c) ? (oe.c.net_participation_pct - nlRow.c.net_participation_pct) : null;
+              cards.push([
+                nl ? ('Arbeidsdeelname-kloof buiten Europa vs. NL (' + yLbl + ')') : ('Employment gap: Outside Europe vs NL (' + yLbl + ')'),
+                olPts(gap, nl),
+                (nl ? 'Buiten Europa ' : 'Outside Europe ') + oe.m.net_participation_pct.toFixed(1) + '% vs. ' + (nl ? 'Nederland ' : 'Netherlands ') + nlP.toFixed(1) + '% · ' + genLbl +
+                  (gapC != null ? ((nl ? ' · kloof in ' : ' · gap in ') + cLbl + ': ' + olPts(gapC, nl) + (nl ? ' (verandering ' : ' (change ') + olPts(gap - gapC, nl) + ')') : '')
+              ]);
+            }
+            if (oe && eu && oe.m.unemployment_pct != null && nlRow.m.unemployment_pct != null) {
+              var ratio = oe.m.unemployment_pct / (nlRow.m.unemployment_pct || 1);
+              cards.push([
+                nl ? ('Werkloosheid naar herkomst (' + yLbl + ')') : ('Unemployment by origin (' + yLbl + ')'),
+                'NL ' + nlRow.m.unemployment_pct.toFixed(1) + '% · EU ' + (eu.m.unemployment_pct != null ? eu.m.unemployment_pct.toFixed(1) + '%' : '—') + ' · ' + (nl ? 'buiten EU ' : 'non-EU ') + oe.m.unemployment_pct.toFixed(1) + '%',
+                (nl ? 'Werkloosheid buiten Europa is ' : 'Outside-Europe unemployment is ') + ratio.toFixed(1) + '× ' + (nl ? 'die van Nederlandse herkomst' : 'that of Dutch-origin residents') +
+                  ((oe.c && oe.c.unemployment_pct != null) ? ((nl ? ' (in ' : ' (in ') + cLbl + ': ' + oe.c.unemployment_pct.toFixed(1) + '%)') : '') + '.'
+              ]);
+            }
+            if (hasCmp) {
+              var withC = rows.filter(function(r){ return r.c; });
+              var best = withC.slice().sort(function(a, b){ return (b.m.net_participation_pct - b.c.net_participation_pct) - (a.m.net_participation_pct - a.c.net_participation_pct); })[0];
+              if (best) {
+                var dB = best.m.net_participation_pct - best.c.net_participation_pct;
+                cards.push([
+                  nl ? ('Grootste stijging sinds ' + cLbl) : ('Biggest change since ' + cLbl),
+                  (nl ? best.g.nl : best.g.en) + ' ' + olPts(dB, nl),
+                  (nl ? 'Van ' : 'From ') + best.c.net_participation_pct.toFixed(1) + '% ' + (nl ? 'naar ' : 'to ') + best.m.net_participation_pct.toFixed(1) + '% · ' + (nl ? 'Nederland: ' : 'Netherlands: ') + olPts(nlP - nlRow.c.net_participation_pct, nl) + '.'
+                ]);
               }
-              svg += '<text x="' + (isCore ? 4 : 14) + '" y="' + (cy + 4).toFixed(1) + '" font-family="var(--sans)" font-size="' + (isCore ? '11.5' : '11') + '" font-weight="' + (isCore ? '700' : '400') + '" fill="#1f2326">' + esc(lbl) + '</text>';
-              svg += '<rect x="' + lblW + '" y="' + (y + 7) + '" width="' + barW + '" height="16" rx="2" fill="#f1eee4"/>';
-              svg += '<rect x="' + lblW + '" y="' + (y + 7) + '" width="' + bw.toFixed(1) + '" height="16" rx="2" fill="' + fill + '"/>';
-              svg += '<text x="' + (lblW + bw + 6).toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" font-family="var(--num)" font-size="11" font-weight="700" fill="#1f2326">' + m.net_participation_pct.toFixed(1) + '%</text>';
+            } else {
+              var srt = rows.slice().sort(function(a, b){ return b.m.net_participation_pct - a.m.net_participation_pct; });
+              var hi = srt[0], lo = srt[srt.length - 1];
+              cards.push([
+                nl ? 'Hoogste en laagste arbeidsdeelname' : 'Highest & lowest employment rate',
+                (nl ? hi.g.nl : hi.g.en) + ' ' + hi.m.net_participation_pct.toFixed(1) + '% · ' + (nl ? lo.g.nl : lo.g.en) + ' ' + lo.m.net_participation_pct.toFixed(1) + '%',
+                nl ? 'Kies een vergelijkingsjaar om de verandering per groep te zien.' : 'Pick a comparison year to see how each group has changed.'
+              ]);
+            }
+            tkEl.innerHTML = cards.map(function(c){
+              return '<div class="rev-tk-card"><div class="rev-tk-lbl">' + esc(c[0]) + '</div><div class="rev-tk-val">' + esc(c[1]) + '</div><div class="rev-tk-sub">' + esc(c[2]) + '</div></div>';
+            }).join('');
+          }
+
+          // Legend
+          var legEl = document.getElementById('rev-origin-legend');
+          if (legEl) {
+            legEl.innerHTML =
+              '<span class="rev-sleg"><i style="background:#4a5568"></i>' + esc(nl ? 'Nederland' : 'Netherlands') + '</span>' +
+              '<span class="rev-sleg"><i style="background:#2f6c6d"></i>' + esc(nl ? 'Europa (excl. NL)' : 'Europe (excl. NL)') + '</span>' +
+              '<span class="rev-sleg"><i style="background:#a8823f"></i>' + esc(nl ? 'Buiten Europa (totaal)' : 'Outside Europe (total)') + '</span>' +
+              '<span class="rev-sleg"><i style="background:#d4b97a"></i>' + esc(nl ? 'Herkomstlanden buiten Europa' : 'Countries outside Europe') + '</span>' +
+              '<span style="color:var(--rule)">|</span>' +
+              '<span class="rev-sleg"><i style="background:transparent;border-left:2px dashed #1f2326;border-radius:0;width:2px"></i>' + esc((nl ? 'NL-gemiddelde ' : 'NL average ') + (nlP != null ? nlP.toFixed(1) + '%' : '')) + '</span>' +
+              (hasCmp ? '<span class="rev-sleg"><i class="diamond" style="background:#ffffff"></i>' + esc(cLbl) + '</span>' : '');
+          }
+
+          // Chart
+          if (chartEl) {
+            var rowH = 34;
+            var maxLblChars = Math.max.apply(null, rows.map(function(r){ return (nl ? r.g.nl : r.g.en).length + (r.g.tier === 'sub' ? 2 : 0); }));
+            var mt = 36, mb = 26, padR = 10;
+            var lblW = Math.max(160, Math.min(228, Math.round(maxLblChars * 6.8 + 22)));
+            var W = hasCmp ? 760 : 720;
+            var colW = 62;
+            var rightW = hasCmp ? colW * 3 : colW + 8;
+            var barW = W - lblW - rightW - padR - 46;
+            var H = mt + rows.length * rowH + mb;
+            var xOf = function(p){ return lblW + (p / 100) * barW; };
+
+            var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc((nl ? 'Netto arbeidsparticipatie en werkloosheid naar herkomst (CBS ' : 'Net employment rate and unemployment by origin (CBS ') + yLbl + (hasCmp ? ' vs ' + cLbl : '') + ')') + '">';
+            svg += '<text x="' + lblW + '" y="14" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="#2f6c6d">' + esc(nl ? 'NETTO ARBEIDSPARTICIPATIE (%)' : 'NET EMPLOYMENT RATE (%)') + '</text>';
+            var colX = function(i){ return W - padR - (hasCmp ? (2 - i) * colW : 0); };
+            svg += '<text x="' + colX(0) + '" y="14" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#9a2c25">' + esc(nl ? 'WERKLOOS' : 'UNEMP.') + '</text>';
+            if (hasCmp) {
+              svg += '<text x="' + colX(1) + '" y="14" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc('Δ ' + (nl ? 'deelname' : 'emp.')) + '</text>';
+              svg += '<text x="' + colX(2) + '" y="14" text-anchor="end" font-family="var(--sans)" font-size="10" font-weight="700" fill="#6b6f72">' + esc('Δ ' + (nl ? 'werkl.' : 'unemp.')) + '</text>';
+              svg += '<text x="' + colX(2) + '" y="27" text-anchor="end" font-family="var(--sans)" font-size="9" fill="#6b6f72">' + esc('vs ' + revOrigCmp) + '</text>';
+            }
+
+            // gridlines + axis labels
+            [0, 25, 50, 75, 100].forEach(function(t){
+              var gx = xOf(t);
+              svg += '<line x1="' + gx.toFixed(1) + '" y1="' + (mt - 2) + '" x2="' + gx.toFixed(1) + '" y2="' + (H - mb + 2) + '" stroke="#e4e0d5" stroke-width="1"/>';
+              svg += '<text x="' + gx.toFixed(1) + '" y="' + (H - mb + 15) + '" text-anchor="middle" font-family="var(--num)" font-size="9.5" fill="#6b6f72">' + t + '%</text>';
+            });
+            if (nlP != null) {
+              var bx = xOf(nlP);
+              svg += '<line x1="' + bx.toFixed(1) + '" y1="' + (mt - 4) + '" x2="' + bx.toFixed(1) + '" y2="' + (H - mb + 2) + '" stroke="#1f2326" stroke-width="1" stroke-dasharray="3,3" opacity="0.55"/>';
+              svg += '<text x="' + bx.toFixed(1) + '" y="' + (mt - 7) + '" text-anchor="middle" font-family="var(--num)" font-size="9.5" font-weight="700" fill="#1f2326">NL ' + nlP.toFixed(1) + '%</text>';
+            }
+
+            rows.forEach(function(r, i){
+              var g = r.g, m = r.m, c = r.c;
+              var y = mt + i * rowH, cy = y + rowH / 2;
+              var isSel = g.key === revOrigSel;
+              var isSub = g.tier === 'sub';
+              var lbl = (nl ? g.nl : g.en) + (g.key === '1012600' && revOrigGen !== 'total' ? ' (ref.)' : '');
+              if (i > 0 && isSub && rows[i - 1].g.tier !== 'sub') {
+                svg += '<line x1="0" y1="' + (y - 0.5) + '" x2="' + W + '" y2="' + (y - 0.5) + '" stroke="#d8d3c4" stroke-width="1" stroke-dasharray="2,2"/>';
+              }
+              svg += '<g class="rev-soc-row' + (isSel ? ' selected' : '') + '" data-ogrp="' + esc(g.key) + '">';
+              svg += '<rect class="rev-row-bg" x="0" y="' + (y + 1) + '" width="' + W + '" height="' + (rowH - 2) + '" rx="4" fill="' + (isSel ? '#ede8d8' : 'transparent') + '"/>';
+              svg += '<text x="' + (isSub ? 16 : 6) + '" y="' + (cy + 4).toFixed(1) + '" font-family="var(--sans)" font-size="' + (isSub ? '11' : '11.5') + '" font-weight="' + (isSel ? '700' : (isSub ? '400' : '600')) + '" fill="#1f2326">' + esc((isSub ? '↳ ' : '') + lbl) + '</text>';
+              var p = m.net_participation_pct;
+              var ex = xOf(p);
+              svg += '<rect x="' + lblW + '" y="' + (y + 8) + '" width="' + Math.max(2, ex - lblW).toFixed(1) + '" height="18" rx="2" fill="' + olFill(g) + '"/>';
+              var labelX = ex;
+              if (c) {
+                var cx = xOf(c.net_participation_pct);
+                svg += '<line x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#1f2326" stroke-width="1.6" stroke-dasharray="2,2" opacity="0.8"/>';
+                svg += '<polygon points="' + cx.toFixed(1) + ',' + (cy - 5).toFixed(1) + ' ' + (cx + 5).toFixed(1) + ',' + cy.toFixed(1) + ' ' + cx.toFixed(1) + ',' + (cy + 5).toFixed(1) + ' ' + (cx - 5).toFixed(1) + ',' + cy.toFixed(1) + '" fill="#ffffff" stroke="#1f2326" stroke-width="1.5"/>';
+                labelX = Math.max(ex, cx + 5);
+              }
+              svg += '<text x="' + (labelX + 6).toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" font-family="var(--num)" font-size="11" font-weight="700" fill="#1f2326">' + p.toFixed(1) + '%</text>';
               var unTxt = m.unemployment_pct != null ? (m.unemployment_pct.toFixed(1) + '%') : '—';
-              svg += '<text x="' + (W - padR) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="600" fill="#9a2c25">' + esc(unTxt) + '</text>';
+              svg += '<text x="' + colX(0) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="11" font-weight="600" fill="#9a2c25">' + esc(unTxt) + '</text>';
+              if (hasCmp) {
+                var dP = c ? (p - c.net_participation_pct) : null;
+                var dU = (c && c.unemployment_pct != null && m.unemployment_pct != null) ? (m.unemployment_pct - c.unemployment_pct) : null;
+                svg += '<text x="' + colX(1) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" font-weight="700" fill="' + (dP == null ? '#6b6f72' : (dP >= 0 ? '#2f6c6d' : '#9a2c25')) + '">' + esc(dP == null ? '—' : olPts(dP, nl).replace(' pp', '').replace(' %-pt', '')) + '</text>';
+                svg += '<text x="' + colX(2) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-family="var(--num)" font-size="10.5" font-weight="600" fill="' + (dU == null ? '#6b6f72' : (dU <= 0 ? '#2f6c6d' : '#9a2c25')) + '">' + esc(dU == null ? '—' : olPts(dU, nl).replace(' pp', '').replace(' %-pt', '')) + '</text>';
+              }
+              svg += '<title>' + esc(lbl + ' (' + yLbl + ', ' + genLbl + ') — ' + (nl ? 'Netto arbeidsparticipatie ' : 'Net employment rate ') + p.toFixed(1) + '% | ' + (nl ? 'Werkloosheid ' : 'Unemployment ') + unTxt + (c ? (' | ' + cLbl + ': ' + c.net_participation_pct.toFixed(1) + '%') : '')) + '</title>';
+              svg += '</g>';
             });
             svg += '</svg>';
             chartEl.innerHTML = svg;
+            arr(chartEl.querySelectorAll('.rev-soc-row[data-ogrp]')).forEach(function(row){
+              row.addEventListener('click', function(){ revOrigSel = row.getAttribute('data-ogrp'); renderOriginLabour(); });
+            });
           }
 
+          // Contextual reading note (computed from the selected year)
           if (catchEl) {
-            catchEl.innerHTML = nl
-              ? '<strong>Let op leeftijdsopbouw (15–75 jaar):</strong> De 2e generatie buiten Europa heeft een hogere netto arbeidsparticipatie (76,7%) dan Nederland totaal (74,5%), mede omdat de 2e generatie gemiddeld veel jonger is en minder 65–75-jarigen telt. Omgekeerd is de 1e generatie uit Indonesië (38,1%) grotendeels op pensioenleeftijd. Werkloosheid ligt voor herkomst buiten Europa (6,6%) en Europa excl. NL (5,5%) hoger dan voor Nederlandse herkomst (2,9%).'
-              : '<strong>Age-structure note (residents aged 15–75):</strong> 2nd-generation residents with origins outside Europe show a higher net employment rate (76.7%) than the Netherlands average (74.5%), partly because the 2nd generation is younger on average with fewer retirees aged 65–75. Conversely, 1st-generation Indonesian-born residents (38.1%) are predominantly retired. Unemployment is higher for Outside-Europe (6.6%) and Europe-excl.-NL (5.5%) origins than for Dutch origin (2.9%).';
+            var gOE = groups.filter(function(g){ return g.key === 'H008859'; })[0];
+            var gID = groups.filter(function(g){ return g.key === 'H008632'; })[0];
+            var nlTot = groups[0] && groups[0].total;
+            var oe2 = gOE && gOE.gen2 ? gOE.gen2.net_participation_pct : null;
+            var id1 = gID && gID.gen1 ? gID.gen1.net_participation_pct : null;
+            var parts = [];
+            if (oe2 != null && nlTot) {
+              parts.push(nl
+                ? ('De 2e generatie met herkomst buiten Europa heeft in ' + yLbl + ' een netto arbeidsparticipatie van ' + oe2.toFixed(1) + '% (Nederland: ' + nlTot.net_participation_pct.toFixed(1) + '%). Dat komt mede doordat de 2e generatie gemiddeld veel jonger is en weinig 65–75-jarigen telt.')
+                : ('In ' + yLbl + ', 2nd-generation residents with origins outside Europe have a net employment rate of ' + oe2.toFixed(1) + '% (Netherlands: ' + nlTot.net_participation_pct.toFixed(1) + '%), partly because the 2nd generation is much younger on average, with few people aged 65–75.'));
+            }
+            if (id1 != null) {
+              parts.push(nl
+                ? ('Omgekeerd is de 1e generatie uit Indonesië (' + id1.toFixed(1) + '%) grotendeels op pensioenleeftijd.')
+                : ('Conversely, 1st-generation Indonesian-born residents (' + id1.toFixed(1) + '%) are largely past retirement age.'));
+            }
+            parts.push(nl
+              ? 'Dit zijn arbeidsmarktcijfers, geen fiscale saldi: ze zeggen niets direct over betaalde belasting of ontvangen uitkeringen.'
+              : 'These are labour-market rates, not fiscal balances: they do not directly measure taxes paid or benefits received.');
+            if (olPartial[revOrigYear] || (hasCmp && olPartial[revOrigCmp])) {
+              parts.push(nl
+                ? 'Let op: jaren met * zijn voorlopige kwartaalgemiddelden.'
+                : 'Note: years marked * are provisional quarterly averages.');
+            }
+            catchEl.innerHTML = '<strong>' + esc(nl ? 'Lezen met leeftijdsopbouw (15–75 jaar):' : 'Read with age structure in mind (residents aged 15–75):') + '</strong> ' + esc(parts.join(' '));
           }
 
+          // Detail card
+          var detEl = document.getElementById('rev-origin-detail');
+          if (detEl) {
+            var sr = byKey[revOrigSel] || rows[0];
+            var g = sr.g, m = sr.m, c = sr.c;
+            var isRef = g.key === '1012600';
+            var gapNl = nlP != null ? (m.net_participation_pct - nlP) : 0;
+            var dk = function(cur, prev, kind){
+              if (!c || cur == null || prev == null) return '';
+              var d = cur - prev;
+              var t = kind === 'k' ? ((d >= 0 ? '+' : '−') + Math.round(Math.abs(d)).toLocaleString('en-US') + 'k') : olPts(d, nl);
+              return ' <span style="font-size:10px;font-weight:500;color:var(--muted)">(' + esc(t) + ')</span>';
+            };
+            var fk = function(v){ return v == null ? '—' : (Math.round(v).toLocaleString('en-US') + 'k'); };
+            var fp = function(v){ return v == null ? '—' : (v.toFixed(1) + '%'); };
+            var badge = isRef ? (nl ? 'Referentiegroep' : 'Reference group')
+              : (gapNl >= 0 ? (nl ? 'Op/boven NL-gemiddelde' : 'At/above NL average') : (nl ? 'Onder NL-gemiddelde' : 'Below NL average'));
+            var g1 = g.gen1, g2 = g.gen2;
+            var cg = hasCmp ? cmpMap[g.key] : null;
+            detEl.innerHTML =
+              '<div class="d-head">' +
+                '<div>' +
+                  '<div class="d-kicker">' + esc('CBS 85456NED · ' + yLbl + (c ? (' vs ' + cLbl) : '') + ' · ' + (isRef ? (nl ? 'alle inwoners' : 'all residents') : genLbl)) + '</div>' +
+                  '<h3 style="margin:2px 0 0 0">' + esc(nl ? g.nl : g.en) + '</h3>' +
+                '</div>' +
+                '<span class="vbadge ' + (isRef || gapNl >= 0 ? 'ok' : 'serious') + '">' + esc(badge) + '</span>' +
+              '</div>' +
+              '<div class="rev-wf">' +
+                '<div class="rev-wf-row total"><span>' + esc(nl ? 'Bevolking 15–75 jaar' : 'Population aged 15–75') + '</span><span class="rev-wf-val">' + esc(fk(m.pop_15_75_k)) + dk(m.pop_15_75_k, c && c.pop_15_75_k, 'k') + '</span></div>' +
+                '<div class="rev-wf-row"><span>' + esc(nl ? 'Werkzaam (betaald werk)' : 'In paid work') + '</span><span class="rev-wf-val">' + esc(fk(m.employed_k)) + dk(m.employed_k, c && c.employed_k, 'k') + '</span></div>' +
+                '<div class="rev-wf-row ' + (isRef || gapNl >= 0 ? 'net-neg' : 'net-pos') + '"><span><strong>' + esc(nl ? 'Netto arbeidsparticipatie' : 'Net employment rate') + '</strong></span><span class="rev-wf-val ' + (isRef || gapNl >= 0 ? 'neg' : 'pos') + '">' + esc(fp(m.net_participation_pct)) + dk(m.net_participation_pct, c && c.net_participation_pct, 'p') + '</span></div>' +
+                (isRef ? '' : '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? 'Verschil met Nederland' : 'Gap vs Netherlands') + '</span><span>' + esc(olPts(gapNl, nl)) + '</span></div>') +
+                '<div class="rev-wf-row"><span>' + esc(nl ? 'Werkloosheid (% beroepsbevolking)' : 'Unemployment (% of labour force)') + '</span><span class="rev-wf-val pos">' + esc(fp(m.unemployment_pct)) + dk(m.unemployment_pct, c && c.unemployment_pct, 'p') + '</span></div>' +
+                '<div class="rev-wf-row"><span>' + esc(nl ? 'Voltijd (% van werkenden)' : 'Full-time (% of employed)') + '</span><span class="rev-wf-val">' + esc(fp(m.fulltime_share_pct)) + dk(m.fulltime_share_pct, c && c.fulltime_share_pct, 'p') + '</span></div>' +
+                (isRef ? '' :
+                  '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? '1e generatie (geboren in buitenland)' : '1st gen (born abroad)') + '</span><span>' + esc(fp(g1 && g1.net_participation_pct)) + (cg && cg.gen1 && g1 && c ? dk(g1.net_participation_pct, cg.gen1.net_participation_pct, 'p') : '') + '</span></div>' +
+                  '<div class="rev-wf-row rev-wf-sub"><span>↳ ' + esc(nl ? '2e generatie (geboren in NL)' : '2nd gen (born in NL)') + '</span><span>' + esc(fp(g2 && g2.net_participation_pct)) + (cg && cg.gen2 && g2 && c ? dk(g2.net_participation_pct, cg.gen2.net_participation_pct, 'p') : '') + '</span></div>') +
+              '</div>';
+          }
+
+          // Table
           if (tblEl) {
             var th = '<thead><tr>' +
-              '<th>' + esc(nl ? 'Herkomstland (CBS 2025)' : 'Origin group (CBS 2025)') + '</th>' +
+              '<th>' + esc((nl ? 'Herkomst (' : 'Origin (') + yLbl + ')') + '</th>' +
               '<th class="num">' + esc(nl ? 'Bevolking 15–75' : 'Pop. aged 15–75') + '</th>' +
               '<th class="num">' + esc(nl ? 'Netto participatie' : 'Net employment %') + '</th>' +
+              (hasCmp ? ('<th class="num">' + esc('Δ vs ' + revOrigCmp) + '</th>') : '') +
               '<th class="num">' + esc(nl ? 'Werkloosheid %' : 'Unemployment %') + '</th>' +
+              (hasCmp ? ('<th class="num">' + esc('Δ vs ' + revOrigCmp) + '</th>') : '') +
               '<th class="num">' + esc(nl ? 'Voltijd % werkenden' : 'Full-time % employed') + '</th>' +
               '<th class="num">' + esc(nl ? '1e gen. participatie' : '1st gen. emp. %') + '</th>' +
               '<th class="num">' + esc(nl ? '2e gen. participatie' : '2nd gen. emp. %') + '</th>' +
             '</tr></thead>';
-            var tb = '<tbody>' + OL.groups.map(function(g){
-              var m = (revOrigGen === 'total' || g.key === '1012600') ? g.total : (g[revOrigGen] || g.total);
-              var bold = g.tier === 'core' ? ' style="font-weight:600;background:#faf8f3"' : '';
-              return '<tr' + bold + '>' +
+            var tb = '<tbody>' + groups.map(function(g){
+              var m = olMetric(g);
+              var c = hasCmp ? olMetric(cmpMap[g.key]) : null;
+              var fp = function(v){ return v == null ? '—' : (v.toFixed(1) + '%'); };
+              var dCell = function(cur, prev, lowerIsGood){
+                if (!hasCmp) return '';
+                if (cur == null || prev == null) return '<td class="num">—</td>';
+                var d = cur - prev;
+                var good = lowerIsGood ? d <= 0 : d >= 0;
+                return '<td class="num" style="font-weight:600;color:' + (good ? 'var(--teal)' : 'var(--accent)') + '">' + esc(olPts(d, nl)) + '</td>';
+              };
+              var sel = g.key === revOrigSel;
+              var core = g.tier === 'core';
+              return '<tr data-ogrp-row="' + esc(g.key) + '" style="cursor:pointer' + (sel ? ';background:#f1eee4;font-weight:600' : (core ? ';background:#faf8f3;font-weight:600' : '')) + '">' +
                 '<td>' + (g.tier === 'sub' ? '&nbsp;&nbsp;↳ ' : '') + esc(nl ? g.nl : g.en) + '</td>' +
-                '<td class="num">' + (m.pop_15_75_k != null ? (Math.round(m.pop_15_75_k).toLocaleString('en-US') + 'k') : '—') + '</td>' +
-                '<td class="num" style="color:var(--teal);font-weight:700">' + m.net_participation_pct.toFixed(1) + '%</td>' +
-                '<td class="num" style="color:var(--accent)">' + (m.unemployment_pct != null ? (m.unemployment_pct.toFixed(1) + '%') : '—') + '</td>' +
-                '<td class="num">' + (m.fulltime_share_pct != null ? (m.fulltime_share_pct.toFixed(1) + '%') : '—') + '</td>' +
-                '<td class="num">' + (g.gen1 ? (g.gen1.net_participation_pct.toFixed(1) + '%') : '—') + '</td>' +
-                '<td class="num">' + (g.gen2 ? (g.gen2.net_participation_pct.toFixed(1) + '%') : '—') + '</td>' +
+                '<td class="num">' + (m && m.pop_15_75_k != null ? (Math.round(m.pop_15_75_k).toLocaleString('en-US') + 'k') : '—') + '</td>' +
+                '<td class="num" style="color:var(--teal);font-weight:700">' + fp(m && m.net_participation_pct) + '</td>' +
+                dCell(m && m.net_participation_pct, c && c.net_participation_pct, false) +
+                '<td class="num" style="color:var(--accent)">' + fp(m && m.unemployment_pct) + '</td>' +
+                dCell(m && m.unemployment_pct, c && c.unemployment_pct, true) +
+                '<td class="num">' + fp(m && m.fulltime_share_pct) + '</td>' +
+                '<td class="num">' + fp(g.gen1 && g.gen1.net_participation_pct) + '</td>' +
+                '<td class="num">' + fp(g.gen2 && g.gen2.net_participation_pct) + '</td>' +
               '</tr>';
             }).join('') + '</tbody>';
             tblEl.innerHTML = '<table>' + th + tb + '</table>';
+            arr(tblEl.querySelectorAll('tr[data-ogrp-row]')).forEach(function(tr){
+              tr.addEventListener('click', function(){ revOrigSel = tr.getAttribute('data-ogrp-row'); renderOriginLabour(); });
+            });
           }
+          syncRevUrl();
         }
 
         function renderRevenue(){
@@ -3359,7 +3620,7 @@
           renderOriginLabour();
           var srcEl = document.getElementById('rev-src');
           if (srcEl) {
-            srcEl.innerHTML = 'Source: <a href="' + esc(REV.taxes.url) + '" target="_blank" rel="noopener">CBS StatLine 84120NED</a> (2020–2025), <a href="' + esc(REV.society.url) + '" target="_blank" rel="noopener">CBS StatLine 84493NED</a> (' + esc(revSocYears[revSocYears.length - 1] + '–' + revSocYears[0]) + ') &amp; <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85456NED/table" target="_blank" rel="noopener">CBS StatLine 85456NED</a> (2025) · CC-BY 4.0 · <code>out/revenues.json</code>';
+            srcEl.innerHTML = 'Source: <a href="' + esc(REV.taxes.url) + '" target="_blank" rel="noopener">CBS StatLine 84120NED</a> (2020–2025), <a href="' + esc(REV.society.url) + '" target="_blank" rel="noopener">CBS StatLine 84493NED</a> (' + esc(revSocYears[revSocYears.length - 1] + '–' + revSocYears[0]) + ') &amp; <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85456NED/table" target="_blank" rel="noopener">CBS StatLine 85456NED</a> (' + esc(olYears[olYears.length - 1] + '–' + olYears[0]) + ') · CC-BY 4.0 · <code>out/revenues.json</code>';
           }
           syncRevUrl();
         }
@@ -3396,6 +3657,20 @@
         arr(document.querySelectorAll('#rev-orig-gen .mpill')).forEach(function(b){
           b.addEventListener('click', function(){ revOrigGen = b.getAttribute('data-ogen'); renderOriginLabour(); });
         });
+        arr(document.querySelectorAll('#rev-orig-year .ypill')).forEach(function(b){
+          b.addEventListener('click', function(){
+            revOrigYear = b.getAttribute('data-oyear');
+            if (revOrigCmp === revOrigYear) revOrigCmp = 'none';
+            renderOriginLabour();
+          });
+        });
+        var revOrigCmpEl = document.getElementById('rev-orig-cmp-sel');
+        if (revOrigCmpEl) {
+          revOrigCmpEl.addEventListener('change', function(){
+            var v = revOrigCmpEl.value;
+            if (v !== revOrigYear) { revOrigCmp = v; renderOriginLabour(); }
+          });
+        }
 
         window.__aerariumRefreshRevenue = renderRevenue;
         renderRevenue();
@@ -3479,7 +3754,7 @@
       rk_corpus_h3: 'Full sitemap corpus (2,677 publications, titles only)',
       snav_revenue: 'Revenue & Taxes',
       rev_h2: 'Where the money comes from — taxes, premiums & who gives vs. takes',
-      rev_meta: 'CBS StatLine 84120NED (2020–2025) & 84493NED (2024) · CC-BY 4.0',
+      rev_meta: 'CBS StatLine 84120NED (2020–2025), 84493NED (2011–2024) & 85456NED (2013–2026) · CC-BY 4.0',
       rev_lede: 'Every euro the Dutch public sector spends is funded by taxes and statutory social premiums — <b>€ 454 bn in 2025</b> across central government, social security funds, municipalities, and water boards. Below is where that money comes from, how it shifted since 2020, and which parts of Dutch society are net contributors vs. net receivers.',
       rev_year_lbl: 'Revenue year',
       rev_a_h3: 'a · Where Dutch public revenue comes from (5 pillars)',
@@ -3494,9 +3769,9 @@
       rev_p_labour: 'Labour & income',
       rev_p_corp: 'Corporate & capital',
       rev_p_local: 'Local & other',
-      rev_soc_h3: 'c · Who gives & who takes in Dutch society (2024)',
+      rev_soc_h3: 'c · Who gives & who takes in Dutch society',
       rev_soc_sub: 'Direct taxes & statutory premiums vs. public benefits & allowances',
-      rev_soc_note: 'Measured from <b>CBS 84493NED (2024)</b> household microdata across all ~8.3 million private Dutch households. Bars extending <b>left (teal)</b> show public benefits &amp; allowances received (AOW, WW/WIA, bijstand, child/student benefits, huur- &amp; zorgtoeslag). Bars extending <b>right (red)</b> show direct income tax &amp; statutory social/health premiums paid. The <b>diamond marker</b> shows each group’s net public contribution (Gives − Takes). Click any group to inspect its full income waterfall.',
+      rev_soc_note: 'Measured from <b>CBS 84493NED</b> household microdata across all ~8.3 million private Dutch households. Bars extending <b>left (teal)</b> show public benefits &amp; allowances received (AOW, WW/WIA, bijstand, child/student benefits, huur- &amp; zorgtoeslag). Bars extending <b>right (red)</b> show direct income tax &amp; statutory social/health premiums paid. The <b>diamond marker</b> shows each group’s net public contribution (Gives − Takes). Pick a year (and optionally a comparison year) below; click any group to inspect its full income waterfall.',
       rev_slice_lbl: 'Slice society by',
       rev_sl_inc: 'Income deciles (1–10)',
       rev_sl_wlth: 'Wealth deciles (1–10)',
@@ -3509,9 +3784,9 @@
       rev_soc_yr_lbl: 'Year',
       rev_soc_cmp_lbl: 'Compare vs.',
       rev_cmp_none: 'Off',
-      rev_orig_h3: 'd · Labour participation by origin: Netherlands, Europe & Outside Europe (2025)',
+      rev_orig_h3: 'd · Labour participation by origin: Netherlands, Europe & Outside Europe',
       rev_orig_sub: 'CBS 85456NED · residents aged 15–75 · CC-BY 4.0',
-      rev_orig_note: 'CBS does <b>not</b> publish household tax-vs-benefit balances by migration origin in open data (households are often mixed-origin). What CBS <i>does</i> publish openly through 2025 is <b>labour-force participation and unemployment by origin</b> (Netherlands vs. Europe excl. NL vs. Outside Europe, split by 1st and 2nd generation). For broader economic context, see <a href="https://www.cpb.nl/en/economic-dynamics-and-migration" target="_blank" rel="noopener">CPB (2024), <i>Economic Dynamics and Migration</i></a>.',
+      rev_orig_note: 'CBS does <b>not</b> publish household tax-vs-benefit balances by migration origin in open data (households are often mixed-origin). What CBS <i>does</i> publish openly, every year since 2013, is <b>labour-force participation and unemployment by origin</b> (Netherlands vs. Europe excl. NL vs. Outside Europe, split by 1st and 2nd generation). For broader economic context, see <a href="https://www.cpb.nl/en/economic-dynamics-and-migration" target="_blank" rel="noopener">CPB (2024), <i>Economic Dynamics and Migration</i></a>.',
       rev_orig_gen_lbl: 'Generation',
       rev_og_all: 'All (1st + 2nd gen)',
       rev_og_g1: '1st gen (born abroad)',
@@ -3568,7 +3843,7 @@
       snav_revenue: 'Inkomsten & belastingen',
       snav_spending: 'Uitgaven & hoofdstukken',
       rev_h2: 'Waar het geld vandaan komt — belastingen, premies & wie geeft en ontvangt',
-      rev_meta: 'CBS StatLine 84120NED (2020–2025) & 84493NED (2024) · CC-BY 4.0',
+      rev_meta: 'CBS StatLine 84120NED (2020–2025), 84493NED (2011–2024) & 85456NED (2013–2026) · CC-BY 4.0',
       rev_lede: 'Elke euro die de Nederlandse overheid uitgeeft komt uit belastingen en wettelijke sociale premies — <b>€ 454 mld in 2025</b> over Rijk, sociale fondsen, gemeenten en waterschappen. Hieronder zie je waar dat geld vandaan komt, hoe het sinds 2020 verschoof, en welke groepen in Nederland netto bijdragen of ontvangen.',
       rev_year_lbl: 'Inkomstenjaar',
       rev_a_h3: 'a · Waar de Nederlandse overheidsinkomsten vandaan komen (5 pijlers)',
@@ -3583,9 +3858,9 @@
       rev_p_labour: 'Loon & inkomen',
       rev_p_corp: 'Winst & vermogen',
       rev_p_local: 'Lokaal & overig',
-      rev_soc_h3: 'c · Wie geeft en wie ontvangt in Nederland (2024)',
+      rev_soc_h3: 'c · Wie geeft en wie ontvangt in Nederland',
       rev_soc_sub: 'Directe belastingen & wettelijke premies vs. publieke uitkeringen & toeslagen',
-      rev_soc_note: 'Gemeten uit <b>CBS 84493NED (2024)</b> over alle ~8,3 miljoen particuliere huishoudens. Balken naar <b>links (groenblauw)</b> tonen ontvangen publieke uitkeringen en toeslagen (AOW, WW/WIA, bijstand, kinderbijslag, KGB, studie, huur- en zorgtoeslag). Balken naar <b>rechts (rood)</b> tonen betaalde inkomstenbelasting en wettelijke sociale/zorgpremies. De <b>ruit</b> toont de netto publieke bijdrage (Geeft − Ontvangt). Klik op een groep voor de volledige waterval.',
+      rev_soc_note: 'Gemeten uit <b>CBS 84493NED</b> over alle ~8,3 miljoen particuliere huishoudens. Balken naar <b>links (groenblauw)</b> tonen ontvangen publieke uitkeringen en toeslagen (AOW, WW/WIA, bijstand, kinderbijslag, KGB, studie, huur- en zorgtoeslag). Balken naar <b>rechts (rood)</b> tonen betaalde inkomstenbelasting en wettelijke sociale/zorgpremies. De <b>ruit</b> toont de netto publieke bijdrage (Geeft − Ontvangt). Kies hieronder een jaar (en eventueel een vergelijkingsjaar); klik op een groep voor de volledige waterval.',
       rev_slice_lbl: 'Deel samenleving in op',
       rev_sl_inc: 'Inkomensdecielen (1–10)',
       rev_sl_wlth: 'Vermogensdecielen (1–10)',
@@ -3598,9 +3873,9 @@
       rev_soc_yr_lbl: 'Jaar',
       rev_soc_cmp_lbl: 'Vergelijk met',
       rev_cmp_none: 'Uit',
-      rev_orig_h3: 'd · Arbeidsdeelname naar herkomst: Nederland, Europa & Buiten Europa (2025)',
+      rev_orig_h3: 'd · Arbeidsdeelname naar herkomst: Nederland, Europa & Buiten Europa',
       rev_orig_sub: 'CBS 85456NED · inwoners 15–75 jaar · CC-BY 4.0',
-      rev_orig_note: 'Het CBS publiceert <b>geen</b> open data over netto belasting- en uitkeringssaldo per herkomstland (huishoudens zijn vaak gemengd). Wat het CBS wél openbaar publiceert tot en met 2025 is <b>arbeidsdeelname en werkloosheid naar herkomst</b> (Nederland vs. Europa excl. NL vs. Buiten Europa, uitgesplitst naar 1e en 2e generatie). Zie voor bredere economische duiding <a href="https://www.cpb.nl/en/economic-dynamics-and-migration" target="_blank" rel="noopener">CPB (2024), <i>Economic Dynamics and Migration</i></a>.',
+      rev_orig_note: 'Het CBS publiceert <b>geen</b> open data over netto belasting- en uitkeringssaldo per herkomstland (huishoudens zijn vaak gemengd). Wat het CBS wél openbaar publiceert, elk jaar sinds 2013, is <b>arbeidsdeelname en werkloosheid naar herkomst</b> (Nederland vs. Europa excl. NL vs. Buiten Europa, uitgesplitst naar 1e en 2e generatie). Zie voor bredere economische duiding <a href="https://www.cpb.nl/en/economic-dynamics-and-migration" target="_blank" rel="noopener">CPB (2024), <i>Economic Dynamics and Migration</i></a>.',
       rev_orig_gen_lbl: 'Generatie',
       rev_og_all: 'Totaal (1e + 2e gen.)',
       rev_og_g1: '1e gen. (geboren in buitenland)',
