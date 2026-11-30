@@ -85,10 +85,22 @@ h1{
 .pagetabs a[aria-current="page"]{
   color:var(--accent);border-bottom-color:var(--accent);font-weight:700;background:transparent;
 }
+.mast-actions{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.lang-switch{
+  display:inline-flex;border:1px solid var(--rule);border-radius:3px;overflow:hidden;
+  background:var(--paper);
+}
+.lang-btn{
+  font-family:var(--num);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  background:transparent;border:0;color:var(--muted);padding:4px 8px;cursor:pointer;
+  transition:all .12s;
+}
+.lang-btn:hover{color:var(--ink)}
+.lang-btn.active{background:var(--ink);color:#fff;font-weight:700}
 .src-toggle-btn{
   font-family:var(--sans);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
   background:transparent;border:1px solid var(--rule);color:var(--muted);
-  padding:5px 10px;margin-bottom:7px;cursor:pointer;border-radius:3px;
+  padding:5px 10px;cursor:pointer;border-radius:3px;
   transition:all .15s;
 }
 .src-toggle-btn:hover,.src-toggle-btn[aria-expanded="true"]{

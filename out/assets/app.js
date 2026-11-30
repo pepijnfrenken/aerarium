@@ -1992,3 +1992,263 @@
     }
   }
 })();
+
+
+/* ------------------------------------------------------------------------------------------
+   Bilingual EN / NL language switcher (persisted in localStorage & ?lang=nl|en).
+   Default is EN so all automated verification gates read the canonical English text.
+   ------------------------------------------------------------------------------------------ */
+(function(){
+  'use strict';
+
+  var I18N = {
+    en: {
+      tab_parties: 'Parties and gifts',
+      tab_state: 'The Rijk',
+      src_closed: 'Sources loaded ▾',
+      src_open: 'Sources loaded ▴',
+      show_all: 'Show all at once',
+      back_tabs: 'Back to tabbed view',
+      presets: 'Presets:',
+      clear: 'Clear',
+      // Parties page
+      p_kicker: 'Party money in the Netherlands · 2016–2026',
+      p_dek: 'Where Dutch party money comes from — state subsidy, private gifts, and the foundations around the parties — and <b>every figure carries its source</b>.',
+      nav_explore: 'Explore Bubbles',
+      nav_2025: '2025 Election',
+      nav_map: 'Money Map (All)',
+      nav_typ: 'Who Gives & Cross-Party',
+      nav_neven: 'Foundations & NFRP',
+      nav_budget: 'Budget 2016–26',
+      nav_notes: 'Notes & Sources',
+      size_by: 'Size bubbles by',
+      m_subtotal: '2022–24 Subtotal',
+      m_gifts2025: '2025 Election Gifts',
+      m_gifts: 'Private Gifts (2022–24)',
+      m_subsidy: 'State Subsidy (2022–24)',
+      leg_sub: 'state subsidy',
+      leg_gift: 'private gifts',
+      p_bubble_hint: 'Bubble area is proportional to euro amount. Click any party to open its dossier.',
+      p_cmp_title: 'Compare parties side by side',
+      pr_pro: 'PRO (GL + PvdA) vs VVD',
+      pr_top4: 'Top 4',
+      pr_models: 'Funding models',
+      // State page
+      s_kicker: 'The Rijk: appropriation, instrument, recipient · 2016–2026',
+      s_dek: 'Where the money the Dutch state appropriates actually goes, followed from the begroting chapter outward — and <b>every figure carries its source and the rung of the chain it survives</b>.',
+      snav_explore: 'Explore Ministries',
+      snav_spending: 'Spending & Chapters',
+      snav_join: 'Register Join',
+      snav_outside: 'Outside Appropriation',
+      snav_rung6: 'Rung 6 (Rekenkamer)',
+      snav_limits: 'Limits & Sources',
+      s_size_by: 'Size ministries by',
+      sm_spending: '2024 Programme Spending',
+      sm_rk: 'Rekenkamer Title Attachments',
+      sm_outside: 'Outside-Appropriation Excess',
+      sleg_prog: 'programme spending',
+      sleg_out: 'has outside-appropriation overshoot',
+      s_bubble_hint: 'Bubble area is proportional to the selected measure. Click any ministry or fund to inspect its dossier.',
+      s_cmp_title: 'Compare ministries side by side',
+      spr_top4: 'Top 4 (SZW, OCW, Gem., JenV)',
+      spr_out: 'Outside-approp. (SZW, VWS, FIN, DEF)',
+      spr_rk: 'Most Rekenkamer (FIN, BZK, KR, DEF)'
+    },
+    nl: {
+      tab_parties: 'Partijen en giften',
+      tab_state: 'Het Rijk',
+      src_closed: 'Bronnen geladen ▾',
+      src_open: 'Bronnen geladen ▴',
+      show_all: 'Alles tegelijk tonen',
+      back_tabs: 'Terug naar tabbladen',
+      presets: 'Voorbeelden:',
+      clear: 'Wissen',
+      // Parties page
+      p_kicker: 'Partijfinanciering in Nederland · 2016–2026',
+      p_dek: 'Waar Nederlands partijgeld vandaan komt — rijkssubsidie, particuliere giften en de stichtingen rond partijen — en <b>elk cijfer draagt zijn eigen bron</b>.',
+      nav_explore: 'Ontdek (bubbels)',
+      nav_2025: 'Verkiezing 2025',
+      nav_map: 'Geldkaart (alles)',
+      nav_typ: 'Wie geeft & meervoudig',
+      nav_neven: 'Neveninstellingen & NFRP',
+      nav_budget: 'Begroting 2016–26',
+      nav_notes: 'Toelichting & bronnen',
+      size_by: 'Grootte bubbels op',
+      m_subtotal: 'Subtotaal 2022–24',
+      m_gifts2025: 'Giften verkiezing 2025',
+      m_gifts: 'Giften (2022–24)',
+      m_subsidy: 'Rijkssubsidie (2022–24)',
+      leg_sub: 'rijkssubsidie',
+      leg_gift: 'particuliere giften',
+      p_bubble_hint: 'Oppervlakte is evenredig met het bedrag in euro’s. Klik op een partij om het dossier te openen.',
+      p_cmp_title: 'Partijen naast elkaar vergelijken',
+      pr_pro: 'PRO (GL + PvdA) vs VVD',
+      pr_top4: 'Top 4',
+      pr_models: 'Financieringsmodellen',
+      // State page
+      s_kicker: 'Het Rijk: begroting, instrument, ontvanger · 2016–2026',
+      s_dek: 'Waar het geld dat de Rijksoverheid begroot werkelijk heen gaat, gevolgd vanaf het begrotingshoofdstuk — en <b>elk cijfer draagt zijn bron en de trede die het haalt</b>.',
+      snav_explore: 'Ontdek ministeries',
+      snav_spending: 'Uitgaven & hoofdstukken',
+      snav_join: 'Koppeling registers',
+      snav_outside: 'Buiten de begroting',
+      snav_rung6: 'Trede 6 (Rekenkamer)',
+      snav_limits: 'Grenzen & bronnen',
+      s_size_by: 'Grootte ministeries op',
+      sm_spending: 'Programma-uitgaven 2024',
+      sm_rk: 'Rekenkamer-titelkoppelingen',
+      sm_outside: 'Buiten de begroting (overschrijding)',
+      sleg_prog: 'programma-uitgaven',
+      sleg_out: 'heeft posten buiten de begroting',
+      s_bubble_hint: 'Oppervlakte is evenredig met de gekozen maatstaf. Klik op een ministerie of fonds om het dossier te openen.',
+      s_cmp_title: 'Ministeries naast elkaar vergelijken',
+      spr_top4: 'Top 4 (SZW, OCW, Gem., JenV)',
+      spr_out: 'Buiten begroting (SZW, VWS, FIN, DEF)',
+      spr_rk: 'Meeste Rekenkamer (FIN, BZK, KR, DEF)'
+    }
+  };
+
+  // Exact text-node / label translations for dynamic cards, dossiers, sub-tabs, and section headings
+  var NL_PHRASES = [
+    ['Toggle (up to 4):', 'Kies (max. 4):'],
+    ['Metric', 'Maatstaf'],
+    ['2025 Election Gifts', 'Giften verkiezing 2025'],
+    ['Private Gifts (2022–24)', 'Particuliere giften (2022–24)'],
+    ['State Subsidy (2022–24)', 'Rijkssubsidie (2022–24)'],
+    ['PRO (GL + PvdA) Combined', 'PRO (GL + PvdA) samen'],
+    ['State Subsidy (22–24)', 'Rijkssubsidie (22–24)'],
+    ['Private Gifts (22–24)', 'Particuliere giften (22–24)'],
+    ['Gift Share (22–24)', 'Giftaandeel (22–24)'],
+    ['Gift Share (gross)', 'Giftaandeel (bruto)'],
+    ['Entity Share of Gifts', 'Aandeel rechtspersonen'],
+    ['2022–24 Subtotal', 'Subtotaal 2022–24'],
+    ['Year by year (2022–2024)', 'Per jaar (2022–2024)'],
+    ['Who gave (2022–24 donor typology)', 'Wie gaf (donortypologie 2022–24)'],
+    ['Largest disclosed donors (2022–24)', 'Grootste gemelde donateurs (2022–24)'],
+    ['Gift-receiving neveninstellingen', 'Neveninstellingen met giften'],
+    ['+ Compare', '+ Vergelijk'],
+    ['✓ Comparing', '✓ In vergelijking'],
+    ['Expenditure Axis (2024)', 'Uitgaven-as (2024)'],
+    ['Programme Spending', 'Programma-uitgaven'],
+    ['2024 Programme Spending', 'Programma-uitgaven 2024'],
+    ['Personnel Instrument', 'Personeelsinstrument'],
+    ['Register Join (Vocabulary)', 'Koppeling registers (vocabulaire)'],
+    ['Financial & Transfers', 'Financieel & overdrachten'],
+    ['Rekenkamer Titles', 'Rekenkamer-titels'],
+    ['Rekenkamer Attachments', 'Rekenkamer-koppelingen'],
+    ['Share of National', 'Aandeel nationaal'],
+    ['Outside-Appropriation', 'Buiten begroting'],
+    ['Gifts & Debts', 'Giften & schulden'],
+    ['Per Seat', 'Per zetel'],
+    ['Creditors', 'Schuldeisers'],
+    ['Media & Advertising', 'Media & reclame'],
+    ['Who Gives (Typology)', 'Wie geeft (typologie)'],
+    ['Donors in More Than One Place', 'Donateurs bij meerdere partijen'],
+    ['a · Entities receiving gifts', 'a · Instellingen die giften ontvingen'],
+    ['b · NFRP state money (ch. V)', 'b · NFRP-rijksgeld (hfdst. V)'],
+    ['c · What they actually do', 'c · Wat ze feitelijk doen'],
+    ['How to read / What is missing', 'Leeswijzer / Wat ontbreekt'],
+    ['Findings & Probes', 'Bevindingen & probes'],
+    ['Data Artifacts', 'Databestanden'],
+    ['What this page does not show', 'Wat deze pagina niet toont'],
+    ['The latest year: 2025', 'Het meest recente jaar: 2025'],
+    ['The money map, per party', 'De geldkaart, per partij'],
+    ['Who gives', 'Wie geeft'],
+    ['Donors in more than one place', 'Donateurs bij meerdere partijen'],
+    ['The neveninstellingen layer', 'De laag van neveninstellingen'],
+    ['Budget context, 2016–2026', 'Begrotingscontext, 2016–2026'],
+    ['How to read this / what is missing', 'Leeswijzer / wat ontbreekt'],
+    ['Where every number on this page comes from', 'Waar elk getal op deze pagina vandaan komt'],
+    ['What a ministry spends, and what the register cannot see', 'Wat een ministerie uitgeeft en wat het register niet ziet'],
+    ['Where the two registers can and cannot be joined', 'Waar de twee registers wel en niet aansluiten'],
+    ['The money the appropriation never carried', 'Het geld dat nooit op de begroting stond'],
+    ['Rung 6: the audit trail has a corpus, not a verdict', 'Trede 6: de controleketen heeft een corpus, geen oordeel']
+  ];
+
+  var NL_MAP = {}, EN_MAP = {};
+  NL_PHRASES.forEach(function(pair){
+    NL_MAP[pair[0]] = pair[1];
+    EN_MAP[pair[1]] = pair[0];
+  });
+
+  function getSavedLang(){
+    var q = (window.location && window.location.search) || '';
+    var m = q.match(/[?&]lang=(nl|en)\b/i);
+    if (m) return m[1].toLowerCase();
+    try {
+      var s = window.localStorage && window.localStorage.getItem('aerarium_lang');
+      if (s === 'nl' || s === 'en') return s;
+    } catch (e) {}
+    return 'en';
+  }
+
+  var curLang = 'en';
+
+  function swapLabelsInSubtree(root, toLang){
+    if (!root || !root.querySelectorAll) return;
+    var map = toLang === 'nl' ? NL_MAP : EN_MAP;
+    var sels = '.kpi-label, .dl, .d-block h4, .cmp-btn, .compare-picker-lbl, .cmp-metric-col, .cmp-m, .stbtn, .sec-head h2';
+    Array.prototype.slice.call(root.querySelectorAll(sels)).forEach(function(el){
+      var txt = (el.textContent || '').trim();
+      if (map[txt]) el.textContent = map[txt];
+    });
+  }
+
+  function applyLang(lang){
+    curLang = (lang === 'nl') ? 'nl' : 'en';
+    var dict = I18N[curLang];
+    if (document.documentElement) document.documentElement.lang = curLang;
+    try { if (window.localStorage) window.localStorage.setItem('aerarium_lang', curLang); } catch (e) {}
+
+    Array.prototype.slice.call(document.querySelectorAll('[data-i18n]') || []).forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    Array.prototype.slice.call(document.querySelectorAll('[data-i18n-html]') || []).forEach(function(el){
+      var k = el.getAttribute('data-i18n-html');
+      if (dict[k]) el.innerHTML = dict[k];
+    });
+
+    // Keep toggle button labels synced with open/show-all state
+    var srcBtn = document.getElementById('src-toggle');
+    var srcDrawer = document.getElementById('src-drawer');
+    if (srcBtn && srcDrawer) {
+      var isOpen = srcDrawer.classList && srcDrawer.classList.contains('open');
+      srcBtn.textContent = isOpen ? dict.src_open : dict.src_closed;
+    }
+    var allBtn = document.getElementById('show-all-btn');
+    if (allBtn && document.body && document.body.classList) {
+      var isAll = document.body.classList.contains('show-all');
+      allBtn.textContent = isAll ? dict.back_tabs : dict.show_all;
+    }
+
+    Array.prototype.slice.call(document.querySelectorAll('.lang-btn[data-lang]') || []).forEach(function(b){
+      var on = b.getAttribute('data-lang') === curLang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    swapLabelsInSubtree(document, curLang);
+  }
+
+  // Re-apply dynamic label translations whenever explorer dossiers/compare re-render
+  if (typeof MutationObserver === 'function') {
+    ['party-dossier', 'party-compare-box', 'state-dossier', 'state-compare-box'].forEach(function(id){
+      var node = document.getElementById(id);
+      if (!node) return;
+      var obs = new MutationObserver(function(){
+        if (curLang === 'nl') swapLabelsInSubtree(node, 'nl');
+      });
+      obs.observe(node, { childList: true, subtree: true });
+    });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('.lang-btn[data-lang]') || []).forEach(function(b){
+    b.addEventListener('click', function(){
+      applyLang(b.getAttribute('data-lang'));
+    });
+  });
+
+  var initial = getSavedLang();
+  if (initial === 'nl') applyLang('nl');
+})();
