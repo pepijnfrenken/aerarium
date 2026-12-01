@@ -2,7 +2,7 @@
 
 Two parties, opposite ends of the same register. Both are correct filings. Neither means what a reader would assume.
 
-## SP: EUR 6.23 m in "gifts", of which almost all is salary surrender
+## SP: EUR 6.23 m in "gifts", of which the 2024 comparison is 95.28% salary surrender
 
 SP's gift total for 2022-2024 is the largest of any party apart from GroenLinks/PvdA. It is not outside money.
 
@@ -11,10 +11,11 @@ The 2024 report states the arrangement on one line:
     Totaal ontvangen bijdragen volksvertegenwoordigers 2024                          1.999.889
     Totale netto-afdracht volksvertegenwoordigers 2024 cf jaarrekening 2024 SP       1.999.889
 
-The register's gift total for SP in 2024 is EUR 2.10 m, so that line is **95.3% of the two totals**. That is a
-comparison of two independently published totals, not a traced subset: nothing in either document carries a key
-that matches a gift row to that report line, so it does not show that 95.3% of the individual gifts have been
-traced to elected representatives. Inside the report the same line is 72.4% of its own EUR 2.76 m total received
+The register's gift total for SP in 2024 is EUR 2.10 m, and the report's EUR 2.00 m netto-afdracht line is **95.28%
+of that 2024 comparison**. It is a ratio between two independently documented totals with no shared key: nothing in
+either document matches a gift row to that report line, so it does not show that 95.28% of the
+individual gifts have been traced to elected representatives, and it says nothing about the 2022 and 2023 gifts
+inside the EUR 6.23 m three-year total. Inside the report the same line is 72.4% of its own EUR 2.76 m total received
 contributions for 2024, which is why the percentage moves with the denominator. The mechanism is the party's rule
 that a representative surrenders the parliamentary allowance and takes back a fixed salary; the difference flows to
 the party and is filed as a contribution, because under the Wfpp that is what it is.
@@ -26,7 +27,8 @@ the party and is filed as a contribution, because under the Wfpp that is what it
   EUR 92.8 k, J. Dijk EUR 89.2 k, M. Alkaya EUR 87.8 k, and so on. Together they are 17.9% of the total. The
   register records no tenure, and these gifts span 2022-2024, so a 2024 seat cannot be asserted for a 2022 gift:
   the entries identify the donors, they do not establish that each was sitting in the year the money moved.
-- Entity share of SP's money: **0.0%**. SP takes essentially nothing from companies or foundations.
+- Entity share of SP's money: **0.03%** (EUR 1.81 k of EUR 6.23 m). SP takes essentially nothing from
+  companies or foundations.
 
 So a chart of "private gifts per party" puts SP second, and that reading is wrong. SP is the party that funds
 itself out of its own salaries. The page's income ratio is labelled "gift share, gross" for exactly this reason: it
@@ -37,13 +39,20 @@ SP also reports its parliamentary group budgets separately: **Fractiebudget Twee
 **Eerste Kamer 2024 EUR 135 k**. That is Kamer money for the group, distinct from the Wfpp subsidy the party
 receives from BZK (EUR 1.77 m in 2024). Three flows, three names, and none of them is a gift from the public.
 
-## PVV: no subsidy, two members, EUR 150
+## PVV: no subsidy, two members, EUR 75 of contributie in 2023 and EUR 150 in 2021, 2022 and 2024
 
-PVV's reports for 2021-2024 all state the same three lines:
+PVV's 2021, 2022, 2023 and 2024 reports state the same three income lines, but the contributie is not the same in
+all four. By year, from the filed reports:
 
-    Ontvangen subsidies:          €0
-    Ontvangen bijdragen:          € 150 contributie
-    Overige inkomsten:            €0
+| report | file and lines | subsidies | bijdragen | overige inkomsten |
+|---|---|---|---:|---:|
+| 2021 | `corpus/text/2021_PVV_1_e9ca3631.txt` :22-24 | EUR 0 | EUR 150 | EUR 0 |
+| 2022 | `corpus/text/2022_PVV_1_3cb39429.txt` :544-546 | EUR 0 | EUR 150 | EUR 0 |
+| 2023 | `corpus/text/2023_PVV_1_a72e9aa9.txt` :124-126 | EUR 0 | EUR 75 | EUR 0 |
+| 2024 | `corpus/text/2024_PVV_1_c36603f3.txt` :65-67 | EUR 0 | EUR 150 | EUR 0 |
+
+Each `bijdragen` cell is the line the report prints as `€ N contributie`. The 2023 report prints EUR 75 where the
+other three print EUR 150, so a blanket "EUR 150 a year" is false for 2023.
 
 The 2024 report adds "Jaarlijks betalen de twee leden van de vereniging € 75 aan contributie", and a result of
 **−EUR 9.20 k** (2023: −EUR 4.08 k). Its activities in 2024 "bestonden hoofdzakelijk uit het in stand houden van de
@@ -74,7 +83,8 @@ is financed.
 ## What this means for the chain
 
 The Wfpp chain ends at the party. For SP it ends inside the party's own payroll. For PVV it ends almost
-immediately, because there is nothing there to follow: a party with 37 seats reporting EUR 150 of income is not
+immediately, because there is nothing there to follow: a party that won 37 seats at the 2023 election reports
+EUR 150 of contributie income for 2021, 2022 and 2024 and EUR 75 for 2023, and is not
 financed by what it reports. Where that money comes from is an **open question, not a finding**. Two readings are
 consistent with the documents and neither is established here: a reporting category this project does not cover,
 or funding outside the Wfpp categories. No document found in this project identifies the route, and inferring one

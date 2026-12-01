@@ -1,10 +1,10 @@
-# Finding 009: 48,6% of stored realised JV expenditure has a shared instrument label
+# Finding 009: 48.6% of stored realised JV expenditure has a shared instrument label
 
 Vintage 2026-11-28. Store `data/aerarium.duckdb`, read-only. The comparison matches year, chapter and instrument type
 (`PROBE-010`) using the realised account (`fase='JV'`) and expenditure axis (`vuo='U'`).
 
 **Correction, 2026-11-28.** The first version added the draft budget to the realised account and counted the missing
-marker `0` as a policy label. The corrected vocabulary share is **48,6%** and the policy-label share is **50,4%**.
+marker `0` as a policy label. The corrected vocabulary share is **48.6%** and the policy-label share is **50.4%**.
 `out/overshoots.json` retains the mixed-phase calculation under `diagnostic_all_phases` for historical comparison
 with the first version. The current expenditure comparisons use JV alone.
 
@@ -81,13 +81,13 @@ Tracing a payment requires evidence linking it to the appropriation, which these
 
 ## Instrument labels on stored realised JV expenditure
 
-The **€ 3.480,9bn** denominator comprises the following label groups.
+The **€ € 3.48 tn** denominator comprises the following label groups.
 
 | instrument label | stored realised JV expenditure | share |
 |---|---:|---:|
 | a named type the recipient register also uses | **€ 1.691,7bn** | **48,6%** |
 | a policy instrument name the recipient register never prints | € 1.755,4bn | 50,4% |
-| blank, or the literal string `0` | € 33,8bn | 1,0% |
+| blank, or the literal string `0` | € 33,8bn | 0.97% — 33,844,522k of 3,480,871,547k, 0.9723%, two decimals under `docs/STYLE.md` |
 
 The budget's `instrument_naam` has **168** distinct labels on the JV expenditure axis and **286** across both
 phases on that axis, counting the stored missing markers where present. Of the recipient register's **ten** named

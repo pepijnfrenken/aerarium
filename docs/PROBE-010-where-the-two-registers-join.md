@@ -58,8 +58,9 @@ The recipient register's `instrument` is an **instrument type**: **ten named typ
 
 Nine of those eleven strings also appear as `instrument_naam` in the budget, on **24.391 rows carrying
 €3.38 tn of the €7.39 tn** of expenditure in the store when both phases are summed. On the realised account
-alone (`fase='JV'`) the joinable share is **48,6%** of **€3.480,9bn**, with 50,4% on policy labels and 1,0% blank or
-a literal `0`; `FINDING-009` carries those buckets. What follows in this probe uses the two-phase sum and is a
+alone (`fase='JV'`) the joinable share is **48.6%** of **€ 3.48 tn**, with 50.4% on policy labels and 0.97% blank or
+a literal `0` (€33,8bn of € 3.48 tn, 0.9723%; the exact numerator and denominator are in `FINDING-009`'s label
+table); `FINDING-009` carries those buckets. What follows in this probe uses the two-phase sum and is a
 labelling measurement, not a comparator. The rest of the budget lines are
 labelled with policy instruments that the recipient register never uses, so **no recipient row can be expected
 to sit under them** — and their absence from the register is not a disclosure failure, it is a naming difference.

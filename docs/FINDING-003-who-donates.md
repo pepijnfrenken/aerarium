@@ -29,40 +29,40 @@ underlying figures carry cents and are in `out/donor-typology.json`):
 
 | class | donors | money | share |
 |---|---|---|---|
-| individual | 2.089 | €18.809.057 | 75,1% |
-| entity (company, holding, foundation, fund) | 194 | €4.827.459 | 19,3% |
-| bequest (nalatenschap, erven, p/a notaris) | 13 | €698.798 | 2,8% |
-| party vehicle (a foundation of the receiving party itself) | 5 | €702.950 | 2,8% |
+| individual | 2.089 | €18.809.057 | 75.1% |
+| entity (company, holding, foundation, fund) | 194 | €4.827.459 | 19.3% |
+| bequest (nalatenschap, erven, p/a notaris) | 13 | €698.798 | 2.8% |
+| party vehicle (a foundation of the receiving party itself) | 5 | €702.950 | 2.8% |
 
 Per party, the split is not a gradient, it is two different systems:
 
 | party | total gifts | individuals | entities | bequests | entity share |
 |---|---|---|---|---|---|
-| GL | 6.413.924 | 6.393.924 | 20.000 | 0 | 0,3% |
-| SP | 6.229.126 | 6.146.746 | 1.812 | 80.568 | 0,0% |
-| VVD | 4.349.220 | 960.438 | 2.699.832 | 0 | 62,1% |
-| D66 | 1.594.513 | 1.181.922 | 412.591 | 0 | 25,9% |
-| PvdA | 1.359.481 | 1.270.946 | 20.000 | 68.535 | 1,5% |
-| PvdD | 1.339.077 | 744.382 | 45.000 | 549.695 | 3,4% |
-| CDA | 923.705 | 655.125 | 268.580 | 0 | 29,1% |
-| Volt | 648.734 | 313.195 | 335.539 | 0 | 51,7% |
-| FvD | 596.116 | 273.348 | 322.768 | 0 | 54,1% |
-| CU | 536.654 | 441.214 | 81.440 | 0 | 15,2% |
-| SGP | 336.482 | 93.519 | 242.963 | 0 | 72,2% |
-| BVNL | 256.465 | 51.464 | 205.001 | 0 | 79,9% |
-| BBB | 164.633 | 70.200 | 94.433 | 0 | 57,4% |
-| JA21 | 99.580 | 37.080 | 62.500 | 0 | 62,8% |
-| DENK | 70.106 | 70.106 | 0 | 0 | 0,0% |
-| NSC | 68.649 | 68.649 | 0 | 0 | 0,0% |
-| PVV | 50.000 | 35.000 | 15.000 | 0 | 30,0% |
-| OPNL | 1.800 | 1.800 | 0 | 0 | 0,0% |
+| GL | 6.413.924 | 6.393.924 | 20.000 | 0 | 0.3% |
+| SP | 6.229.126 | 6.146.746 | 1.812 | 80.568 | 0.0% |
+| VVD | 4.349.220 | 960.438 | 2.699.832 | 0 | 62.1% |
+| D66 | 1.594.513 | 1.181.922 | 412.591 | 0 | 25.9% |
+| PvdA | 1.359.481 | 1.270.946 | 20.000 | 68.535 | 1.5% |
+| PvdD | 1.339.077 | 744.382 | 45.000 | 549.695 | 3.4% |
+| CDA | 923.705 | 655.125 | 268.580 | 0 | 29.1% |
+| Volt | 648.734 | 313.195 | 335.539 | 0 | 51.7% |
+| FvD | 596.116 | 273.348 | 322.768 | 0 | 54.1% |
+| CU | 536.654 | 441.214 | 81.440 | 0 | 15.2% |
+| SGP | 336.482 | 93.519 | 242.963 | 0 | 72.2% |
+| BVNL | 256.465 | 51.464 | 205.001 | 0 | 79.9% |
+| BBB | 164.633 | 70.200 | 94.433 | 0 | 57.4% |
+| JA21 | 99.580 | 37.080 | 62.500 | 0 | 62.8% |
+| DENK | 70.106 | 70.106 | 0 | 0 | 0.0% |
+| NSC | 68.649 | 68.649 | 0 | 0 | 0.0% |
+| PVV | 50.000 | 35.000 | 15.000 | 0 | 30.0% |
+| OPNL | 1.800 | 1.800 | 0 | 0 | 0.0% |
 
 The table covers all **eighteen** filers with a positive gift total, including CU and OPNL; twenty-one parties
 filed in the register, and 50PLUS, BIJ1 and Goud filed with no positive gift money. An earlier version said
 nineteen, which was simply wrong, and an earlier version
 omitted both without saying why, which made the ranking beside it look better supported than it was. CU's
 entity money is €81.440 and its €14.000 party vehicle is classified separately, so its organisational share is
-15,2% on the entity class alone — 17,8% (€95.440 of €536.654) if the vehicle is counted with it. An earlier
+15.2% on the entity class alone — 17.8% (€95.440 of €536.654) if the vehicle is counted with it. An earlier
 version of this paragraph put the vehicle inside the entity figure, which it is not, and the difference matters:
 a vehicle is the party's own fundraising body, an entity is outside money. The
 entity column alone.
@@ -82,8 +82,8 @@ The register does not label these transfers, so they appear as gifts from indivi
 chain closes exactly. Its 2022 report has a table headed `Bijdragen 2022 Stichting GroenLinks in de Europese
 Unie`, listing three contributions: Eickhout €58.553, Strik €66.778, Van Sparrentak €83.168. They sum to
 €208.499, which is precisely what the register attributes to GroenLinks in de Europese Unie for 2022. The same
-three also paid €30.319,66 to the party itself that year (Van Sparrentak €15.171,84, Eickhout €15.147,82), so
-their total to the GroenLinks family in 2022 is €238.818,66. Two documents, no shared key, the same figure to
+three also paid € 30.3 k to the party itself that year (Van Sparrentak € 15.2 k, Eickhout € 15.1 k), so
+their total to the GroenLinks family in 2022 is € 239 k. Two documents, no shared key, the same figure to
 the euro on the foundation.
 
 **Two: for VVD the largest "donor" is a name that reads as its own campaign foundation.** The register prints the
@@ -106,7 +106,7 @@ spelling variants as if they were one donor would do it a third time — which i
 
 So "gift share" is not a measure of outside influence. The page's ratio is private gifts ÷ (private gifts + state
 subsidy) — the two income components both sources publish — so it is a share of that observed subtotal, not of total
-income. A party with no subsidy row gets a denominator missing that component: PVV prints 100,0% against the gift
+income. A party with no subsidy row gets a denominator missing that component: PVV prints 100.0% against the gift
 figure alone, which is a share of an observed subtotal, not full coverage. For SP and GL a large share of the money
 arrives from their own elected representatives under a salary-transfer arrangement, so the ratio measures an internal
 rule more than outside support; for VVD, if the €1.30 m is the alias it reads as, it measures the party's own
@@ -124,9 +124,9 @@ party. Nothing in the register says why someone left money to PvdD; the will is 
 ## The merged party does not look like either of its halves
 
 GroenLinks and PvdA are one party since 2026-07-01 (PRO), so their donor profiles belong together. Combined
-over 2022-2024: €7.77 m in gifts, of which €40 k from entities. That is 0,5% organisational money. An
+over 2022-2024: €7.77 m in gifts, of which €40 k from entities. That is 0.51% organisational money. An
 earlier version of this line called it "the second lowest of any formation here", which the artifact does not
-support: SP, DENK, NSC and OPNL are all recorded at 0,0%, so 0,5% ranks fifth, not second, and the comparison
+support: SP, DENK, NSC and OPNL are all recorded at zero, so 0.51% ranks fifth, not second, and the comparison
 set has to be stated for the rank to mean anything. What the number does show is that the merged formation is
 overwhelmingly individual-funded, like both its halves. Reading the two rows as rival parties splits a single
 fundraising base and makes both look smaller than the bloc is.
@@ -161,7 +161,7 @@ donating to a party that opposes a property tax is a hypothesis the documents do
 
 ## Corrections this finding forces on earlier work
 
-- **"Gift-dominant" was the wrong framing.** GL at 50,6% and SP at 52,0% gift share — gifts ÷ (gifts + state
+- **"Gift-dominant" was the wrong framing.** GL at 50.6% and SP at 52.0% gift share — gifts ÷ (gifts + state
   subsidy), the two published income components, so a share of that subtotal — is mostly their own
   representatives' salary transfers. The composition table above replaces the ratio.
 - **The 2023 VVD gift total of €3.59 m includes €1.81 m from VVD's own foundations** — and €1.30 m of

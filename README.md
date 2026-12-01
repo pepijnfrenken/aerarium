@@ -33,18 +33,18 @@ the finding.
   organisation appears in several spellings, so the count is of printed labels. The reporting threshold that
   survived a donation also changed inside the window (€4.500 in 2022-2023, €1.000 in 2024), so a count across
   the three years is a count of disclosures under three vintages, not one.
-- **Gift money is 75% individuals, 19% entities, 3% bequests, 3% party vehicles.** Entity share ranges from 0,0%
-  (SP) and 0,3% (GL) to 79,9% (BVNL) and 72,2% (SGP): two different systems, not a gradient.
+- **Gift money is 75% individuals, 19% entities, 3% bequests, 3% party vehicles.** Entity share ranges from 0.03%
+  (SP) and 0.31% (GL) to 79.9% (BVNL) and 72.2% (SGP): two different systems, not a gradient.
 - **The largest "donors" are the parties.** VVD's biggest is VVD: €1.81 m of its €3.59 m in 2023 came from its
   own foundations. SP's and GL's biggest are their own elected representatives under a salary-transfer rule.
 - **GroenLinks and PvdA are one party now (PRO).** Read together they are the largest organisation in the window:
   €20.5 m against VVD's €19.6 m.
 - **Donations cluster in campaign windows — among donors whose gifts carry a date.** €1.14 m arrived in the
-  90 days up to and including election day (24 August – 22 November 2023, 91 dates): 36,5% of all dated 2023
+  90 days up to and including election day (24 August – 22 November 2023, 91 dates): 36.5% of all dated 2023
   contributions, 1,75× the same calendar window a year earlier. Election day itself is inside the window, which is
   why the dates are given rather than the phrase "before the election". The concentration is uneven and it moves with how much of a party's money is dated at
-  all. CDA: 95,4% of its *dated* 2023 gifts, but those dated gifts are only 27,5% of its 2023 total, so 26,3% of
-  everything it received. SP: 28,3% of its dated gifts (71,5% dated), 20,2% of everything. SP's pattern is
+  all. CDA: 95.4% of its *dated* 2023 gifts, but those dated gifts are only 27.5% of its 2023 total, so 26.3% of
+  everything it received. SP: 28.3% of its dated gifts (71.5% dated), 20.2% of everything. SP's pattern is
   consistent with salary transfers rather than campaigns; the register records no purpose field, so that
   remains an interpretation, not a finding.
 - **The state side stops at the party.** 2024: 20 parties named, € 4.51 m attributed. Realised subsidy for those
@@ -59,25 +59,31 @@ the finding.
 - **Gifts to candidates are almost unstudied.** The 2025 workbook lists 1.166 distinct candidates. **Six rows
   carry an amount, representing four people across 2023-2025**, and the workbook's combined total is €11.499.
   Only **€6.499 of that falls in 2025**, to three candidates — Klein €3.500, Zwinkels €2.000, and one at €999,
-  above the €767,12 candidate threshold. The largest single amount is €5.000 to D66's P. Bamenga, dated
+  above the € 767 candidate threshold. The largest single amount is € 5 k to D66's P. Bamenga, dated
   21 October 2023, not 2025.
-- **€178.462,2m of recipient money has no realised appropriation line behind it.** Two instrument types carry it:
+- **€ 178 bn is a measured excess between two instruments, not a funding trace.** Two instrument types carry it:
   `Bekostiging` (chapter XVI's realised line is €200 m in 2024 while the register records €24.4 bn across 30
-  distinct recipient spellings) and `Bijdrage aan sociale fondsen` (a € 10.0 m line per phase against €13,9–23,2bn a
-  year in 2018–2021). These are premium- and fund-financed flows, not appropriated money, and they carry their own
-  grade: *recorded at the recipient, financed outside the appropriation*.
-- **The join covers 48,6% of expenditure, and that is the honest ceiling.** Of **€3.480,9bn** of realised
-  expenditure, **€1.691,7bn (48,6%)** carries an instrument label the recipient register also uses and **€1.755,4bn
-  (50,4%)** carries policy instrument names the register never prints, so no recipient row can sit under it — a
-  naming difference, not a failure to disclose; 1,0% is blank or a literal `0`. The `rbv_model` column, which looks
+  distinct recipient spellings) and `Bijdrage aan sociale fondsen` (a € 10.0 m line per phase against € 13.9 bn to € 23.2 bn a
+  year in 2018–2021). On the 18 groups where the register exceeds a realised line that already exists, those two
+  instruments hold **€ 181 bn** in the register against **€ 2.98 bn** on the corresponding realised lines, a signed
+  difference of **+€ 178 bn**. Of their 183 recipient records, 85 are anonymous and carry **€ 110 bn**, so the join
+  does not show that the money reaches a named provider. That the flows are premium- and fund-financed is a
+  hypothesis, not a grade: `FINDING-008` states the two candidates — Zorginstituut flows through `Bekostiging`,
+  social-insurance contributions through `Bijdrage aan sociale fondsen` — and leaves them unverified.
+- **The join covers 48.6% of expenditure, and that is the honest ceiling.** Of **€ 3.48 tn** of realised
+  expenditure, **€ 1.69 tn (48.6%)** carries an instrument label the recipient register also uses and **€ 1.76 tn
+  (50.4%)** carries policy instrument names the register never prints, so no recipient row can sit under it — a
+  naming difference, not a failure to disclose; 0.97% is blank or a literal `0`. The `rbv_model` column, which looks
   like the bridge between the two vocabularies, is blank in all 44.352 expenditure rows. Of the 96 overshoot groups,
-  **18 (€178.462,2m)** are financed outside the appropriation, 35 share a chapter-year with a transfer line, and
-  **43 (€8.352,2m) remain genuinely unexplained**.
+  **18 (+€ 178 bn)** put the register above an existing realised line on `Bekostiging` or `Bijdrage aan sociale
+  fondsen` — an aggregate excess whose funding source stays a hypothesis — 35 share a chapter-year with a transfer
+  line, and **43 (€ 8.35 bn) remain genuinely unexplained**.
 - **Rung 6 has a corpus, not a claim.** The Rekenkamer publishes no data feed, so the register was enumerated from
-  its own sitemap and harvested whole: **2.677 of 2.677 publications** (2016–2026). **1.003** name a ministry in
-  their own title, forming **1.202** chapter attachments, of which 574 sit on a publication the publisher files
-  as a study, an attention note or an appendix. No PDF text has been read, so no euro is graded at rung 6 and no
-  count of findings is published.
+  its own sitemap and harvested whole: **2.677 of 2.677 publications** (2016–2026). **1.003** carry, in their own
+  title, a term the classifier assigns to a chapter — a vocabulary match that does not verify attachment to a
+  ministry, an article or a finding — forming **1.202** chapter attachments, of which 574 sit on a publication the
+  publisher files as a study, an attention note or an appendix. No PDF text has been read, so no euro is graded at
+  rung 6 and no count of findings is published.
 
 ## Layout
 
@@ -138,8 +144,9 @@ provenance list it needs to link every figure back to its document.
 
     .venv/bin/python scripts/build_manifest.py      # writes docs/MANIFEST.md, incl. the rebuild order
     .venv/bin/python scripts/check_page_renders.py  # executes the page's script under node
-    .venv/bin/python scripts/verify_bindings.py     # 225 checks: 10 parse a figure out of prose and recompute it; the rest compare an
-                                                     # artifact, a document or the rendered page by hand
+    .venv/bin/python scripts/verify_bindings.py     # prints its own verdict line; the current run reports
+                                                     # "237 checks: 9 through the prose-figure parser", the rest
+                                                     # comparing an artifact, a document or the rendered page
                                                      # --canary proves the checker can fail
 
 The report corpus is fetched with `scripts/fetch_corpus.sh` (92 documents) and the Rekenkamer corpus with
@@ -160,7 +167,7 @@ graded from an article-level join would be a number about nothing.
 
 **Numbers.** Every published figure is scaled to k, m, bn or tn, rounded to three significant figures, and printed
 with the exact euro amount beside it in the artifact and in the figure's tooltip. A percentage below 1% is given to two
-decimals, because 0,97% rounded to 1% is a different claim from the 48,6% next to it. No cell prints a bare
+decimals, because 0.97% rounded to 1% is a different claim from the 48.6% next to it. No cell prints a bare
 seven-digit integer: a reader should never have to divide by a thousand to understand a sentence.
 
 
@@ -169,12 +176,14 @@ seven-digit integer: a reader should never have to divide by a thousand to under
 - A series that renames a category without saying so is a lie told in a chart.
 - A balance is not a floor, and a percentage whose numerator and denominator cover different periods is not a share.
 - No motive is inferred. The registers record transactions; where a reason is documented, it is quoted and attributed.
-- **225 checks** run in `scripts/verify_bindings.py`, of which **10 parse a figure out of prose and recompute it**;
-  the rest compare an artifact, a document or the rendered page against the thing it describes. Saying "225
-  bound figures" would overstate what the gate reads, which is the defect the gate exists to catch:
-  recomputed from the artifact, and the run fails when they disagree. It also executes the published page under
-  node, because a correct payload is not a working page. It covers the claims listed in that file, not every
-  number in the tree, and `--canary` perturbs one value to prove the checker can fail.
+- **The gate prints its own count.** `scripts/verify_bindings.py` ends with a verdict line that begins
+  **`237 checks: 9 through the prose-figure parser`**; the rest compare an artifact, a document or the rendered
+  page against the thing it describes. The count is read off that line rather than maintained here, so it cannot
+  drift from the gate unnoticed: adding or removing a check changes the line, not this sentence. Saying "237 bound
+  figures" would overstate what the gate reads, which is the defect the gate exists to catch: every figure the
+  parser reads is recomputed from the artifact, and the run fails when they disagree. It also executes the
+  published page under node, because a correct payload is not a working page. It covers the claims listed in that
+  file, not every number in the tree, and `--canary` perturbs one value to prove the checker can fail.
 - Every artifact names its producer, or is declared `CURATED` with a reason, in `docs/MANIFEST.md`.
 
 ## Privacy

@@ -41,7 +41,7 @@ No announcement accompanies any of the four practices.
 ## The 2024 arithmetic
 
 Named 4.510 of 33.923 realised. The remaining **29.413 is in no row**: not named, not anonymised,
-absent. Named coverage 13,3%. Four columns carry four quantities, `ceiling_k` 30.719, `realised_k`
+absent. Named coverage 13.3%. Four columns carry four quantities, `ceiling_k` 30.719, `realised_k`
 33.923, `named_k` 4.510, `anon_k` 0, and none is summed into another. A ceiling is not a payment and a
 recipient sum is not a ceiling total. Twenty named party rows cover less than a seventh of the money.
 

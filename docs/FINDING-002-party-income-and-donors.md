@@ -28,8 +28,8 @@ Cumulative 2022-2024, the window all three years share:
 | GL | 6.267.194 | 6.413.923 | 50,6% |
 | SP | 5.755.489 | 6.229.126 | 52,0% |
 
-For 2024 alone the same ratio separates further: GL 57,0%, SP 54,3%, PvdA 29,9%, CDA 21,9%, D66 17,9%,
-VVD 6,6%, NSC 2,8%. Two parties take more in private gifts than in state subsidy. That is not a claim about
+For 2024 alone the same ratio separates further: GL 57.0%, SP 54.3%, PvdA 29.9%, CDA 21.9%, D66 17.9%,
+VVD 6.6%, NSC 2.8%. Two parties take more in private gifts than in state subsidy. That is not a claim about
 influence; it is what the two registers say when read together, and neither shows it alone.
 
 Published totals: subsidy 2022 €28.9 m, 2023 €31.5 m, 2024 €29.1 m. Gifts 2022 €6.04 m,
@@ -38,9 +38,9 @@ Published totals: subsidy 2022 €28.9 m, 2023 €31.5 m, 2024 €29.1 m. Gifts 
 ## Donors in more than one place
 
 **Eleven donor-years, counted under the historical filer definition** — GroenLinks and PvdA filed separately
-every year in this window — give to more than one party in the same year, together €376.303,27. Grouping them
-retrospectively as PRO removes two GL/PvdA-only cases (€3.991,56 and €3.776,75) and leaves **nine cases and
-€368.534,96**. The count is a function of the party definition, so it is named rather than presented as a fact.
+every year in this window — give to more than one party in the same year, together € 376 k. Grouping them
+retrospectively as PRO removes two GL/PvdA-only cases (€ 3.99 k and € 3.78 k) and leaves **nine cases and
+€ 369 k**. The count is a function of the party definition, so it is named rather than presented as a fact.
 The five largest under the historical definition, recomputed from `out/gifts_donors.csv` at donor-year grain:
 
 | year | donor | total | split |
@@ -56,9 +56,9 @@ which is fourth at € 30.200, and pushed Piegretia to fifth.
 
 Godefridus van Hees Fonds appears in all three years, to D66, VVD, and to two of their neveninstellingen as
 well: VVD's JOVD (€7.200 in 2023, again in 2024) and D66's Mr. Hans van Mierlo Stichting (€8.500 in 2024).
-The remaining six are individuals giving between € 3.144,68 and € 6.020,00 per donor-year, to GL, PvdA, CDA and
-NSC. An earlier version said seven cases between € 1.000 and € 3.000, which mixed the reporting threshold with the
-observed amounts.
+The remaining six are individuals giving between € 3.40 k and € 6.02 k per donor-year, to GL, PvdA, CDA, NSC and
+Volt — the Volt case is the € 3.61 k donor-year, shared with GL. An earlier version said seven cases between
+€ 1.000 and € 3.000, which mixed the reporting threshold with the observed amounts.
 
 The donor is the join key. It exists only because the Wfpp requires gever and UBO to be named per
 contribution. Nothing else in the two registers connects them.
@@ -70,17 +70,18 @@ Wfpp obliges the neveninstelling to file its own contributions of €1.000 or mo
 recipients:
 
 - 2023 VVD, Stichting Ondersteuning VVD Tweede Kamerverkiezing (SOV): €1.24 m
-- 2024 PvdA, Centrum voor Lokaal Bestuur: €768.024,80
+- 2024 PvdA, Centrum voor Lokaal Bestuur: € 768 k
 - 2024 VVD, SOV: €247.795
-- 2024 GL, GroenLinks in de Europese Unie: €212.142,16 (2023 €200.683; 2022 €208.499)
-- 2024 CDA, Stichting CDA Business Club €192.948,99; Christendemocratische Club voor Fondsenwerving €130.350
+- 2024 GL, GroenLinks in de Europese Unie: € 212 k (2023 €200.683; 2022 €208.499)
+- 2024 CDA, Stichting CDA Business Club € 193 k; Christendemocratische Club voor Fondsenwerving €130.350
 - 2022 CU, Mr. G. Groen van Prinsterer-stichting: €122.000
 
 VVD's 2023 gift total is €3.59 m. Two different figures got conflated here in an earlier version. The
 register records €1.24 m received *by* Stichting Ondersteuning VVD Tweede Kamerverkiezing from other donors
 in 2023 — money flowing into the foundation, not out of it — and separately records the same foundation giving
-€1.30 m to VVD that year. So one foundation accounts for 34.7% of VVD's reported total, not "mostly" of it,
-and the register does not show that the incoming euros are the ones that were passed on.
+€1.30 m to VVD that year. The two legs are shares of the same €3.59 m filer total, not one share: the €1.24 m
+the foundation received is **34.65% inbound**, and the €1.30 m row paid out to VVD is **36.18% outbound**.
+Neither is "mostly" of it, and the register does not show that the incoming euros are the ones that were passed on.
 
 The wider point stands and is worth separating from the arithmetic: a party-level gift total is not the same
 object as what the party's organisations received, and neither is total party income.

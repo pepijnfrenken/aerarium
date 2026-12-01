@@ -3,27 +3,28 @@
 
 The rule is in docs/STYLE.md. This script finds prose that breaks it, and stops the debt from growing.
 
-What counts as a violation in markdown prose:
+Audit 6 showed the first two versions of this gate were measuring digit runs rather than the formatting contract. Each
+of these passed them: a Dutch scale word, a single thousands separator, an ungrouped k mantissa, an eight-digit figure
+behind a euro sign, a share below one percent at one decimal, and a five-significant-figure scaled mantissa. The rules
+below are written against those shapes, and every report line names the shape it rejected.
 
-  * a bare integer of seven or more digits, which is almost always a money amount under an unstated unit
-  * a money amount written with two or more thousands-separator groups, when it also carries five or more significant
-    digits, because that is exactness in a place that asked for readability
+What is exempt, and why:
 
-What does not count:
-
-  * fenced code and inline code, which quote machine output
-  * table rows, where the exact figure is the observation
-  * eight-digit bare integers on a line that mentions KvK, which are registration numbers
+  * fenced code, indented blocks and inline code: they quote machine output or a source table
+  * table rows: the exact figure is the observation, which is the point of a table
+  * legal and registration identifiers (KvK, BWBR, Kamerstuk, Stb, Stcrt) and zero-padded record ids
+  * a figure quoted once "exactly", which docs/STYLE.md explicitly permits
   * links and file paths
+  * audit records, if any are ever added back, and STYLE.md itself, which quotes counter-examples
 
 Usage:
-  check_style.py            report, exit 0 (safe to run in a build)
-  check_style.py --strict   exit 1 when any document exceeds its baseline in docs/style-baseline.json
-  check_style.py --write-baseline   record the current counts as the baseline (only for a new bound)
+  check_style.py                    report, exit 0 (safe in a build)
+  check_style.py --strict           exit 1 when any document exceeds its baseline, or a new shape appears
+  check_style.py --write-baseline   record current counts and shapes as the baseline
+  check_style.py --selftest         assert the audit-6 counterexamples are caught
 
-The ratchet exists because the alternative is a choice between blocking every commit on 29 legacy documents and
-pretending the rule does not apply. A document may not get worse, and every edit that touches prose should leave it
-better.
+The ratchet exists because the alternative is a choice between blocking every commit on legacy documents and pretending
+the rule does not apply. A document may not get worse, and every edit that touches prose should leave it better.
 """
 
 from __future__ import annotations
@@ -36,11 +37,23 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 BASELINE = REPO / "docs" / "style-baseline.json"
 
+KVK = re.compile(r"\bKvK\b|kvk_?nummer|Kamerstuk|\bkenmerk\b|\bBWBR\d+|\bStb\.|\bStcrt\b", re.I)
+SCALE_WORD = re.compile(r"\b\d+[.,]?\d*\s*(miljoen|miljard|duizend|biljoen|biljard)\b", re.I)
+SCALED = re.compile(r"(?:€|EUR)?\s?(\d[\d.,]*)\s*(k|m|bn|tn)\b")
 BARE = re.compile(r"(?<![\d.,])(\d{7,})(?![\d])")
 SEP = re.compile(r"(?<![\d.,])(\d{1,3}(?:[,.]\d{3}){2,})(?![\d])")
-# Legal and registration identifiers are not amounts. BWBR is a wetten.overheid.nl identifier, and a
-# Kamerstuk number is a document label.
-KVK = re.compile(r"\bKvK\b|kvk_?nummer|Kamerstuk|\bkenmerk\b|\bBWBR\d+|\bStb\.|\bStcrt\b", re.I)
+SPACED = re.compile(r"(?<![\d.])(\d{1,3}(?: \d{3}){2,})(?![\d])")
+KTHOUS = re.compile(r"(?<![\d.,])(\d{1,3}(?:[.,]\d{3})+)\s*k\b")
+LONG_K = re.compile(r"(?<![\d.,])(\d{4,})\s*k\b")
+EURO_8 = re.compile(r"€\s?(\d{8})(?![\d])")
+DUTCH_MONEY = re.compile(r"€?\s?\d{1,3}\.\d{3},\d{2}\b")
+PCT = re.compile(r"(\d+(?:[.,]\d+)?)\s?%")
+EXACT = re.compile(r"\bexactly\b|to the cent|precisely", re.I)
+
+
+def _sig(mantissa: str) -> int:
+    """Significant figures in a printed mantissa, ignoring separators and leading zeros."""
+    return len(re.sub(r"[.,]", "", mantissa).lstrip("0"))
 
 
 def prose_lines(text: str):
@@ -71,41 +84,112 @@ def scan(path: Path) -> list[str]:
     for lineno, line in prose_lines(text):
         if KVK.search(line):
             continue
-        for m in SEP.finditer(line):
-            token = m.group(1)
-            digits = re.sub(r"[,.]", "", token)
-            # 5+ significant digits: an exact amount quoted in prose rather than a rounded one
-            if len(digits.lstrip("0")) >= 5 and len(digits) >= 7:
+        # docs/STYLE.md: a document may quote one exact figure in prose when the sentence says what it is. Without
+        # this clause the rule would forbid the sentence it prescribes.
+        exact_on_request = bool(EXACT.search(line))
+        for m in SCALE_WORD.finditer(line):
+            hits.append(f"{path.name}:{lineno} dutch scale word {m.group(0)}")
+        for m in SCALED.finditer(line):
+            mantissa = m.group(1)
+            sig = _sig(mantissa)
+            # Four figures are allowed where a comparison needs them (docs/STYLE.md); five are never a rounding.
+            if sig > 4 or (sig == 4 and re.fullmatch(r"\d{2,3}", mantissa)):
+                hits.append(f"{path.name}:{lineno} overprecise mantissa {m.group(0).strip()}")
+        if not exact_on_request:
+            for m in SEP.finditer(line):
+                token = m.group(1)
+                digits = re.sub(r"[,.]", "", token)
+                # 5+ significant digits: an exact amount quoted in prose rather than a rounded one
+                if len(digits.lstrip("0")) >= 5 and len(digits) >= 7:
+                    hits.append(f"{path.name}:{lineno} {token}")
+            for m in BARE.finditer(line):
+                token = m.group(1)
+                if len(token) == 8:      # KvK numbers are 8 digits and appear without the word nearby
+                    continue
+                if token.startswith("000"):
+                    # A money amount is never zero-padded to ten digits; this is a record id in a source table.
+                    continue
                 hits.append(f"{path.name}:{lineno} {token}")
+        for m in SPACED.finditer(line):
+            hits.append(f"{path.name}:{lineno} space-grouped {m.group(1)}")
         # A thousands value carrying separators and a k suffix ("435.738 k") is EUR 436 m written the long way. The
         # first version of this rule only looked at seven-digit runs and let five of these through in one document.
-        for m in re.finditer(r"(?<![\d.,])(\d{1,3}(?:[.,]\d{3})+)\s*k\b", line):
+        for m in KTHOUS.finditer(line):
             hits.append(f"{path.name}:{lineno} {m.group(0)}")
-        for m in BARE.finditer(line):
-            token = m.group(1)
-            if len(token) == 8:      # KvK numbers are 8 digits and appear without the word nearby
+        for m in LONG_K.finditer(line):
+            hits.append(f"{path.name}:{lineno} ungrouped k {m.group(0)}")
+        for m in DUTCH_MONEY.finditer(line):
+            hits.append(f"{path.name}:{lineno} dutch money {m.group(0)}")
+        for m in EURO_8.finditer(line):
+            hits.append(f"{path.name}:{lineno} eight-digit money €{m.group(1)}")
+        for m in PCT.finditer(line):
+            value = m.group(1)
+            if "," in value and "." not in value:
+                hits.append(f"{path.name}:{lineno} dutch percent {m.group(0)}")
                 continue
-            if token.startswith("000"):
-                # A money amount is never zero-padded to ten digits; this is a record identifier in a source table.
+            try:
+                num = float(value)
+            except ValueError:
                 continue
-            hits.append(f"{path.name}:{lineno} {token}")
+            if num >= 100:
+                continue
+            decimals = len(value.split(".")[1]) if "." in value else 0
+            # docs/STYLE.md: a share below one percent carries two decimals, so a rounding sliver never becomes 1%.
+            if num < 1 and decimals < 2:
+                hits.append(f"{path.name}:{lineno} sub-one-percent at {decimals} decimals {m.group(0)}")
     return hits
 
 
-def main() -> int:
-    strict = "--strict" in sys.argv
-    write = "--write-baseline" in sys.argv
+SELFTEST = [
+    ("The register recorded 12,3 miljoen euro.", "dutch scale word"),
+    ("# EUR 12.345 m in recorded payments", "overprecise mantissa"),
+    ("The share was 0.9%.", "sub-one-percent"),
+    ("The chapter recorded €1.234,56.", "dutch money"),
+    ("The line registered €12345678.", "eight-digit money"),
+    ("The chart recorded EUR 24000 k.", "overprecise mantissa"),
+    ("The line registered € 1 234 567,89.", "space-grouped"),
+    ("The line carried 435.738 k in prose.", "435.738 k"),
+    ("De partij ontving 3,4 miljard.", "dutch scale word"),
+    ("The share was 34,7%.", "dutch percent"),
+]
 
-    # Audit reports and lane dossiers are records of what a reader or a lane said. Rewriting their figures would make
-    # the record disagree with itself, so they are exempt and the ratchet covers only prose this project publishes as
-    # its own: findings, probes, the README, the grading rules and the index.
+
+def selftest() -> int:
+    tmp = REPO / ".style-selftest.md"
+    bad = 0
+    try:
+        for text, expect in SELFTEST:
+            tmp.write_text(text + "\n", encoding="utf-8")
+            found = scan(tmp)
+            ok = bool(found) and any(expect in f for f in found)
+            print(f"{'PASS' if ok else 'FAIL'}  catches {text!r} -> {found[0] if found else 'NOTHING'}")
+            bad += 0 if ok else 1
+    finally:
+        tmp.unlink(missing_ok=True)
+    print(f"{'PASS' if bad == 0 else 'FAIL'}  style scanner self-test, {len(SELFTEST) - bad}/{len(SELFTEST)} caught")
+    return 0 if bad == 0 else 1
+
+
+def documents() -> list[Path]:
+    # Audit reports and lane dossiers are records of what a reader or a lane said; rewriting their figures would make
+    # the record disagree with itself. The repository no longer carries them, but the exemption stays so a future one
+    # is not silently reformatted.
     EXEMPT = ("docs/AUDIT-", "docs/lanes/", "docs/STYLE.md")
     docs = [d for d in sorted((REPO / "docs").rglob("*.md"))
             if not any(str(d.relative_to(REPO)).startswith(x) for x in EXEMPT)]
     docs.append(REPO / "README.md")
+    return docs
+
+
+def main() -> int:
+    if "--selftest" in sys.argv:
+        return selftest()
+    strict = "--strict" in sys.argv
+    write = "--write-baseline" in sys.argv
+
     counts: dict[str, int] = {}
     detail: dict[str, list[str]] = {}
-    for d in docs:
+    for d in documents():
         hits = scan(d)
         if hits:
             key = str(d.relative_to(REPO))
@@ -118,7 +202,9 @@ def main() -> int:
         print(f"  {counts[key]:>4}  {key}   e.g. {detail[key][0]}")
 
     if write:
-        BASELINE.write_text(json.dumps(counts, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        payload: dict[str, object] = dict(counts)
+        payload["_detail"] = {k: sorted(v) for k, v in detail.items()}
+        BASELINE.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         print(f"baseline written to {BASELINE.relative_to(REPO)}: {total} violations")
         return 0
 
@@ -129,13 +215,27 @@ def main() -> int:
         print("FAIL  no baseline file; run --write-baseline once and commit it", file=sys.stderr)
         return 1
     baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
-    worse = {k: v for k, v in counts.items() if v > baseline.get(k, 0)}
+    base_counts = {k: int(v) for k, v in baseline.items() if k != "_detail"}
+    worse = {k: v for k, v in counts.items() if v > base_counts.get(k, 0)}
     if worse:
         print("FAIL  these documents now carry more style violations than their baseline:")
         for k, v in sorted(worse.items(), key=lambda kv: -kv[1]):
-            print(f"   {k}: {v} (baseline {baseline.get(k, 0)})  e.g. {detail[k][0]}")
+            print(f"   {k}: {v} (baseline {base_counts.get(k, 0)})  e.g. {detail[k][0]}")
         return 1
-    paid = sum(max(0, baseline.get(k, 0) - counts.get(k, 0)) for k in baseline)
+    # A count-based ratchet lets one excused legacy violation be swapped for a different one, so the baseline records
+    # the shapes too. Report lines begin with the file name; compare what follows it.
+    excused = {k: {h.split(" ", 1)[1] for h in v} for k, v in baseline.get("_detail", {}).items()}
+    drifted: dict[str, list[str]] = {}
+    for k, v in detail.items():
+        new = {h.split(" ", 1)[1] for h in v} - excused.get(k, set())
+        if new:
+            drifted[k] = sorted(new)
+    if drifted:
+        print("FAIL  new violation shapes appeared in documents that already had debt:")
+        for k, v in drifted.items():
+            print(f"   {k}: {len(v)} new, e.g. {v[0]}")
+        return 1
+    paid = sum(max(0, base_counts.get(k, 0) - counts.get(k, 0)) for k in base_counts)
     print(f"PASS  no document exceeds its baseline; {paid} violations retired so far")
     return 0
 

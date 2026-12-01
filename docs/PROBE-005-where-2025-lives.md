@@ -44,12 +44,16 @@ type, never the status.
 
 `scripts/ingest_tk2025.py`, `out/gifts-2025-election.csv`, `out/gifts-2025-election.json`:
 
-- **Gifts 2025 to 8 October: EUR 9.15 m** across 27 parties.
-- Two-year column for parties without a seat in 2024: EUR `9,258,031.72`, which equals the sum of the donor rows to the
-  cent. **0 of 27 parties fail to reconcile.**
-- **3.404 donor detail rows, of which 2.042 carry a positive 2025 amount**; the remaining rows are printed by the
-  workbook with money dated 2023 or 2024 only. Counted in rows per filing party: GL EUR 2.23 m (670),
-  SP EUR 1.54 m (191), D66 EUR 1.23 m (136), PvdA EUR 996 k (311), VVD EUR 729 k (132).
+- **Gifts 2025 to 8 October: EUR 9.15 m** across 27 numerical summary blocks, 23 of which carry a positive 2025
+  total.
+- The combined column — 2024 plus 2025 — totals **EUR 9.26 m**, €9,258,031.72 exactly, across the reconciled
+  workbook scope, and equals the sum of the detail rows to the cent. **0 of 27 parties fail to reconcile.** The
+  combined column exceeds the 2025 column for exactly three filings, each on rows dated 2023 or 2024: FNP by
+  €103,673.26, BIJ1 by €2,000 and NL PLAN by €3,700.
+- **3.404 detail lines across 28 printed labels, of which 2.042 carry a positive `totaal_2025`.** Of the 1.362
+  remaining lines, 44 have a positive `totaal_2024`; 1.312 are contribution lines with an instalment amount and no
+  positive total in either year, and six have neither. Counted in positive-2025-total rows per filing party:
+  GL EUR 2.23 m (670), SP EUR 1.54 m (191), D66 EUR 1.23 m (136), PvdA EUR 996 k (311), VVD EUR 729 k (132).
 
 The party numbering does not agree between the summary block and the detail block (`06. BBB` versus `07. BBB`),
 and GL and PvdA share the number 02 because they ran on one list. Joining on the label therefore loses BBB
@@ -70,7 +74,8 @@ per candidate, so it also back-fills two years the dashboard never had.
 
 - **2025 annual reports** (income, spending, per-entity split, neveninstellingen): due 1 July 2026, unpublished.
 - **The final three weeks of the 2025 campaign**: a separate supplementary overview, published by 29 December 2025.
-  Not in the 22 October files, and not ingested here.
+  Not in the 22 October files; it is ingested separately as `out/gifts-2025-post-election.csv` — 342 rows for
+  9-29 October 2025, EUR 1.02 m across 14 parties.
 - **2026**: nothing. A party reports 2026 in mid-2027.
 
 ## One more thing this settled

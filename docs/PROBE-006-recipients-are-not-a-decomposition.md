@@ -47,7 +47,7 @@ and a **grade per instrument**: does it reach a named recipient, only an anonymi
 
 Recipient rows by year, and how much of the money is anonymised:
 
-| year | rows | distinct recipients | anonymised rows | anonymised €k | named €k |
+| year | rows | distinct `ontvanger_key` | anonymised rows | anonymised €k | named €k |
 |---|---:|---:|---:|---:|---:|
 | 2017 | 949 | 769 | 949 | 129.124.549 | 0 |
 | 2018 | 974 | 806 | 974 | 140.807.305 | 0 |
@@ -58,8 +58,11 @@ Recipient rows by year, and how much of the money is anonymised:
 | 2023 | 40.436 | 24.290 | 1.873 | 80.895.060 | 122.677.872 |
 | 2024 | 66.269 | 46.619 | 944 | 4.740.918 | 197.969.404 |
 
+The third column counts distinct `ontvanger_key` strings, not names as printed: in 2024 those are **46,619** keys
+against **47,111** distinct `ontvanger` spellings, and the key count is the smaller of the two in every year.
+
 Three regimes, not one series. 2017-2019 publish **only** anonymised recipients while carrying EUR 129-148 bn each.
-2020-2023 publish both, with a few hundred anonymised rows still absorbing EUR 50.0-157 bn. 2024 collapses the
+2020-2023 publish both, with 891 to 1,873 anonymised rows still absorbing EUR 50.0-157 bn. 2024 collapses the
 anonymised total to EUR 4.74 bn and names EUR 198 bn. The row counts also swing by two orders of magnitude, which is a
 change in how detail is published, not in how much was paid.
 

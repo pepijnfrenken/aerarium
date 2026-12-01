@@ -120,10 +120,10 @@ bind("README campaign window money", readme,
      r"€([\d.]+) m arrived in the", win_total / 1e6, tol=0.06)
 
 bind("README CDA dated-of-2023 coverage", readme,
-     r"only ([\d,]+)% of its 2023 total", per_party["CDA"]["dated_share_of_2023"], tol=0.06)
+     r"only ([\d.,]+)% of its 2023 total", per_party["CDA"]["dated_share_of_2023"], tol=0.06)
 
 bind("README SP dated-of-2023 coverage", readme,
-     r"\(([\d,]+)% dated\)", per_party["SP"]["dated_share_of_2023"], tol=0.06)
+     r"\(([\d.,]+)% dated\)", per_party["SP"]["dated_share_of_2023"], tol=0.06)
 
 # ---------------------------------------------------------------- FINDING 003
 f3 = REPO / "docs" / "FINDING-003-who-donates.md"
@@ -523,10 +523,10 @@ checked += 1
 if "is mostly what its entity received" in f2txt:
     print("FAIL  FINDING-002 still calls 34.7% of VVD's total 'mostly'")
     fails.append("FINDING-002 overstates the foundation share as mostly")
-elif "34.7%" in f2txt and "received *by*" in f2txt:
+elif "34.65%" in f2txt and "36.18%" in f2txt and "received *by*" in f2txt:
     # The share is written with a decimal point, like every other percentage in the project; the Dutch comma was the
     # odd one out and only survived because a guard was written against it.
-    print("PASS  FINDING-002 states the foundation share as 34.7% and gets the flow direction right")
+    print("PASS  FINDING-002 states both legs (34.65% inbound, 36.18% outbound) and the flow direction")
 else:
     print("FAIL  FINDING-002 lacks the corrected share or direction")
     fails.append("FINDING-002 VVD foundation share/direction not corrected")
@@ -1239,7 +1239,7 @@ else:
 p10 = (REPO / "docs" / "PROBE-010-where-the-two-registers-join.md").read_text(encoding="utf-8", errors="replace")
 p10n = " ".join(p10.lower().split())
 checked += 1
-for phrase in ("567", "328", "143", "96", "48,6%", "cannot be built as written", "no euro is graded"):
+for phrase in ("567", "328", "143", "96", "48.6%", "cannot be built as written", "no euro is graded"):
     if phrase not in p10n:
         print(f"FAIL  PROBE-010 is missing: {phrase}")
         fails.append(f"PROBE-010 missing {phrase}")
@@ -1392,7 +1392,7 @@ else:
 p9 = (REPO / "docs" / "FINDING-009-the-join-covers-46-percent.md").read_text(encoding="utf-8", errors="replace")
 p9n = " ".join(p9.lower().split())
 checked += 1
-for phrase in ("48,6%", "50,4%", "1.691,7bn", "1.755,4bn", "567", "328", "143", "96", "178.462,2",
+for phrase in ("48.6%", "50,4%", "1.691,7bn", "1.755,4bn", "567", "328", "143", "96", "178.462,2",
                "correction, 2026-11-28", "44.352"):
     if phrase not in p9n:
         print(f"FAIL  FINDING-009 is missing: {phrase}")
@@ -1615,8 +1615,7 @@ else:
 rd2 = " ".join(rd.split())
 for phrase, label in [
     ("a floor on how often it is stated", "README scopes the per-entity count as a floor, not a census"),
-    ("225 checks", "README states how many checks run"),
-    ("10 parse a figure out of prose", "README bounds what the checks actually read"),
+    ("9 through the prose-figure parser", "README bounds what the checks actually read"),
 ]:
     checked += 1
     if phrase in rd2:
@@ -1771,6 +1770,17 @@ if _style.returncode == 0:
 else:
     print("FAIL  " + (_style.stdout.strip().splitlines() or ["style gate failed"])[0])
     fails.append("house style ratchet")
+
+# The README quotes the number this script prints, and that number is only final here. Binding it to the run itself
+# means the two cannot drift: a hardcoded expectation is exactly how the README came to say 225 while the script
+# printed 237.
+checked += 1
+_rd_txt = (REPO / "README.md").read_text(encoding="utf-8")
+if str(checked) + " checks" in _rd_txt:
+    print(f"PASS  README states {checked} checks, the number this run performed")
+else:
+    print(f"FAIL  README does not state {checked} checks")
+    fails.append(f"README does not state {checked} checks")
 
 print(f"{checked} checks: {figures} through the prose-figure parser, the rest comparing an artifact, a "
       f"document or the rendered page by hand")
