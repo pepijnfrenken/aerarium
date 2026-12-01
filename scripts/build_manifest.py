@@ -99,14 +99,34 @@ PIPELINE: list[dict] = [
                "party-lineage.json", "seats.json", "donor-typology.json"],
      "note": "the derivation has to land in the payload, so the export runs twice; this pass repeats pass one's "
              "loaders and adds the typology"},
+    # Acquisition steps added with the CBS and overhead tabs. They read the network, not local files, which is why
+    # their reads are empty and why a cold rebuild needs the network: without them the state payload cannot order.
+    {"step": "scripts/fetch_budget_series.py", "writes": ["budget-trajectory.json"], "reads": [],
+     "note": "realised accounts and proposed budgets in one payload; network only"},
+    {"step": "scripts/fetch_cbs_population.py", "writes": ["cbs-population.json"], "reads": [],
+     "note": "CBS 85496NED residents and households; network only"},
+    {"step": "scripts/fetch_overhead.py", "writes": ["overhead.json"], "reads": ["budget-trajectory.json"],
+     "note": "CBS 84116NED and 84122NED cost-of-government layers; network only"},
+    {"step": "scripts/fetch_revenues.py", "writes": ["revenues.json"], "reads": [],
+     "note": "CBS 84120NED and 84493NED revenue and household income; network only"},
+    {"step": "scripts/fetch_rekenkamer_verdicts.py", "writes": ["rekenkamer-verdicts-2025.json"],
+     "reads": ["rekenkamer.json"],
+     "note": "2025 verdicts parsed from the Rekenkamer publication index; network only"},
     {"step": "scripts/build_provenance.py", "writes": ["provenance.json"], "reads": [],
-     "note": "findings and probes parsed from docs/INDEX.md; artifact list read off out/"},
+     "optional_reads": ["gifts_donors.csv"],
+     "note": "findings and probes parsed from docs/INDEX.md; artifact list read off out/. The donor file is the "
+             "redaction input, read when present and never published"},
     {"step": "scripts/build_state_payload.py", "writes": ["state-data.json"],
-     "reads": ["govrun.json", "overshoots.json", "rekenkamer.json", "provenance.json"]},
+     "reads": ["govrun.json", "overshoots.json", "rekenkamer.json", "provenance.json",
+               "budget-trajectory.json", "cbs-population.json", "revenues.json", "overhead.json",
+               "rekenkamer-verdicts-2025.json"],
+     "note": "the CBS, revenue and budget-trajectory payloads are inputs to the state page, so this step declares "
+             "them rather than mentioning them"},
     # Two pages, one ledger each: the party page carries the party payload and both pages carry the small
     # provenance payload, so neither page has to embed the other's data to show where its numbers come from.
     {"step": "scripts/reembed_view.py", "writes": ["index.html", "state.html"],
-     "reads": ["index.html", "state.html", "view-data.json", "state-data.json", "provenance.json"],
+     "reads": ["index.html", "state.html", "view-data.json", "state-data.json", "provenance.json",
+               "gift-timing.json"],
      # The stamp is the assets' own content hash, so this step must read them. They are hand-maintained sources, not
      # outputs of an earlier step, which is why they are optional reads rather than reads.
      "optional_reads": ["assets/app.js", "assets/styles.css"],

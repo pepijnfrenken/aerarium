@@ -8,7 +8,9 @@ fails the build; a hand-made file must be declared CURATED with a reason.
 |---|---|---|
 | `assets/app.js` | CURATED | The page's application script, extracted from the inline <script>. Editable source, not generated; scripts/check_page_renders.py resolves and executes this file against the embedded payload. |
 | `assets/styles.css` | CURATED | The page's stylesheet, extracted from the inline <style> block so the page's markup, styling and logic are separately readable. Editable source, not generated: changing it changes the site. |
+| `budget-trajectory.json` | scripts/fetch_budget_series.py | realised accounts and proposed budgets in one payload; network only |
 | `candidate-gifts-2025.csv` | scripts/ingest_tk2025.py |  |
+| `cbs-population.json` | scripts/fetch_cbs_population.py | CBS 85496NED residents and households; network only |
 | `debts-2025.json` | scripts/ingest_tk2025_post.py |  |
 | `donor-claims.json` | scripts/donor_claims.py |  |
 | `donor-typology.json` | scripts/classify_donors.py |  |
@@ -25,19 +27,22 @@ fails the build; a hand-made file must be declared CURATED with a reason.
 | `media-debt.json` | scripts/classify_creditors.py |  |
 | `neveninstellingen-functie.json` | CURATED | Hand-coded function, type and certainty for each ancillary entity, each with a source URL or an explicit 'from_name' basis. Registers publish names and amounts, never what an entity does. |
 | `neveninstellingen.csv` | scripts/extract_neveninstellingen.py |  |
+| `overhead.json` | scripts/fetch_overhead.py | CBS 84116NED and 84122NED cost-of-government layers; network only |
 | `overshoots.json` | scripts/overshoots.py |  |
 | `party-line-disclosure.csv` | src/aerarium/cli.py `aer grade` |  |
 | `party-lineage.json` | CURATED | Hand-entered party lineage: one dated event per name change, merger or split, each with a source URL. No public register states when a party stopped existing; the statute and the party's own announcements do. |
-| `provenance.json` | scripts/build_provenance.py | findings and probes parsed from docs/INDEX.md; artifact list read off out/ |
+| `provenance.json` | scripts/build_provenance.py | findings and probes parsed from docs/INDEX.md; artifact list read off out/. The donor file is the redaction input, read when present and never published |
+| `rekenkamer-verdicts-2025.json` | scripts/fetch_rekenkamer_verdicts.py | 2025 verdicts parsed from the Rekenkamer publication index; network only |
 | `rekenkamer.json` | scripts/classify_rekenkamer.py --titles |  |
+| `revenues.json` | scripts/fetch_revenues.py | CBS 84120NED and 84493NED revenue and household income; network only |
 | `seats.json` | scripts/build_seats.py | serialises a seat table held as a literal in the script; seats.json is that serialisation, and the script is where the curated figures actually live |
 | `spending-campaign.csv` | scripts/extract_spending.py |  |
-| `state-data.json` | scripts/build_state_payload.py |  |
+| `state-data.json` | scripts/build_state_payload.py | the CBS, revenue and budget-trajectory payloads are inputs to the state page, so this step declares them rather than mentioning them |
 | `state.html` | scripts/reembed_view.py | injects each page's payload into the markup that owns the block, and stamps the asset URLs with the assets' current content hashes so a cached script cannot arrive beside a new page |
 | `thinktanks.json` | scripts/thinktanks.py |  |
 | `view-data.json` | scripts/export_view.py (second pass) | the derivation has to land in the payload, so the export runs twice; this pass repeats pass one's loaders and adds the typology |
 
-30 artifacts: 4 curated, 26 generated.
+35 artifacts: 4 curated, 31 generated.
 
 ## Rebuild order
 
@@ -66,9 +71,14 @@ reads a file nothing earlier produces fails this script rather than producing a 
 19. `scripts/export_view.py (first pass)` — pass one exists because classify_donors reads this file; it also re-loads a typology left by a previous build, so on a re-run it reads what pass two wrote
 20. `scripts/classify_donors.py`
 21. `scripts/export_view.py (second pass)` — the derivation has to land in the payload, so the export runs twice; this pass repeats pass one's loaders and adds the typology
-22. `scripts/build_provenance.py` — findings and probes parsed from docs/INDEX.md; artifact list read off out/
-23. `scripts/build_state_payload.py`
-24. `scripts/reembed_view.py` — injects each page's payload into the markup that owns the block, and stamps the asset URLs with the assets' current content hashes so a cached script cannot arrive beside a new page
-25. `scripts/check_page_renders.py` — executes the page's script against the embedded payload under node
-26. `scripts/build_manifest.py` — this file
-27. `scripts/verify_bindings.py` — binds prose to artifacts; must exit 0, then --canary must trip
+22. `scripts/fetch_budget_series.py` — realised accounts and proposed budgets in one payload; network only
+23. `scripts/fetch_cbs_population.py` — CBS 85496NED residents and households; network only
+24. `scripts/fetch_overhead.py` — CBS 84116NED and 84122NED cost-of-government layers; network only
+25. `scripts/fetch_revenues.py` — CBS 84120NED and 84493NED revenue and household income; network only
+26. `scripts/fetch_rekenkamer_verdicts.py` — 2025 verdicts parsed from the Rekenkamer publication index; network only
+27. `scripts/build_provenance.py` — findings and probes parsed from docs/INDEX.md; artifact list read off out/. The donor file is the redaction input, read when present and never published
+28. `scripts/build_state_payload.py` — the CBS, revenue and budget-trajectory payloads are inputs to the state page, so this step declares them rather than mentioning them
+29. `scripts/reembed_view.py` — injects each page's payload into the markup that owns the block, and stamps the asset URLs with the assets' current content hashes so a cached script cannot arrive beside a new page
+30. `scripts/check_page_renders.py` — executes the page's script against the embedded payload under node
+31. `scripts/build_manifest.py` — this file
+32. `scripts/verify_bindings.py` — binds prose to artifacts; must exit 0, then --canary must trip
