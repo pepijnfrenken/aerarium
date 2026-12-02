@@ -9,7 +9,7 @@ every euro by how far along the chain it can still be followed.
 ## What it does
 
 The register tells you a party got money. It does not tell you who gave it, what an entity is for, or whether the
-money arrived before an election. AERARIUM joins five published sources:
+money arrived before an election. AERARIUM joins six published sources:
 
 | source | what it gives |
 |---|---|
@@ -18,6 +18,7 @@ money arrived before an election. AERARIUM joins five published sources:
 | Dashboard partijfinanciering (BZK) | subsidy paid per party; every contribution of €1.000+ that a party disclosed, with the donor name — and a date only where the party gave one, which is €8,93m of the €25,04m in the register |
 | the parties' own Wfpp reports | the per-entity split, the neveninstellingen list, the spending |
 | Algemene Rekenkamer publications | audit findings, attached by document classification because no key exists |
+| CBS StatLine (CC-BY 4.0) | population (`85496NED`), government tax & premium revenues (`84120NED`), household income (`84493NED`), cost-of-government layers (`84116NED`, `84122NED`), and labour/origin context (`85456NED`) |
 
 Every figure carries its source, its vintage and the document that holds it. Where a chain breaks, the break is
 the finding.
@@ -87,42 +88,54 @@ the finding.
 
 ## Layout
 
-The site is two pages, one ledger each, with tabs in the masthead. A reader who wants what parties take goes to
-`index.html`; a reader who wants what the state pays out goes to `state.html`. They are separate because their data
-has separate lifecycles and separate failure modes: a party register that publishes nothing new should not be able to
-blank half of a page about the begroting. Neither page embeds the other's payload, and each carries only the
-provenance list it needs to link every figure back to its document.
+The site is two bilingual (EN/NL) pages, one ledger each, with five focused tabs per page and links in the masthead.
+A reader who wants what parties take goes to `index.html`; a reader who wants what the state pays out goes to
+`state.html`. They are separate because their data has separate lifecycles and separate failure modes: a party
+register that publishes nothing new should not be able to blank half of a page about the begroting. Neither page
+embeds the other's payload, and each carries only the provenance list it needs to link every figure back to its document.
 
 
-    out/index.html               party ledger: markup + the party payload and the provenance payload, no network
-    out/state.html               the State: markup + the state payload and the provenance payload, same assets
-    out/assets/app.js            the page's application script (editable source)
-    out/assets/styles.css        the page's stylesheet (editable source)
-    out/view-data.json           the party side, as the page draws it, with source ids
-    out/state-data.json          the state side, as the page draws it (spending, join coverage, rung 6)
-    out/gifts_donors_public.csv  donor rows, no addresses
-    out/neveninstellingen.csv    242 rows: entities named by each party in its own report
-    out/donor-typology.json      2.301 donors in four classes
-    out/party-lineage.json       when a name stopped meaning the same party
-    out/gift-timing.json         donations by date, against election days
-    out/flow.json                reachability and the claim join, split by financing basis
-    out/govrun.json              expenditure by chapter, the `vuo` axis, instrument classes
-    out/thinktanks.json          what the state pays policy institutes and party foundations
-    out/media-debt.json          media balances outstanding per window (a balance, never spend)
-    out/provenance.json          the page's route back: findings, probes and artifact links, parsed from
-                                 docs/INDEX.md and out/ so the index cannot drift
-    out/donor-claims.json        the scoped negative: no position found in the material read
-    out/rekenkamer.json          the publication register, classified by title and document kind
-    out/overshoots.json          every chapter x instrument overshoot, with its class and the numbers behind it
-    out/gifts-2025-election.json 2025 gifts to 8 Oct, per party, from the election-year ODS
+    out/index.html                    party ledger: markup + the party payload and the provenance payload, no network
+    out/state.html                    the State: markup + the state payload and the provenance payload, same assets
+    out/assets/app.js                 the page's application script (editable source)
+    out/assets/styles.css             the page's stylesheet (editable source)
+    out/view-data.json                the party side, as the page draws it, with source ids
+    out/state-data.json               the state side, as the page draws it (spending, join coverage, revenue & taxes,
+                                      cost of government, rung 6, and 2025 Rekenkamer verdicts)
+    out/gifts_donors_public.csv       donor rows, no addresses
+    out/gifts_reconcile.csv           per-party-year gift reconciliation against published dashboard totals
+    out/neveninstellingen.csv         242 rows: entities named by each party in its own report
+    out/neveninstellingen-functie.json  curated function, type and source basis per ancillary entity
+    out/party-line-disclosure.csv     party-year budget ceiling, realisation, named/anon split and grades
+    out/spending-campaign.csv         campaign-spending lines extracted from party annual reports
+    out/seats.json                    Kiesraad seat allocations per election
+    out/donor-typology.json           2.301 donors in four classes
+    out/party-lineage.json            when a name stopped meaning the same party
+    out/gift-timing.json              donations by date, against election days
+    out/flow.json                     reachability and the claim join, split by financing basis
+    out/govrun.json                   expenditure by chapter, the `vuo` axis, instrument classes
+    out/budget-trajectory.json        realised accounts and proposed budgets across chapters and years
+    out/cbs-population.json           CBS 85496NED residents and households
+    out/revenues.json                 CBS 84120NED and 84493NED government revenue and household income
+    out/overhead.json                 CBS 84116NED and 84122NED cost-of-government layers
+    out/thinktanks.json               what the state pays policy institutes and party foundations
+    out/media-debt.json               media balances outstanding per window (a balance, never spend)
+    out/provenance.json               the page's route back: findings, probes and artifact links, parsed from
+                                      docs/INDEX.md and out/ so the index cannot drift
+    out/donor-claims.json             the scoped negative: no position found in the material read
+    out/rekenkamer.json               the publication register, classified by title and document kind
+    out/rekenkamer-verdicts-2025.json 2025 Verantwoordingsonderzoek verdicts parsed from Rekenkamer summaries
+    out/overshoots.json               every chapter x instrument overshoot, with its class and the numbers behind it
+    out/gifts-2025-election.csv       2025 party gifts to 8 Oct, donor rows from the election-year ODS (city only)
+    out/gifts-2025-election.json      2025 gifts to 8 Oct, per party, from the election-year ODS
     out/gifts-2025-post-election.csv  the final three weeks, 9-29 Oct 2025
-    out/candidate-gifts-2025.csv  1.168 sheet rows = 1.166 distinct candidates; 6 rows carry a gift
-    out/debts-2025.json          debts, in two disjoint periods that are never subtracted
-    docs/INDEX.md                what each document is, and which are load-bearing
-    docs/                        contracts, findings, probes, design
-    scripts/                     one script per artifact, with the rules it enforces
-    src/aerarium/                the ingestion and grading package
-    corpus/                      fetched source documents (gitignored, regenerable)
+    out/candidate-gifts-2025.csv      1.168 sheet rows = 1.166 distinct candidates; 6 rows carry a gift
+    out/debts-2025.json               debts, in two disjoint periods that are never subtracted
+    docs/INDEX.md                     what each document is, and which are load-bearing
+    docs/                             contracts, findings, probes, design
+    scripts/                          one script per artifact, with the rules it enforces
+    src/aerarium/                     the ingestion and grading package
+    corpus/                           fetched source documents (gitignored, regenerable)
 
 ## Run it
 
@@ -147,6 +160,16 @@ provenance list it needs to link every figure back to its document.
                                                      # "237 checks: 9 through the prose-figure parser", the rest
                                                      # comparing an artifact, a document or the rendered page
                                                      # --canary proves the checker can fail
+
+On a fresh clone (without fetching the local corpus or building `data/aerarium.duckdb`), the test, style, render, and
+CI binding gates run offline:
+
+    .venv/bin/python -m pip install -e ".[dev]"
+    .venv/bin/pytest -v
+    .venv/bin/python scripts/check_page_renders.py
+    .venv/bin/python scripts/check_style.py --strict
+    .venv/bin/python scripts/verify_bindings.py --ci
+    .venv/bin/python scripts/verify_bindings.py --ci --canary
 
 The report corpus is fetched with `scripts/fetch_corpus.sh` (92 documents) and the Rekenkamer corpus with
 `scripts/fetch_rekenkamer.py` (2.677 pages, one request per second; optional `--firecrawl-pages` using `FIRECRAWL_API_KEY`
@@ -188,18 +211,24 @@ seven-digit integer: a reader should never have to divide by a thousand to under
 ## Privacy
 
 The gift register publishes each donor's street address. Names, amounts, dates and recipients are what the Wfpp
-publishes those contributions *for*, so they are here. Street addresses and the UBO's place of residence are not,
-because a public list of "person + home address + political donation" is a target list and nothing in this analysis
-needs one. `out/gifts_donors.csv` keeps the full rows on the machine that built it.
+publishes those contributions *for*, so they are here. Street addresses, 6-character Dutch postcodes, and the UBO's
+place of residence are stripped from all public CSVs (keeping only the municipality/city name where published) and
+enforced by CI, because a public list of "person + home address + political donation" is a target list and nothing in
+this analysis needs one. `out/gifts_donors.csv` keeps the full rows locally on the machine that built it and is
+gitignored.
 
 The report corpus is likewise not mirrored: some of those documents quote a donor's address because the law requires
 it, and indexing 92 of them together is a different act from the state publishing them one at a time.
 
 ## Data
 
-Rijksfinancien open data is CC-0. `partijfinanciering.nl` prints no licence statement; publication of that data is
-required by statute, not licensed as open data, and it is not described as CC-0 here. Rekenkamer publication pages
-state no licence either; the corpus is used for classification and is not republished.
+- **Rijksfinancien open data** is CC-0 / public domain (Ministerie van Financiën).
+- **CBS StatLine** tables (`85496NED`, `84120NED`, `84493NED`, `84116NED`, `84122NED`, `85456NED`) are licensed under
+  [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) by Centraal Bureau voor de Statistiek (CBS).
+- **`partijfinanciering.nl` and Tweede Kamer 2025 ODS overviews (BZK)** print no licence statement; publication of that
+  data is required by statute (Wfpp), not licensed as open data, and it is not described as CC-0 here.
+- **Algemene Rekenkamer** publication pages state no licence either; the corpus is used for classification and is not
+  republished.
 
 ## Why this repository exists
 
