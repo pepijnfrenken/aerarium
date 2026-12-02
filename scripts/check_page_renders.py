@@ -278,11 +278,11 @@ def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
         + " catch (e) { console.error('THREW: ' + (e && e.stack ? e.stack.split('\\n').slice(0,4).join('\\n') : e)); "
         + "process.exitCode = 1; }\n"
     )
-    tmp = ROOT / ".lane-scratch" / "_page_check.js"
-    tmp.parent.mkdir(exist_ok=True)
-    tmp.write_text(harness, encoding="utf-8")
-
-    r = subprocess.run([node, str(tmp)], capture_output=True, text=True, timeout=120)
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = pathlib.Path(tmpdir) / "_page_check.js"
+        tmp.write_text(harness, encoding="utf-8")
+        r = subprocess.run([node, str(tmp)], capture_output=True, text=True, timeout=120)
     out = (r.stdout or "") + (r.stderr or "")
     if "EXECUTED_CLEAN" in r.stdout and r.returncode == 0:
         print(f"PASS  {page.name}: {len(wrap_ids)} declared tables drawn")

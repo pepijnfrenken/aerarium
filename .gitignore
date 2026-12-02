@@ -20,9 +20,6 @@ data/cache/
 *.duckdb
 *.duckdb.wal
 
-# Hermes lane artifacts
-.hc-report.md
-.hc-report*.md
+# Local unrestricted / fetched corpus artifacts (never committed)
 out/gifts_donors.csv
 corpus/
-.lane-scratch/

@@ -19,7 +19,6 @@ fails the build; a hand-made file must be declared CURATED with a reason.
 | `gifts-2025-election.csv` | scripts/ingest_tk2025.py |  |
 | `gifts-2025-election.json` | scripts/ingest_tk2025.py |  |
 | `gifts-2025-post-election.csv` | scripts/ingest_tk2025_post.py |  |
-| `gifts_donors.csv` | scripts/extract_gifts.py |  |
 | `gifts_donors_public.csv` | scripts/redact_outputs.py |  |
 | `gifts_reconcile.csv` | scripts/extract_gifts.py |  |
 | `govrun.json` | scripts/govrun.py |  |
@@ -42,7 +41,7 @@ fails the build; a hand-made file must be declared CURATED with a reason.
 | `thinktanks.json` | scripts/thinktanks.py |  |
 | `view-data.json` | scripts/export_view.py (second pass) | the derivation has to land in the payload, so the export runs twice; this pass repeats pass one's loaders and adds the typology |
 
-35 artifacts: 4 curated, 31 generated.
+34 artifacts: 4 curated, 30 generated.
 
 ## Rebuild order
 

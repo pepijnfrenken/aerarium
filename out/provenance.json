@@ -110,57 +110,57 @@
  "artifacts": [
   {
    "name": "budget-trajectory.json",
-   "bytes": 315137,
+   "bytes": 329853,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/budget-trajectory.json"
   },
   {
    "name": "candidate-gifts-2025.csv",
-   "bytes": 141906,
+   "bytes": 140729,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/candidate-gifts-2025.csv"
   },
   {
    "name": "cbs-population.json",
-   "bytes": 1311,
+   "bytes": 1363,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/cbs-population.json"
   },
   {
    "name": "debts-2025.json",
-   "bytes": 26943,
+   "bytes": 28111,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/debts-2025.json"
   },
   {
    "name": "donor-claims.json",
-   "bytes": 13977,
+   "bytes": 14369,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/donor-claims.json"
   },
   {
    "name": "donor-typology.json",
-   "bytes": 574172,
+   "bytes": 608354,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/donor-typology.json"
   },
   {
    "name": "flow.json",
-   "bytes": 7446,
+   "bytes": 7677,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/flow.json"
   },
   {
    "name": "gift-timing.json",
-   "bytes": 8154,
+   "bytes": 8518,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gift-timing.json"
   },
   {
    "name": "gifts-2025-election.csv",
-   "bytes": 279638,
+   "bytes": 274148,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gifts-2025-election.csv"
   },
   {
    "name": "gifts-2025-election.json",
-   "bytes": 4298,
+   "bytes": 4493,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gifts-2025-election.json"
   },
   {
    "name": "gifts-2025-post-election.csv",
-   "bytes": 25795,
+   "bytes": 24868,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gifts-2025-post-election.csv"
   },
   {
@@ -175,17 +175,17 @@
   },
   {
    "name": "govrun.json",
-   "bytes": 42197,
+   "bytes": 43859,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/govrun.json"
   },
   {
    "name": "media-debt.json",
-   "bytes": 9789,
+   "bytes": 10188,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/media-debt.json"
   },
   {
    "name": "neveninstellingen-functie.json",
-   "bytes": 5494,
+   "bytes": 5588,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/neveninstellingen-functie.json"
   },
   {
@@ -195,12 +195,12 @@
   },
   {
    "name": "overhead.json",
-   "bytes": 103393,
+   "bytes": 107433,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/overhead.json"
   },
   {
    "name": "overshoots.json",
-   "bytes": 36374,
+   "bytes": 37784,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/overshoots.json"
   },
   {
@@ -210,27 +210,27 @@
   },
   {
    "name": "party-lineage.json",
-   "bytes": 3135,
+   "bytes": 3167,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/party-lineage.json"
   },
   {
    "name": "rekenkamer-verdicts-2025.json",
-   "bytes": 51420,
+   "bytes": 53087,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/rekenkamer-verdicts-2025.json"
   },
   {
    "name": "rekenkamer.json",
-   "bytes": 1871893,
+   "bytes": 1917197,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/rekenkamer.json"
   },
   {
    "name": "revenues.json",
-   "bytes": 632034,
+   "bytes": 657584,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/revenues.json"
   },
   {
    "name": "seats.json",
-   "bytes": 1688,
+   "bytes": 1768,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/seats.json"
   },
   {
@@ -240,7 +240,7 @@
   },
   {
    "name": "thinktanks.json",
-   "bytes": 36803,
+   "bytes": 38195,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/thinktanks.json"
   }
  ],

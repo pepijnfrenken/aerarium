@@ -1,8 +1,8 @@
 # Documentation index
 
 What each document is, and which ones are load-bearing. Everything here is a dated artifact: a finding states
-what the data showed on its vintage, a probe states what a source returned, an audit states what an adversarial
-reader found. Later corrections live in the documents they correct, not in a changelog.
+what the data showed on its vintage and a probe states what a source returned. Later corrections live in the
+documents they correct, not in a changelog.
 
 ## Contracts — read these first
 

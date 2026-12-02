@@ -29,6 +29,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "out"
+CI_MODE = "--ci" in sys.argv
+DB_PATH = REPO / "data" / "aerarium.duckdb"
 
 fails: list[str] = []
 checked = 0
@@ -336,8 +338,8 @@ else:
 # a page that names a hash it does not serve is worse than one that names none.
 checked += 1
 import hashlib as _h
-_js_stamp = _h.sha256((OUT / "assets" / "app.js").read_bytes()).hexdigest()[:8]
-_css_stamp = _h.sha256((OUT / "assets" / "styles.css").read_bytes()).hexdigest()[:8]
+_js_stamp = _h.sha256((OUT / "assets" / "app.js").read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
+_css_stamp = _h.sha256((OUT / "assets" / "styles.css").read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
 _bad = [pname for pname in PAGES
         if f"assets/app.js?v={_js_stamp}" not in (OUT / pname).read_text(encoding="utf-8")
         or f"assets/styles.css?v={_css_stamp}" not in (OUT / pname).read_text(encoding="utf-8")]
@@ -590,7 +592,7 @@ if not man_path.exists():
 else:
     man = man_path.read_text(encoding="utf-8", errors="replace")
     # recursive, matching build_manifest.py, so out/assets/* is not silently outside the count
-    n_out = len([p for p in OUT.rglob("*") if p.is_file()])
+    n_out = len([p for p in OUT.rglob("*") if p.is_file() and p.name != "gifts_donors.csv"])
     if "NO PRODUCER FOUND" in man:
         print("FAIL  manifest lists an artifact with no producer")
         fails.append("manifest contains an artifact with no producer")
@@ -1116,17 +1118,20 @@ RK_URLS = REPO / "corpus" / "rekenkamer" / "urls.json"
 rk_urls = json.loads(RK_URLS.read_text(encoding="utf-8")) if RK_URLS.exists() else []
 rk = json.loads((OUT / "rekenkamer.json").read_text(encoding="utf-8"))
 counts = rk["counts"]
-for label, got, want in [
-    ("PROBE-009 sitemap URLs", len(rk_urls), 5260),
-    # 3.942 counts every URL under /documenten INCLUDING the index page itself; the trailing-slash form
-    # would be 3.941 and the difference is a page listing, not a document.
-    ("PROBE-009 document URLs", sum(1 for u in rk_urls if u.startswith("https://www.rekenkamer.nl/documenten")), 3942),
-]:
-    checked += 1
-    ok = got == want
-    print(f"{'PASS' if ok else 'FAIL'}  {label}: {got}")
-    if not ok:
-        fails.append(f"{label}: {got} != {want}")
+if CI_MODE and not RK_URLS.exists():
+    print("SKIP  PROBE-009 sitemap/document URLs (--ci: local corpus/rekenkamer/urls.json absent)")
+else:
+    for label, got, want in [
+        ("PROBE-009 sitemap URLs", len(rk_urls), 5260),
+        # 3.942 counts every URL under /documenten INCLUDING the index page itself; the trailing-slash form
+        # would be 3.941 and the difference is a page listing, not a document.
+        ("PROBE-009 document URLs", sum(1 for u in rk_urls if u.startswith("https://www.rekenkamer.nl/documenten")), 3942),
+    ]:
+        checked += 1
+        ok = got == want
+        print(f"{'PASS' if ok else 'FAIL'}  {label}: {got}")
+        if not ok:
+            fails.append(f"{label}: {got} != {want}")
 
 checked += 1
 if (counts["publications_classified"] == 2677 and counts["attached_pages"] == 1003
@@ -1186,55 +1191,58 @@ else:
     print("PASS  PROBE-009 states its coverage, its block and that rung 6 stays open")
 
 # ---------------------------------------------------------------- PROBE-010, the join grain
-import duckdb as _dd
-con10 = _dd.connect(REPO / "data" / "aerarium.duckdb", read_only=True)
-try:
-    ra_n, m_an, m_on = con10.execute("""
-        with ra as (select distinct artikel from recipient_line where coalesce(artikel,'')<>''),
-             ban as (select distinct artikel_naam as x from budget_line where coalesce(artikel_naam,'')<>''),
-             bao as (select distinct artikelonderdeel_naam as x from budget_line where coalesce(artikelonderdeel_naam,'')<>'')
-        select (select count(*) from ra),
-               (select count(*) from ra join ban on ra.artikel=ban.x),
-               (select count(*) from ra join bao on ra.artikel=bao.x)""").fetchone()
-    j = con10.execute("""
-        with b as (select jaar, hoofdstuk_nummer as h, instrument_naam as i, sum(bedrag_k) as bud
-                   from budget_line where vuo='U' group by 1,2,3),
-             r as (select jaar, hoofdstuk as h, instrument as i, sum(bedrag_k) as rec
-                   from recipient_line group by 1,2,3)
-        select count(*), sum(case when r.rec > b.bud*1.02 then 1 else 0 end),
-                     sum(case when r.rec <= b.bud*1.02 then 1 else 0 end)
-        from b join r using (jaar,h,i)""").fetchone()
-    n_ri = con10.execute("select count(distinct instrument) from recipient_line").fetchone()[0]
-    blank_n, blank_m = con10.execute(
-        "select count(distinct ontvanger), round(sum(bedrag_k)) from recipient_line where instrument is null"
-    ).fetchone()
-    n_bi = con10.execute("select count(distinct instrument_naam) from budget_line where vuo='U'").fetchone()[0]
-finally:
-    con10.close()
-
-for label, got, want in [
-    ("PROBE-010 recipient artikel values", ra_n, 238),
-    ("PROBE-010 matching artikel_naam", m_an, 160),
-    ("PROBE-010 matching artikelonderdeel_naam", m_on, 70),
-    ("PROBE-010 named instrument types", n_ri, 10),
-    ("PROBE-010 blank-instrument recipients", blank_n, 974),
-    ("PROBE-010 budget instrument labels", n_bi, 286),
-    ("PROBE-010 joined groups", j[0], 575),
-    ("PROBE-010 overshoot groups", j[1], 42),
-    ("PROBE-010 within groups", j[2], 533),
-]:
-    checked += 1
-    ok = got == want
-    print(f"{'PASS' if ok else 'FAIL'}  {label}: {got}")
-    if not ok:
-        fails.append(f"{label}: {got} != {want}")
-
-checked += 1
-if j[1] + j[2] == j[0]:
-    print("PASS  PROBE-010's joined groups partition into overshoot and within")
+if CI_MODE and not DB_PATH.exists():
+    print("SKIP  PROBE-010 DuckDB join checks (--ci: local data/aerarium.duckdb absent)")
 else:
-    print("FAIL  PROBE-010 join groups do not partition")
-    fails.append("PROBE-010 join partition does not reconcile")
+    import duckdb as _dd
+    con10 = _dd.connect(DB_PATH, read_only=True)
+    try:
+        ra_n, m_an, m_on = con10.execute("""
+            with ra as (select distinct artikel from recipient_line where coalesce(artikel,'')<>''),
+                 ban as (select distinct artikel_naam as x from budget_line where coalesce(artikel_naam,'')<>''),
+                 bao as (select distinct artikelonderdeel_naam as x from budget_line where coalesce(artikelonderdeel_naam,'')<>'')
+            select (select count(*) from ra),
+                   (select count(*) from ra join ban on ra.artikel=ban.x),
+                   (select count(*) from ra join bao on ra.artikel=bao.x)""").fetchone()
+        j = con10.execute("""
+            with b as (select jaar, hoofdstuk_nummer as h, instrument_naam as i, sum(bedrag_k) as bud
+                       from budget_line where vuo='U' group by 1,2,3),
+                 r as (select jaar, hoofdstuk as h, instrument as i, sum(bedrag_k) as rec
+                       from recipient_line group by 1,2,3)
+            select count(*), sum(case when r.rec > b.bud*1.02 then 1 else 0 end),
+                         sum(case when r.rec <= b.bud*1.02 then 1 else 0 end)
+            from b join r using (jaar,h,i)""").fetchone()
+        n_ri = con10.execute("select count(distinct instrument) from recipient_line").fetchone()[0]
+        blank_n, blank_m = con10.execute(
+            "select count(distinct ontvanger), round(sum(bedrag_k)) from recipient_line where instrument is null"
+        ).fetchone()
+        n_bi = con10.execute("select count(distinct instrument_naam) from budget_line where vuo='U'").fetchone()[0]
+    finally:
+        con10.close()
+
+    for label, got, want in [
+        ("PROBE-010 recipient artikel values", ra_n, 238),
+        ("PROBE-010 matching artikel_naam", m_an, 160),
+        ("PROBE-010 matching artikelonderdeel_naam", m_on, 70),
+        ("PROBE-010 named instrument types", n_ri, 10),
+        ("PROBE-010 blank-instrument recipients", blank_n, 974),
+        ("PROBE-010 budget instrument labels", n_bi, 286),
+        ("PROBE-010 joined groups", j[0], 575),
+        ("PROBE-010 overshoot groups", j[1], 42),
+        ("PROBE-010 within groups", j[2], 533),
+    ]:
+        checked += 1
+        ok = got == want
+        print(f"{'PASS' if ok else 'FAIL'}  {label}: {got}")
+        if not ok:
+            fails.append(f"{label}: {got} != {want}")
+
+    checked += 1
+    if j[1] + j[2] == j[0]:
+        print("PASS  PROBE-010's joined groups partition into overshoot and within")
+    else:
+        print("FAIL  PROBE-010 join groups do not partition")
+        fails.append("PROBE-010 join partition does not reconcile")
 
 p10 = (REPO / "docs" / "PROBE-010-where-the-two-registers-join.md").read_text(encoding="utf-8", errors="replace")
 p10n = " ".join(p10.lower().split())
@@ -1297,30 +1305,34 @@ else:
     fails.append("classes do not partition")
 
 # The phase trap in one query: the realised line must not equal draft + realised.
-con8 = _dd.connect(REPO / "data" / "aerarium.duckdb", read_only=True)
-try:
-    xvi_jv, xvi_owb, xvi_reg, xvi_names = con8.execute("""
-        select (select round(sum(bedrag_k)) from budget_line where vuo='U' and fase='JV' and jaar=2024
-                  and hoofdstuk_nummer='XVI' and instrument_naam='Bekostiging'),
-               (select round(sum(bedrag_k)) from budget_line where vuo='U' and fase='OWB' and jaar=2024
-                  and hoofdstuk_nummer='XVI' and instrument_naam='Bekostiging'),
-               (select round(sum(bedrag_k)) from recipient_line where jaar=2024 and hoofdstuk='XVI'
-                  and instrument='Bekostiging'),
-               (select count(distinct ontvanger) from recipient_line where jaar=2024 and hoofdstuk='XVI'
-                  and instrument='Bekostiging')""").fetchone()
-finally:
-    con8.close()
-for label, got, want in [
-    ("FINDING-008 XVI 2024 Bekostiging realised EURk", xvi_jv, 199853),
-    ("FINDING-008 XVI 2024 Bekostiging draft EURk", xvi_owb, 235885),
-    ("FINDING-008 XVI 2024 register EURk", xvi_reg, 24419057),
-    ("FINDING-008 XVI 2024 distinct recipient spellings", xvi_names, 30),
-]:
-    checked += 1
-    ok = got == want
-    print(f"{'PASS' if ok else 'FAIL'}  {label}: {got}")
-    if not ok:
-        fails.append(f"{label}: {got} != {want}")
+if CI_MODE and not DB_PATH.exists():
+    print("SKIP  FINDING-008 DuckDB phase checks (--ci: local data/aerarium.duckdb absent)")
+else:
+    import duckdb as _dd
+    con8 = _dd.connect(DB_PATH, read_only=True)
+    try:
+        xvi_jv, xvi_owb, xvi_reg, xvi_names = con8.execute("""
+            select (select round(sum(bedrag_k)) from budget_line where vuo='U' and fase='JV' and jaar=2024
+                      and hoofdstuk_nummer='XVI' and instrument_naam='Bekostiging'),
+                   (select round(sum(bedrag_k)) from budget_line where vuo='U' and fase='OWB' and jaar=2024
+                      and hoofdstuk_nummer='XVI' and instrument_naam='Bekostiging'),
+                   (select round(sum(bedrag_k)) from recipient_line where jaar=2024 and hoofdstuk='XVI'
+                      and instrument='Bekostiging'),
+                   (select count(distinct ontvanger) from recipient_line where jaar=2024 and hoofdstuk='XVI'
+                      and instrument='Bekostiging')""").fetchone()
+    finally:
+        con8.close()
+    for label, got, want in [
+        ("FINDING-008 XVI 2024 Bekostiging realised EURk", xvi_jv, 199853),
+        ("FINDING-008 XVI 2024 Bekostiging draft EURk", xvi_owb, 235885),
+        ("FINDING-008 XVI 2024 register EURk", xvi_reg, 24419057),
+        ("FINDING-008 XVI 2024 distinct recipient spellings", xvi_names, 30),
+    ]:
+        checked += 1
+        ok = got == want
+        print(f"{'PASS' if ok else 'FAIL'}  {label}: {got}")
+        if not ok:
+            fails.append(f"{label}: {got} != {want}")
 
 p8 = (REPO / "docs" / "FINDING-008-the-appropriation-never-carried.md").read_text(encoding="utf-8", errors="replace")
 p8n = " ".join(p8.lower().split())
@@ -1644,7 +1656,7 @@ else:
 
 # Mirror the generator's rule exactly: page shell, assets and the embedded payloads are not downloads.
 def _is_download(f):
-    rel = str(f.relative_to(OUT))
+    rel = f.relative_to(OUT).as_posix()
     return (f.is_file() and f.suffix in (".json", ".csv") and not rel.startswith("assets/")
             and not rel.endswith("-data.json") and rel not in ("provenance.json", "gifts_donors.csv"))
 
@@ -1774,13 +1786,16 @@ else:
 # The README quotes the number this script prints, and that number is only final here. Binding it to the run itself
 # means the two cannot drift: a hardcoded expectation is exactly how the README came to say 225 while the script
 # printed 237.
-checked += 1
-_rd_txt = (REPO / "README.md").read_text(encoding="utf-8")
-if str(checked) + " checks" in _rd_txt:
-    print(f"PASS  README states {checked} checks, the number this run performed")
+if not CI_MODE:
+    checked += 1
+    _rd_txt = (REPO / "README.md").read_text(encoding="utf-8")
+    if str(checked) + " checks" in _rd_txt:
+        print(f"PASS  README states {checked} checks, the number this run performed")
+    else:
+        print(f"FAIL  README does not state {checked} checks")
+        fails.append(f"README does not state {checked} checks")
 else:
-    print(f"FAIL  README does not state {checked} checks")
-    fails.append(f"README does not state {checked} checks")
+    print("SKIP  README check-count match (--ci mode skips local corpus/DuckDB checks)")
 
 print(f"{checked} checks: {figures} through the prose-figure parser, the rest comparing an artifact, a "
       f"document or the rendered page by hand")

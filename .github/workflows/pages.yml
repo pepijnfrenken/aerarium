@@ -1,6 +1,6 @@
 name: Deploy ledger page
 
-# The published root is out/: two pages (index.html for the party ledger, state.html for the Rijk) plus the
+# The published root is out/: two pages (index.html for the party ledger, state.html for the State) plus the
 # local assets they share (assets/app.js, assets/styles.css). Everything in out/ ships, so a new page needs
 # no workflow change; a page that is not in out/ is not published.
 # No build step and no network calls at runtime; relative paths resolve under the pages base path.

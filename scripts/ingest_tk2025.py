@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -74,12 +75,30 @@ def dstr(x) -> str:
     return s[:10] if len(s) >= 10 and s[4] == "-" else s
 
 
+_POSTCODE_RE = re.compile(r"^(.*?)\b\d{4}\s?[A-Za-z]{2}\b(.*)$")
+
+
 def split_address(raw: str) -> tuple[str, str]:
-    """The source prints 'street, postcode city' for legal persons and just 'city' for natural persons."""
-    if "," not in raw:
-        return raw, ""
-    street, _, place = raw.rpartition(",")
-    return place.strip(), street.strip()
+    """Extract only the municipality/city name into `plaats`, keeping streets and postcodes out.
+
+    The source prints 'street, postcode city' or 'street postcode city' for legal persons and 'city' for natural
+    persons. Strip everything up to and including any Dutch 6-character postcode so public CSVs never carry street
+    addresses or postcodes.
+    """
+    if "," in raw:
+        street, _, place = raw.rpartition(",")
+    else:
+        street, place = "", raw
+    street = street.strip()
+    place = place.strip()
+    m = _POSTCODE_RE.match(place)
+    if m:
+        prefix = m.group(1).strip(" ,.-")
+        city = m.group(2).strip(" ,.-")
+        if prefix:
+            street = f"{street}, {prefix}".strip(", ") if street else prefix
+        place = city
+    return place, street
 
 
 def parse_party_file(path: Path) -> tuple[list[dict], dict[str, float], dict[str, float]]:

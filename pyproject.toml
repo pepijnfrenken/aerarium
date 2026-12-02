@@ -6,14 +6,26 @@ build-backend = "setuptools.build_meta"
 name = "aerarium"
 version = "0.1.0"
 description = "The join between Dutch party funding and Rijksbegroting appropriations"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Pepijn Frenken"}]
 requires-python = ">=3.11"
 dependencies = ["duckdb>=1.0", "requests>=2.31"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 
+[project.urls]
+Homepage = "https://pepijnfrenken.github.io/aerarium/"
+Repository = "https://github.com/pepijnfrenken/aerarium"
+Issues = "https://github.com/pepijnfrenken/aerarium/issues"
+
 [project.scripts]
 aer = "aerarium.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

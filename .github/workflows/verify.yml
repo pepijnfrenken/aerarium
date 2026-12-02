@@ -33,24 +33,41 @@ jobs:
       - name: Verify style and layout invariants
         run: python3 scripts/check_style.py --strict
 
-      - name: Privacy guard — forbid PII columns in public CSVs
+      - name: Verify prose, artifact, and page bindings
+        run: |
+          python3 scripts/verify_bindings.py --ci
+          python3 scripts/verify_bindings.py --ci --canary
+
+      - name: Privacy guard — forbid PII columns and postcodes in public CSVs
         run: |
           python3 - <<'EOF'
-          import csv, glob, sys
+          import csv, glob, re, sys
           FORBIDDEN = {"adres", "adres_donor", "plaats_ubo", "ubo_plaats"}
+          LOC_COLS = ("plaats", "plaats_donor", "woonplaats")
+          POSTCODE_RE = re.compile(r"\b\d{4}\s?[A-Za-z]{2}\b")
           bad = []
+          postcode_hits = []
           for p in sorted(glob.glob("out/*.csv")):
               with open(p, encoding="utf-8", newline="") as f:
-                  r = csv.reader(f)
-                  hdr = [h.strip().lower() for h in next(r, [])]
+                  r = csv.DictReader(f)
+                  hdr = [h.strip().lower() for h in (r.fieldnames or [])]
                   hits = sorted(FORBIDDEN.intersection(hdr))
                   if hits:
                       bad.append((p, hits))
+                  for i, row in enumerate(r, 2):
+                      for c in LOC_COLS:
+                          val = row.get(c, "")
+                          if val and POSTCODE_RE.search(val):
+                              postcode_hits.append((p, i, c, val))
           if bad:
               for p, hits in bad:
                   print(f"FAIL: PII columns {hits} found in {p}", file=sys.stderr)
               sys.exit(1)
-          print("PASS: no forbidden PII columns in out/*.csv")
+          if postcode_hits:
+              for p, i, c, val in postcode_hits[:10]:
+                  print(f"FAIL: postcode/address in {p}:{i} ({c}): {val!r}", file=sys.stderr)
+              sys.exit(1)
+          print("PASS: no forbidden PII columns or postcodes in out/*.csv")
           EOF
 
       - name: Provenance guard — every listed artifact is tracked

@@ -1,5 +1,5 @@
 partij,donor,plaats,ubo_naam,bedrag,datum,bron
-D66,Stichting Otten-Philips Fonds,2517 JW Zoetermeer,F. Otten,1220.00,2025-10-13,tk2025-post-election
+D66,Stichting Otten-Philips Fonds,Zoetermeer,F. Otten,1220.00,2025-10-13,tk2025-post-election
 D66,J. Baak,Soest,,2515.00,2025-10-10,tk2025-post-election
 D66,I. Uytdehaage,Amsterdam,,5000.00,2025-10-26,tk2025-post-election
 D66,M. van Asbeck,Amsterdam,,25000.00,2025-10-20,tk2025-post-election
@@ -36,19 +36,19 @@ D66,J. Tas,Amsterdam,,1000.00,2025-10-09,tk2025-post-election
 D66,P. van der Hoeven,Rheden,,1000.00,2025-10-23,tk2025-post-election
 D66,A. Jacobs,Amsterdam,,6600.00,2025-10-09,tk2025-post-election
 D66,C. Polling,Den Haag,,1566.00,2025-10-09,tk2025-post-election
-VVD,Schoenendoos Rotterdam B.V.,3016 DE Rotterdam,P.O. Schoen,4500.00,2025-10-09,tk2025-post-election
-VVD,Beele praktijk,5066 ES Moergestel,E. Beele,2150.00,2025-10-13,tk2025-post-election
-VVD,Fresh Ideas Holding BV/Cinecitta B.V.,5038 BA Tilburg,P. Vermee,1145.00,2025-10-14,tk2025-post-election
-VVD,Exploitatiemaatschappij Heikant B.V.,5013 BJ Tilburg,G. Naaykens,2995.00,2025-10-15,tk2025-post-election
-VVD,Gleneagles B.V.,3016 DE Rotterdam,T. de Rooij,4500.00,2025-10-18,tk2025-post-election
+VVD,Schoenendoos Rotterdam B.V.,Rotterdam,P.O. Schoen,4500.00,2025-10-09,tk2025-post-election
+VVD,Beele praktijk,Moergestel,E. Beele,2150.00,2025-10-13,tk2025-post-election
+VVD,Fresh Ideas Holding BV/Cinecitta B.V.,Tilburg,P. Vermee,1145.00,2025-10-14,tk2025-post-election
+VVD,Exploitatiemaatschappij Heikant B.V.,Tilburg,G. Naaykens,2995.00,2025-10-15,tk2025-post-election
+VVD,Gleneagles B.V.,Rotterdam,T. de Rooij,4500.00,2025-10-18,tk2025-post-election
 VVD,A.M. van 't Noordende,Amsterdam,,5000.00,2025-10-17,tk2025-post-election
-VVD,Bombilate Media B.V.,1033 SN Amsterdam,S. Rookhuizen,10000.00,2025-10-09,tk2025-post-election
-VVD,Park Rozenburg Beheer B.V.,3062 ZA Rotterdam,M.C.A. Jongste,5108.00,2025-10-24,tk2025-post-election
-VVD,Bestuurdersvereniging van de VVD,2500 GV Den Haag,N. Mol M. Vulpes F. Hartelust,40000.00,2025-10-28,tk2025-post-election
+VVD,Bombilate Media B.V.,Amsterdam,S. Rookhuizen,10000.00,2025-10-09,tk2025-post-election
+VVD,Park Rozenburg Beheer B.V.,Rotterdam,M.C.A. Jongste,5108.00,2025-10-24,tk2025-post-election
+VVD,Bestuurdersvereniging van de VVD,Den Haag,N. Mol M. Vulpes F. Hartelust,40000.00,2025-10-28,tk2025-post-election
 VVD,U. Ellian,Almere,,1000.00,2025-10-27,tk2025-post-election
 VVD,C. van Oostrom,Amsterdam,,50000.00,2025-10-10,tk2025-post-election
-VVD,Prowinko B.V.,1181 RM Amstelveen,M. Vorst,25000.00,2025-10-10,tk2025-post-election
-VVD,Yip Group B.V.,1001 EX Amsterdam,W. Yip,15000.00,2025-10-24,tk2025-post-election
+VVD,Prowinko B.V.,Amstelveen,M. Vorst,25000.00,2025-10-10,tk2025-post-election
+VVD,Yip Group B.V.,Amsterdam,W. Yip,15000.00,2025-10-24,tk2025-post-election
 VVD,J. Vet,Hilversum,,3000.00,2025-10-17,tk2025-post-election
 GL,H.P van Essen,Utrecht,,1827.62,2025-10-28,tk2025-post-election
 GL,A. Kapteijns,Den Haag,,1797.05,2025-10-28,tk2025-post-election
@@ -179,7 +179,7 @@ CDA,D. Hoek,Utrecht,,2500.00,2025-10-27,tk2025-post-election
 CDA,N.J.J. van Kesteren,Katwijk,,2500.00,2025-10-21,tk2025-post-election
 CDA,T.R.C. de Lange,Dordrecht,,2250.00,2025-10-29,tk2025-post-election
 CDA,A. Meerstadt,Bussum,,2500.00,2025-10-21,tk2025-post-election
-JA21,VFR Holding B.V.,2202 AE Noordwijk,P.J.P. Rubingh,10000.00,2025-10-14,tk2025-post-election
+JA21,VFR Holding B.V.,Noordwijk,P.J.P. Rubingh,10000.00,2025-10-14,tk2025-post-election
 JA21,L.F. Nekeman,Hasselt,,1000.00,2025-10-09,tk2025-post-election
 FvD,E. Berends,Jisp,,1000.00,2025-10-12,tk2025-post-election
 FvD,J. Brands,Almere,,1000.00,2025-10-12,tk2025-post-election
@@ -187,69 +187,69 @@ FvD,L. China,'s-Heer Hendrikskinderen,,1000.00,2025-10-12,tk2025-post-election
 FvD,E.de Blok,Dirksland,,2000.00,2025-10-12,tk2025-post-election
 FvD,E.de Blok,Dirksland,,,2025-10-18,tk2025-post-election
 FvD,S. Deniz,Helmond,,1000.00,2025-10-24,tk2025-post-election
-FvD,Driessen Vreeland B.V.,3633 AG Vreeland,K. Driessen,3000.00,2025-10-23,tk2025-post-election
+FvD,Driessen Vreeland B.V.,Vreeland,K. Driessen,3000.00,2025-10-23,tk2025-post-election
 FvD,M. Leentvaar,Eindhoven,,1000.00,2025-10-09,tk2025-post-election
-FvD,Meyer Beheer B.V.,4871 EP Etten-Leur,L. Meijer,10000.00,2025-10-27,tk2025-post-election
-FvD,Het Onderdelenhuis De Mare,1825 SB Alkmaar,E. Molenaar,1000.00,2025-10-24,tk2025-post-election
+FvD,Meyer Beheer B.V.,Etten-Leur,L. Meijer,10000.00,2025-10-27,tk2025-post-election
+FvD,Het Onderdelenhuis De Mare,Alkmaar,E. Molenaar,1000.00,2025-10-24,tk2025-post-election
 FvD,J. Overduin,Nieuwveen,,1100.00,2025-10-27,tk2025-post-election
 FvD,C.H. van Dalen,Leiden,,4999.00,2025-10-12,tk2025-post-election
-FvD,Avenue Business Consultancy B.V.,2311 GE Leiden,C.H. van Dalen,4999.00,2025-10-19,tk2025-post-election
-FvD,Rembrandt Media B.V.,2311 GE Leiden,C.H. van Dalen,4999.00,2025-10-20,tk2025-post-election
+FvD,Avenue Business Consultancy B.V.,Leiden,C.H. van Dalen,4999.00,2025-10-19,tk2025-post-election
+FvD,Rembrandt Media B.V.,Leiden,C.H. van Dalen,4999.00,2025-10-20,tk2025-post-election
 FvD,R. van den Herik,Nieuwerkerk aan den IJssel,,1250.00,,tk2025-post-election
 FvD,P. van der Ende,Zuid-Beijerland,,1000.00,2025-10-23,tk2025-post-election
-FvD,Lambda Furtherance B.V.,2244 BV Wassenaar,W. van der Goes,3000.00,2025-10-26,tk2025-post-election
+FvD,Lambda Furtherance B.V.,Wassenaar,W. van der Goes,3000.00,2025-10-26,tk2025-post-election
 FvD,M. van Ditshuizen,Zeddam,,1500.00,2025-10-24,tk2025-post-election
 FvD,A. van Os,Leiden,,1000.00,2025-10-25,tk2025-post-election
 FvD,M. van Rooij,Porto (Portugal),,1000.00,,tk2025-post-election
-FvD,Theo Wijntjes B.V.,8424 PR Elsloo,T. Wijntjes M. Wijntjes,1500.00,2025-10-17,tk2025-post-election
-BBB,Geraats Aardappelen B.V.,6095 NW Baexem,J.M.L. Geraats H.J.G.F. Geraats,1998.00,2025-10-20,tk2025-post-election
-BBB,M. Drost Holding B.V.,3961 LE Wijk bij Duurstede,M. Drost,5000.00,2025-10-20,tk2025-post-election
+FvD,Theo Wijntjes B.V.,Elsloo,T. Wijntjes M. Wijntjes,1500.00,2025-10-17,tk2025-post-election
+BBB,Geraats Aardappelen B.V.,Baexem,J.M.L. Geraats H.J.G.F. Geraats,1998.00,2025-10-20,tk2025-post-election
+BBB,M. Drost Holding B.V.,Wijk bij Duurstede,M. Drost,5000.00,2025-10-20,tk2025-post-election
 BBB,R.L. Matthijssen,Amstelveen,,1001.00,2025-10-15,tk2025-post-election
-SGP,N. van der Hoek Holding B.V.,3341 LW Hendrik-Ido-Ambacht,C. van der Hoek,2500.00,2025-10-09,tk2025-post-election
-SGP,Beens Compounds B.V.,8281 JG Genemuiden,J.J. van Dijk,1375.00,2025-10-09,tk2025-post-election
-SGP,Gerrit Visscher Genemuiden Beheer B.V.,8281 ER Genemuiden,G. Visscher,1000.00,2025-10-09,tk2025-post-election
-SGP,Roggendorf B.V.,7731 TG Ommen,H.M. Roggendorf,1000.00,2025-10-09,tk2025-post-election
-SGP,Albert Bakker Holding B.V.,8281 RA Genemuiden,A. Bakker,2500.00,2025-10-09,tk2025-post-election
-SGP,t Woelig Nest B.V.,4416 NA Kruiningen,H.J. Knulst,1000.00,2025-10-10,tk2025-post-election
-SGP,Kaai 85 B.V.,4416 RA Kruiningen,P. Sinke L. Sinke,2500.00,2025-10-10,tk2025-post-election
-SGP,Steenstra Shipping B.V.,8281 MR Genemuiden,D. Steenstra J.P. Steenstra I. Steenstra,3250.00,2025-10-10,tk2025-post-election
-SGP,Van der Zwaan Beheer B.V.,4041 CW Kesteren,A.M. van der Zwaan-Timmer,3000.00,2025-10-10,tk2025-post-election
-SGP,Borghese Real Estate B.V.,3861 PS Nijkerk,W.J. Pleijsier,5000.00,2025-10-10,tk2025-post-election
-SGP,Wanpla Kampen B.V.,8263 CA Kampen,K. Klompenmaker J. Klompenmaker G. Klompenmaker,1000.00,2025-10-10,tk2025-post-election
-SGP,Jan Konijn Beheer/Advies o.g. B.V.,2712 HD Zoetermeer,J. Konijn,15150.00,2025-10-10,tk2025-post-election
-SGP,Pladdet B.V.,4521 RE Biervliet,G. Cazant,2500.00,2025-10-13,tk2025-post-election
-SGP,Van Dijk Metaaldesign,4051 BV Ochten,J.F. van Dijk,1000.00,2025-10-13,tk2025-post-election
-SGP,Pleijsier Bouwgroep B.V.,8281 JH Genemuiden,R.H. Pleijsier W.J. Pleijsier,5150.00,2025-10-13,tk2025-post-election
-SGP,Bulckenstein Vastgoed B.V.,5305 TD Zuilichem,R.D. van Tuijl S.L. van Tuijl-Hoogendoorn,1000.00,2025-10-15,tk2025-post-election
-SGP,Seokee Holding B.V.,2994 LA Barendrecht,J.C. Modderkolk-Zandee,1000.00,2025-10-15,tk2025-post-election
-SGP,D.B. Keuken Groep B.V.,4697 RV Sint-Annaland,A.J. van Dijke,10375.00,2025-10-15,tk2025-post-election
-SGP,Arjazon Uienhandel B.V.,4416 NL Kruiningen,A.J. Jansen F. Jansen H. Jansen,1000.00,2025-10-16,tk2025-post-election
-SGP,Newton Beheer B.V.,3853 PS Ermelo,S. Nieuwenhuis,1375.00,2025-10-17,tk2025-post-election
+SGP,N. van der Hoek Holding B.V.,Hendrik-Ido-Ambacht,C. van der Hoek,2500.00,2025-10-09,tk2025-post-election
+SGP,Beens Compounds B.V.,Genemuiden,J.J. van Dijk,1375.00,2025-10-09,tk2025-post-election
+SGP,Gerrit Visscher Genemuiden Beheer B.V.,Genemuiden,G. Visscher,1000.00,2025-10-09,tk2025-post-election
+SGP,Roggendorf B.V.,Ommen,H.M. Roggendorf,1000.00,2025-10-09,tk2025-post-election
+SGP,Albert Bakker Holding B.V.,Genemuiden,A. Bakker,2500.00,2025-10-09,tk2025-post-election
+SGP,t Woelig Nest B.V.,Kruiningen,H.J. Knulst,1000.00,2025-10-10,tk2025-post-election
+SGP,Kaai 85 B.V.,Kruiningen,P. Sinke L. Sinke,2500.00,2025-10-10,tk2025-post-election
+SGP,Steenstra Shipping B.V.,Genemuiden,D. Steenstra J.P. Steenstra I. Steenstra,3250.00,2025-10-10,tk2025-post-election
+SGP,Van der Zwaan Beheer B.V.,Kesteren,A.M. van der Zwaan-Timmer,3000.00,2025-10-10,tk2025-post-election
+SGP,Borghese Real Estate B.V.,Nijkerk,W.J. Pleijsier,5000.00,2025-10-10,tk2025-post-election
+SGP,Wanpla Kampen B.V.,Kampen,K. Klompenmaker J. Klompenmaker G. Klompenmaker,1000.00,2025-10-10,tk2025-post-election
+SGP,Jan Konijn Beheer/Advies o.g. B.V.,Zoetermeer,J. Konijn,15150.00,2025-10-10,tk2025-post-election
+SGP,Pladdet B.V.,Biervliet,G. Cazant,2500.00,2025-10-13,tk2025-post-election
+SGP,Van Dijk Metaaldesign,Ochten,J.F. van Dijk,1000.00,2025-10-13,tk2025-post-election
+SGP,Pleijsier Bouwgroep B.V.,Genemuiden,R.H. Pleijsier W.J. Pleijsier,5150.00,2025-10-13,tk2025-post-election
+SGP,Bulckenstein Vastgoed B.V.,Zuilichem,R.D. van Tuijl S.L. van Tuijl-Hoogendoorn,1000.00,2025-10-15,tk2025-post-election
+SGP,Seokee Holding B.V.,Barendrecht,J.C. Modderkolk-Zandee,1000.00,2025-10-15,tk2025-post-election
+SGP,D.B. Keuken Groep B.V.,Sint-Annaland,A.J. van Dijke,10375.00,2025-10-15,tk2025-post-election
+SGP,Arjazon Uienhandel B.V.,Kruiningen,A.J. Jansen F. Jansen H. Jansen,1000.00,2025-10-16,tk2025-post-election
+SGP,Newton Beheer B.V.,Ermelo,S. Nieuwenhuis,1375.00,2025-10-17,tk2025-post-election
 SGP,W.J. van Pelt,Ridderkerk,,2500.00,2025-10-17,tk2025-post-election
-SGP,Minicar Nederland B.V.,6669 CB Dodewaard,G. van Leeuwen G.T. van Leeuwen,1375.00,2025-10-18,tk2025-post-election
-SGP,Handelsonderneming Techno West Services B.V.,4416 PX Kruiningen,M.H.J. Weststrate,2500.00,2025-10-20,tk2025-post-election
-SGP,RORA B.V.,8281 PG Genemuiden,A. van Lente,7500.00,2025-10-20,tk2025-post-election
-SGP,Broekhuis Holding B.V.,3882 RH Putten,A.E.F. de Kock H.W. Remijn A. van Werven,5537.50,2025-10-20,tk2025-post-election
-SGP,FTH Groep B.V.,4041 CP Kesteren,G.A. Timmer,10750.00,2025-10-20,tk2025-post-election
-SGP,Jan Beens Holding Genemuiden B.V.,8281 BM Genemuiden,K. Beens H. Beens,5000.00,2025-10-21,tk2025-post-election
-SGP,Giovanni di Primavera B.V.,8281 MD Genemuiden,J. van Lente,3250.00,2025-10-21,tk2025-post-election
-SGP,Wegeb B.V.,8071 JB Nunspeet,B. Kok,2500.00,2025-10-22,tk2025-post-election
+SGP,Minicar Nederland B.V.,Dodewaard,G. van Leeuwen G.T. van Leeuwen,1375.00,2025-10-18,tk2025-post-election
+SGP,Handelsonderneming Techno West Services B.V.,Kruiningen,M.H.J. Weststrate,2500.00,2025-10-20,tk2025-post-election
+SGP,RORA B.V.,Genemuiden,A. van Lente,7500.00,2025-10-20,tk2025-post-election
+SGP,Broekhuis Holding B.V.,Putten,A.E.F. de Kock H.W. Remijn A. van Werven,5537.50,2025-10-20,tk2025-post-election
+SGP,FTH Groep B.V.,Kesteren,G.A. Timmer,10750.00,2025-10-20,tk2025-post-election
+SGP,Jan Beens Holding Genemuiden B.V.,Genemuiden,K. Beens H. Beens,5000.00,2025-10-21,tk2025-post-election
+SGP,Giovanni di Primavera B.V.,Genemuiden,J. van Lente,3250.00,2025-10-21,tk2025-post-election
+SGP,Wegeb B.V.,Nunspeet,B. Kok,2500.00,2025-10-22,tk2025-post-election
 SGP,J.L. van den Heuvel,Ridderkerk,,2000.00,2025-10-23,tk2025-post-election
-SGP,Middendorp Montage B.V.,3774 RG Kootwijkerbroek,T.W. Middendorp,1750.00,2025-10-23,tk2025-post-election
-SGP,Hoekman Kantoor en Projectinrichting B.V.,4401 CG Yerseke,P.M. Hoekman J. Hoekman-van Stee,1000.00,2025-10-23,tk2025-post-election
-SGP,CHW Holding B.V.,4431 NE 's-Gravenpolder,C. Weststrate,1000.00,2025-10-23,tk2025-post-election
-SGP,Brink Staalbouw,3771 LN Barneveld,R. Kwintenberg,2500.00,2025-10-24,tk2025-post-election
-SGP,JHL Group,2641 PT Pijnacker,C.G. Lekkerkerk M. Lekkerkerk L.M. Lekkerkerk J.H. Lekkerkerk,5000.00,2025-10-24,tk2025-post-election
-SGP,H. van Geresteijn Beheer B.V.,3774 PL Kootwijkerbroek,H. van Geresteijn,1000.00,2025-10-24,tk2025-post-election
-SGP,Giesberts Holding B.V.,6718 TK Ede,P.M.J. Giesberts,1000.00,2025-10-27,tk2025-post-election
-SGP,Westeneng Makelaardij B.V.,3771 EG Barneveld,J.C. Westeneng,2500.00,2025-10-27,tk2025-post-election
+SGP,Middendorp Montage B.V.,Kootwijkerbroek,T.W. Middendorp,1750.00,2025-10-23,tk2025-post-election
+SGP,Hoekman Kantoor en Projectinrichting B.V.,Yerseke,P.M. Hoekman J. Hoekman-van Stee,1000.00,2025-10-23,tk2025-post-election
+SGP,CHW Holding B.V.,'s-Gravenpolder,C. Weststrate,1000.00,2025-10-23,tk2025-post-election
+SGP,Brink Staalbouw,Barneveld,R. Kwintenberg,2500.00,2025-10-24,tk2025-post-election
+SGP,JHL Group,Pijnacker,C.G. Lekkerkerk M. Lekkerkerk L.M. Lekkerkerk J.H. Lekkerkerk,5000.00,2025-10-24,tk2025-post-election
+SGP,H. van Geresteijn Beheer B.V.,Kootwijkerbroek,H. van Geresteijn,1000.00,2025-10-24,tk2025-post-election
+SGP,Giesberts Holding B.V.,Ede,P.M.J. Giesberts,1000.00,2025-10-27,tk2025-post-election
+SGP,Westeneng Makelaardij B.V.,Barneveld,J.C. Westeneng,2500.00,2025-10-27,tk2025-post-election
 SGP,A.J.F. de Bruijn,Lopik,,1529.75,2025-10-27,tk2025-post-election
-SGP,Hardeman Isolatie B.V.,3774 SE Kootwijkerbroek,H.A. Hardeman,2500.00,2025-10-28,tk2025-post-election
-SGP,F.H. Engberts Beheer B.V.,8271 BH IJsselmuiden,F.H. Engberts,2500.00,2025-10-28,tk2025-post-election
-SGP,Dayseaday Holding B.V.,8321 WC Urk,J. van Veen H. van Veen,2500.00,2025-10-28,tk2025-post-election
-SGP,Adri en Zoon Schaal- en Schelpdierenhandel B.V.,4401 PA Yerseke,A. Bruijnooge,5000.00,2025-10-29,tk2025-post-election
-SGP,Schulp Vruchtensappen B.V.,3621 NG Breukelen,A. Schulp D. Schulp-Averesch,12850.00,2025-10-14,tk2025-post-election
-SGP,M. van Til Beheer B.V,1871 GK Schoorl,M. van Til,1573.00,2025-10-29,tk2025-post-election
+SGP,Hardeman Isolatie B.V.,Kootwijkerbroek,H.A. Hardeman,2500.00,2025-10-28,tk2025-post-election
+SGP,F.H. Engberts Beheer B.V.,IJsselmuiden,F.H. Engberts,2500.00,2025-10-28,tk2025-post-election
+SGP,Dayseaday Holding B.V.,Urk,J. van Veen H. van Veen,2500.00,2025-10-28,tk2025-post-election
+SGP,Adri en Zoon Schaal- en Schelpdierenhandel B.V.,Yerseke,A. Bruijnooge,5000.00,2025-10-29,tk2025-post-election
+SGP,Schulp Vruchtensappen B.V.,Breukelen,A. Schulp D. Schulp-Averesch,12850.00,2025-10-14,tk2025-post-election
+SGP,M. van Til Beheer B.V,Schoorl,M. van Til,1573.00,2025-10-29,tk2025-post-election
 PvdD,R.N. Barker,Den Haag,,2175.20,2025-10-24,tk2025-post-election
 PvdD,A.A.H. Hazekamp,Etterbeek (België),,1672.49,2025-10-20,tk2025-post-election
 PvdD,C. Teunissen,Den Haag,,1626.79,2025-10-27,tk2025-post-election
@@ -257,12 +257,12 @@ PvdD,J.F. Bloemberg,Amsterdam,,1568.22,2025-10-22,tk2025-post-election
 PvdD,F.K. Matthes,Amsterdam,,1084.00,2025-10-11,tk2025-post-election
 PvdD,A. Aleksandrov,Amsterdam,,1099.00,,tk2025-post-election
 CU,P.M.A. van Oord,Almere,,2512.00,2025-10-11,tk2025-post-election
-CU,HODV B.V.,8043 TL Zwolle,J.F. Hersevoort,2500.00,2025-10-10,tk2025-post-election
-CU,Jethro B.V.,2700 AE Zoetermeer,*,3588.00,2025-10-09,tk2025-post-election
-CU,Visser & Visser B.V.,4815 PK Breda,H.J. Visser,1541.54,2025-10-21,tk2025-post-election
-CU,Van Dorp dienstencentrum B.V.,2718 SB Zoetermeer,H.W. van Dorp,8772.50,2025-10-22,tk2025-post-election
-CU,Van Dorp Vastgoed B.V.,2718 SB Zoetermeer,H.W. van Dorp,8772.50,2025-10-22,tk2025-post-election
-DENK,SHM Transmissie B.V.,3113 AC Schiedam,H. Mazlum,5000.00,2025-10-24,tk2025-post-election
+CU,HODV B.V.,Zwolle,J.F. Hersevoort,2500.00,2025-10-10,tk2025-post-election
+CU,Jethro B.V.,Zoetermeer,*,3588.00,2025-10-09,tk2025-post-election
+CU,Visser & Visser B.V.,Breda,H.J. Visser,1541.54,2025-10-21,tk2025-post-election
+CU,Van Dorp dienstencentrum B.V.,Zoetermeer,H.W. van Dorp,8772.50,2025-10-22,tk2025-post-election
+CU,Van Dorp Vastgoed B.V.,Zoetermeer,H.W. van Dorp,8772.50,2025-10-22,tk2025-post-election
+DENK,SHM Transmissie B.V.,Schiedam,H. Mazlum,5000.00,2025-10-24,tk2025-post-election
 DENK,M. Bal,Arnhem,,1054.60,,tk2025-post-election
 DENK,M. Sungur,Utrecht,,1054.60,,tk2025-post-election
 DENK,T. Bulbul,Utrecht,,1054.60,,tk2025-post-election
@@ -327,17 +327,17 @@ SP,T. Hendriks,Apeldoorn,,1126.00,2025-10-24,tk2025-post-election
 SP,T. van Halm,Leiden,,1109.00,2025-10-23,tk2025-post-election
 SP,T. Reijnders,Heerlen,,1029.78,2025-10-22,tk2025-post-election
 SP,W. Hoogervorst,Enkhuizen,,1180.57,2025-10-22,tk2025-post-election
-Volt,Goethem Internet Venture,1018 EL Amsterdam,M.B.J. van Goethem,12500.00,2025-10-29,tk2025-post-election
-Volt,Dokus B.V.,1312 ER Almere,S.J. van Atteveldt,10000.00,2025-10-22,tk2025-post-election
+Volt,Goethem Internet Venture,Amsterdam,M.B.J. van Goethem,12500.00,2025-10-29,tk2025-post-election
+Volt,Dokus B.V.,Almere,S.J. van Atteveldt,10000.00,2025-10-22,tk2025-post-election
 Volt,I.A.L Stoop,Den Haag,,1000.00,2025-10-10,tk2025-post-election
 Volt,S. Schreurs,Amsterdam,,7500.00,2025-10-13,tk2025-post-election
 Volt,K.J.M. Schretlen,Geldrop,,2000.00,2025-10-15,tk2025-post-election
 Volt,T.H.A.H Doreleijers,Amsterdam,,3000.00,2025-10-10,tk2025-post-election
 Volt,F. Prins en/of E.P. Duij,Leidschendam,,3000.00,2025-10-17,tk2025-post-election
 Volt,F. Prins en/of E.P. Duij,Leidschendam,,,2025-10-19,tk2025-post-election
-Volt,Pimvest Holding B.V.,1012 BE Amsterdam,P. van Burk,2000.00,2025-10-27,tk2025-post-election
+Volt,Pimvest Holding B.V.,Amsterdam,P. van Burk,2000.00,2025-10-27,tk2025-post-election
 Volt,R.K. Elhorst,Haarlem,,1000.00,2025-10-24,tk2025-post-election
 Volt,R.C. van Olmen,Kloosterzande,,1000.00,2025-10-10,tk2025-post-election
-Volt,ORTHO-CARE KINDERORTHOPAEDIE B.V.,2241 VJ Wassenaar,H.J. Oostenbroek,1000.00,2025-10-18,tk2025-post-election
+Volt,ORTHO-CARE KINDERORTHOPAEDIE B.V.,Wassenaar,H.J. Oostenbroek,1000.00,2025-10-18,tk2025-post-election
 Volt,E.R. Ramakers,Amsterdam,,1000.00,2025-10-22,tk2025-post-election
 Volt,L.A.J.M. Dassen,Den Haag,,1234.00,2025-10-24,tk2025-post-election

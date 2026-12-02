@@ -95,7 +95,7 @@ def main() -> int:
     for f in sorted(OUT.rglob("*")):
         if not f.is_file():
             continue
-        rel = str(f.relative_to(OUT))
+        rel = f.relative_to(OUT).as_posix()
         if (rel.startswith("assets/") or f.suffix == ".html"
                 or rel.endswith("-data.json") or rel == "provenance.json"
                 or rel == "gifts_donors.csv"):

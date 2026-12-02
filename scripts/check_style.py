@@ -176,7 +176,7 @@ def documents() -> list[Path]:
     # is not silently reformatted.
     EXEMPT = ("docs/AUDIT-", "docs/lanes/", "docs/STYLE.md")
     docs = [d for d in sorted((REPO / "docs").rglob("*.md"))
-            if not any(str(d.relative_to(REPO)).startswith(x) for x in EXEMPT)]
+            if not any(d.relative_to(REPO).as_posix().startswith(x) for x in EXEMPT)]
     docs.append(REPO / "README.md")
     return docs
 
@@ -192,7 +192,7 @@ def main() -> int:
     for d in documents():
         hits = scan(d)
         if hits:
-            key = str(d.relative_to(REPO))
+            key = d.relative_to(REPO).as_posix()
             counts[key] = len(hits)
             detail[key] = hits
 

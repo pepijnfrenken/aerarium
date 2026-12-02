@@ -49,8 +49,7 @@ partijen, binding since 1 April 2025 and applicable from the 2024 reporting year
 **not fixed**. The printed skeleton reads *Bestuurskosten / Bureaukosten / Verkiezingskosten / Etc.*, and the
 binding part is the arithmetic: columns for the year and its comparator, a total of **eligible expenditure**
 (`subsidiabele uitgaven` — the Dutch means *eligible*, not *subsidiary*; the earlier translation was wrong and this
-is the correction), the granted subsidy, and the difference. The row set is left to the party. Six parties sampled, six taxonomies. See
-`docs/lanes/LANE-SUBSIDIEVERANTWOORDING.md` for the primary text and the page references.
+is the correction), the granted subsidy, and the difference. The row set is left to the party. Six parties sampled, six taxonomies (see bijlage 2 of the *Regeling financiering politieke partijen* and `out/spending-campaign.csv`).
 
 So the routes are:
 

@@ -22,6 +22,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "out"
 DOCS = ROOT / "docs"
 
+# Gitignored local-only artifacts produced during a full local ingest (never committed or shipped).
+LOCAL_ONLY: set[str] = {"gifts_donors.csv"}
+
 # Artifacts that are hand-made or hand-maintained. Each needs a reason, and the reason is the point.
 CURATED: dict[str, str] = {
     "party-lineage.json": (
@@ -200,14 +203,18 @@ def main() -> int:
         print("out/ does not exist", file=sys.stderr)
         return 1
 
-    artifacts = sorted(str(f.relative_to(OUT)) for f in OUT.rglob("*") if f.is_file())
+    artifacts = sorted(
+        f.relative_to(OUT).as_posix()
+        for f in OUT.rglob("*")
+        if f.is_file() and f.relative_to(OUT).as_posix() not in LOCAL_ONLY
+    )
     producer: dict[str, str] = {name: "CURATED" for name in CURATED}
     for s in PIPELINE:
         for w in s["writes"]:
             producer[w] = s["step"]
 
     unclaimed = [a for a in artifacts if a not in producer]
-    ghosts = [w for s in PIPELINE for w in s["writes"] if not (OUT / w).exists()]
+    ghosts = [w for s in PIPELINE for w in s["writes"] if w not in LOCAL_ONLY and not (OUT / w).exists()]
     problems = check_order(PIPELINE)
     undeclared = check_declarations(PIPELINE, {a for a in artifacts if a.startswith(("scripts/", "src/")) is False})
 
@@ -248,7 +255,7 @@ def main() -> int:
 
     lines += [""]
     DOCS.mkdir(exist_ok=True)
-    (DOCS / "MANIFEST.md").write_text("\n".join(lines), encoding="utf-8")
+    (DOCS / "MANIFEST.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
     print(f"wrote docs/MANIFEST.md: {len(artifacts)} artifacts, {len(PIPELINE)} steps")
     if unclaimed:

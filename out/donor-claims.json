@@ -2,7 +2,7 @@
  "generated_by": "scripts/donor_claims.py",
  "source": {
   "money": "out/gifts_donors_public.csv (dashboard donor totals, 2022-2024)",
-  "entity_facts": "docs/lanes/LANE-ENTITY-DOSSIERS.md (a URL per fact)",
+  "entity_facts": "inline per-entity source URLs in scripts/donor_claims.py",
   "unit": "EUR to the cent"
  },
  "question": "Do the donor entities push an agenda, and can a philosophy be sourced for them?",

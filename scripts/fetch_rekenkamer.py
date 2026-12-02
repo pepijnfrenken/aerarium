@@ -23,6 +23,7 @@ Resumable: pages and PDFs already recorded are skipped, so a killed run costs on
 from __future__ import annotations
 
 import json
+import os
 import random
 import re
 import sys
@@ -235,12 +236,15 @@ def firecrawl_fetch(url: str, api_key: str, timeout: int = 120) -> tuple[str | N
 
 def harvest_pages_firecrawl(pages: list[str], limit: int | None = None) -> int:
     """Harvest page metadata through Firecrawl, resuming on what the direct crawl already has."""
-    api_key = None
-    for line in (Path.home() / ".hermes" / ".env").read_text(encoding="utf-8", errors="replace").splitlines():
-        if line.startswith("FIRECRAWL_API_KEY="):
-            api_key = line.split("=", 1)[1].strip().strip('"').strip("'")
+    api_key = os.environ.get("FIRECRAWL_API_KEY", "").strip()
     if not api_key:
-        print("no FIRECRAWL_API_KEY in ~/.hermes/.env", file=sys.stderr)
+        env_file = ROOT / ".env"
+        if env_file.exists():
+            for line in env_file.read_text(encoding="utf-8", errors="replace").splitlines():
+                if line.startswith("FIRECRAWL_API_KEY="):
+                    api_key = line.split("=", 1)[1].strip().strip('"').strip("'")
+    if not api_key:
+        print("missing FIRECRAWL_API_KEY; set it in the environment or in .env", file=sys.stderr)
         return 1
     done = {r["url"] for r in load_jsonl(PAGES) if not r.get("error")}
     todo = [u for u in pages if u not in done]

@@ -7,7 +7,7 @@ silently keeps showing yesterday's numbers.
 
   out/index.html   parties and gifts      #data        out/view-data.json
                                           #prov-data   out/provenance.json
-  out/state.html   the Rijk               #state-data  out/state-data.json
+  out/state.html   the State              #state-data  out/state-data.json
                                           #prov-data   out/provenance.json
 
 The payload ids are not interchangeable with section ids: `state-data`, not `state`, because the state page also has
@@ -60,7 +60,7 @@ def asset_stamp(name: str) -> str:
     the query string makes the two arrive together.
     """
     path = OUT / name
-    return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
 
 
 def version_assets(page: str) -> str:
@@ -109,7 +109,7 @@ def main() -> int:
             lines.append(f"  {bid}: {old_len:,} -> {len(payload):,} chars")
 
         page = version_assets(page)
-        path.write_text(page, encoding="utf-8")
+        path.write_text(page, encoding="utf-8", newline="\n")
         report[page_name] = lines + [f"  page: {before:,} -> {len(page):,} bytes"]
 
         # One page must not carry the other page's ledger: that is the regression the split exists to prevent.

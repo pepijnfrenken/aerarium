@@ -95,7 +95,7 @@ provenance list it needs to link every figure back to its document.
 
 
     out/index.html               party ledger: markup + the party payload and the provenance payload, no network
-    out/state.html               the Rijk: markup + the state payload and the provenance payload, same assets
+    out/state.html               the State: markup + the state payload and the provenance payload, same assets
     out/assets/app.js            the page's application script (editable source)
     out/assets/styles.css        the page's stylesheet (editable source)
     out/view-data.json           the party side, as the page draws it, with source ids
@@ -119,8 +119,7 @@ provenance list it needs to link every figure back to its document.
     out/candidate-gifts-2025.csv  1.168 sheet rows = 1.166 distinct candidates; 6 rows carry a gift
     out/debts-2025.json          debts, in two disjoint periods that are never subtracted
     docs/INDEX.md                what each document is, and which are load-bearing
-    docs/                        contracts, findings, probes, audits
-    docs/lanes/                  evidence dossiers written by delegated lanes
+    docs/                        contracts, findings, probes, design
     scripts/                     one script per artifact, with the rules it enforces
     src/aerarium/                the ingestion and grading package
     corpus/                      fetched source documents (gitignored, regenerable)
@@ -150,8 +149,8 @@ provenance list it needs to link every figure back to its document.
                                                      # --canary proves the checker can fail
 
 The report corpus is fetched with `scripts/fetch_corpus.sh` (92 documents) and the Rekenkamer corpus with
-`scripts/fetch_rekenkamer.py` (2.677 pages, one request per second; `--firecrawl-pages` when the host blocks the
-direct path). Neither is mirrored here; see privacy.
+`scripts/fetch_rekenkamer.py` (2.677 pages, one request per second; optional `--firecrawl-pages` using `FIRECRAWL_API_KEY`
+when the host blocks the direct path). Neither is mirrored here; see privacy.
 
 ## How the grading works
 
@@ -204,4 +203,8 @@ state no licence either; the corpus is used for classification and is not republ
 
 ## Why this repository exists
 
-See `NAME-AND-PERSONA.md`. For what each document is, start at `docs/INDEX.md`.
+To follow public money and political party financing in the Netherlands with explicit provenance, grading every euro by how far along the chain it can still be traced. For what each document is, start at [docs/INDEX.md](docs/INDEX.md) and [docs/GRADING.md](docs/GRADING.md).
+
+## License
+
+The code, scripts, and documentation in this repository are licensed under the MIT License; see [LICENSE](LICENSE). Third-party government datasets retain their respective upstream terms described under [Data](#data).
