@@ -169,7 +169,7 @@
   {
    "ref": "019",
    "file": "PROBE-019-eu-appf-donations-and-contributions.md",
-   "claim": "The APPF donations & contributions archive (2022–2026): EUR 12.8 m in party member contributions and 365 named legal-person donations worth EUR 3.06 m across 272 donors.",
+   "claim": "The APPF donations & contributions archive (2022–2026): EUR 12.8 m in party member contributions and 365 named legal-person donations worth EUR 3.06 m across 268 donors.",
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-019-eu-appf-donations-and-contributions.md"
   },
   {
@@ -237,7 +237,7 @@
   },
   {
    "name": "eu-lobbying.json",
-   "bytes": 100264,
+   "bytes": 111635,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-lobbying.json"
   },
   {
@@ -267,7 +267,7 @@
   },
   {
    "name": "eu-party-donations.json",
-   "bytes": 225880,
+   "bytes": 225052,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-donations.json"
   },
   {

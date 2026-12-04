@@ -16,5 +16,5 @@ Whereas [PROBE-011](PROBE-011-eu-party-funding-what-the-appf-publishes.md) estab
 - **62 entity-years** in the 2022–2024 annual summaries:
   - European political parties: **EUR 12.8 m** in member contributions (`contributions_legal_eur` + `contributions_natural_eur`) and **EUR 1.31 m** in donations.
   - European political foundations: **EUR 4.24 m** in member contributions and **EUR 1.41 m** in donations.
-- **365 named legal-person donation disclosures** (2022–2026 combined), totalling **EUR 3.06 m** across **272** distinct normalised corporate/organisational donors.
+- **365 named legal-person donation disclosures** (2022–2026 combined), totalling **EUR 3.06 m** across **268** distinct normalised corporate/organisational donors.
 - Natural-person small donor names remain redacted or omitted from named tables; legal caps under Regulation 1141/2014 remain EUR 18.0 k per donor per year and EUR 12.0 k for immediate disclosure.

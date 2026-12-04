@@ -220,10 +220,17 @@ def main() -> int:
                             break
                 elif ct == "interests":
                     for sub in ch:
-                        if local(sub.tag) == "interest" and sub.text:
-                            it_txt = " ".join(sub.text.split())
-                            interests.append(it_txt)
-                            by_interest[it_txt] += 1
+                        if local(sub.tag) == "interest":
+                            it_txt = ""
+                            for gc in sub:
+                                if local(gc.tag) == "name" and gc.text:
+                                    it_txt = " ".join(gc.text.split())
+                                    break
+                            if not it_txt and sub.text:
+                                it_txt = " ".join(sub.text.split())
+                            if it_txt:
+                                interests.append(it_txt)
+                                by_interest[it_txt] += 1
                 elif ct == "financialData":
                     for fch in ch:
                         if local(fch.tag) != "closedYear":

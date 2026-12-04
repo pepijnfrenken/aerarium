@@ -49,7 +49,7 @@ documents they correct, not in a changelog.
 | 016 | `PROBE-016-eu-fts-2024-export.md` | The Financial Transparency System export read whole: 106.358 records, 28.788 commitments, 424 budget lines, and no European party or foundation among the beneficiaries. |
 | 017 | `PROBE-017-eu-earlier-years-where-they-exist.md` | Earlier editions do exist at real URLs: 15 edition years 2011-2025 verified as PDFs, rows starting 2004 for parties and late 2008 for foundations, every link traceable to a Wayback capture or a Parliament page. |
 | 018 | `PROBE-018-eu-legacy-editions-parse.md` | The older editions read: 89 rows from 2004-2008 parties and the 2011 foundations with every numeric cell found in the text layer, a printed dash and an N/A both null and counted apart. |
-| 019 | `PROBE-019-eu-appf-donations-and-contributions.md` | The APPF donations & contributions archive (2022–2026): EUR 12.8 m in party member contributions and 365 named legal-person donations worth EUR 3.06 m across 272 donors. |
+| 019 | `PROBE-019-eu-appf-donations-and-contributions.md` | The APPF donations & contributions archive (2022–2026): EUR 12.8 m in party member contributions and 365 named legal-person donations worth EUR 3.06 m across 268 donors. |
 | 020 | `PROBE-020-eu-transparency-register-lobbying.md` | The EU Transparency Register (June 2026): 17,424 organisations, 8,958 EP passes, EUR 1.74 bn–EUR 2.06 bn in declared lobbying brackets, and 746 Category IV think tanks (with a EUR 260 bn single-entry outlier flagged). |
 
 **Numbering gaps are real, not typos.** `PROBE-002` and `PROBE-003` do not exist — they were never written, and

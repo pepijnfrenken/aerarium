@@ -422,44 +422,89 @@
         '<div class="d-note">' + esc(caveatTxt) + '</div>';
     }
 
-    // Total EU 2000-2025 timeline bars (recent 12 years compact + key milestones)
+    // Total EU 2000-2025 SVG chart (stacked regular MFF + NGEU bars vs. own-resources line)
     var tlCard = document.getElementById('eu-timeline-card');
     if (tlCard && timeline.length) {
-      var recent = timeline.slice(-12);
-      var maxVal = Math.max.apply(null, recent.map(function(r){ return Math.max(r.expenditure_total_m || 0, r.own_resources_total_m || 0); }));
+      var W = 920, H = 260, pL = 56, pR = 18, pT = 18, pB = 34;
+      var innerW = W - pL - pR, innerH = H - pT - pB;
+      var maxY = 260000;
+      var stepX = innerW / timeline.length;
+      var barW = Math.max(8, stepX * 0.62);
+      function yPx(v){ return pT + innerH - (Math.min(maxY, Math.max(0, v || 0)) / maxY) * innerH; }
+
+      var gridSvg = [0, 50000, 100000, 150000, 200000, 250000].map(function(gv){
+        var yy = yPx(gv).toFixed(1);
+        var glbl = gv === 0 ? '€ 0' : ('€ ' + (gv / 1000) + ' bn');
+        return '<line x1="' + pL + '" y1="' + yy + '" x2="' + (W - pR) + '" y2="' + yy + '" stroke="' + (gv === 0 ? '#9c9689' : '#e6e1d3') + '" stroke-dasharray="' + (gv === 0 ? 'none' : '3,3') + '" stroke-width="1"/>' +
+          '<text x="' + (pL - 8) + '" y="' + (+yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#686d73" font-family="var(--num)">' + glbl + '</text>';
+      }).join('');
+
+      var barsSvg = '';
+      var linePts = [];
+      var dotsSvg = '';
+      var ticksSvg = '';
+      var hitsSvg = '';
+
+      timeline.forEach(function(r, idx){
+        var cx = pL + (idx + 0.5) * stepX;
+        var bx = (cx - barW / 2).toFixed(1);
+        var tot = r.expenditure_total_m || 0;
+        var ng = r.ngeu_total_m || 0;
+        var reg = Math.max(0, tot - ng);
+        var yRegTop = yPx(reg);
+        var yTotTop = yPx(tot);
+        var yBase = yPx(0);
+        barsSvg += '<rect x="' + bx + '" y="' + yRegTop.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0, yBase - yRegTop).toFixed(1) + '" fill="#2f6c6d" rx="1"/>';
+        if (ng > 0) {
+          barsSvg += '<rect x="' + bx + '" y="' + yTotTop.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0, yRegTop - yTotTop).toFixed(1) + '" fill="#9a2c25" rx="1"/>';
+        }
+        if (r.own_resources_total_m != null) {
+          var oy = yPx(r.own_resources_total_m);
+          linePts.push(cx.toFixed(1) + ',' + oy.toFixed(1));
+          dotsSvg += '<circle cx="' + cx.toFixed(1) + '" cy="' + oy.toFixed(1) + '" r="3" fill="#14191e" stroke="#fffdf8" stroke-width="1"/>';
+        }
+        if (r.year === 2000 || r.year % 5 === 0 || r.year === 2025) {
+          ticksSvg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="10.5" fill="#525558" font-family="var(--num)" font-weight="' + (r.year === 2025 ? '700' : '400') + '">' + r.year + '</text>';
+        }
+        var tip = r.year + ' (' + r.eu_scope + ')\n' +
+          'Total expenditure: ' + mExact(r.expenditure_total_m) + '\n' +
+          'Regular MFF: ' + mExact(reg) + (ng > 0 ? '\nNextGenerationEU: ' + mExact(ng) : '') +
+          '\nOwn resources paid: ' + mExact(r.own_resources_total_m);
+        hitsSvg += '<rect x="' + (pL + idx * stepX).toFixed(1) + '" y="' + pT + '" width="' + stepX.toFixed(1) + '" height="' + innerH + '" fill="transparent" data-tip="' + esc(tip) + '"/>';
+      });
+
+      var lineSvg = linePts.length ? '<polyline fill="none" stroke="#14191e" stroke-width="2" points="' + linePts.join(' ') + '"/>' : '';
       tlCard.innerHTML =
-        '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;font-family:var(--sans);font-size:11px;color:var(--muted)">' +
-          '<span><i style="display:inline-block;width:10px;height:10px;background:#2f6c6d;border-radius:2px;margin-right:5px"></i>' + (isNl() ? 'Totale EU-uitgaven (incl. NGEU sinds 2021)' : 'Total EU expenditure (incl. NGEU from 2021)') + '</span>' +
-          '<span><i style="display:inline-block;width:10px;height:10px;background:#9a2c25;border-radius:2px;margin-right:5px"></i>' + (isNl() ? 'Afgedragen eigen middelen (lidstaten)' : 'Total own resources paid by Member States') + '</span>' +
+        '<div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px;font-family:var(--sans);font-size:11px;color:var(--muted)">' +
+          '<span><i style="display:inline-block;width:10px;height:10px;background:#2f6c6d;border-radius:2px;margin-right:5px"></i>' + (isNl() ? 'Reguliere MFK-uitgaven' : 'Regular MFF expenditure') + '</span>' +
+          '<span><i style="display:inline-block;width:10px;height:10px;background:#9a2c25;border-radius:2px;margin-right:5px"></i>NextGenerationEU (2021–2025)</span>' +
+          '<span><i style="display:inline-block;width:14px;height:2px;background:#14191e;vertical-align:middle;margin-right:5px"></i>' + (isNl() ? 'Eigen middelen (lidstaten)' : 'Total own resources paid') + '</span>' +
         '</div>' +
-        recent.map(function(r){
-          var wExp = maxVal ? (100 * (r.expenditure_total_m || 0) / maxVal) : 0;
-          var wOwn = maxVal ? (100 * (r.own_resources_total_m || 0) / maxVal) : 0;
-          return '<div style="display:grid;grid-template-columns:82px 1fr 185px;gap:10px;align-items:center;margin-bottom:6px;font-family:var(--sans);font-size:11.5px">' +
-            '<span class="nw" style="font-family:var(--num);font-weight:700">' + r.year + ' <span class="muted" style="font-weight:400;font-size:10px">' + esc(r.eu_scope) + '</span></span>' +
-            '<div style="display:flex;flex-direction:column;gap:2px">' +
-              '<div style="height:7px;background:#ece8dc;border-radius:2px;overflow:hidden"><div style="width:' + wExp.toFixed(1) + '%;height:100%;background:#2f6c6d"></div></div>' +
-              '<div style="height:7px;background:#ece8dc;border-radius:2px;overflow:hidden"><div style="width:' + wOwn.toFixed(1) + '%;height:100%;background:#9a2c25"></div></div>' +
-            '</div>' +
-            '<span class="n" data-tip="Exp: ' + esc(mExact(r.expenditure_total_m)) + ' | Own res: ' + esc(mExact(r.own_resources_total_m)) + ' | NGEU: ' + esc(mExact(r.ngeu_total_m)) + '">' +
-              mShort(r.expenditure_total_m) + ' / ' + mShort(r.own_resources_total_m) + '</span>' +
-          '</div>';
-        }).join('');
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;overflow:visible">' +
+          gridSvg + barsSvg + lineSvg + dotsSvg + ticksSvg + hitsSvg +
+        '</svg>';
     }
 
-    // All 27 Member States comparison bars
+    // All 27 Member States comparison bars (with legend & clickable dossier drill-in)
     var msTag = document.getElementById('eu-ms-year-tag');
     if (msTag) msTag.textContent = budYear + ' · Commission DG BUDG (27 states)';
     var msBox = document.getElementById('eu-ms-bars');
     if (msBox && msRows.length) {
       var maxMs = Math.max.apply(null, msRows.map(function(m){ return Math.max(m.expenditure_m || 0, m.own_resources_m || 0); }));
       msBox.innerHTML =
+        '<div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;margin-bottom:10px;font-family:var(--sans);font-size:11px;color:var(--muted)">' +
+          '<div style="display:flex;gap:14px;flex-wrap:wrap">' +
+            '<span><i style="display:inline-block;width:10px;height:10px;background:#2f6c6d;border-radius:2px;margin-right:5px"></i>' + (isNl() ? 'Toegerekende EU-uitgaven' : 'Allocated EU spending') + '</span>' +
+            '<span><i style="display:inline-block;width:10px;height:10px;background:#9a2c25;border-radius:2px;margin-right:5px"></i>' + (isNl() ? 'Afgedragen eigen middelen' : 'Own resources paid') + '</span>' +
+          '</div>' +
+          '<span>' + (isNl() ? 'Klik op een lidstaat voor het dossier (2000–2025)' : 'Click any Member State to inspect its 2000–2025 dossier') + '</span>' +
+        '</div>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:6px 18px">' +
         msRows.map(function(m){
           var isSel = budLevel === 'ms' && budSelId === ('MS:' + m.code);
           var w1 = maxMs ? (100 * (m.expenditure_m || 0) / maxMs) : 0;
           var w2 = maxMs ? (100 * (m.own_resources_m || 0) / maxMs) : 0;
-          return '<div style="display:grid;grid-template-columns:108px 1fr 145px;gap:8px;align-items:center;padding:3px 6px;background:' + (isSel ? 'rgba(154,44,37,.08)' : 'transparent') + ';border-radius:4px;font-family:var(--sans);font-size:11px">' +
+          return '<div class="eu-ms-row" data-mscode="' + esc(m.code) + '" style="display:grid;grid-template-columns:108px 1fr 145px;gap:8px;align-items:center;padding:3px 6px;background:' + (isSel ? 'rgba(154,44,37,.08)' : 'transparent') + ';border-radius:4px;font-family:var(--sans);font-size:11px">' +
             '<span class="nw" style="font-weight:700">' + esc(m.code) + ' <span style="font-weight:400;color:var(--muted)">' + esc(msName(m.code)) + '</span></span>' +
             '<div style="display:flex;flex-direction:column;gap:2px">' +
               '<div style="height:6px;background:#ece8dc;border-radius:2px;overflow:hidden"><div style="width:' + w1.toFixed(1) + '%;height:100%;background:#2f6c6d"></div></div>' +
@@ -469,6 +514,13 @@
               mShort(m.expenditure_m) + ' / ' + mShort(m.own_resources_m) + '</span>' +
           '</div>';
         }).join('') + '</div>';
+      arr(msBox.querySelectorAll('.eu-ms-row')).forEach(function(rowEl){
+        rowEl.addEventListener('click', function(){
+          budLevel = 'ms';
+          budSelId = 'MS:' + rowEl.getAttribute('data-mscode');
+          renderBudgetView();
+        });
+      });
     }
 
     var btbl = document.getElementById('eu-bud-table');
@@ -604,6 +656,20 @@
       return e.max_2025_eur || 0;
     }
 
+    function partyShort(e){
+      if (e.abbr) return e.abbr;
+      var low = (e.name || '').toLowerCase();
+      if (low.indexOf('movement for a europe') !== -1) return 'MELD';
+      if (low.indexOf('europeans united for democracy') !== -1) return 'EUD';
+      if (low.indexOf('direct democracy') !== -1) return 'ADDE';
+      if (low.indexOf('alliance européenne') !== -1 || low.indexOf('national movements') !== -1) return 'AEMN';
+      if (low.indexOf('peace and freedom') !== -1) return 'APF';
+      if (low.indexOf('european alliance for freedom') !== -1) return 'EAF';
+      if (low.indexOf('indepen') !== -1) return 'IND/DEM';
+      if (low.indexOf('union for europe') !== -1) return 'UEN';
+      return e.name.split('(')[0].trim().slice(0, 14);
+    }
+
     var pool = list.filter(function(e){ return metricVal(e) > 0; });
     if (!pool.length) pool = list;
     var items = pool.map(function(e){
@@ -612,7 +678,7 @@
       return {
         id: e.id,
         label: e.name,
-        shortLabel: e.abbr || e.name.split('(')[0].trim().slice(0, 18),
+        shortLabel: partyShort(e),
         value: Math.max(1, val),
         valLabel: fmtC(val),
         accentShare: unpaidFrac,
@@ -633,8 +699,7 @@
     var pills = document.getElementById('eu-p-pills');
     if (pills) {
       pills.innerHTML = list.map(function(e){
-        var sn = e.abbr || e.name.split('(')[0].trim().slice(0, 18);
-        return '<button type="button" class="bpill' + (e.id === epSelId ? ' selected' : '') + '" data-bid="' + esc(e.id) + '">' + esc(sn) + '</button>';
+        return '<button type="button" class="bpill' + (e.id === epSelId ? ' selected' : '') + '" data-bid="' + esc(e.id) + '">' + esc(partyShort(e)) + '</button>';
       }).join('');
       arr(pills.querySelectorAll('.bpill')).forEach(function(b){
         b.addEventListener('click', function(){ epSelId = b.getAttribute('data-bid'); renderPartiesView(); });
@@ -673,40 +738,61 @@
     var yearly = P.parties_by_year || [];
     var yrBox = document.getElementById('eu-p-yearly-bars');
     if (yrBox && yearly.length) {
-      var maxY = Math.max.apply(null, yearly.map(function(y){ return y.max_awarded_eur || 0; }));
-      yrBox.innerHTML = yearly.slice(-10).reverse().map(function(y){
-        var wM = maxY ? (100 * y.max_awarded_eur / maxY) : 0;
-        var wF = maxY ? (100 * y.final_paid_eur / maxY) : 0;
-        var paidLbl = y.paid_entities === 0 ? '<span class="na">' + npTxt + '</span>' : fmtC(y.final_paid_eur);
-        return '<div style="display:grid;grid-template-columns:44px 1fr 155px;gap:8px;align-items:center;margin-bottom:5px;font-family:var(--sans);font-size:11px">' +
-          '<span style="font-family:var(--num);font-weight:700">' + y.year + '</span>' +
-          '<div style="display:flex;flex-direction:column;gap:2px">' +
-            '<div style="height:6px;background:#ece8dc;border-radius:2px;overflow:hidden"><div style="width:' + wM.toFixed(1) + '%;height:100%;background:#39434b"></div></div>' +
-            '<div style="height:6px;background:#ece8dc;border-radius:2px;overflow:hidden"><div style="width:' + wF.toFixed(1) + '%;height:100%;background:#9a2c25"></div></div>' +
-          '</div>' +
-          '<span class="n">' + fmtC(y.max_awarded_eur) + ' / ' + paidLbl + '</span>' +
-        '</div>';
+      var W = 500, H = 195, pL = 44, pR = 10, pT = 10, pB = 26;
+      var iW = W - pL - pR, iH = H - pT - pB;
+      var maxY = Math.max.apply(null, yearly.map(function(y){ return y.max_awarded_eur || 0; })) || 50e6;
+      var stepX = iW / yearly.length;
+      var bw = Math.max(4, stepX * 0.38);
+      function py(v){ return pT + iH - (Math.max(0, v || 0) / maxY) * iH; }
+      var gSvg = [0, 20e6, 40e6].map(function(v){
+        var yy = py(v).toFixed(1);
+        return '<line x1="' + pL + '" y1="' + yy + '" x2="' + (W - pR) + '" y2="' + yy + '" stroke="' + (v === 0 ? '#9c9689' : '#e6e1d3') + '" stroke-dasharray="' + (v === 0 ? 'none' : '3,3') + '"/>' +
+          '<text x="' + (pL - 6) + '" y="' + (+yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="#686d73" font-family="var(--num)">' + (v === 0 ? '€0' : ('€' + (v / 1e6) + 'm')) + '</text>';
       }).join('');
+      var bSvg = yearly.map(function(y, i){
+        var x0 = pL + i * stepX + 2;
+        var yM = py(y.max_awarded_eur), hM = Math.max(0, py(0) - yM);
+        var paid = y.paid_entities > 0 ? y.final_paid_eur : 0;
+        var yF = py(paid), hF = Math.max(0, py(0) - yF);
+        var tip = y.year + ' (' + y.entities + ' parties)\nCeiling: ' + fmtE(y.max_awarded_eur) + '\nFinal paid: ' + (y.paid_entities > 0 ? fmtE(y.final_paid_eur) : npTxt);
+        var lbl = (y.year % 5 === 0)
+          ? '<text x="' + (x0 + bw).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9.5" fill="#525558" font-family="var(--num)">' + y.year + '</text>' : '';
+        return '<rect x="' + x0.toFixed(1) + '" y="' + yM.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hM.toFixed(1) + '" fill="#39434b" rx="1"/>' +
+          (hF > 0 ? '<rect x="' + (x0 + bw).toFixed(1) + '" y="' + yF.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hF.toFixed(1) + '" fill="#9a2c25" rx="1"/>' : '') +
+          lbl +
+          '<rect x="' + (pL + i * stepX).toFixed(1) + '" y="' + pT + '" width="' + stepX.toFixed(1) + '" height="' + iH + '" fill="transparent" data-tip="' + esc(tip) + '"/>';
+      }).join('');
+      yrBox.innerHTML =
+        '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px;font-family:var(--sans);font-size:11px;color:var(--muted)">' +
+          '<span><i style="display:inline-block;width:10px;height:10px;background:#39434b;border-radius:2px;margin-right:5px"></i>' + (isNl() ? 'Maximum plafond' : 'Maximum awarded ceiling') + '</span>' +
+          '<span><i style="display:inline-block;width:10px;height:10px;background:#9a2c25;border-radius:2px;margin-right:5px"></i>' + (isNl() ? 'Definitief betaald' : 'Final paid') + '</span>' +
+        '</div>' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">' + gSvg + bSvg + '</svg>';
     }
 
     var appfBox = document.getElementById('eu-p-appf-bars');
     if (appfBox && (D.by_year || []).length) {
       var aby = D.by_year;
       var maxA = Math.max.apply(null, aby.map(function(r){ return Math.max(r.parties_contrib_eur || 0, r.parties_donations_eur || 0, r.foundations_contrib_eur || 0); }));
-      appfBox.innerHTML = aby.map(function(r){
-        var wc = maxA && r.parties_contrib_eur != null ? (100 * r.parties_contrib_eur / maxA) : 0;
-        var wd = maxA ? (100 * ((r.parties_donations_eur || 0) + (r.foundations_donations_eur || 0)) / maxA) : 0;
-        var cTxt = r.parties_contrib_eur == null ? '<span class="na">' + (isNl() ? 'alleen donaties' : 'immediate gifts only') + '</span>' : fmtC(r.parties_contrib_eur);
-        var dTot = (r.parties_donations_eur || 0) + (r.foundations_donations_eur || 0);
-        return '<div style="display:grid;grid-template-columns:44px 1fr 165px;gap:8px;align-items:center;margin-bottom:7px;font-family:var(--sans);font-size:11px">' +
-          '<span style="font-family:var(--num);font-weight:700">' + r.year + '</span>' +
-          '<div style="display:flex;flex-direction:column;gap:2px">' +
-            '<div style="height:6px;background:#ece8dc;border-radius:2px;overflow:hidden"><div style="width:' + wc.toFixed(1) + '%;height:100%;background:#2f6c6d"></div></div>' +
-            '<div style="height:6px;background:#ece8dc;border-radius:2px;overflow:hidden"><div style="width:' + wd.toFixed(1) + '%;height:100%;background:#9a2c25"></div></div>' +
-          '</div>' +
-          '<span class="n">' + cTxt + ' / ' + fmtC(dTot) + '</span>' +
-        '</div>';
-      }).join('');
+      appfBox.innerHTML =
+        '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px;font-family:var(--sans);font-size:11px;color:var(--muted)">' +
+          '<span><i style="display:inline-block;width:10px;height:10px;background:#2f6c6d;border-radius:2px;margin-right:5px"></i>' + (isNl() ? 'Lidbijdragen (partijen)' : 'Member contributions (parties)') + '</span>' +
+          '<span><i style="display:inline-block;width:10px;height:10px;background:#9a2c25;border-radius:2px;margin-right:5px"></i>' + (isNl() ? 'Gemelde donaties (partijen + stichtingen)' : 'Legal-person & annual donations') + '</span>' +
+        '</div>' +
+        aby.map(function(r){
+          var wc = maxA && r.parties_contrib_eur != null ? (100 * r.parties_contrib_eur / maxA) : 0;
+          var wd = maxA ? (100 * ((r.parties_donations_eur || 0) + (r.foundations_donations_eur || 0)) / maxA) : 0;
+          var cTxt = r.parties_contrib_eur == null ? '<span class="na">' + (isNl() ? 'alleen >€12k' : '>€12k only') + '</span>' : fmtC(r.parties_contrib_eur);
+          var dTot = (r.parties_donations_eur || 0) + (r.foundations_donations_eur || 0);
+          return '<div style="display:grid;grid-template-columns:44px 1fr 165px;gap:8px;align-items:center;margin-bottom:7px;font-family:var(--sans);font-size:11px">' +
+            '<span style="font-family:var(--num);font-weight:700">' + r.year + '</span>' +
+            '<div style="display:flex;flex-direction:column;gap:2px">' +
+              '<div style="height:6px;background:#ece8dc;border-radius:2px;overflow:hidden"><div style="width:' + wc.toFixed(1) + '%;height:100%;background:#2f6c6d"></div></div>' +
+              '<div style="height:6px;background:#ece8dc;border-radius:2px;overflow:hidden"><div style="width:' + wd.toFixed(1) + '%;height:100%;background:#9a2c25"></div></div>' +
+            '</div>' +
+            '<span class="n">' + cTxt + ' / ' + fmtC(dTot) + '</span>' +
+          '</div>';
+        }).join('');
     }
 
     var tdTbl = document.getElementById('eu-p-donors-top-table');
@@ -1091,14 +1177,30 @@
       return c.cost_mid_eur || c.declared_budget_eur || 0;
     }
 
+    var CAT_SHORT = {
+      'Companies & groups': 'Companies',
+      'Non-governmental organisations, platforms and networks and similar': 'NGOs & networks',
+      'Trade and business associations': 'Trade associations',
+      'Trade unions and professional associations': 'Trade unions',
+      'Professional consultancies': 'Consultancies',
+      'Other organisations, public or mixed entities': 'Public / mixed entities',
+      'Think tanks and research institutions': 'Think tanks',
+      'Academic institutions': 'Academic',
+      'Associations and networks of public authorities': 'Public authorities',
+      'Self-employed individuals': 'Self-employed',
+      'Law firms': 'Law firms',
+      'Organisations representing churches and religious communities': 'Churches & faith',
+      'Entities, offices or networks established by third countries': 'Third-country bodies'
+    };
+
     var items = cats.map(function(c){
       var val = catVal(c);
-      var lbl = c.category.replace(', platforms and networks and similar', '').replace(' and research institutions', ' & research').replace(' and public authorities', '');
+      var lbl = CAT_SHORT[c.category] || c.category.slice(0, 18);
       var passShare = S.total_ep_passes ? Math.min(1, (c.ep_passes || 0) / Math.max(1, c.organisations)) : 0;
       return {
         id: c.category,
         label: c.category,
-        shortLabel: lbl.slice(0, 20),
+        shortLabel: lbl,
         value: Math.max(1, val),
         valLabel: lobMetric === 'cost' ? fmtC(c.cost_mid_eur || c.declared_budget_eur) : nfInt(val),
         accentShare: Math.min(1, passShare),
@@ -1165,14 +1267,16 @@
     if (ctBox && (L.by_country || []).length) {
       var topC = L.by_country.slice(0, 14);
       var maxC = Math.max.apply(null, topC.map(function(x){ return x.organisations; }));
-      ctBox.innerHTML = topC.map(function(c){
-        var w = maxC ? (100 * c.organisations / maxC) : 0;
-        return '<div style="display:grid;grid-template-columns:120px 1fr 115px;gap:8px;align-items:center;margin-bottom:5px;font-family:var(--sans);font-size:11px">' +
-          '<span class="nw">' + esc(c.country) + '</span>' +
-          '<div style="height:6px;background:#ece8dc;border-radius:2px;overflow:hidden"><div style="width:' + w.toFixed(1) + '%;height:100%;background:#2f6c6d"></div></div>' +
-          '<span class="n">' + nfInt(c.organisations) + ' (' + nfInt(c.ep_passes) + 'p)</span>' +
-        '</div>';
-      }).join('');
+      ctBox.innerHTML =
+        '<div style="font-family:var(--sans);font-size:10.5px;color:var(--muted);margin-bottom:6px">' + (isNl() ? 'Organisaties (EP-passen tussen haakjes)' : 'Registered organisations (EP passes in parentheses)') + '</div>' +
+        topC.map(function(c){
+          var w = maxC ? (100 * c.organisations / maxC) : 0;
+          return '<div style="display:grid;grid-template-columns:120px 1fr 115px;gap:8px;align-items:center;margin-bottom:5px;font-family:var(--sans);font-size:11px">' +
+            '<span class="nw">' + esc(c.country) + '</span>' +
+            '<div style="height:6px;background:#ece8dc;border-radius:2px;overflow:hidden"><div style="width:' + w.toFixed(1) + '%;height:100%;background:#2f6c6d"></div></div>' +
+            '<span class="n">' + nfInt(c.organisations) + ' (' + nfInt(c.ep_passes) + 'p)</span>' +
+          '</div>';
+        }).join('');
     }
 
     var catSel = document.getElementById('eu-lob-cat');
@@ -1237,8 +1341,9 @@
           : ['Beneficiary', 'Country', 'City', 'Type', 'Rows', 'Primary Programme', 'Contracted (dedup.)'],
         filtered.map(function(b){
           var v = parseFloat(b.contracted_eur_deduplicated || 0);
+          var cleanName = (b.name || '').replace(/\*/g, ' · ');
           return [
-            '<b>' + esc(b.name) + '</b>',
+            '<b>' + esc(cleanName) + '</b>',
             esc(b.country || ''),
             esc(b.city || ''),
             esc(b.beneficiary_type || ''),

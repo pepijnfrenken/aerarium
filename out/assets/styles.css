@@ -1032,6 +1032,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 #eu-f-dg-table th:nth-child(2),#eu-f-prog-table th:nth-child(2){width:16%}
 #eu-f-dg-table th:nth-child(3),#eu-f-prog-table th:nth-child(3){width:24%}
 #eu-f-dg-table th,#eu-f-prog-table th{white-space:normal}
+#eu-tt-reg-table table,#eu-f-ben-table table,#eu-lob-spenders-table table,#eu-p-donors-top-table table,#eu-p-donations-table table{table-layout:fixed;width:100%}
+#eu-tt-reg-table th,#eu-f-ben-table th,#eu-lob-spenders-table th,#eu-p-donors-top-table th,#eu-p-donations-table th{white-space:normal}
+#eu-tt-reg-table td,#eu-f-ben-table td,#eu-lob-spenders-table td,#eu-p-donors-top-table td,#eu-p-donations-table td{white-space:normal;overflow-wrap:break-word;word-break:normal}
+#eu-tt-reg-table td .n,#eu-f-ben-table td .n,#eu-lob-spenders-table td .n,#eu-p-donors-top-table td .n,#eu-p-donations-table td .n{white-space:nowrap}
+#eu-tt-reg-table th:nth-child(1){width:40%}#eu-tt-reg-table th:nth-child(2){width:14%}#eu-tt-reg-table th:nth-child(3){width:9%}#eu-tt-reg-table th:nth-child(4){width:7%}#eu-tt-reg-table th:nth-child(5){width:15%}#eu-tt-reg-table th:nth-child(6){width:15%}
+#eu-f-ben-table th:nth-child(1){width:29%}#eu-f-ben-table th:nth-child(2){width:10%}#eu-f-ben-table th:nth-child(3){width:10%}#eu-f-ben-table th:nth-child(4){width:12%}#eu-f-ben-table th:nth-child(5){width:7%}#eu-f-ben-table th:nth-child(6){width:19%}#eu-f-ben-table th:nth-child(7){width:13%}
+#eu-lob-spenders-table th:nth-child(1){width:29%}#eu-lob-spenders-table th:nth-child(2){width:24%}#eu-lob-spenders-table th:nth-child(3){width:11%}#eu-lob-spenders-table th:nth-child(4){width:19%}#eu-lob-spenders-table th:nth-child(5){width:7%}#eu-lob-spenders-table th:nth-child(6){width:10%}
+#eu-p-donors-top-table th:nth-child(1){width:31%}#eu-p-donors-top-table th:nth-child(2){width:11%}#eu-p-donors-top-table th:nth-child(3){width:9%}#eu-p-donors-top-table th:nth-child(4){width:19%}#eu-p-donors-top-table th:nth-child(5){width:16%}#eu-p-donors-top-table th:nth-child(6){width:14%}
+#eu-p-donations-table th:nth-child(1){width:7%}#eu-p-donations-table th:nth-child(2){width:21%}#eu-p-donations-table th:nth-child(3){width:10%}#eu-p-donations-table th:nth-child(4){width:27%}#eu-p-donations-table th:nth-child(5){width:11%}#eu-p-donations-table th:nth-child(6){width:11%}#eu-p-donations-table th:nth-child(7){width:13%}
+.eu-ms-row{cursor:pointer;transition:background .12s ease}
+.eu-ms-row:hover{background:rgba(47,108,109,.09)!important}
 @media (max-width:920px){
   .rev-two-col,.rev-soc-grid,.rev-bridge,.rev-takeaways{grid-template-columns:1fr}
   .rev-detail-card{position:static}

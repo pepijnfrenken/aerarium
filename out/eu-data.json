@@ -15514,7 +15514,7 @@
     "annual_foundations_donations_eur": 1406420.15,
     "named_legal_donations_rows": 365,
     "named_legal_donations_total_eur": 3058158.9,
-    "distinct_named_donors": 272
+    "distinct_named_donors": 268
    },
    "by_year": [
     {
@@ -15634,16 +15634,17 @@
    ],
    "top_corporate_donors": [
     {
-     "donor": "AT&T Global Network Services Belgium Luxembourg",
+     "donor": "AT&T Global Network Services Belgium Luxembourg SPRL",
      "country": "Belgium",
-     "total_eur": 164605.0,
-     "donations": 10,
+     "total_eur": 214241.9,
+     "donations": 13,
      "recipients": [
       "ALDE",
       "ECR",
       "ELF"
      ],
      "years": [
+      2022,
       2023,
       2024,
       2025,
@@ -15690,6 +15691,21 @@
      "donations": 4,
      "recipients": [
       "ECR"
+     ],
+     "years": [
+      2023,
+      2024,
+      2025,
+      2026
+     ]
+    },
+    {
+     "donor": "European Fuel Manufacturers Association AISBL",
+     "country": "Belgium",
+     "total_eur": 72000.0,
+     "donations": 4,
+     "recipients": [
+      "ELF"
      ],
      "years": [
       2023,
@@ -15758,6 +15774,20 @@
      ]
     },
     {
+     "donor": "Open Society European Policy Institute",
+     "country": "Belgium",
+     "total_eur": 54000.0,
+     "donations": 3,
+     "recipients": [
+      "FEPS",
+      "GEF"
+     ],
+     "years": [
+      2023,
+      2024
+     ]
+    },
+    {
      "donor": "Vodafone Belgium NV",
      "country": "Belgium",
      "total_eur": 53000.0,
@@ -15784,20 +15814,6 @@
       2023,
       2025,
       2026
-     ]
-    },
-    {
-     "donor": "AT&T Global Network Services Belgium Luxembourg SPRL",
-     "country": "Belgium",
-     "total_eur": 49636.9,
-     "donations": 3,
-     "recipients": [
-      "ALDE",
-      "ECR"
-     ],
-     "years": [
-      2022,
-      2023
      ]
     },
     {
@@ -15870,32 +15886,6 @@
      ]
     },
     {
-     "donor": "Open Society European Policy Institute",
-     "country": "Belgium",
-     "total_eur": 36000.0,
-     "donations": 2,
-     "recipients": [
-      "FEPS",
-      "GEF"
-     ],
-     "years": [
-      2023
-     ]
-    },
-    {
-     "donor": "European Fuel Manufacturers Association AISBL",
-     "country": "Belgium",
-     "total_eur": 36000.0,
-     "donations": 2,
-     "recipients": [
-      "ELF"
-     ],
-     "years": [
-      2023,
-      2024
-     ]
-    },
-    {
      "donor": "Bristol-Myers Squibb Belgium, S.A",
      "country": "Belgium",
      "total_eur": 36000.0,
@@ -15906,19 +15896,6 @@
      "years": [
       2024,
       2025
-     ]
-    },
-    {
-     "donor": "European Fuel Manufacturers Association",
-     "country": "Belgium",
-     "total_eur": 36000.0,
-     "donations": 2,
-     "recipients": [
-      "ELF"
-     ],
-     "years": [
-      2025,
-      2026
      ]
     },
     {
@@ -15989,6 +15966,21 @@
      ]
     },
     {
+     "donor": "Jubilee Campaign Nederland",
+     "country": "Netherlands",
+     "total_eur": 25000.0,
+     "donations": 4,
+     "recipients": [
+      "ECPP",
+      "Sallux"
+     ],
+     "years": [
+      2022,
+      2023,
+      2024
+     ]
+    },
+    {
      "donor": "Facebook Belgium",
      "country": "Belgium",
      "total_eur": 24000.0,
@@ -16053,20 +16045,6 @@
      ],
      "years": [
       2022,
-      2024
-     ]
-    },
-    {
-     "donor": "Stichting Jubilee Campaign Nederland",
-     "country": "Netherlands",
-     "total_eur": 20000.0,
-     "donations": 3,
-     "recipients": [
-      "ECPP",
-      "Sallux"
-     ],
-     "years": [
-      2023,
       2024
      ]
     },
@@ -16178,6 +16156,30 @@
      "years": [
       2023
      ]
+    },
+    {
+     "donor": "European Biodiesel Board EBB ASS INT",
+     "country": "Belgium",
+     "total_eur": 18000.0,
+     "donations": 1,
+     "recipients": [
+      "ALDE"
+     ],
+     "years": [
+      2023
+     ]
+    },
+    {
+     "donor": "Vodafone Belgium S.A",
+     "country": "Belgium",
+     "total_eur": 18000.0,
+     "donations": 1,
+     "recipients": [
+      "ALDE"
+     ],
+     "years": [
+      2023
+     ]
     }
    ],
    "donors_by_country": [
@@ -16185,7 +16187,7 @@
      "country": "Belgium",
      "total_eur": 1175079.2,
      "donations": 89,
-     "distinct_donors": 53
+     "distinct_donors": 50
     },
     {
      "country": "France",
@@ -16233,7 +16235,7 @@
      "country": "Netherlands",
      "total_eur": 69989.53,
      "donations": 21,
-     "distinct_donors": 17
+     "distinct_donors": 16
     },
     {
      "country": "Czechia",
@@ -20547,10 +20549,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Banking and financial services",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -20573,10 +20575,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Budget",
+      "Climate action",
+      "Digital economy and society"
      ]
     },
     {
@@ -20611,10 +20613,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Borders and security",
+      "Budget",
+      "Business and industry"
      ]
     },
     {
@@ -20632,10 +20634,10 @@
      "ep_passes": 6,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Borders and security",
+      "Budget",
+      "Business and industry"
      ]
     },
     {
@@ -20653,10 +20655,10 @@
      "ep_passes": 6,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -20683,10 +20685,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -20721,10 +20723,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Business and industry",
+      "Climate action",
+      "Energy",
+      "Environment"
      ]
     },
     {
@@ -20742,10 +20744,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Borders and security",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -20763,10 +20765,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Budget",
+      "Climate action",
+      "Consumers"
      ]
     },
     {
@@ -20784,10 +20786,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Banking and financial services",
+      "Borders and security",
+      "Budget"
      ]
     },
     {
@@ -20805,10 +20807,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Banking and financial services",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -20826,10 +20828,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Business and industry",
+      "Climate action",
+      "Communication",
+      "Competition"
      ]
     },
     {
@@ -20847,10 +20849,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Communication",
+      "Culture",
+      "Digital economy and society",
+      "Education and training"
      ]
     },
     {
@@ -20889,10 +20891,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Business and industry",
+      "Climate action",
+      "Digital economy and society",
+      "Education and training"
      ]
     },
     {
@@ -20910,10 +20912,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Budget",
+      "Business and industry",
+      "Competition",
+      "Consumers"
      ]
     },
     {
@@ -20931,10 +20933,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Culture",
+      "Culture and media",
+      "Education and training",
+      "External relations"
      ]
     },
     {
@@ -20952,10 +20954,10 @@
      "ep_passes": 4,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Budget",
+      "Climate action",
+      "Communication",
+      "Culture"
      ]
     },
     {
@@ -20978,10 +20980,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -21016,10 +21018,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Business and industry",
+      "Climate action",
+      "Communication"
      ]
     },
     {
@@ -21037,10 +21039,10 @@
      "ep_passes": 4,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "External relations",
+      "Foreign affairs and security policy",
+      "Justice and fundamental rights",
+      "Research and innovation"
      ]
     },
     {
@@ -21058,10 +21060,10 @@
      "ep_passes": 4,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Business and industry",
+      "Climate action",
+      "Digital economy and society",
+      "Energy"
      ]
     },
     {
@@ -21079,10 +21081,10 @@
      "ep_passes": 4,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Education and training",
+      "Justice and fundamental rights",
+      "Public health",
+      "Research and innovation"
      ]
     },
     {
@@ -21113,10 +21115,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Banking and financial services",
+      "Budget",
+      "Business and industry"
      ]
     },
     {
@@ -21134,10 +21136,10 @@
      "ep_passes": 3,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Borders and security",
+      "Budget",
+      "Business and industry"
      ]
     },
     {
@@ -21155,10 +21157,10 @@
      "ep_passes": 3,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Business and industry",
+      "Communication",
+      "Culture and media"
      ]
     }
    ],
@@ -21178,10 +21180,10 @@
      "ep_passes": 0,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Borders and security",
+      "Budget",
+      "Climate action"
      ]
     },
     {
@@ -21208,10 +21210,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -21234,10 +21236,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -21276,10 +21278,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Budget",
+      "Business and industry",
+      "Climate action",
+      "Digital economy and society"
      ]
     },
     {
@@ -21314,10 +21316,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -21352,10 +21354,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Budget",
+      "Competition",
+      "Digital economy and society",
+      "Economy, finance and the euro"
      ]
     },
     {
@@ -21390,10 +21392,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Business and industry",
+      "Climate action",
+      "Communication"
      ]
     },
     {
@@ -21416,9 +21418,9 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      ""
+      "Budget",
+      "International co-operation and development",
+      "Research and innovation"
      ]
     },
     {
@@ -21441,10 +21443,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Climate action",
+      "Consumers",
+      "Energy"
      ]
     },
     {
@@ -21483,10 +21485,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -21525,10 +21527,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Climate action",
+      "Communication",
+      "Culture",
+      "Culture and media"
      ]
     },
     {
@@ -21567,10 +21569,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Climate action",
+      "Communication",
+      "Digital economy and society"
      ]
     },
     {
@@ -21605,10 +21607,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Climate action",
+      "Consumers",
+      "Digital economy and society"
      ]
     },
     {
@@ -21647,10 +21649,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Climate action",
+      "Energy",
+      "Environment",
+      "European neighbourhood policy"
      ]
     },
     {
@@ -21668,10 +21670,10 @@
      "ep_passes": 0,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Climate action",
+      "Education and training",
+      "Environment"
      ]
     },
     {
@@ -21706,10 +21708,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Business and industry",
+      "Climate action",
+      "Competition",
+      "Digital economy and society"
      ]
     },
     {
@@ -21732,10 +21734,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -21758,7 +21760,7 @@
       }
      ],
      "interests": [
-      ""
+      "Research and innovation"
      ]
     },
     {
@@ -21776,10 +21778,10 @@
      "ep_passes": 0,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Banking and financial services",
+      "Borders and security",
+      "Business and industry"
      ]
     },
     {
@@ -21802,10 +21804,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Climate action",
+      "Environment",
+      "Research and innovation"
      ]
     },
     {
@@ -21828,10 +21830,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Budget",
+      "Climate action",
+      "Digital economy and society"
      ]
     },
     {
@@ -21862,10 +21864,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -21883,10 +21885,10 @@
      "ep_passes": 0,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Banking and financial services",
+      "Borders and security",
+      "Budget"
      ]
     },
     {
@@ -21925,10 +21927,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -21955,7 +21957,7 @@
       }
      ],
      "interests": [
-      ""
+      "Research and innovation"
      ]
     }
    ],
@@ -21988,10 +21990,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Banking and financial services",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -22014,10 +22016,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Budget",
+      "Climate action",
+      "Digital economy and society"
      ]
     },
     {
@@ -22052,10 +22054,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Borders and security",
+      "Budget",
+      "Business and industry"
      ]
     },
     {
@@ -22073,10 +22075,10 @@
      "ep_passes": 6,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Borders and security",
+      "Budget",
+      "Business and industry"
      ]
     },
     {
@@ -22094,10 +22096,10 @@
      "ep_passes": 6,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -22124,10 +22126,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -22162,10 +22164,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Business and industry",
+      "Climate action",
+      "Energy",
+      "Environment"
      ]
     },
     {
@@ -22183,10 +22185,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Borders and security",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -22204,10 +22206,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Budget",
+      "Climate action",
+      "Consumers"
      ]
     },
     {
@@ -22225,10 +22227,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Banking and financial services",
+      "Borders and security",
+      "Budget"
      ]
     },
     {
@@ -22246,10 +22248,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Banking and financial services",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -22267,10 +22269,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Business and industry",
+      "Climate action",
+      "Communication",
+      "Competition"
      ]
     },
     {
@@ -22288,10 +22290,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Communication",
+      "Culture",
+      "Digital economy and society",
+      "Education and training"
      ]
     },
     {
@@ -22330,10 +22332,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Business and industry",
+      "Climate action",
+      "Digital economy and society",
+      "Education and training"
      ]
     },
     {
@@ -22351,10 +22353,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Budget",
+      "Business and industry",
+      "Competition",
+      "Consumers"
      ]
     },
     {
@@ -22372,10 +22374,10 @@
      "ep_passes": 5,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Culture",
+      "Culture and media",
+      "Education and training",
+      "External relations"
      ]
     },
     {
@@ -22393,10 +22395,10 @@
      "ep_passes": 4,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Budget",
+      "Climate action",
+      "Communication",
+      "Culture"
      ]
     },
     {
@@ -22419,10 +22421,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -22457,10 +22459,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Business and industry",
+      "Climate action",
+      "Communication"
      ]
     },
     {
@@ -22478,10 +22480,10 @@
      "ep_passes": 4,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "External relations",
+      "Foreign affairs and security policy",
+      "Justice and fundamental rights",
+      "Research and innovation"
      ]
     },
     {
@@ -22499,10 +22501,10 @@
      "ep_passes": 4,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Business and industry",
+      "Climate action",
+      "Digital economy and society",
+      "Energy"
      ]
     },
     {
@@ -22520,10 +22522,10 @@
      "ep_passes": 4,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Education and training",
+      "Justice and fundamental rights",
+      "Public health",
+      "Research and innovation"
      ]
     },
     {
@@ -22554,10 +22556,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Banking and financial services",
+      "Budget",
+      "Business and industry"
      ]
     },
     {
@@ -22575,10 +22577,10 @@
      "ep_passes": 3,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Borders and security",
+      "Budget",
+      "Business and industry"
      ]
     },
     {
@@ -22596,10 +22598,10 @@
      "ep_passes": 3,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Business and industry",
+      "Communication",
+      "Culture and media"
      ]
     },
     {
@@ -22617,10 +22619,10 @@
      "ep_passes": 0,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Borders and security",
+      "Budget",
+      "Climate action"
      ]
     },
     {
@@ -22659,10 +22661,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Budget",
+      "Business and industry",
+      "Climate action",
+      "Digital economy and society"
      ]
     },
     {
@@ -22697,10 +22699,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -22735,10 +22737,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Budget",
+      "Competition",
+      "Digital economy and society",
+      "Economy, finance and the euro"
      ]
     },
     {
@@ -22761,9 +22763,9 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      ""
+      "Budget",
+      "International co-operation and development",
+      "Research and innovation"
      ]
     },
     {
@@ -22786,10 +22788,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Climate action",
+      "Consumers",
+      "Energy"
      ]
     },
     {
@@ -22828,10 +22830,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -22870,10 +22872,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Climate action",
+      "Communication",
+      "Culture",
+      "Culture and media"
      ]
     },
     {
@@ -22912,10 +22914,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Climate action",
+      "Communication",
+      "Digital economy and society"
      ]
     },
     {
@@ -22950,10 +22952,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Climate action",
+      "Consumers",
+      "Digital economy and society"
      ]
     },
     {
@@ -22992,10 +22994,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Climate action",
+      "Energy",
+      "Environment",
+      "European neighbourhood policy"
      ]
     },
     {
@@ -23013,10 +23015,10 @@
      "ep_passes": 0,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Climate action",
+      "Education and training",
+      "Environment"
      ]
     },
     {
@@ -23051,10 +23053,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Business and industry",
+      "Climate action",
+      "Competition",
+      "Digital economy and society"
      ]
     },
     {
@@ -23077,10 +23079,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -23103,7 +23105,7 @@
       }
      ],
      "interests": [
-      ""
+      "Research and innovation"
      ]
     },
     {
@@ -23121,10 +23123,10 @@
      "ep_passes": 0,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Banking and financial services",
+      "Borders and security",
+      "Business and industry"
      ]
     },
     {
@@ -23147,10 +23149,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Climate action",
+      "Environment",
+      "Research and innovation"
      ]
     },
     {
@@ -23181,10 +23183,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Borders and security",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -23202,10 +23204,10 @@
      "ep_passes": 0,
      "top_contributors": [],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Banking and financial services",
+      "Borders and security",
+      "Budget"
      ]
     },
     {
@@ -23244,10 +23246,10 @@
       }
      ],
      "interests": [
-      "",
-      "",
-      "",
-      ""
+      "Agriculture and rural development",
+      "Budget",
+      "Business and industry",
+      "Climate action"
      ]
     },
     {
@@ -23274,7 +23276,7 @@
       }
      ],
      "interests": [
-      ""
+      "Research and innovation"
      ]
     }
    ]
@@ -23663,8 +23665,104 @@
   ],
   "by_policy_interest": [
    {
-    "interest": "",
-    "organisations": 167864
+    "interest": "Environment",
+    "organisations": 9397
+   },
+   {
+    "interest": "Research and innovation",
+    "organisations": 8763
+   },
+   {
+    "interest": "Climate action",
+    "organisations": 8361
+   },
+   {
+    "interest": "Business and industry",
+    "organisations": 7942
+   },
+   {
+    "interest": "Digital economy and society",
+    "organisations": 7312
+   },
+   {
+    "interest": "Energy",
+    "organisations": 6744
+   },
+   {
+    "interest": "Single market",
+    "organisations": 5885
+   },
+   {
+    "interest": "Competition",
+    "organisations": 5624
+   },
+   {
+    "interest": "Trade",
+    "organisations": 5567
+   },
+   {
+    "interest": "International co-operation and development",
+    "organisations": 5365
+   },
+   {
+    "interest": "Education and training",
+    "organisations": 5260
+   },
+   {
+    "interest": "Economy, finance and the euro",
+    "organisations": 4807
+   },
+   {
+    "interest": "Consumers",
+    "organisations": 4782
+   },
+   {
+    "interest": "Public health",
+    "organisations": 4752
+   },
+   {
+    "interest": "Transport",
+    "organisations": 4466
+   },
+   {
+    "interest": "Employment and social affairs",
+    "organisations": 4326
+   },
+   {
+    "interest": "Justice and fundamental rights",
+    "organisations": 4178
+   },
+   {
+    "interest": "Agriculture and rural development",
+    "organisations": 4029
+   },
+   {
+    "interest": "Taxation",
+    "organisations": 3977
+   },
+   {
+    "interest": "Food safety",
+    "organisations": 3579
+   },
+   {
+    "interest": "External relations",
+    "organisations": 3569
+   },
+   {
+    "interest": "Foreign affairs and security policy",
+    "organisations": 3509
+   },
+   {
+    "interest": "Regional policy",
+    "organisations": 3454
+   },
+   {
+    "interest": "Trans-European Networks",
+    "organisations": 3426
+   },
+   {
+    "interest": "Institutional affairs",
+    "organisations": 3311
    }
   ],
   "top_spenders": [
@@ -23682,10 +23780,10 @@
     "ep_passes": 13,
     "eu_grants_eur": 76877.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Borders and security",
+     "Business and industry",
+     "Climate action",
+     "Competition"
     ]
    },
    {
@@ -23702,10 +23800,10 @@
     "ep_passes": 6,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Banking and financial services",
+     "Borders and security",
+     "Business and industry",
+     "Climate action"
     ]
    },
    {
@@ -23722,10 +23820,10 @@
     "ep_passes": 0,
     "eu_grants_eur": 16000000.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Climate action",
+     "Culture",
+     "Culture and media",
+     "Digital economy and society"
     ]
    },
    {
@@ -23742,10 +23840,10 @@
     "ep_passes": 0,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Banking and financial services",
+     "Climate action",
+     "Energy",
+     "Environment"
     ]
    },
    {
@@ -23762,7 +23860,7 @@
     "ep_passes": 0,
     "eu_grants_eur": 1271222.0,
     "interests": [
-     ""
+     "Business and industry"
     ]
    },
    {
@@ -23779,10 +23877,10 @@
     "ep_passes": 13,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Banking and financial services",
+     "Budget",
+     "Business and industry",
+     "Climate action"
     ]
    },
    {
@@ -23799,10 +23897,10 @@
     "ep_passes": 5,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Banking and financial services",
+     "Business and industry",
+     "Climate action",
+     "Communication"
     ]
    },
    {
@@ -23819,10 +23917,10 @@
     "ep_passes": 9,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Banking and financial services",
+     "Borders and security",
+     "Budget",
+     "Business and industry"
     ]
    },
    {
@@ -23839,10 +23937,10 @@
     "ep_passes": 27,
     "eu_grants_eur": 556884.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Banking and financial services",
+     "Budget",
+     "Business and industry",
+     "Climate action"
     ]
    },
    {
@@ -23859,10 +23957,10 @@
     "ep_passes": 26,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Agriculture and rural development",
+     "Banking and financial services",
+     "Borders and security",
+     "Budget"
     ]
    },
    {
@@ -23879,10 +23977,10 @@
     "ep_passes": 12,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Budget",
+     "Business and industry",
+     "Climate action",
+     "Competition"
     ]
    },
    {
@@ -23899,10 +23997,10 @@
     "ep_passes": 9,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Banking and financial services",
+     "Business and industry",
+     "Climate action",
+     "Competition"
     ]
    },
    {
@@ -23919,10 +24017,10 @@
     "ep_passes": 7,
     "eu_grants_eur": 285000.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Agriculture and rural development",
+     "Banking and financial services",
+     "Business and industry",
+     "Climate action"
     ]
    },
    {
@@ -23939,10 +24037,10 @@
     "ep_passes": 0,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Banking and financial services",
+     "Budget",
+     "Climate action",
+     "Competition"
     ]
    },
    {
@@ -23959,10 +24057,10 @@
     "ep_passes": 16,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Banking and financial services",
+     "Business and industry",
+     "Climate action",
+     "Communication"
     ]
    },
    {
@@ -23979,10 +24077,10 @@
     "ep_passes": 13,
     "eu_grants_eur": 74000.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Business and industry",
+     "Climate action",
+     "Competition",
+     "Consumers"
     ]
    },
    {
@@ -23999,10 +24097,10 @@
     "ep_passes": 0,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Agriculture and rural development",
+     "Borders and security",
+     "Business and industry",
+     "Climate action"
     ]
    },
    {
@@ -24019,9 +24117,9 @@
     "ep_passes": 0,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     ""
+     "Energy",
+     "Environment",
+     "Research and innovation"
     ]
    },
    {
@@ -24038,10 +24136,10 @@
     "ep_passes": 0,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Agriculture and rural development",
+     "Business and industry",
+     "Competition",
+     "Digital economy and society"
     ]
    },
    {
@@ -24058,10 +24156,10 @@
     "ep_passes": 0,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Business and industry",
+     "Communication",
+     "Education and training",
+     "Environment"
     ]
    },
    {
@@ -24078,10 +24176,10 @@
     "ep_passes": 15,
     "eu_grants_eur": 2699109.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Agriculture and rural development",
+     "Banking and financial services",
+     "Budget",
+     "Business and industry"
     ]
    },
    {
@@ -24098,10 +24196,10 @@
     "ep_passes": 13,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Business and industry",
+     "Climate action",
+     "Competition",
+     "Consumers"
     ]
    },
    {
@@ -24118,10 +24216,10 @@
     "ep_passes": 9,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Banking and financial services",
+     "Budget",
+     "Business and industry",
+     "Climate action"
     ]
    },
    {
@@ -24138,10 +24236,10 @@
     "ep_passes": 6,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Agriculture and rural development",
+     "Borders and security",
+     "Business and industry",
+     "Climate action"
     ]
    },
    {
@@ -24158,10 +24256,10 @@
     "ep_passes": 6,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Budget",
+     "Business and industry",
+     "Climate action",
+     "Economy, finance and the euro"
     ]
    },
    {
@@ -24178,10 +24276,10 @@
     "ep_passes": 3,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Borders and security",
+     "Business and industry",
+     "Communication",
+     "Competition"
     ]
    },
    {
@@ -24198,10 +24296,10 @@
     "ep_passes": 14,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Business and industry",
+     "Communication",
+     "Competition",
+     "Consumers"
     ]
    },
    {
@@ -24218,10 +24316,10 @@
     "ep_passes": 14,
     "eu_grants_eur": 662590.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Borders and security",
+     "Budget",
+     "Business and industry",
+     "Climate action"
     ]
    },
    {
@@ -24238,10 +24336,10 @@
     "ep_passes": 12,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Business and industry",
+     "Climate action",
+     "Competition",
+     "Customs"
     ]
    },
    {
@@ -24258,10 +24356,10 @@
     "ep_passes": 8,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Budget",
+     "Business and industry",
+     "Climate action",
+     "Communication"
     ]
    },
    {
@@ -24278,10 +24376,10 @@
     "ep_passes": 6,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Business and industry",
+     "Climate action",
+     "Competition",
+     "Economy, finance and the euro"
     ]
    },
    {
@@ -24298,10 +24396,10 @@
     "ep_passes": 0,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Agriculture and rural development",
+     "Banking and financial services",
+     "Borders and security",
+     "Budget"
     ]
    },
    {
@@ -24318,10 +24416,10 @@
     "ep_passes": 23,
     "eu_grants_eur": 788089.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Banking and financial services",
+     "Borders and security",
+     "Budget",
+     "Business and industry"
     ]
    },
    {
@@ -24338,10 +24436,10 @@
     "ep_passes": 15,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Banking and financial services",
+     "Budget",
+     "Business and industry",
+     "Climate action"
     ]
    },
    {
@@ -24358,10 +24456,10 @@
     "ep_passes": 10,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Agriculture and rural development",
+     "Borders and security",
+     "Budget",
+     "Business and industry"
     ]
    },
    {
@@ -24378,10 +24476,10 @@
     "ep_passes": 9,
     "eu_grants_eur": 2329500.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Budget",
+     "Business and industry",
+     "Climate action",
+     "Communication"
     ]
    },
    {
@@ -24398,10 +24496,10 @@
     "ep_passes": 8,
     "eu_grants_eur": 8615238.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Banking and financial services",
+     "Budget",
+     "Business and industry",
+     "Climate action"
     ]
    },
    {
@@ -24418,10 +24516,10 @@
     "ep_passes": 6,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Agriculture and rural development",
+     "Borders and security",
+     "Budget",
+     "Business and industry"
     ]
    },
    {
@@ -24438,10 +24536,10 @@
     "ep_passes": 4,
     "eu_grants_eur": 0.0,
     "interests": [
-     "",
-     "",
-     "",
-     ""
+     "Banking and financial services",
+     "Borders and security",
+     "Business and industry",
+     "Competition"
     ]
    },
    {
@@ -24458,8 +24556,8 @@
     "ep_passes": 0,
     "eu_grants_eur": 625686.0,
     "interests": [
-     "",
-     ""
+     "Digital economy and society",
+     "Economy, finance and the euro"
     ]
    }
   ],

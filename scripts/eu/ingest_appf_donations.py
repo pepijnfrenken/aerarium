@@ -149,7 +149,11 @@ def norm_donor(name: str) -> str:
 
 def donor_group_key(name: str) -> str:
     s = norm_donor(name).lower()
-    s = re.sub(r"\b(?:bvba|bv/srl|srl|nv|sa|s\.a\.|sarl|gmbh|ag|inc\.?|ltd\.?|llc)\b", "", s)
+    s = re.sub(
+        r"\b(?:bvba|bv/srl|srl|sprl|aisbl|asbl|vzw|stichting|nv|bv|sa|s\.a\.|sarl|s\.a\.r\.l\.?|s\.r\.l\.?|gmbh|e\.v\.|ag|inc\.?|ltd\.?|llc)\b",
+        "",
+        s,
+    )
     s = re.sub(r"\s+", " ", s).strip(" ,.-")
     return s
 
