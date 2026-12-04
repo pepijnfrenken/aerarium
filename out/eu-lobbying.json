@@ -1,0 +1,4417 @@
+{
+ "generated_by": "scripts/eu/ingest_transparency_register.py",
+ "sources": {
+  "organisations": {
+   "title": "EU Transparency Register organisations",
+   "url": "https://data.europa.eu/data-management/store/api/data/sg/01M323JV693WY8VP2989DA0ZR2",
+   "licence": "CC BY 4.0 (European Commission / data.europa.eu)",
+   "export_date": "2026-06-30T20:00:00.071+00:00",
+   "sha256": "12a49b9ad5afa48723d9f2d3b5300580ec7a3fb5a999b11ca16061e74b7adc11"
+  },
+  "accredited_persons": {
+   "title": "Accredited persons for access to the European Parliament",
+   "url": "https://transparency-register.europa.eu/odplastaccreditedxml_en",
+   "licence": "CC BY 4.0 (Joint Transparency Register Secretariat)",
+   "export_date": "2026-12-03T21:01:53.917+00:00",
+   "sha256": "e6a458fef7e7d65c392b49ffd4da4eea032b96723f9b28e23303b1173fa9995d"
+  }
+ },
+ "privacy_note": "Organisation-level export only; street addresses, postcodes, phones, and individual lobbyist names are omitted.",
+ "summary": {
+  "total_organisations": 17424,
+  "total_ep_passes": 8958,
+  "orgs_with_ep_passes": 3194,
+  "total_fte": 69626.0,
+  "declared_cost_min_eur": 1735385000.0,
+  "declared_cost_mid_eur": 2060875217.0,
+  "ngo_declared_budget_eur": 1260275197843.0,
+  "orgs_declaring_eu_grants": 3628,
+  "declared_eu_grants_eur": 278071190448.0,
+  "declared_grants_excl_single_outlier_eur": 18331784068.0,
+  "grant_outliers": [
+   {
+    "id": "07483302972-25",
+    "name": "Diakonie Deutschland",
+    "category": "Non-governmental organisations, platforms and networks and similar",
+    "country": "Germany",
+    "declared_grants_eur": 259739406380.0
+   },
+   {
+    "id": "764184537594-67",
+    "name": "SAFRAN",
+    "category": "Companies & groups",
+    "country": "France",
+    "declared_grants_eur": 3077570817.0
+   },
+   {
+    "id": "149485823580-08",
+    "name": "Administrador de Infraestructuras Ferroviarias",
+    "category": "Other organisations, public or mixed entities",
+    "country": "Spain",
+    "declared_grants_eur": 1264879957.0
+   }
+  ]
+ },
+ "by_category": [
+  {
+   "category": "Companies & groups",
+   "organisations": 5226,
+   "fte": 15618.0,
+   "ep_passes": 2007,
+   "cost_min_eur": 733900000.0,
+   "cost_mid_eur": 866330512.5,
+   "declared_budget_eur": 5235289399.0,
+   "eu_grants_eur": 7796388276.0
+  },
+  {
+   "category": "Non-governmental organisations, platforms and networks and similar",
+   "organisations": 4702,
+   "fte": 20641.0,
+   "ep_passes": 2219,
+   "cost_min_eur": 155595000.0,
+   "cost_mid_eur": 185182044.5,
+   "declared_budget_eur": 74213598133.0,
+   "eu_grants_eur": 262131909038.0
+  },
+  {
+   "category": "Trade and business associations",
+   "organisations": 2987,
+   "fte": 11718.0,
+   "ep_passes": 2077,
+   "cost_min_eur": 519815000.0,
+   "cost_mid_eur": 607608753.5,
+   "declared_budget_eur": 12679537.0,
+   "eu_grants_eur": 182500199.0
+  },
+  {
+   "category": "Trade unions and professional associations",
+   "organisations": 1109,
+   "fte": 6421.0,
+   "ep_passes": 441,
+   "cost_min_eur": 97150000.0,
+   "cost_mid_eur": 121519588.5,
+   "declared_budget_eur": 210547186.0,
+   "eu_grants_eur": 100707112.0
+  },
+  {
+   "category": "Professional consultancies",
+   "organisations": 780,
+   "fte": 3658.0,
+   "ep_passes": 1281,
+   "cost_min_eur": 105340000.0,
+   "cost_mid_eur": 128332230.5,
+   "declared_budget_eur": 14485103.0,
+   "eu_grants_eur": 30339278.0
+  },
+  {
+   "category": "Other organisations, public or mixed entities",
+   "organisations": 750,
+   "fte": 3113.0,
+   "ep_passes": 152,
+   "cost_min_eur": 60295000.0,
+   "cost_mid_eur": 71669838.5,
+   "declared_budget_eur": 1005968228118.0,
+   "eu_grants_eur": 2430694867.0
+  },
+  {
+   "category": "Think tanks and research institutions",
+   "organisations": 746,
+   "fte": 4211.0,
+   "ep_passes": 267,
+   "cost_min_eur": 14675000.0,
+   "cost_mid_eur": 18502442.0,
+   "declared_budget_eur": 34002886769.0,
+   "eu_grants_eur": 1807565481.0
+  },
+  {
+   "category": "Academic institutions",
+   "organisations": 479,
+   "fte": 2198.0,
+   "ep_passes": 89,
+   "cost_min_eur": 12755000.0,
+   "cost_mid_eur": 14339977.5,
+   "declared_budget_eur": 136426927756.0,
+   "eu_grants_eur": 3532907286.0
+  },
+  {
+   "category": "Associations and networks of public authorities",
+   "organisations": 237,
+   "fte": 1088.0,
+   "ep_passes": 129,
+   "cost_min_eur": 14010000.0,
+   "cost_mid_eur": 17439943.5,
+   "declared_budget_eur": 1752515849.0,
+   "eu_grants_eur": 50141771.0
+  },
+  {
+   "category": "Self-employed individuals",
+   "organisations": 226,
+   "fte": 285.0,
+   "ep_passes": 49,
+   "cost_min_eur": 6510000.0,
+   "cost_mid_eur": 10824935.5,
+   "declared_budget_eur": 203312.0,
+   "eu_grants_eur": 68492.0
+  },
+  {
+   "category": "Law firms",
+   "organisations": 120,
+   "fte": 404.0,
+   "ep_passes": 29,
+   "cost_min_eur": 13030000.0,
+   "cost_mid_eur": 16502455.0,
+   "declared_budget_eur": 150000.0,
+   "eu_grants_eur": 711875.0
+  },
+  {
+   "category": "Organisations representing churches and religious communities",
+   "organisations": 58,
+   "fte": 243.0,
+   "ep_passes": 87,
+   "cost_min_eur": 1910000.0,
+   "cost_mid_eur": 2172496.0,
+   "declared_budget_eur": 682546681.0,
+   "eu_grants_eur": 5789411.0
+  },
+  {
+   "category": "Entities, offices or networks established by third countries",
+   "organisations": 4,
+   "fte": 28.0,
+   "ep_passes": 2,
+   "cost_min_eur": 400000.0,
+   "cost_mid_eur": 449999.5,
+   "declared_budget_eur": 1755140000.0,
+   "eu_grants_eur": 1296490.0
+  }
+ ],
+ "by_country": [
+  {
+   "country": "Belgium",
+   "organisations": 2737,
+   "ep_passes": 3997,
+   "cost_min_eur": 430430000.0,
+   "cost_mid_eur": 496561723.5
+  },
+  {
+   "country": "Germany",
+   "organisations": 2149,
+   "ep_passes": 885,
+   "cost_min_eur": 232575000.0,
+   "cost_mid_eur": 273981882.5
+  },
+  {
+   "country": "France",
+   "organisations": 1633,
+   "ep_passes": 666,
+   "cost_min_eur": 142805000.0,
+   "cost_mid_eur": 171022044.0
+  },
+  {
+   "country": "Italy",
+   "organisations": 1125,
+   "ep_passes": 471,
+   "cost_min_eur": 67245000.0,
+   "cost_mid_eur": 84299710.5
+  },
+  {
+   "country": "Spain",
+   "organisations": 1083,
+   "ep_passes": 212,
+   "cost_min_eur": 79070000.0,
+   "cost_mid_eur": 98344672.5
+  },
+  {
+   "country": "Netherlands",
+   "organisations": 1037,
+   "ep_passes": 392,
+   "cost_min_eur": 82235000.0,
+   "cost_mid_eur": 99899739.5
+  },
+  {
+   "country": "United Kingdom",
+   "organisations": 946,
+   "ep_passes": 445,
+   "cost_min_eur": 96940000.0,
+   "cost_mid_eur": 115712248.5
+  },
+  {
+   "country": "United States",
+   "organisations": 879,
+   "ep_passes": 472,
+   "cost_min_eur": 147105000.0,
+   "cost_mid_eur": 170517227.5
+  },
+  {
+   "country": "Sweden",
+   "organisations": 409,
+   "ep_passes": 142,
+   "cost_min_eur": 43980000.0,
+   "cost_mid_eur": 51914880.5
+  },
+  {
+   "country": "Finland",
+   "organisations": 400,
+   "ep_passes": 142,
+   "cost_min_eur": 25550000.0,
+   "cost_mid_eur": 31797386.5
+  },
+  {
+   "country": "Austria",
+   "organisations": 386,
+   "ep_passes": 79,
+   "cost_min_eur": 24185000.0,
+   "cost_mid_eur": 30024903.5
+  },
+  {
+   "country": "Poland",
+   "organisations": 374,
+   "ep_passes": 78,
+   "cost_min_eur": 31940000.0,
+   "cost_mid_eur": 37674904.5
+  },
+  {
+   "country": "Switzerland",
+   "organisations": 366,
+   "ep_passes": 177,
+   "cost_min_eur": 54305000.0,
+   "cost_mid_eur": 62504891.0
+  },
+  {
+   "country": "Denmark",
+   "organisations": 321,
+   "ep_passes": 134,
+   "cost_min_eur": 31075000.0,
+   "cost_mid_eur": 37147405.5
+  },
+  {
+   "country": "Ireland",
+   "organisations": 318,
+   "ep_passes": 120,
+   "cost_min_eur": 42145000.0,
+   "cost_mid_eur": 48307416.5
+  },
+  {
+   "country": "Romania",
+   "organisations": 261,
+   "ep_passes": 16,
+   "cost_min_eur": 10220000.0,
+   "cost_mid_eur": 13252438.0
+  },
+  {
+   "country": "Portugal",
+   "organisations": 260,
+   "ep_passes": 35,
+   "cost_min_eur": 18150000.0,
+   "cost_mid_eur": 22852426.0
+  },
+  {
+   "country": "Greece",
+   "organisations": 226,
+   "ep_passes": 13,
+   "cost_min_eur": 12360000.0,
+   "cost_mid_eur": 15497449.0
+  },
+  {
+   "country": "Czech Republic",
+   "organisations": 208,
+   "ep_passes": 41,
+   "cost_min_eur": 7905000.0,
+   "cost_mid_eur": 10597447.0
+  },
+  {
+   "country": "Hungary",
+   "organisations": 155,
+   "ep_passes": 18,
+   "cost_min_eur": 8195000.0,
+   "cost_mid_eur": 10682460.5
+  },
+  {
+   "country": "Norway",
+   "organisations": 147,
+   "ep_passes": 69,
+   "cost_min_eur": 12135000.0,
+   "cost_mid_eur": 14739954.5
+  },
+  {
+   "country": "Bulgaria",
+   "organisations": 134,
+   "ep_passes": 2,
+   "cost_min_eur": 5460000.0,
+   "cost_mid_eur": 7032467.5
+  },
+  {
+   "country": "Luxembourg",
+   "organisations": 121,
+   "ep_passes": 67,
+   "cost_min_eur": 29260000.0,
+   "cost_mid_eur": 32359964.0
+  },
+  {
+   "country": "Slovakia",
+   "organisations": 120,
+   "ep_passes": 4,
+   "cost_min_eur": 4255000.0,
+   "cost_mid_eur": 5564971.5
+  },
+  {
+   "country": "Croatia",
+   "organisations": 114,
+   "ep_passes": 8,
+   "cost_min_eur": 2575000.0,
+   "cost_mid_eur": 3719973.5
+  },
+  {
+   "country": "Ukraine",
+   "organisations": 104,
+   "ep_passes": 9,
+   "cost_min_eur": 7260000.0,
+   "cost_mid_eur": 8344980.5
+  },
+  {
+   "country": "Lithuania",
+   "organisations": 100,
+   "ep_passes": 5,
+   "cost_min_eur": 4390000.0,
+   "cost_mid_eur": 5712474.5
+  },
+  {
+   "country": "Estonia",
+   "organisations": 99,
+   "ep_passes": 8,
+   "cost_min_eur": 6420000.0,
+   "cost_mid_eur": 7914977.5
+  },
+  {
+   "country": "Slovenia",
+   "organisations": 94,
+   "ep_passes": 25,
+   "cost_min_eur": 3445000.0,
+   "cost_mid_eur": 4482479.5
+  },
+  {
+   "country": "Canada",
+   "organisations": 92,
+   "ep_passes": 8,
+   "cost_min_eur": 4690000.0,
+   "cost_mid_eur": 6137474.5
+  }
+ ],
+ "by_policy_interest": [
+  {
+   "interest": "",
+   "organisations": 167864
+  }
+ ],
+ "top_spenders": [
+  {
+   "id": "64879142323-90",
+   "name": "CEFIC - European Chemical Industry Council",
+   "acronym": "Cefic",
+   "category": "Trade and business associations",
+   "country": "Belgium",
+   "city": "Brussels",
+   "cost_min_eur": 10000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 10000000.0,
+   "fte": 99.0,
+   "ep_passes": 13,
+   "eu_grants_eur": 76877.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "28666427835-74",
+   "name": "Meta Platforms Ireland Limited and its various subsidiaries",
+   "acronym": null,
+   "category": "Companies & groups",
+   "country": "Ireland",
+   "city": "Dublin",
+   "cost_min_eur": 10000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 10000000.0,
+   "fte": 44.0,
+   "ep_passes": 6,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "455076325447-19",
+   "name": "TUMO Center for Creative Technologies",
+   "acronym": "TUMO",
+   "category": "Non-governmental organisations, platforms and networks and similar",
+   "country": "Armenia",
+   "city": "Yerevan",
+   "cost_min_eur": 10000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 10000000.0,
+   "fte": 18.0,
+   "ep_passes": 0,
+   "eu_grants_eur": 16000000.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "621015197613-26",
+   "name": "GOPA-Tech GmbH",
+   "acronym": null,
+   "category": "Companies & groups",
+   "country": "Germany",
+   "city": "Bad Homburg v.d.H",
+   "cost_min_eur": 10000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 10000000.0,
+   "fte": 3.0,
+   "ep_passes": 0,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "8630271103981-12",
+   "name": "INFINITE ORBITS",
+   "acronym": null,
+   "category": "Companies & groups",
+   "country": "France",
+   "city": "TOULOUSE",
+   "cost_min_eur": 10000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 10000000.0,
+   "fte": 1.0,
+   "ep_passes": 0,
+   "eu_grants_eur": 1271222.0,
+   "interests": [
+    ""
+   ]
+  },
+  {
+   "id": "366117914426-10",
+   "name": "Amazon Europe Core SARL",
+   "acronym": null,
+   "category": "Companies & groups",
+   "country": "Luxembourg",
+   "city": "Luxembourg",
+   "cost_min_eur": 9000000.0,
+   "cost_max_eur": 9999999.0,
+   "cost_mid_eur": 9499999.5,
+   "fte": 55.0,
+   "ep_passes": 13,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "588327811384-96",
+   "name": "Apple Inc.",
+   "acronym": null,
+   "category": "Companies & groups",
+   "country": "United States",
+   "city": "Cupertino, California",
+   "cost_min_eur": 8000000.0,
+   "cost_max_eur": 8999999.0,
+   "cost_mid_eur": 8499999.5,
+   "fte": 28.0,
+   "ep_passes": 5,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "0801162959-21",
+   "name": "Microsoft Corporation",
+   "acronym": null,
+   "category": "Companies & groups",
+   "country": "United States",
+   "city": "Redmond",
+   "cost_min_eur": 7000000.0,
+   "cost_max_eur": 7999999.0,
+   "cost_mid_eur": 7499999.5,
+   "fte": 15.0,
+   "ep_passes": 9,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "3978240953-79",
+   "name": "BUSINESSEUROPE",
+   "acronym": null,
+   "category": "Trade and business associations",
+   "country": "Belgium",
+   "city": "Brussels",
+   "cost_min_eur": 6000000.0,
+   "cost_max_eur": 6499999.0,
+   "cost_mid_eur": 6249999.5,
+   "fte": 31.0,
+   "ep_passes": 27,
+   "eu_grants_eur": 556884.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "33213703459-54",
+   "name": "Insurance Europe",
+   "acronym": "Insurance Europe",
+   "category": "Trade and business associations",
+   "country": "Belgium",
+   "city": "Bruxelles",
+   "cost_min_eur": 6000000.0,
+   "cost_max_eur": 6499999.0,
+   "cost_mid_eur": 6249999.5,
+   "fte": 35.0,
+   "ep_passes": 26,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "38526121292-88",
+   "name": "European Federation of Pharmaceutical Industries and Associations",
+   "acronym": "EFPIA",
+   "category": "Trade and business associations",
+   "country": "Luxembourg",
+   "city": "Luxembourg",
+   "cost_min_eur": 6000000.0,
+   "cost_max_eur": 6499999.0,
+   "cost_mid_eur": 6249999.5,
+   "fte": 34.0,
+   "ep_passes": 12,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "65110063986-76",
+   "name": "Association for Financial Markets in Europe",
+   "acronym": "AFME",
+   "category": "Trade and business associations",
+   "country": "United Kingdom",
+   "city": "London",
+   "cost_min_eur": 6000000.0,
+   "cost_max_eur": 6499999.0,
+   "cost_mid_eur": 6249999.5,
+   "fte": 48.0,
+   "ep_passes": 9,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "3523776801-85",
+   "name": "Bayer AG",
+   "acronym": null,
+   "category": "Companies & groups",
+   "country": "Germany",
+   "city": "Leverkusen",
+   "cost_min_eur": 6000000.0,
+   "cost_max_eur": 6499999.0,
+   "cost_mid_eur": 6249999.5,
+   "fte": 66.0,
+   "ep_passes": 7,
+   "eu_grants_eur": 285000.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "288119192442-46",
+   "name": "EUROFI",
+   "acronym": "EUROFI",
+   "category": "Non-governmental organisations, platforms and networks and similar",
+   "country": "France",
+   "city": "PARIS",
+   "cost_min_eur": 6000000.0,
+   "cost_max_eur": 6499999.0,
+   "cost_mid_eur": 6249999.5,
+   "fte": 5.0,
+   "ep_passes": 0,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "03181945560-59",
+   "name": "Google Ireland Limited and its affiliates",
+   "acronym": null,
+   "category": "Companies & groups",
+   "country": "Ireland",
+   "city": "Dublin 4",
+   "cost_min_eur": 5500000.0,
+   "cost_max_eur": 5999999.0,
+   "cost_mid_eur": 5749999.5,
+   "fte": 29.0,
+   "ep_passes": 16,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "0649790813-47",
+   "name": "Association des Constructeurs Européens d'Automobiles",
+   "acronym": "ACEA",
+   "category": "Trade and business associations",
+   "country": "Belgium",
+   "city": "Brussels",
+   "cost_min_eur": 5500000.0,
+   "cost_max_eur": 5999999.0,
+   "cost_mid_eur": 5749999.5,
+   "fte": 28.0,
+   "ep_passes": 13,
+   "eu_grants_eur": 74000.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "547393443282-22",
+   "name": "Avfall Sverige",
+   "acronym": null,
+   "category": "Trade and business associations",
+   "country": "Sweden",
+   "city": "Malmö",
+   "cost_min_eur": 5500000.0,
+   "cost_max_eur": 5999999.0,
+   "cost_mid_eur": 5749999.5,
+   "fte": 4.0,
+   "ep_passes": 0,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "192427141993-97",
+   "name": "Instytut Techniki Górniczej KOMAG",
+   "acronym": "ITG KOMAG",
+   "category": "Academic institutions",
+   "country": "Poland",
+   "city": "Gliwice",
+   "cost_min_eur": 5500000.0,
+   "cost_max_eur": 5999999.0,
+   "cost_mid_eur": 5749999.5,
+   "fte": 1.0,
+   "ep_passes": 0,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "202330629376-87",
+   "name": "Związek Rzemiosła Polskiego",
+   "acronym": "ZRP",
+   "category": "Trade and business associations",
+   "country": "Poland",
+   "city": "Warszawa",
+   "cost_min_eur": 5000000.0,
+   "cost_max_eur": 5499999.0,
+   "cost_mid_eur": 5249999.5,
+   "fte": 4.0,
+   "ep_passes": 0,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "495352153084-18",
+   "name": "ARTERIUM LTD",
+   "acronym": null,
+   "category": "Companies & groups",
+   "country": "Ukraine",
+   "city": "Kyiv",
+   "cost_min_eur": 5000000.0,
+   "cost_max_eur": 5499999.0,
+   "cost_mid_eur": 5249999.5,
+   "fte": 3.0,
+   "ep_passes": 0,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "7410939793-88",
+   "name": "BASF SE",
+   "acronym": null,
+   "category": "Companies & groups",
+   "country": "Germany",
+   "city": "Ludwigshafen",
+   "cost_min_eur": 4500000.0,
+   "cost_max_eur": 4999999.0,
+   "cost_mid_eur": 4749999.5,
+   "fte": 80.0,
+   "ep_passes": 15,
+   "eu_grants_eur": 2699109.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "26207914726-42",
+   "name": "FuelsEurope",
+   "acronym": "FuelsEurope",
+   "category": "Trade and business associations",
+   "country": "Belgium",
+   "city": "Brussels",
+   "cost_min_eur": 4500000.0,
+   "cost_max_eur": 4999999.0,
+   "cost_mid_eur": 4749999.5,
+   "fte": 20.0,
+   "ep_passes": 13,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "77659588648-75",
+   "name": "Hydrogen Europe",
+   "acronym": "HE",
+   "category": "Trade and business associations",
+   "country": "Belgium",
+   "city": "Brussels",
+   "cost_min_eur": 4500000.0,
+   "cost_max_eur": 4999999.0,
+   "cost_mid_eur": 4749999.5,
+   "fte": 32.0,
+   "ep_passes": 9,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "15423437054-40",
+   "name": "Verband der Chemischen Industrie e.V.",
+   "acronym": "VCI",
+   "category": "Trade and business associations",
+   "country": "Germany",
+   "city": "Frankfurt am Main",
+   "cost_min_eur": 4500000.0,
+   "cost_max_eur": 4999999.0,
+   "cost_mid_eur": 4749999.5,
+   "fte": 75.0,
+   "ep_passes": 6,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "05032108616-26",
+   "name": "Shell Companies",
+   "acronym": "Shell",
+   "category": "Companies & groups",
+   "country": "United Kingdom",
+   "city": "London",
+   "cost_min_eur": 4500000.0,
+   "cost_max_eur": 4999999.0,
+   "cost_mid_eur": 4749999.5,
+   "fte": 18.0,
+   "ep_passes": 6,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "00358442856-45",
+   "name": "QUALCOMM Incorporated",
+   "acronym": "QCOM (NASDAQ)",
+   "category": "Companies & groups",
+   "country": "United States",
+   "city": "San Diego",
+   "cost_min_eur": 4500000.0,
+   "cost_max_eur": 4999999.0,
+   "cost_mid_eur": 4749999.5,
+   "fte": 6.0,
+   "ep_passes": 3,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "4722660838-23",
+   "name": "European Banking Federation",
+   "acronym": "EBF",
+   "category": "Trade and business associations",
+   "country": "Belgium",
+   "city": "Brussels",
+   "cost_min_eur": 4000000.0,
+   "cost_max_eur": 4499999.0,
+   "cost_mid_eur": 4249999.5,
+   "fte": 28.0,
+   "ep_passes": 14,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "12493392840-79",
+   "name": "Eurocities",
+   "acronym": null,
+   "category": "Non-governmental organisations, platforms and networks and similar",
+   "country": "Belgium",
+   "city": "Bruxelles",
+   "cost_min_eur": 4000000.0,
+   "cost_max_eur": 4499999.0,
+   "cost_mid_eur": 4249999.5,
+   "fte": 20.0,
+   "ep_passes": 14,
+   "eu_grants_eur": 662590.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "22400601191-42",
+   "name": "Deutsche Industrie- und Handelskammer",
+   "acronym": "DIHK",
+   "category": "Other organisations, public or mixed entities",
+   "country": "Germany",
+   "city": "Berlin",
+   "cost_min_eur": 4000000.0,
+   "cost_max_eur": 4499999.0,
+   "cost_mid_eur": 4249999.5,
+   "fte": 81.0,
+   "ep_passes": 12,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "454264611835-56",
+   "name": "Plastics Europe",
+   "acronym": null,
+   "category": "Trade and business associations",
+   "country": "Belgium",
+   "city": "Brussels",
+   "cost_min_eur": 4000000.0,
+   "cost_max_eur": 4499999.0,
+   "cost_mid_eur": 4249999.5,
+   "fte": 36.0,
+   "ep_passes": 8,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "0745650927-75",
+   "name": "ExxonMobil Petroleum & Chemical",
+   "acronym": "EMPC",
+   "category": "Companies & groups",
+   "country": "Belgium",
+   "city": "Machelen",
+   "cost_min_eur": 4000000.0,
+   "cost_max_eur": 4499999.0,
+   "cost_mid_eur": 4249999.5,
+   "fte": 12.0,
+   "ep_passes": 6,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "1050635104589-41",
+   "name": "Instant News Services",
+   "acronym": "INS",
+   "category": "Other organisations, public or mixed entities",
+   "country": "Belgium",
+   "city": "Bruxelles",
+   "cost_min_eur": 4000000.0,
+   "cost_max_eur": 4499999.0,
+   "cost_mid_eur": 4249999.5,
+   "fte": 10.0,
+   "ep_passes": 0,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "64270747023-20",
+   "name": "DIGITALEUROPE",
+   "acronym": null,
+   "category": "Trade and business associations",
+   "country": "Belgium",
+   "city": "Brussels",
+   "cost_min_eur": 3500000.0,
+   "cost_max_eur": 3999999.0,
+   "cost_mid_eur": 3749999.5,
+   "fte": 39.0,
+   "ep_passes": 23,
+   "eu_grants_eur": 788089.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "1771817758-48",
+   "name": "Bundesverband der Deutschen Industrie e.V.",
+   "acronym": "BDI",
+   "category": "Trade and business associations",
+   "country": "Germany",
+   "city": "Berlin",
+   "cost_min_eur": 3500000.0,
+   "cost_max_eur": 3999999.0,
+   "cost_mid_eur": 3749999.5,
+   "fte": 45.0,
+   "ep_passes": 15,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "2427500988-58",
+   "name": "British American Tobacco",
+   "acronym": "BAT",
+   "category": "Companies & groups",
+   "country": "United Kingdom",
+   "city": "London",
+   "cost_min_eur": 3500000.0,
+   "cost_max_eur": 3999999.0,
+   "cost_mid_eur": 3749999.5,
+   "fte": 15.0,
+   "ep_passes": 10,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "40471017282-57",
+   "name": "Samsung Electronics Europe",
+   "acronym": null,
+   "category": "Companies & groups",
+   "country": "United Kingdom",
+   "city": "Surrey",
+   "cost_min_eur": 3500000.0,
+   "cost_max_eur": 3999999.0,
+   "cost_mid_eur": 3749999.5,
+   "fte": 13.0,
+   "ep_passes": 9,
+   "eu_grants_eur": 2329500.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "4266797770-31",
+   "name": "Siemens AG",
+   "acronym": "SAG",
+   "category": "Companies & groups",
+   "country": "Germany",
+   "city": "München",
+   "cost_min_eur": 3500000.0,
+   "cost_max_eur": 3999999.0,
+   "cost_mid_eur": 3749999.5,
+   "fte": 13.0,
+   "ep_passes": 8,
+   "eu_grants_eur": 8615238.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "20457441380-38",
+   "name": "BDEW Bundesverband der Energie- und Wasserwirtschaft e. V.",
+   "acronym": "BDEW",
+   "category": "Trade and business associations",
+   "country": "Germany",
+   "city": "Berlin",
+   "cost_min_eur": 3500000.0,
+   "cost_max_eur": 3999999.0,
+   "cost_mid_eur": 3749999.5,
+   "fte": 24.0,
+   "ep_passes": 6,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "09245221105-30",
+   "name": "Fédération bancaire française",
+   "acronym": "FBF",
+   "category": "Trade and business associations",
+   "country": "France",
+   "city": "Paris",
+   "cost_min_eur": 3500000.0,
+   "cost_max_eur": 3999999.0,
+   "cost_mid_eur": 3749999.5,
+   "fte": 37.0,
+   "ep_passes": 4,
+   "eu_grants_eur": 0.0,
+   "interests": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "362533298667-27",
+   "name": "ORI MARTIN SPA",
+   "acronym": null,
+   "category": "Companies & groups",
+   "country": "Italy",
+   "city": "Brescia",
+   "cost_min_eur": 3500000.0,
+   "cost_max_eur": 3999999.0,
+   "cost_mid_eur": 3749999.5,
+   "fte": 2.0,
+   "ep_passes": 0,
+   "eu_grants_eur": 625686.0,
+   "interests": [
+    "",
+    ""
+   ]
+  }
+ ],
+ "top_consultancies": [
+  {
+   "id": "668939195362-59",
+   "name": "Eurasia Group Ltd.",
+   "acronym": null,
+   "category": "Professional consultancies",
+   "country": "United States",
+   "cost_min_eur": 1750000.0,
+   "cost_max_eur": 1999999.0,
+   "cost_mid_eur": 1874999.5,
+   "fte": 1.0,
+   "ep_passes": 0
+  },
+  {
+   "id": "85679286747-21",
+   "name": "Acumen Public Affairs",
+   "acronym": null,
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 70.0,
+   "ep_passes": 68
+  },
+  {
+   "id": "56047191389-84",
+   "name": "Fleishman-Hillard",
+   "acronym": null,
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 85.0,
+   "ep_passes": 55
+  },
+  {
+   "id": "165838227131-07",
+   "name": "Rud Pedersen Brussels",
+   "acronym": "Rud Pedersen",
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 77.0,
+   "ep_passes": 42
+  },
+  {
+   "id": "58746194306-23",
+   "name": "FIPRA International SRL",
+   "acronym": "FIPRA",
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 75.0,
+   "ep_passes": 41
+  },
+  {
+   "id": "7028457765-59",
+   "name": "DGA Group Europe SA",
+   "acronym": null,
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 73.0,
+   "ep_passes": 40
+  },
+  {
+   "id": "29896393398-67",
+   "name": "FTI Consulting Belgium",
+   "acronym": null,
+   "category": "Professional consultancies",
+   "country": "United States",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 89.0,
+   "ep_passes": 37
+  },
+  {
+   "id": "522122412613-18",
+   "name": "NOVE",
+   "acronym": "NOVE",
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 33.0,
+   "ep_passes": 33
+  },
+  {
+   "id": "1078390517-54",
+   "name": "Kreab Worldwide",
+   "acronym": null,
+   "category": "Professional consultancies",
+   "country": "Sweden",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 50.0,
+   "ep_passes": 30
+  },
+  {
+   "id": "718251720163-42",
+   "name": "Flint Europe",
+   "acronym": null,
+   "category": "Professional consultancies",
+   "country": "United Kingdom",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 39.0,
+   "ep_passes": 29
+  },
+  {
+   "id": "81995781088-41",
+   "name": "APCO Worldwide",
+   "acronym": null,
+   "category": "Professional consultancies",
+   "country": "United States",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 62.0,
+   "ep_passes": 28
+  },
+  {
+   "id": "9155503593-86",
+   "name": "Burson Cohn & Wolfe SRL",
+   "acronym": "BCW",
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 47.0,
+   "ep_passes": 28
+  },
+  {
+   "id": "642553231622-95",
+   "name": "FGS Global (Belgium) BV",
+   "acronym": null,
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 40.0,
+   "ep_passes": 26
+  },
+  {
+   "id": "5067624792-06",
+   "name": "logos public affairs",
+   "acronym": "logos",
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 26.0,
+   "ep_passes": 26
+  },
+  {
+   "id": "54210841652-13",
+   "name": "Forward Global",
+   "acronym": null,
+   "category": "Professional consultancies",
+   "country": "France",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 25.0,
+   "ep_passes": 21
+  },
+  {
+   "id": "96530144280-28",
+   "name": "RPP Group",
+   "acronym": "RPP Group",
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 38.0,
+   "ep_passes": 21
+  },
+  {
+   "id": "884060637263-03",
+   "name": "Hanbury Strategy and Communications Limited",
+   "acronym": null,
+   "category": "Professional consultancies",
+   "country": "United Kingdom",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 25.0,
+   "ep_passes": 20
+  },
+  {
+   "id": "925995939257-35",
+   "name": "#SustainablePublicAffairs",
+   "acronym": "#SustainablePA",
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 23.0,
+   "ep_passes": 19
+  },
+  {
+   "id": "556944435357-74",
+   "name": "Fourtold",
+   "acronym": "Fourtold",
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 23.0,
+   "ep_passes": 17
+  },
+  {
+   "id": "26255464458-25",
+   "name": "Brunswick Group Limited srl",
+   "acronym": "BG",
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 30.0,
+   "ep_passes": 15
+  },
+  {
+   "id": "91124993695-29",
+   "name": "Teneo Brussels",
+   "acronym": null,
+   "category": "Professional consultancies",
+   "country": "United States",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 24.0,
+   "ep_passes": 14
+  },
+  {
+   "id": "88742028087-64",
+   "name": "Aula Europe",
+   "acronym": "Aula",
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 13.0,
+   "ep_passes": 13
+  },
+  {
+   "id": "31367501249-92",
+   "name": "EPPA SA",
+   "acronym": null,
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 35.0,
+   "ep_passes": 13
+  },
+  {
+   "id": "27867672607-85",
+   "name": "Kellen",
+   "acronym": null,
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 15.0,
+   "ep_passes": 13
+  },
+  {
+   "id": "34863197284-43",
+   "name": "Political Intelligence Brussels",
+   "acronym": "PI Brussels",
+   "category": "Professional consultancies",
+   "country": "Belgium",
+   "cost_min_eur": 1000000.0,
+   "cost_max_eur": null,
+   "cost_mid_eur": 1000000.0,
+   "fte": 29.0,
+   "ep_passes": 13
+  }
+ ],
+ "think_tanks": {
+  "summary": {
+   "organisations": 746,
+   "fte": 4211.0,
+   "ep_passes": 267,
+   "cost_min_eur": 14675000.0,
+   "cost_mid_eur": 18502442.0,
+   "declared_budget_eur": 34002886769.0,
+   "eu_grants_eur": 1807565481.0,
+   "orgs_with_eu_grants": 269
+  },
+  "by_country": [
+   {
+    "country": "Belgium",
+    "organisations": 112,
+    "ep_passes": 120,
+    "eu_grants_eur": 239439220.0,
+    "declared_budget_eur": 2277088467.0
+   },
+   {
+    "country": "Germany",
+    "organisations": 107,
+    "ep_passes": 41,
+    "eu_grants_eur": 249656359.0,
+    "declared_budget_eur": 9178440625.0
+   },
+   {
+    "country": "France",
+    "organisations": 64,
+    "ep_passes": 21,
+    "eu_grants_eur": 462492264.0,
+    "declared_budget_eur": 10206206567.0
+   },
+   {
+    "country": "Italy",
+    "organisations": 60,
+    "ep_passes": 12,
+    "eu_grants_eur": 59168643.0,
+    "declared_budget_eur": 1480199337.0
+   },
+   {
+    "country": "Spain",
+    "organisations": 51,
+    "ep_passes": 6,
+    "eu_grants_eur": 250398269.0,
+    "declared_budget_eur": 1834251387.0
+   },
+   {
+    "country": "United States",
+    "organisations": 44,
+    "ep_passes": 9,
+    "eu_grants_eur": 1468497.0,
+    "declared_budget_eur": 852016800.0
+   },
+   {
+    "country": "United Kingdom",
+    "organisations": 42,
+    "ep_passes": 26,
+    "eu_grants_eur": 2001965.0,
+    "declared_budget_eur": 1926172844.0
+   },
+   {
+    "country": "Netherlands",
+    "organisations": 37,
+    "ep_passes": 8,
+    "eu_grants_eur": 335046839.0,
+    "declared_budget_eur": 1704649560.0
+   },
+   {
+    "country": "Austria",
+    "organisations": 29,
+    "ep_passes": 0,
+    "eu_grants_eur": 40222310.0,
+    "declared_budget_eur": 956071859.0
+   },
+   {
+    "country": "Poland",
+    "organisations": 24,
+    "ep_passes": 2,
+    "eu_grants_eur": 4759913.0,
+    "declared_budget_eur": 166363667.0
+   },
+   {
+    "country": "Finland",
+    "organisations": 15,
+    "ep_passes": 1,
+    "eu_grants_eur": 20948115.0,
+    "declared_budget_eur": 1564642849.0
+   },
+   {
+    "country": "Sweden",
+    "organisations": 14,
+    "ep_passes": 4,
+    "eu_grants_eur": 29207802.0,
+    "declared_budget_eur": 473511856.0
+   },
+   {
+    "country": "Denmark",
+    "organisations": 11,
+    "ep_passes": 2,
+    "eu_grants_eur": 1710601.0,
+    "declared_budget_eur": 290620879.0
+   },
+   {
+    "country": "Ukraine",
+    "organisations": 11,
+    "ep_passes": 1,
+    "eu_grants_eur": 2924716.0,
+    "declared_budget_eur": 15316173.0
+   },
+   {
+    "country": "Czech Republic",
+    "organisations": 10,
+    "ep_passes": 3,
+    "eu_grants_eur": 1431904.0,
+    "declared_budget_eur": 50432810.0
+   },
+   {
+    "country": "Hungary",
+    "organisations": 10,
+    "ep_passes": 0,
+    "eu_grants_eur": 4676021.0,
+    "declared_budget_eur": 133668431.0
+   },
+   {
+    "country": "Switzerland",
+    "organisations": 10,
+    "ep_passes": 2,
+    "eu_grants_eur": 5646978.0,
+    "declared_budget_eur": 26234907.0
+   },
+   {
+    "country": "Romania",
+    "organisations": 10,
+    "ep_passes": 0,
+    "eu_grants_eur": 5198074.0,
+    "declared_budget_eur": 20270268.0
+   },
+   {
+    "country": "Portugal",
+    "organisations": 9,
+    "ep_passes": 2,
+    "eu_grants_eur": 22814246.0,
+    "declared_budget_eur": 46731248.0
+   },
+   {
+    "country": "Greece",
+    "organisations": 7,
+    "ep_passes": 0,
+    "eu_grants_eur": 31269205.0,
+    "declared_budget_eur": 107921162.0
+   }
+  ],
+  "top_by_access": [
+   {
+    "id": "07783117686-61",
+    "name": "Third Generation Environmentalism Ltd",
+    "acronym": "E3G",
+    "country": "United Kingdom",
+    "city": "London",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 16300000.0,
+    "eu_grants_eur": 0.0,
+    "fte": 29.0,
+    "ep_passes": 14,
+    "top_contributors": [
+     {
+      "name": "CHILDRENS INVESTMENT FUND FOUNDATION",
+      "amount_eur": 3653920.0
+     },
+     {
+      "name": "SEQUOIA 'WELLSPRING'",
+      "amount_eur": 2727695.0
+     },
+     {
+      "name": "EUROPEAN CLIMATE FOUNDATION",
+      "amount_eur": 2217308.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "823171519707-31",
+    "name": "The German Marshall Fund of the United States - The Transatlantic Foundation",
+    "acronym": "GMF - TF",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 36267000.0,
+    "eu_grants_eur": 14163008.0,
+    "fte": 7.0,
+    "ep_passes": 8,
+    "top_contributors": [
+     {
+      "name": "United States Agency for International Development",
+      "amount_eur": 4358952.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "35124436517-75",
+    "name": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.",
+    "acronym": "FhG",
+    "country": "Germany",
+    "city": "München",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 3563000000.0,
+    "eu_grants_eur": 0.0,
+    "fte": 9.0,
+    "ep_passes": 6,
+    "top_contributors": [
+     {
+      "name": "Öffentliche Projekterträge BMBF, BMWK, Sonst. Bundesressorts, Länder, Sonstige",
+      "amount_eur": 1295000000.0
+     },
+     {
+      "name": "Industrie",
+      "amount_eur": 867000000.0
+     },
+     {
+      "name": "Grundfinanzierung Bund",
+      "amount_eur": 848000000.0
+     },
+     {
+      "name": "Öffentliche Projekterträge EU",
+      "amount_eur": 144000000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "492644015170-55",
+    "name": "PubAffairsBruxelles ASBL",
+    "acronym": "PABXL",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 261000.0,
+    "eu_grants_eur": 0.0,
+    "fte": 9.0,
+    "ep_passes": 6,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "73792436593-97",
+    "name": "Helmholtz-Gemeinschaft Deutscher Forschungszentren e.V.",
+    "acronym": "Helmholtz",
+    "country": "Germany",
+    "city": "Bonn",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 10480402.0,
+    "eu_grants_eur": 0.0,
+    "fte": 8.0,
+    "ep_passes": 6,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "921611151686-18",
+    "name": "Agencia Estatal Consejo Superior de Investigaciones Científicas",
+    "acronym": "CSIC",
+    "country": "Spain",
+    "city": "Madrid",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 1267536775.0,
+    "eu_grants_eur": 169395748.0,
+    "fte": 6.0,
+    "ep_passes": 6,
+    "top_contributors": [
+     {
+      "name": "Transferencias corrientes del Estado (AGE)",
+      "amount_eur": 451790223.0
+     },
+     {
+      "name": "Transferencias de capital del Estado (AGE)",
+      "amount_eur": 136257244.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "367232347335-43",
+    "name": "Energy and Climate Policy and Innovation Council e.V.",
+    "acronym": "EPICO",
+    "country": "Germany",
+    "city": "Berlin",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 952584.0,
+    "eu_grants_eur": 0.0,
+    "fte": 6.0,
+    "ep_passes": 6,
+    "top_contributors": [
+     {
+      "name": "European Climate Foundation",
+      "amount_eur": 714909.0
+     },
+     {
+      "name": "Breakthrough Energy Foundation",
+      "amount_eur": 199675.0
+     },
+     {
+      "name": "GASCADE Gastransport GmbH",
+      "amount_eur": 27000.0
+     },
+     {
+      "name": "heimatwurzeln e.V.",
+      "amount_eur": 11000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "48626096030-87",
+    "name": "SINTEF AS",
+    "acronym": "SINTEF",
+    "country": "Norway",
+    "city": "Trondheim",
+    "cost_min_eur": 500000.0,
+    "cost_max_eur": 599999.0,
+    "cost_mid_eur": 549999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 0.0,
+    "fte": 8.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "961826727268-04",
+    "name": "Farm Europe",
+    "acronym": "FE",
+    "country": "Belgium",
+    "city": "Bruxelles",
+    "cost_min_eur": 400000.0,
+    "cost_max_eur": 499999.0,
+    "cost_mid_eur": 449999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 0.0,
+    "fte": 7.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "080362721653-38",
+    "name": "European Policy Information Center",
+    "acronym": "EPICENTER",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": 100000.0,
+    "cost_max_eur": 199999.0,
+    "cost_mid_eur": 149999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 0.0,
+    "fte": 6.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "01995086879-32",
+    "name": "Confrontations Europe",
+    "acronym": null,
+    "country": "France",
+    "city": "Paris",
+    "cost_min_eur": 0.0,
+    "cost_max_eur": 19999.0,
+    "cost_mid_eur": 9999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 0.0,
+    "fte": 9.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "015271191850-18",
+    "name": "Centre on Regulation in Europe",
+    "acronym": "CERRE",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 3168767.0,
+    "eu_grants_eur": 0.0,
+    "fte": 15.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "494832735094-65",
+    "name": "Foundation on European Citizens’ Rights, Involvement and Trust",
+    "acronym": "ECIT Foundation",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 15783.0,
+    "eu_grants_eur": 5000.0,
+    "fte": 11.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "992618013978-09",
+    "name": "EuroTech Universities Alliance",
+    "acronym": "EuroTech",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 576000.0,
+    "eu_grants_eur": 0.0,
+    "fte": 9.0,
+    "ep_passes": 5,
+    "top_contributors": [
+     {
+      "name": "Technical University of Denmark",
+      "amount_eur": 96000.0
+     },
+     {
+      "name": "Technical University of Munich",
+      "amount_eur": 96000.0
+     },
+     {
+      "name": "Technion Israel Institute of Technology",
+      "amount_eur": 96000.0
+     },
+     {
+      "name": "École polytechnique fédérale de Lausanne",
+      "amount_eur": 96000.0
+     },
+     {
+      "name": "Eindhoven University of Technology",
+      "amount_eur": 96000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "324755991524-44",
+    "name": "OpenForum Europe",
+    "acronym": "OFE",
+    "country": "Belgium",
+    "city": "Bruxelles",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 1033313.0,
+    "eu_grants_eur": 663880.0,
+    "fte": 8.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "987601944127-81",
+    "name": "International Organisation to Preserve Human Rights",
+    "acronym": "IOPHR",
+    "country": "United Kingdom",
+    "city": "London",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 7925.0,
+    "eu_grants_eur": 0.0,
+    "fte": 6.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "131102911606-68",
+    "name": "ThinkYoung",
+    "acronym": "TY",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": 10000.0,
+    "cost_max_eur": 24999.0,
+    "cost_mid_eur": 17499.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 0.0,
+    "fte": 5.0,
+    "ep_passes": 4,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "52774696782-43",
+    "name": "Commissariat à l'Energie atomique et aux énergies alternatives",
+    "acronym": "CEA",
+    "country": "France",
+    "city": "Paris",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 2555030000.0,
+    "eu_grants_eur": 164900000.0,
+    "fte": 42.0,
+    "ep_passes": 4,
+    "top_contributors": [
+     {
+      "name": "Etat Français (direct et via des opérateurs : ANR, Bpifrance,..)",
+      "amount_eur": 2390130000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "21280626733-05",
+    "name": "Deutsches Zentrum für Luft- und Raumfahrt e.V.",
+    "acronym": "DLR",
+    "country": "Germany",
+    "city": "Köln",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 1601400000.0,
+    "eu_grants_eur": 70900000.0,
+    "fte": 29.0,
+    "ep_passes": 4,
+    "top_contributors": [
+     {
+      "name": "Bund vertreten durch deutsche Ministerien",
+      "amount_eur": 1248300000.0
+     },
+     {
+      "name": "Bundesländer",
+      "amount_eur": 147200000.0
+     },
+     {
+      "name": "Europäische Union",
+      "amount_eur": 70900000.0
+     },
+     {
+      "name": "European Space Agency (ESA)",
+      "amount_eur": 65800000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "3662358103078-25",
+    "name": "The European Center for Populism Studies",
+    "acronym": "ECPS",
+    "country": "Belgium",
+    "city": "Bruxelles",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 306203002.0,
+    "eu_grants_eur": 260000.0,
+    "fte": 9.0,
+    "ep_passes": 4,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "12971262634-76",
+    "name": "European Road Transport Telematics Implementation Coordination Organisation-Intelligent Transport Systems & Services Europe",
+    "acronym": "ERTICO-ITS Europe",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 6791477.0,
+    "eu_grants_eur": 0.0,
+    "fte": 7.0,
+    "ep_passes": 4,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "93555467379-80",
+    "name": "Institut Européen de Bioéthique-European Institute of Bioethics",
+    "acronym": "IEB-EIB",
+    "country": "Belgium",
+    "city": "Bruxelles",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 209328.0,
+    "eu_grants_eur": 0.0,
+    "fte": 5.0,
+    "ep_passes": 4,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "431900624666-91",
+    "name": "Institute for Climate Economics",
+    "acronym": "I4CE",
+    "country": "France",
+    "city": "PARIS",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 5149456.0,
+    "eu_grants_eur": 0.0,
+    "fte": 4.0,
+    "ep_passes": 4,
+    "top_contributors": [
+     {
+      "name": "Caisse des Dépôts",
+      "amount_eur": 1327122.0
+     },
+     {
+      "name": "European Climate Foundation",
+      "amount_eur": 865673.0
+     },
+     {
+      "name": "ADEME",
+      "amount_eur": 530000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "92825497182-59",
+    "name": "Wissenschaftsgemeinschaft Gottfried Wilhelm Leibniz e. V.",
+    "acronym": "Leibniz-Gemeinschaft",
+    "country": "Germany",
+    "city": "Berlin",
+    "cost_min_eur": 400000.0,
+    "cost_max_eur": 499999.0,
+    "cost_mid_eur": 449999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 0.0,
+    "fte": 5.0,
+    "ep_passes": 3,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "485832526193-89",
+    "name": "EUROPE MEDIALAB",
+    "acronym": "MEDIALAB",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": 300000.0,
+    "cost_max_eur": 399999.0,
+    "cost_mid_eur": 349999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 0.0,
+    "fte": 6.0,
+    "ep_passes": 3,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   }
+  ],
+  "top_by_grants": [
+   {
+    "id": "569198415707-56",
+    "name": "Netherlands Aerospace Centre",
+    "acronym": "NLR",
+    "country": "Netherlands",
+    "city": "Amsterdam",
+    "cost_min_eur": 300000.0,
+    "cost_max_eur": 399999.0,
+    "cost_mid_eur": 349999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 239121200.0,
+    "fte": 3.0,
+    "ep_passes": 0,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "921611151686-18",
+    "name": "Agencia Estatal Consejo Superior de Investigaciones Científicas",
+    "acronym": "CSIC",
+    "country": "Spain",
+    "city": "Madrid",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 1267536775.0,
+    "eu_grants_eur": 169395748.0,
+    "fte": 6.0,
+    "ep_passes": 6,
+    "top_contributors": [
+     {
+      "name": "Transferencias corrientes del Estado (AGE)",
+      "amount_eur": 451790223.0
+     },
+     {
+      "name": "Transferencias de capital del Estado (AGE)",
+      "amount_eur": 136257244.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "52774696782-43",
+    "name": "Commissariat à l'Energie atomique et aux énergies alternatives",
+    "acronym": "CEA",
+    "country": "France",
+    "city": "Paris",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 2555030000.0,
+    "eu_grants_eur": 164900000.0,
+    "fte": 42.0,
+    "ep_passes": 4,
+    "top_contributors": [
+     {
+      "name": "Etat Français (direct et via des opérateurs : ANR, Bpifrance,..)",
+      "amount_eur": 2390130000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "787054318177-33",
+    "name": "Centre National de la Recherche Scientifique",
+    "acronym": "CNRS",
+    "country": "France",
+    "city": "Paris",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 4216000000.0,
+    "eu_grants_eur": 150000000.0,
+    "fte": 4.0,
+    "ep_passes": 1,
+    "top_contributors": [
+     {
+      "name": "Subventions pour charge de service public",
+      "amount_eur": 2948000000.0
+     },
+     {
+      "name": "Autres établissements et entreprises publics",
+      "amount_eur": 322000000.0
+     },
+     {
+      "name": "Agence nationale de la recherche",
+      "amount_eur": 254000000.0
+     },
+     {
+      "name": "Diverses ressources propres",
+      "amount_eur": 187000000.0
+     },
+     {
+      "name": "Etat",
+      "amount_eur": 139000000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "97921387213-35",
+    "name": "Interuniversitair Micro-Electronica Centrum vzw",
+    "acronym": "IMEC",
+    "country": "Belgium",
+    "city": "Leuven",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 1146902174.0,
+    "eu_grants_eur": 120695166.0,
+    "fte": 13.0,
+    "ep_passes": 3,
+    "top_contributors": [
+     {
+      "name": "Vlaamse en internationale samenwerking, diversen",
+      "amount_eur": 746294405.0
+     },
+     {
+      "name": "Vlaams Gewest",
+      "amount_eur": 182439646.0
+     },
+     {
+      "name": "European Commission",
+      "amount_eur": 120695166.0
+     },
+     {
+      "name": "Subsidie Agentschap",
+      "amount_eur": 97472957.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "173042412678-08",
+    "name": "Max-Planck-Gesellschaft zur Förderung der Wissenschaften",
+    "acronym": "MPG",
+    "country": "Germany",
+    "city": "München",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 310300000.0,
+    "eu_grants_eur": 89800000.0,
+    "fte": 3.0,
+    "ep_passes": 3,
+    "top_contributors": [
+     {
+      "name": "Bund/Länder Projekte",
+      "amount_eur": 94400000.0
+     },
+     {
+      "name": "EU/Horizon Europe",
+      "amount_eur": 89800000.0
+     },
+     {
+      "name": "Deutsche Forschungsgemeinschaft",
+      "amount_eur": 65500000.0
+     },
+     {
+      "name": "Sonstige",
+      "amount_eur": 60600000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "21280626733-05",
+    "name": "Deutsches Zentrum für Luft- und Raumfahrt e.V.",
+    "acronym": "DLR",
+    "country": "Germany",
+    "city": "Köln",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 1601400000.0,
+    "eu_grants_eur": 70900000.0,
+    "fte": 29.0,
+    "ep_passes": 4,
+    "top_contributors": [
+     {
+      "name": "Bund vertreten durch deutsche Ministerien",
+      "amount_eur": 1248300000.0
+     },
+     {
+      "name": "Bundesländer",
+      "amount_eur": 147200000.0
+     },
+     {
+      "name": "Europäische Union",
+      "amount_eur": 70900000.0
+     },
+     {
+      "name": "European Space Agency (ESA)",
+      "amount_eur": 65800000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "480090715925-32",
+    "name": "European Cooperation in Science and Technology",
+    "acronym": "COST",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 55014723.0,
+    "eu_grants_eur": 54800437.0,
+    "fte": 25.0,
+    "ep_passes": 1,
+    "top_contributors": [
+     {
+      "name": "other sources",
+      "amount_eur": 214285.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "028145011837-13",
+    "name": "Institut national de recherche pour l’agriculture, l’alimentation et l’environnement",
+    "acronym": "INRAE",
+    "country": "France",
+    "city": "Paris",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 1152230256.0,
+    "eu_grants_eur": 46379887.0,
+    "fte": 11.0,
+    "ep_passes": 1,
+    "top_contributors": [
+     {
+      "name": "Etat français (Ministère de la Recherche et Ministère de l'Agriculture)",
+      "amount_eur": 864417081.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "40524063921-20",
+    "name": "Netherlands Organisation for Applied Scientific Research TNO",
+    "acronym": "TNO",
+    "country": "Netherlands",
+    "city": "Den Haag",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 809000000.0,
+    "eu_grants_eur": 38000000.0,
+    "fte": 8.0,
+    "ep_passes": 2,
+    "top_contributors": [
+     {
+      "name": "Generic Dutch Government Grants (NL)",
+      "amount_eur": 212000000.0
+     },
+     {
+      "name": "Specific Dutch Government Grants (NL)",
+      "amount_eur": 184000000.0
+     },
+     {
+      "name": "Contract Research Dutch government",
+      "amount_eur": 142000000.0
+     },
+     {
+      "name": "Competitive Funding Dutch goverment",
+      "amount_eur": 111000000.0
+     },
+     {
+      "name": "Contract Research Industry",
+      "amount_eur": 96000000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "302374295908-59",
+    "name": "FOUNDATION FOR RESEARCH AND TECHNOLOGY - HELLAS",
+    "acronym": "ITE-FORTH",
+    "country": "Greece",
+    "city": "HERAKLION",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 33047886.0,
+    "eu_grants_eur": 30018853.0,
+    "fte": 26.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "Τακτική επιχορήγηση κρατικού προϋπολογισμού",
+      "amount_eur": 13662000.0
+     },
+     {
+      "name": "Εισροές από πωλήσεις",
+      "amount_eur": 9019224.0
+     },
+     {
+      "name": "Επιχορήγηση Π.Δ.Ε. /διαρθρωτικά προγράμματα",
+      "amount_eur": 3269227.0
+     },
+     {
+      "name": "Επιχορήγηση ΤΑΑ",
+      "amount_eur": 2257355.0
+     },
+     {
+      "name": "Εισροές για έρευνες",
+      "amount_eur": 1993849.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "721018434321-46",
+    "name": "Forschungszentrum Jülich GmbH",
+    "acronym": "FZJ",
+    "country": "Germany",
+    "city": "Jülich",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 987000000.0,
+    "eu_grants_eur": 29000000.0,
+    "fte": 6.0,
+    "ep_passes": 3,
+    "top_contributors": [
+     {
+      "name": "Bundesrepublik Deutschland/Land Nordrhein-Westfalen",
+      "amount_eur": 424000000.0
+     },
+     {
+      "name": "Nationale Projektförderung",
+      "amount_eur": 279000000.0
+     },
+     {
+      "name": "Projektträgerschaft",
+      "amount_eur": 172000000.0
+     },
+     {
+      "name": "Auftraege",
+      "amount_eur": 83000000.0
+     },
+     {
+      "name": "EU-Förderung",
+      "amount_eur": 29000000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "70699309784-62",
+    "name": "Stichting Wageningen Research",
+    "acronym": "WR",
+    "country": "Netherlands",
+    "city": "Wageningen",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 436124000.0,
+    "eu_grants_eur": 21000000.0,
+    "fte": 11.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "Public funding Dutch Ministries",
+      "amount_eur": 186694.0
+     },
+     {
+      "name": "Bilateral Market",
+      "amount_eur": 93783.0
+     },
+     {
+      "name": "Topsectors",
+      "amount_eur": 63897.0
+     },
+     {
+      "name": "Other Sources",
+      "amount_eur": 52487.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "637248221784-08",
+    "name": "Institut français de recherche pour l’exploitation de la mer",
+    "acronym": "IFREMER",
+    "country": "France",
+    "city": "PLOUZANÉ",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 273000546.0,
+    "eu_grants_eur": 20659264.0,
+    "fte": 9.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "Financement public de source nationale",
+      "amount_eur": 216725326.0
+     },
+     {
+      "name": "Financement public Subventions de l'UE",
+      "amount_eur": 20659264.0
+     },
+     {
+      "name": "Autres sources de financement - divers recettes",
+      "amount_eur": 14946570.0
+     },
+     {
+      "name": "Autres sources de financement - partenaires privés",
+      "amount_eur": 14300460.0
+     },
+     {
+      "name": "Financement public de source infranationale",
+      "amount_eur": 6368926.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "224760439440-04",
+    "name": "Centre de coopération internationale en recherche agronomique pour le développement",
+    "acronym": "CIRAD",
+    "country": "France",
+    "city": "France",
+    "cost_min_eur": 300000.0,
+    "cost_max_eur": 399999.0,
+    "cost_mid_eur": 349999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 19100000.0,
+    "fte": 8.0,
+    "ep_passes": 0,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "402612622998-53",
+    "name": "RISE Research Institutes of Sweden AB",
+    "acronym": "RISE",
+    "country": "Sweden",
+    "city": "Göteborg",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 323602000.0,
+    "eu_grants_eur": 18888000.0,
+    "fte": 9.0,
+    "ep_passes": 2,
+    "top_contributors": [
+     {
+      "name": "Industry",
+      "amount_eur": 150666000.0
+     },
+     {
+      "name": "Public national RDI programmes SE",
+      "amount_eur": 89223000.0
+     },
+     {
+      "name": "Gov. grants Sweden",
+      "amount_eur": 64825000.0
+     },
+     {
+      "name": "EU programmes",
+      "amount_eur": 18888000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "64226865049-04",
+    "name": "Europäische Akademie Bozen",
+    "acronym": "Eurac Research",
+    "country": "Italy",
+    "city": "Bolzano/ Bozen",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 63436843.0,
+    "eu_grants_eur": 18091351.0,
+    "fte": 2.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "Autonomous Province Bolzano",
+      "amount_eur": 32268100.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "9827920100487-13",
+    "name": "Deutsches Elektronen-Synchrotron DESY",
+    "acronym": "DESY",
+    "country": "Germany",
+    "city": "Hamburg",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 601000000.0,
+    "eu_grants_eur": 15162000.0,
+    "fte": 2.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "BMFTR",
+      "amount_eur": 313000000.0
+     }
+    ],
+    "interests": [
+     ""
+    ]
+   },
+   {
+    "id": "396456625196-76",
+    "name": "Austrian Institute of Technology GmbH",
+    "acronym": "AIT",
+    "country": "Austria",
+    "city": "Wien",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 173296415.0,
+    "eu_grants_eur": 15139800.0,
+    "fte": 34.0,
+    "ep_passes": 0,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "6619529101556-78",
+    "name": "Helmholtz-Zentrum für Umweltforschung - UFZ",
+    "acronym": "UFZ",
+    "country": "Germany",
+    "city": "Leipzig",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 159787472.0,
+    "eu_grants_eur": 15094472.0,
+    "fte": 2.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "Bundesrepublik Deutschland",
+      "amount_eur": 95800521.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "823171519707-31",
+    "name": "The German Marshall Fund of the United States - The Transatlantic Foundation",
+    "acronym": "GMF - TF",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 36267000.0,
+    "eu_grants_eur": 14163008.0,
+    "fte": 7.0,
+    "ep_passes": 8,
+    "top_contributors": [
+     {
+      "name": "United States Agency for International Development",
+      "amount_eur": 4358952.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "764028214726-89",
+    "name": "OFFICE NATIONAL D’ETUDES ET DE RECHERCHES AEROSPATIALES",
+    "acronym": "ONERA",
+    "country": "France",
+    "city": "Palaiseau",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 294037000.0,
+    "eu_grants_eur": 13928222.0,
+    "fte": 14.0,
+    "ep_passes": 1,
+    "top_contributors": [
+     {
+      "name": "Ministère des Armées",
+      "amount_eur": 122055000.0
+     },
+     {
+      "name": "DGA - Direction Générale de l'Armement",
+      "amount_eur": 53210472.0
+     },
+     {
+      "name": "DGAC - Direction Générale de l'Aviation Civile",
+      "amount_eur": 28625219.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "233570428373-49",
+    "name": "Fundacio Eurecat",
+    "acronym": "Eurecat",
+    "country": "Spain",
+    "city": "Cerdanyola del Vallès",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 69600000.0,
+    "eu_grants_eur": 13654391.0,
+    "fte": 4.0,
+    "ep_passes": 0,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "118654736485-65",
+    "name": "Tyndall National Institute",
+    "acronym": "Tyndall",
+    "country": "Ireland",
+    "city": "Cork",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 60620216.0,
+    "eu_grants_eur": 13439361.0,
+    "fte": 5.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "Science Foundation Ireland",
+      "amount_eur": 15860223.0
+     },
+     {
+      "name": "EU",
+      "amount_eur": 13439361.0
+     },
+     {
+      "name": "Government Grant",
+      "amount_eur": 10000000.0
+     },
+     {
+      "name": "Technology Transfer",
+      "amount_eur": 8466812.0
+     },
+     {
+      "name": "Enterprise Ireland",
+      "amount_eur": 7292492.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "0613836101612-21",
+    "name": "Österreichische Akademie der Wissenschaften",
+    "acronym": "ÖAW",
+    "country": "Austria",
+    "city": "Wien",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 242091978.0,
+    "eu_grants_eur": 13374000.0,
+    "fte": 6.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "Fonds zur Förderung der wissenschaftlichen Forschung",
+      "amount_eur": 18774000.0
+     },
+     {
+      "name": "EU",
+      "amount_eur": 13374000.0
+     }
+    ],
+    "interests": [
+     ""
+    ]
+   }
+  ],
+  "top_organisations": [
+   {
+    "id": "07783117686-61",
+    "name": "Third Generation Environmentalism Ltd",
+    "acronym": "E3G",
+    "country": "United Kingdom",
+    "city": "London",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 16300000.0,
+    "eu_grants_eur": 0.0,
+    "fte": 29.0,
+    "ep_passes": 14,
+    "top_contributors": [
+     {
+      "name": "CHILDRENS INVESTMENT FUND FOUNDATION",
+      "amount_eur": 3653920.0
+     },
+     {
+      "name": "SEQUOIA 'WELLSPRING'",
+      "amount_eur": 2727695.0
+     },
+     {
+      "name": "EUROPEAN CLIMATE FOUNDATION",
+      "amount_eur": 2217308.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "823171519707-31",
+    "name": "The German Marshall Fund of the United States - The Transatlantic Foundation",
+    "acronym": "GMF - TF",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 36267000.0,
+    "eu_grants_eur": 14163008.0,
+    "fte": 7.0,
+    "ep_passes": 8,
+    "top_contributors": [
+     {
+      "name": "United States Agency for International Development",
+      "amount_eur": 4358952.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "35124436517-75",
+    "name": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.",
+    "acronym": "FhG",
+    "country": "Germany",
+    "city": "München",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 3563000000.0,
+    "eu_grants_eur": 0.0,
+    "fte": 9.0,
+    "ep_passes": 6,
+    "top_contributors": [
+     {
+      "name": "Öffentliche Projekterträge BMBF, BMWK, Sonst. Bundesressorts, Länder, Sonstige",
+      "amount_eur": 1295000000.0
+     },
+     {
+      "name": "Industrie",
+      "amount_eur": 867000000.0
+     },
+     {
+      "name": "Grundfinanzierung Bund",
+      "amount_eur": 848000000.0
+     },
+     {
+      "name": "Öffentliche Projekterträge EU",
+      "amount_eur": 144000000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "492644015170-55",
+    "name": "PubAffairsBruxelles ASBL",
+    "acronym": "PABXL",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 261000.0,
+    "eu_grants_eur": 0.0,
+    "fte": 9.0,
+    "ep_passes": 6,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "73792436593-97",
+    "name": "Helmholtz-Gemeinschaft Deutscher Forschungszentren e.V.",
+    "acronym": "Helmholtz",
+    "country": "Germany",
+    "city": "Bonn",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 10480402.0,
+    "eu_grants_eur": 0.0,
+    "fte": 8.0,
+    "ep_passes": 6,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "921611151686-18",
+    "name": "Agencia Estatal Consejo Superior de Investigaciones Científicas",
+    "acronym": "CSIC",
+    "country": "Spain",
+    "city": "Madrid",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 1267536775.0,
+    "eu_grants_eur": 169395748.0,
+    "fte": 6.0,
+    "ep_passes": 6,
+    "top_contributors": [
+     {
+      "name": "Transferencias corrientes del Estado (AGE)",
+      "amount_eur": 451790223.0
+     },
+     {
+      "name": "Transferencias de capital del Estado (AGE)",
+      "amount_eur": 136257244.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "367232347335-43",
+    "name": "Energy and Climate Policy and Innovation Council e.V.",
+    "acronym": "EPICO",
+    "country": "Germany",
+    "city": "Berlin",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 952584.0,
+    "eu_grants_eur": 0.0,
+    "fte": 6.0,
+    "ep_passes": 6,
+    "top_contributors": [
+     {
+      "name": "European Climate Foundation",
+      "amount_eur": 714909.0
+     },
+     {
+      "name": "Breakthrough Energy Foundation",
+      "amount_eur": 199675.0
+     },
+     {
+      "name": "GASCADE Gastransport GmbH",
+      "amount_eur": 27000.0
+     },
+     {
+      "name": "heimatwurzeln e.V.",
+      "amount_eur": 11000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "48626096030-87",
+    "name": "SINTEF AS",
+    "acronym": "SINTEF",
+    "country": "Norway",
+    "city": "Trondheim",
+    "cost_min_eur": 500000.0,
+    "cost_max_eur": 599999.0,
+    "cost_mid_eur": 549999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 0.0,
+    "fte": 8.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "961826727268-04",
+    "name": "Farm Europe",
+    "acronym": "FE",
+    "country": "Belgium",
+    "city": "Bruxelles",
+    "cost_min_eur": 400000.0,
+    "cost_max_eur": 499999.0,
+    "cost_mid_eur": 449999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 0.0,
+    "fte": 7.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "080362721653-38",
+    "name": "European Policy Information Center",
+    "acronym": "EPICENTER",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": 100000.0,
+    "cost_max_eur": 199999.0,
+    "cost_mid_eur": 149999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 0.0,
+    "fte": 6.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "01995086879-32",
+    "name": "Confrontations Europe",
+    "acronym": null,
+    "country": "France",
+    "city": "Paris",
+    "cost_min_eur": 0.0,
+    "cost_max_eur": 19999.0,
+    "cost_mid_eur": 9999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 0.0,
+    "fte": 9.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "015271191850-18",
+    "name": "Centre on Regulation in Europe",
+    "acronym": "CERRE",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 3168767.0,
+    "eu_grants_eur": 0.0,
+    "fte": 15.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "494832735094-65",
+    "name": "Foundation on European Citizens’ Rights, Involvement and Trust",
+    "acronym": "ECIT Foundation",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 15783.0,
+    "eu_grants_eur": 5000.0,
+    "fte": 11.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "992618013978-09",
+    "name": "EuroTech Universities Alliance",
+    "acronym": "EuroTech",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 576000.0,
+    "eu_grants_eur": 0.0,
+    "fte": 9.0,
+    "ep_passes": 5,
+    "top_contributors": [
+     {
+      "name": "Technical University of Denmark",
+      "amount_eur": 96000.0
+     },
+     {
+      "name": "Technical University of Munich",
+      "amount_eur": 96000.0
+     },
+     {
+      "name": "Technion Israel Institute of Technology",
+      "amount_eur": 96000.0
+     },
+     {
+      "name": "École polytechnique fédérale de Lausanne",
+      "amount_eur": 96000.0
+     },
+     {
+      "name": "Eindhoven University of Technology",
+      "amount_eur": 96000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "324755991524-44",
+    "name": "OpenForum Europe",
+    "acronym": "OFE",
+    "country": "Belgium",
+    "city": "Bruxelles",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 1033313.0,
+    "eu_grants_eur": 663880.0,
+    "fte": 8.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "987601944127-81",
+    "name": "International Organisation to Preserve Human Rights",
+    "acronym": "IOPHR",
+    "country": "United Kingdom",
+    "city": "London",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 7925.0,
+    "eu_grants_eur": 0.0,
+    "fte": 6.0,
+    "ep_passes": 5,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "131102911606-68",
+    "name": "ThinkYoung",
+    "acronym": "TY",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": 10000.0,
+    "cost_max_eur": 24999.0,
+    "cost_mid_eur": 17499.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 0.0,
+    "fte": 5.0,
+    "ep_passes": 4,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "52774696782-43",
+    "name": "Commissariat à l'Energie atomique et aux énergies alternatives",
+    "acronym": "CEA",
+    "country": "France",
+    "city": "Paris",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 2555030000.0,
+    "eu_grants_eur": 164900000.0,
+    "fte": 42.0,
+    "ep_passes": 4,
+    "top_contributors": [
+     {
+      "name": "Etat Français (direct et via des opérateurs : ANR, Bpifrance,..)",
+      "amount_eur": 2390130000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "21280626733-05",
+    "name": "Deutsches Zentrum für Luft- und Raumfahrt e.V.",
+    "acronym": "DLR",
+    "country": "Germany",
+    "city": "Köln",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 1601400000.0,
+    "eu_grants_eur": 70900000.0,
+    "fte": 29.0,
+    "ep_passes": 4,
+    "top_contributors": [
+     {
+      "name": "Bund vertreten durch deutsche Ministerien",
+      "amount_eur": 1248300000.0
+     },
+     {
+      "name": "Bundesländer",
+      "amount_eur": 147200000.0
+     },
+     {
+      "name": "Europäische Union",
+      "amount_eur": 70900000.0
+     },
+     {
+      "name": "European Space Agency (ESA)",
+      "amount_eur": 65800000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "3662358103078-25",
+    "name": "The European Center for Populism Studies",
+    "acronym": "ECPS",
+    "country": "Belgium",
+    "city": "Bruxelles",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 306203002.0,
+    "eu_grants_eur": 260000.0,
+    "fte": 9.0,
+    "ep_passes": 4,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "12971262634-76",
+    "name": "European Road Transport Telematics Implementation Coordination Organisation-Intelligent Transport Systems & Services Europe",
+    "acronym": "ERTICO-ITS Europe",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 6791477.0,
+    "eu_grants_eur": 0.0,
+    "fte": 7.0,
+    "ep_passes": 4,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "93555467379-80",
+    "name": "Institut Européen de Bioéthique-European Institute of Bioethics",
+    "acronym": "IEB-EIB",
+    "country": "Belgium",
+    "city": "Bruxelles",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 209328.0,
+    "eu_grants_eur": 0.0,
+    "fte": 5.0,
+    "ep_passes": 4,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "431900624666-91",
+    "name": "Institute for Climate Economics",
+    "acronym": "I4CE",
+    "country": "France",
+    "city": "PARIS",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 5149456.0,
+    "eu_grants_eur": 0.0,
+    "fte": 4.0,
+    "ep_passes": 4,
+    "top_contributors": [
+     {
+      "name": "Caisse des Dépôts",
+      "amount_eur": 1327122.0
+     },
+     {
+      "name": "European Climate Foundation",
+      "amount_eur": 865673.0
+     },
+     {
+      "name": "ADEME",
+      "amount_eur": 530000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "92825497182-59",
+    "name": "Wissenschaftsgemeinschaft Gottfried Wilhelm Leibniz e. V.",
+    "acronym": "Leibniz-Gemeinschaft",
+    "country": "Germany",
+    "city": "Berlin",
+    "cost_min_eur": 400000.0,
+    "cost_max_eur": 499999.0,
+    "cost_mid_eur": 449999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 0.0,
+    "fte": 5.0,
+    "ep_passes": 3,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "485832526193-89",
+    "name": "EUROPE MEDIALAB",
+    "acronym": "MEDIALAB",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": 300000.0,
+    "cost_max_eur": 399999.0,
+    "cost_mid_eur": 349999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 0.0,
+    "fte": 6.0,
+    "ep_passes": 3,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "569198415707-56",
+    "name": "Netherlands Aerospace Centre",
+    "acronym": "NLR",
+    "country": "Netherlands",
+    "city": "Amsterdam",
+    "cost_min_eur": 300000.0,
+    "cost_max_eur": 399999.0,
+    "cost_mid_eur": 349999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 239121200.0,
+    "fte": 3.0,
+    "ep_passes": 0,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "787054318177-33",
+    "name": "Centre National de la Recherche Scientifique",
+    "acronym": "CNRS",
+    "country": "France",
+    "city": "Paris",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 4216000000.0,
+    "eu_grants_eur": 150000000.0,
+    "fte": 4.0,
+    "ep_passes": 1,
+    "top_contributors": [
+     {
+      "name": "Subventions pour charge de service public",
+      "amount_eur": 2948000000.0
+     },
+     {
+      "name": "Autres établissements et entreprises publics",
+      "amount_eur": 322000000.0
+     },
+     {
+      "name": "Agence nationale de la recherche",
+      "amount_eur": 254000000.0
+     },
+     {
+      "name": "Diverses ressources propres",
+      "amount_eur": 187000000.0
+     },
+     {
+      "name": "Etat",
+      "amount_eur": 139000000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "97921387213-35",
+    "name": "Interuniversitair Micro-Electronica Centrum vzw",
+    "acronym": "IMEC",
+    "country": "Belgium",
+    "city": "Leuven",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 1146902174.0,
+    "eu_grants_eur": 120695166.0,
+    "fte": 13.0,
+    "ep_passes": 3,
+    "top_contributors": [
+     {
+      "name": "Vlaamse en internationale samenwerking, diversen",
+      "amount_eur": 746294405.0
+     },
+     {
+      "name": "Vlaams Gewest",
+      "amount_eur": 182439646.0
+     },
+     {
+      "name": "European Commission",
+      "amount_eur": 120695166.0
+     },
+     {
+      "name": "Subsidie Agentschap",
+      "amount_eur": 97472957.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "173042412678-08",
+    "name": "Max-Planck-Gesellschaft zur Förderung der Wissenschaften",
+    "acronym": "MPG",
+    "country": "Germany",
+    "city": "München",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 310300000.0,
+    "eu_grants_eur": 89800000.0,
+    "fte": 3.0,
+    "ep_passes": 3,
+    "top_contributors": [
+     {
+      "name": "Bund/Länder Projekte",
+      "amount_eur": 94400000.0
+     },
+     {
+      "name": "EU/Horizon Europe",
+      "amount_eur": 89800000.0
+     },
+     {
+      "name": "Deutsche Forschungsgemeinschaft",
+      "amount_eur": 65500000.0
+     },
+     {
+      "name": "Sonstige",
+      "amount_eur": 60600000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "480090715925-32",
+    "name": "European Cooperation in Science and Technology",
+    "acronym": "COST",
+    "country": "Belgium",
+    "city": "Brussels",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 55014723.0,
+    "eu_grants_eur": 54800437.0,
+    "fte": 25.0,
+    "ep_passes": 1,
+    "top_contributors": [
+     {
+      "name": "other sources",
+      "amount_eur": 214285.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "028145011837-13",
+    "name": "Institut national de recherche pour l’agriculture, l’alimentation et l’environnement",
+    "acronym": "INRAE",
+    "country": "France",
+    "city": "Paris",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 1152230256.0,
+    "eu_grants_eur": 46379887.0,
+    "fte": 11.0,
+    "ep_passes": 1,
+    "top_contributors": [
+     {
+      "name": "Etat français (Ministère de la Recherche et Ministère de l'Agriculture)",
+      "amount_eur": 864417081.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "40524063921-20",
+    "name": "Netherlands Organisation for Applied Scientific Research TNO",
+    "acronym": "TNO",
+    "country": "Netherlands",
+    "city": "Den Haag",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 809000000.0,
+    "eu_grants_eur": 38000000.0,
+    "fte": 8.0,
+    "ep_passes": 2,
+    "top_contributors": [
+     {
+      "name": "Generic Dutch Government Grants (NL)",
+      "amount_eur": 212000000.0
+     },
+     {
+      "name": "Specific Dutch Government Grants (NL)",
+      "amount_eur": 184000000.0
+     },
+     {
+      "name": "Contract Research Dutch government",
+      "amount_eur": 142000000.0
+     },
+     {
+      "name": "Competitive Funding Dutch goverment",
+      "amount_eur": 111000000.0
+     },
+     {
+      "name": "Contract Research Industry",
+      "amount_eur": 96000000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "302374295908-59",
+    "name": "FOUNDATION FOR RESEARCH AND TECHNOLOGY - HELLAS",
+    "acronym": "ITE-FORTH",
+    "country": "Greece",
+    "city": "HERAKLION",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 33047886.0,
+    "eu_grants_eur": 30018853.0,
+    "fte": 26.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "Τακτική επιχορήγηση κρατικού προϋπολογισμού",
+      "amount_eur": 13662000.0
+     },
+     {
+      "name": "Εισροές από πωλήσεις",
+      "amount_eur": 9019224.0
+     },
+     {
+      "name": "Επιχορήγηση Π.Δ.Ε. /διαρθρωτικά προγράμματα",
+      "amount_eur": 3269227.0
+     },
+     {
+      "name": "Επιχορήγηση ΤΑΑ",
+      "amount_eur": 2257355.0
+     },
+     {
+      "name": "Εισροές για έρευνες",
+      "amount_eur": 1993849.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "721018434321-46",
+    "name": "Forschungszentrum Jülich GmbH",
+    "acronym": "FZJ",
+    "country": "Germany",
+    "city": "Jülich",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 987000000.0,
+    "eu_grants_eur": 29000000.0,
+    "fte": 6.0,
+    "ep_passes": 3,
+    "top_contributors": [
+     {
+      "name": "Bundesrepublik Deutschland/Land Nordrhein-Westfalen",
+      "amount_eur": 424000000.0
+     },
+     {
+      "name": "Nationale Projektförderung",
+      "amount_eur": 279000000.0
+     },
+     {
+      "name": "Projektträgerschaft",
+      "amount_eur": 172000000.0
+     },
+     {
+      "name": "Auftraege",
+      "amount_eur": 83000000.0
+     },
+     {
+      "name": "EU-Förderung",
+      "amount_eur": 29000000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "70699309784-62",
+    "name": "Stichting Wageningen Research",
+    "acronym": "WR",
+    "country": "Netherlands",
+    "city": "Wageningen",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 436124000.0,
+    "eu_grants_eur": 21000000.0,
+    "fte": 11.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "Public funding Dutch Ministries",
+      "amount_eur": 186694.0
+     },
+     {
+      "name": "Bilateral Market",
+      "amount_eur": 93783.0
+     },
+     {
+      "name": "Topsectors",
+      "amount_eur": 63897.0
+     },
+     {
+      "name": "Other Sources",
+      "amount_eur": 52487.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "637248221784-08",
+    "name": "Institut français de recherche pour l’exploitation de la mer",
+    "acronym": "IFREMER",
+    "country": "France",
+    "city": "PLOUZANÉ",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 273000546.0,
+    "eu_grants_eur": 20659264.0,
+    "fte": 9.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "Financement public de source nationale",
+      "amount_eur": 216725326.0
+     },
+     {
+      "name": "Financement public Subventions de l'UE",
+      "amount_eur": 20659264.0
+     },
+     {
+      "name": "Autres sources de financement - divers recettes",
+      "amount_eur": 14946570.0
+     },
+     {
+      "name": "Autres sources de financement - partenaires privés",
+      "amount_eur": 14300460.0
+     },
+     {
+      "name": "Financement public de source infranationale",
+      "amount_eur": 6368926.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "224760439440-04",
+    "name": "Centre de coopération internationale en recherche agronomique pour le développement",
+    "acronym": "CIRAD",
+    "country": "France",
+    "city": "France",
+    "cost_min_eur": 300000.0,
+    "cost_max_eur": 399999.0,
+    "cost_mid_eur": 349999.5,
+    "declared_budget_eur": null,
+    "eu_grants_eur": 19100000.0,
+    "fte": 8.0,
+    "ep_passes": 0,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "402612622998-53",
+    "name": "RISE Research Institutes of Sweden AB",
+    "acronym": "RISE",
+    "country": "Sweden",
+    "city": "Göteborg",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 323602000.0,
+    "eu_grants_eur": 18888000.0,
+    "fte": 9.0,
+    "ep_passes": 2,
+    "top_contributors": [
+     {
+      "name": "Industry",
+      "amount_eur": 150666000.0
+     },
+     {
+      "name": "Public national RDI programmes SE",
+      "amount_eur": 89223000.0
+     },
+     {
+      "name": "Gov. grants Sweden",
+      "amount_eur": 64825000.0
+     },
+     {
+      "name": "EU programmes",
+      "amount_eur": 18888000.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "64226865049-04",
+    "name": "Europäische Akademie Bozen",
+    "acronym": "Eurac Research",
+    "country": "Italy",
+    "city": "Bolzano/ Bozen",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 63436843.0,
+    "eu_grants_eur": 18091351.0,
+    "fte": 2.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "Autonomous Province Bolzano",
+      "amount_eur": 32268100.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "9827920100487-13",
+    "name": "Deutsches Elektronen-Synchrotron DESY",
+    "acronym": "DESY",
+    "country": "Germany",
+    "city": "Hamburg",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 601000000.0,
+    "eu_grants_eur": 15162000.0,
+    "fte": 2.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "BMFTR",
+      "amount_eur": 313000000.0
+     }
+    ],
+    "interests": [
+     ""
+    ]
+   },
+   {
+    "id": "396456625196-76",
+    "name": "Austrian Institute of Technology GmbH",
+    "acronym": "AIT",
+    "country": "Austria",
+    "city": "Wien",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 173296415.0,
+    "eu_grants_eur": 15139800.0,
+    "fte": 34.0,
+    "ep_passes": 0,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "6619529101556-78",
+    "name": "Helmholtz-Zentrum für Umweltforschung - UFZ",
+    "acronym": "UFZ",
+    "country": "Germany",
+    "city": "Leipzig",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 159787472.0,
+    "eu_grants_eur": 15094472.0,
+    "fte": 2.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "Bundesrepublik Deutschland",
+      "amount_eur": 95800521.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "764028214726-89",
+    "name": "OFFICE NATIONAL D’ETUDES ET DE RECHERCHES AEROSPATIALES",
+    "acronym": "ONERA",
+    "country": "France",
+    "city": "Palaiseau",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 294037000.0,
+    "eu_grants_eur": 13928222.0,
+    "fte": 14.0,
+    "ep_passes": 1,
+    "top_contributors": [
+     {
+      "name": "Ministère des Armées",
+      "amount_eur": 122055000.0
+     },
+     {
+      "name": "DGA - Direction Générale de l'Armement",
+      "amount_eur": 53210472.0
+     },
+     {
+      "name": "DGAC - Direction Générale de l'Aviation Civile",
+      "amount_eur": 28625219.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "233570428373-49",
+    "name": "Fundacio Eurecat",
+    "acronym": "Eurecat",
+    "country": "Spain",
+    "city": "Cerdanyola del Vallès",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 69600000.0,
+    "eu_grants_eur": 13654391.0,
+    "fte": 4.0,
+    "ep_passes": 0,
+    "top_contributors": [],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "118654736485-65",
+    "name": "Tyndall National Institute",
+    "acronym": "Tyndall",
+    "country": "Ireland",
+    "city": "Cork",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 60620216.0,
+    "eu_grants_eur": 13439361.0,
+    "fte": 5.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "Science Foundation Ireland",
+      "amount_eur": 15860223.0
+     },
+     {
+      "name": "EU",
+      "amount_eur": 13439361.0
+     },
+     {
+      "name": "Government Grant",
+      "amount_eur": 10000000.0
+     },
+     {
+      "name": "Technology Transfer",
+      "amount_eur": 8466812.0
+     },
+     {
+      "name": "Enterprise Ireland",
+      "amount_eur": 7292492.0
+     }
+    ],
+    "interests": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "0613836101612-21",
+    "name": "Österreichische Akademie der Wissenschaften",
+    "acronym": "ÖAW",
+    "country": "Austria",
+    "city": "Wien",
+    "cost_min_eur": null,
+    "cost_max_eur": null,
+    "cost_mid_eur": null,
+    "declared_budget_eur": 242091978.0,
+    "eu_grants_eur": 13374000.0,
+    "fte": 6.0,
+    "ep_passes": 0,
+    "top_contributors": [
+     {
+      "name": "Fonds zur Förderung der wissenschaftlichen Forschung",
+      "amount_eur": 18774000.0
+     },
+     {
+      "name": "EU",
+      "amount_eur": 13374000.0
+     }
+    ],
+    "interests": [
+     ""
+    ]
+   }
+  ]
+ }
+}

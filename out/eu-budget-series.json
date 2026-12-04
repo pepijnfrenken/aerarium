@@ -7,7 +7,7 @@
   "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
   "sha256": "c885ac6d2ab968dd0ecdbbd354cf5b43cda1139898e7bbda8b3c9e431c6d9852",
   "unit": "EUR million",
-  "caveat": "Member State allocated expenditure excludes external action, administration, and unallocated items, and Traditional Own Resources (customs duties) reflect the port of entry (Rotterdam for NL) rather than purely national tax incidence."
+  "caveat": "Member State allocated expenditure excludes external action, administration, and unallocated items, and Traditional Own Resources (customs duties) reflect the port of entry (e.g. Rotterdam, Antwerp, Hamburg) rather than purely national tax incidence."
  },
  "years": [
   2000,
@@ -43,6 +43,8 @@
    "eu_scope": "EU-15",
    "expenditure_total_m": 83450.012,
    "expenditure_eu_ms_m": 76462.859,
+   "non_eu_m": 3898.443,
+   "earmarked_m": 230.126,
    "expenditure_nl_m": 2241.218,
    "nl_share_of_eu_ms_pct": 2.93,
    "ngeu_total_m": null,
@@ -51,6 +53,11 @@
    "own_resources_total_m": 87969.176,
    "own_resources_nl_m": 5496.731,
    "revenue_total_m": 92724.422,
+   "eu_customs_m": 15267.141,
+   "eu_vat_m": 35192.452,
+   "eu_gni_resource_m": null,
+   "eu_plastics_m": null,
+   "eu_gni_m": 9085290.585,
    "nl_gni_m": 457356.0,
    "nl_own_resources_pct_gni": 1.2,
    "nl_customs_m": 1747.608,
@@ -64,6 +71,8 @@
    "eu_scope": "EU-15",
    "expenditure_total_m": 79987.344,
    "expenditure_eu_ms_m": 72303.54,
+   "non_eu_m": 4660.65,
+   "earmarked_m": 313.463,
    "expenditure_nl_m": 1676.426,
    "nl_share_of_eu_ms_pct": 2.32,
    "ngeu_total_m": null,
@@ -72,6 +81,11 @@
    "own_resources_total_m": 80718.055,
    "own_resources_nl_m": 5516.975,
    "revenue_total_m": 94289.257,
+   "eu_customs_m": 14589.216,
+   "eu_vat_m": 31320.329,
+   "eu_gni_resource_m": null,
+   "eu_plastics_m": null,
+   "eu_gni_m": 9403852.681,
    "nl_gni_m": 473075.0,
    "nl_own_resources_pct_gni": 1.17,
    "nl_customs_m": 1745.663,
@@ -85,6 +99,8 @@
    "eu_scope": "EU-15",
    "expenditure_total_m": 85144.469,
    "expenditure_eu_ms_m": 76924.396,
+   "non_eu_m": 5246.509,
+   "earmarked_m": 416.011,
    "expenditure_nl_m": 1585.465,
    "nl_share_of_eu_ms_pct": 2.06,
    "ngeu_total_m": null,
@@ -93,6 +109,11 @@
    "own_resources_total_m": 77698.003,
    "own_resources_nl_m": 4467.385,
    "revenue_total_m": 95434.405,
+   "eu_customs_m": 9213.994,
+   "eu_vat_m": 22388.174,
+   "eu_gni_resource_m": 45947.611,
+   "eu_plastics_m": null,
+   "eu_gni_m": 9727482.62,
    "nl_gni_m": 493219.0,
    "nl_own_resources_pct_gni": 0.91,
    "nl_customs_m": 961.062,
@@ -106,6 +127,8 @@
    "eu_scope": "EU-15",
    "expenditure_total_m": 90557.466,
    "expenditure_eu_ms_m": 82370.187,
+   "non_eu_m": 5955.389,
+   "earmarked_m": 445.331,
    "expenditure_nl_m": 1991.596,
    "nl_share_of_eu_ms_pct": 2.42,
    "ngeu_total_m": null,
@@ -114,6 +137,11 @@
    "own_resources_total_m": 83632.485,
    "own_resources_nl_m": 4919.626,
    "revenue_total_m": 93468.554,
+   "eu_customs_m": 10857.154,
+   "eu_vat_m": 21260.098,
+   "eu_gni_resource_m": 51235.161,
+   "eu_plastics_m": null,
+   "eu_gni_m": 9923915.63,
    "nl_gni_m": 511897.0,
    "nl_own_resources_pct_gni": 0.96,
    "nl_customs_m": 1283.703,
@@ -127,6 +155,8 @@
    "eu_scope": "EU-25",
    "expenditure_total_m": 100139.442,
    "expenditure_eu_ms_m": 92132.251,
+   "non_eu_m": 4955.996,
+   "earmarked_m": 629.663,
    "expenditure_nl_m": 2115.817,
    "nl_share_of_eu_ms_pct": 2.3,
    "ngeu_total_m": null,
@@ -135,6 +165,11 @@
    "own_resources_total_m": 95053.291,
    "own_resources_nl_m": 5268.8,
    "revenue_total_m": 103511.946,
+   "eu_customs_m": 12307.111,
+   "eu_vat_m": 13912.163,
+   "eu_gni_resource_m": 68982.006,
+   "eu_plastics_m": null,
+   "eu_gni_m": 10933761.471,
    "nl_gni_m": 531282.0,
    "nl_own_resources_pct_gni": 0.99,
    "nl_customs_m": 1377.044,
@@ -148,6 +183,8 @@
    "eu_scope": "EU-25",
    "expenditure_total_m": 104835.23,
    "expenditure_eu_ms_m": 96178.138,
+   "non_eu_m": 5631.015,
+   "earmarked_m": 817.624,
    "expenditure_nl_m": 2093.545,
    "nl_share_of_eu_ms_pct": 2.18,
    "ngeu_total_m": null,
@@ -156,6 +193,11 @@
    "own_resources_total_m": 100811.097,
    "own_resources_nl_m": 5947.053,
    "revenue_total_m": 107090.638,
+   "eu_customs_m": 14063.139,
+   "eu_vat_m": 16018.03,
+   "eu_gni_resource_m": 70860.586,
+   "eu_plastics_m": null,
+   "eu_gni_m": 11409673.048,
    "nl_gni_m": 541050.0,
    "nl_own_resources_pct_gni": 1.1,
    "nl_customs_m": 1484.303,
@@ -169,6 +211,8 @@
    "eu_scope": "EU-25",
    "expenditure_total_m": 106575.501,
    "expenditure_eu_ms_m": 97413.351,
+   "non_eu_m": 6080.618,
+   "earmarked_m": 800.173,
    "expenditure_nl_m": 2190.356,
    "nl_share_of_eu_ms_pct": 2.25,
    "ngeu_total_m": null,
@@ -177,6 +221,11 @@
    "own_resources_total_m": 102351.206,
    "own_resources_nl_m": 6131.458,
    "revenue_total_m": 108423.011,
+   "eu_customs_m": 15028.264,
+   "eu_vat_m": 17206.241,
+   "eu_gni_resource_m": 70132.059,
+   "eu_plastics_m": null,
+   "eu_gni_m": 12054393.838,
    "nl_gni_m": 581675.0,
    "nl_own_resources_pct_gni": 1.05,
    "nl_customs_m": 1644.374,
@@ -190,6 +239,8 @@
    "eu_scope": "EU-27",
    "expenditure_total_m": 113953.263,
    "expenditure_eu_ms_m": 105299.486,
+   "non_eu_m": 5140.542,
+   "earmarked_m": 1453.64,
    "expenditure_nl_m": 1916.433,
    "nl_share_of_eu_ms_pct": 1.82,
    "ngeu_total_m": null,
@@ -198,6 +249,11 @@
    "own_resources_total_m": 109987.453,
    "own_resources_nl_m": 6302.785,
    "revenue_total_m": 117562.98,
+   "eu_customs_m": 16573.002,
+   "eu_vat_m": 19440.757,
+   "eu_gni_resource_m": 73914.686,
+   "eu_plastics_m": null,
+   "eu_gni_m": 12872042.274,
    "nl_gni_m": 612501.0,
    "nl_own_resources_pct_gni": 1.03,
    "nl_customs_m": 1873.464,
@@ -211,6 +267,8 @@
    "eu_scope": "EU-27",
    "expenditure_total_m": 116544.515,
    "expenditure_eu_ms_m": 104962.022,
+   "non_eu_m": 5603.888,
+   "earmarked_m": 3291.253,
    "expenditure_nl_m": 2267.039,
    "nl_share_of_eu_ms_pct": 2.16,
    "ngeu_total_m": null,
@@ -219,6 +277,11 @@
    "own_resources_total_m": 111169.106,
    "own_resources_nl_m": 6668.685,
    "revenue_total_m": 121584.382,
+   "eu_customs_m": 17282.889,
+   "eu_vat_m": 19007.718,
+   "eu_gni_resource_m": 74477.255,
+   "eu_plastics_m": null,
+   "eu_gni_m": 12900329.216,
    "nl_gni_m": 621903.0,
    "nl_own_resources_pct_gni": 1.07,
    "nl_customs_m": 2032.799,
@@ -232,6 +295,8 @@
    "eu_scope": "EU-27",
    "expenditure_total_m": 118361.012,
    "expenditure_eu_ms_m": 102821.213,
+   "non_eu_m": 6357.169,
+   "earmarked_m": 6049.352,
    "expenditure_nl_m": 1849.518,
    "nl_share_of_eu_ms_pct": 1.8,
    "ngeu_total_m": null,
@@ -240,6 +305,11 @@
    "own_resources_total_m": 108906.947,
    "own_resources_nl_m": 3337.022,
    "revenue_total_m": 117625.57,
+   "eu_customs_m": 14528.223,
+   "eu_vat_m": 12796.166,
+   "eu_gni_resource_m": 81982.533,
+   "eu_plastics_m": null,
+   "eu_gni_m": 12202481.267,
    "nl_gni_m": 613573.0,
    "nl_own_resources_pct_gni": 0.54,
    "nl_customs_m": 1721.092,
@@ -253,6 +323,8 @@
    "eu_scope": "EU-27",
    "expenditure_total_m": 122230.704,
    "expenditure_eu_ms_m": 111337.466,
+   "non_eu_m": 6521.99,
+   "earmarked_m": 1524.235,
    "expenditure_nl_m": 2146.103,
    "nl_share_of_eu_ms_pct": 1.93,
    "ngeu_total_m": null,
@@ -261,6 +333,11 @@
    "own_resources_total_m": 119074.902,
    "own_resources_nl_m": 5613.561,
    "revenue_total_m": 127795.327,
+   "eu_customs_m": 15659.291,
+   "eu_vat_m": 12470.527,
+   "eu_gni_resource_m": 91066.794,
+   "eu_plastics_m": null,
+   "eu_gni_m": 12784622.312,
    "nl_gni_m": 635504.0,
    "nl_own_resources_pct_gni": 0.88,
    "nl_customs_m": 1749.232,
@@ -274,6 +351,8 @@
    "eu_scope": "EU-27",
    "expenditure_total_m": 129394.896,
    "expenditure_eu_ms_m": 117336.893,
+   "non_eu_m": 6438.285,
+   "earmarked_m": 2679.868,
    "expenditure_nl_m": 2064.323,
    "nl_share_of_eu_ms_pct": 1.76,
    "ngeu_total_m": null,
@@ -282,6 +361,11 @@
    "own_resources_total_m": 119994.656,
    "own_resources_nl_m": 5868.918,
    "revenue_total_m": 129999.955,
+   "eu_customs_m": 16777.718,
+   "eu_vat_m": 14798.902,
+   "eu_gni_resource_m": 88414.291,
+   "eu_plastics_m": null,
+   "eu_gni_m": 13172954.69,
    "nl_gni_m": 643351.0,
    "nl_own_resources_pct_gni": 0.91,
    "nl_customs_m": 1935.652,
@@ -295,6 +379,8 @@
    "eu_scope": "EU-27",
    "expenditure_total_m": 138683.448,
    "expenditure_eu_ms_m": 126349.282,
+   "non_eu_m": 6239.166,
+   "earmarked_m": 2831.888,
    "expenditure_nl_m": 2123.581,
    "nl_share_of_eu_ms_pct": 1.68,
    "ngeu_total_m": null,
@@ -303,6 +389,11 @@
    "own_resources_total_m": 129429.799,
    "own_resources_nl_m": 6080.219,
    "revenue_total_m": 139540.541,
+   "eu_customs_m": 16453.39,
+   "eu_vat_m": 14871.184,
+   "eu_gni_resource_m": 98162.971,
+   "eu_plastics_m": null,
+   "eu_gni_m": 13417862.204,
    "nl_gni_m": 648536.0,
    "nl_own_resources_pct_gni": 0.94,
    "nl_customs_m": 1906.946,
@@ -316,6 +407,8 @@
    "eu_scope": "EU-28",
    "expenditure_total_m": 148468.948,
    "expenditure_eu_ms_m": 134656.11,
+   "non_eu_m": 6357.872,
+   "earmarked_m": 4390.882,
    "expenditure_nl_m": 2264.067,
    "nl_share_of_eu_ms_pct": 1.68,
    "ngeu_total_m": null,
@@ -324,6 +417,11 @@
    "own_resources_total_m": 139743.648,
    "own_resources_nl_m": 6552.143,
    "revenue_total_m": 149503.659,
+   "eu_customs_m": 15365.322,
+   "eu_vat_m": 14019.723,
+   "eu_gni_resource_m": 110194.608,
+   "eu_plastics_m": null,
+   "eu_gni_m": 13536988.68,
    "nl_gni_m": 644231.0,
    "nl_own_resources_pct_gni": 1.02,
    "nl_customs_m": 1807.589,
@@ -337,6 +435,8 @@
    "eu_scope": "EU-28",
    "expenditure_total_m": 142496.989,
    "expenditure_eu_ms_m": 128564.919,
+   "non_eu_m": 6575.174,
+   "earmarked_m": 3773.308,
    "expenditure_nl_m": 2014.428,
    "nl_share_of_eu_ms_pct": 1.57,
    "ngeu_total_m": null,
@@ -345,6 +445,11 @@
    "own_resources_total_m": 132961.326,
    "own_resources_nl_m": 8372.703,
    "revenue_total_m": 143940.118,
+   "eu_customs_m": 16429.485,
+   "eu_vat_m": 17667.362,
+   "eu_gni_resource_m": 99075.587,
+   "eu_plastics_m": null,
+   "eu_gni_m": 13921700.382,
    "nl_gni_m": 662465.0,
    "nl_own_resources_pct_gni": 1.26,
    "nl_customs_m": 1981.729,
@@ -358,6 +463,8 @@
    "eu_scope": "EU-28",
    "expenditure_total_m": 145243.247,
    "expenditure_eu_ms_m": 130108.611,
+   "non_eu_m": 8115.729,
+   "earmarked_m": 3267.24,
    "expenditure_nl_m": 2359.175,
    "nl_share_of_eu_ms_pct": 1.81,
    "ngeu_total_m": null,
@@ -366,6 +473,11 @@
    "own_resources_total_m": 137334.676,
    "own_resources_nl_m": 7947.136,
    "revenue_total_m": 146027.444,
+   "eu_customs_m": 18730.354,
+   "eu_vat_m": 18086.963,
+   "eu_gni_resource_m": 100967.447,
+   "eu_plastics_m": null,
+   "eu_gni_m": 14621241.488,
    "nl_gni_m": 678284.0,
    "nl_own_resources_pct_gni": 1.17,
    "nl_customs_m": 2187.916,
@@ -379,6 +491,8 @@
    "eu_scope": "EU-28",
    "expenditure_total_m": 136416.378,
    "expenditure_eu_ms_m": 117875.408,
+   "non_eu_m": 8381.432,
+   "earmarked_m": 4625.986,
    "expenditure_nl_m": 2289.005,
    "nl_share_of_eu_ms_pct": 1.94,
    "ngeu_total_m": null,
@@ -387,6 +501,11 @@
    "own_resources_total_m": 132174.279,
    "own_resources_nl_m": 4918.315,
    "revenue_total_m": 144089.18,
+   "eu_customs_m": 20094.118,
+   "eu_vat_m": 15895.098,
+   "eu_gni_resource_m": 95578.437,
+   "eu_plastics_m": null,
+   "eu_gni_m": 14790681.058,
    "nl_gni_m": 687301.0,
    "nl_own_resources_pct_gni": 0.72,
    "nl_customs_m": 2373.743,
@@ -400,6 +519,8 @@
    "eu_scope": "EU-28",
    "expenditure_total_m": 137379.108,
    "expenditure_eu_ms_m": 111604.293,
+   "non_eu_m": 8582.12,
+   "earmarked_m": 11073.354,
    "expenditure_nl_m": 2417.209,
    "nl_share_of_eu_ms_pct": 2.17,
    "ngeu_total_m": null,
@@ -408,6 +529,11 @@
    "own_resources_total_m": 115427.679,
    "own_resources_nl_m": 5848.655,
    "revenue_total_m": 139023.22,
+   "eu_customs_m": 20459.059,
+   "eu_vat_m": 16947.265,
+   "eu_gni_resource_m": 78619.97,
+   "eu_plastics_m": null,
+   "eu_gni_m": 15285089.948,
    "nl_gni_m": 728995.0,
    "nl_own_resources_pct_gni": 0.8,
    "nl_customs_m": 2464.491,
@@ -421,6 +547,8 @@
    "eu_scope": "EU-28",
    "expenditure_total_m": 156909.678,
    "expenditure_eu_ms_m": 130649.886,
+   "non_eu_m": 9121.654,
+   "earmarked_m": 12138.258,
    "expenditure_nl_m": 2464.315,
    "nl_share_of_eu_ms_pct": 1.89,
    "ngeu_total_m": null,
@@ -429,6 +557,11 @@
    "own_resources_total_m": 142355.363,
    "own_resources_nl_m": 7347.657,
    "revenue_total_m": 158642.557,
+   "eu_customs_m": 20231.63,
+   "eu_vat_m": 17624.816,
+   "eu_gni_resource_m": 105780.012,
+   "eu_plastics_m": null,
+   "eu_gni_m": 15886712.501,
    "nl_gni_m": 781670.0,
    "nl_own_resources_pct_gni": 0.94,
    "nl_customs_m": 2502.948,
@@ -442,6 +575,8 @@
    "eu_scope": "EU-28",
    "expenditure_total_m": 159095.515,
    "expenditure_eu_ms_m": 134564.613,
+   "non_eu_m": 9498.708,
+   "earmarked_m": 11225.185,
    "expenditure_nl_m": 2557.079,
    "nl_share_of_eu_ms_pct": 1.9,
    "ngeu_total_m": null,
@@ -450,6 +585,11 @@
    "own_resources_total_m": 144767.461,
    "own_resources_nl_m": 8055.11,
    "revenue_total_m": 163917.569,
+   "eu_customs_m": 21364.541,
+   "eu_vat_m": 18104.847,
+   "eu_gni_resource_m": 108820.28,
+   "eu_plastics_m": null,
+   "eu_gni_m": 16454037.679,
    "nl_gni_m": 814844.0,
    "nl_own_resources_pct_gni": 0.99,
    "nl_customs_m": 2729.122,
@@ -463,6 +603,8 @@
    "eu_scope": "EU-28",
    "expenditure_total_m": 173309.91,
    "expenditure_eu_ms_m": 147270.391,
+   "non_eu_m": 11746.987,
+   "earmarked_m": 9919.54,
    "expenditure_nl_m": 2735.198,
    "nl_share_of_eu_ms_pct": 1.86,
    "ngeu_total_m": null,
@@ -471,6 +613,11 @@
    "own_resources_total_m": 160089.926,
    "own_resources_nl_m": 9021.268,
    "revenue_total_m": 174305.649,
+   "eu_customs_m": 19866.545,
+   "eu_vat_m": 17834.195,
+   "eu_gni_resource_m": 125393.211,
+   "eu_plastics_m": null,
+   "eu_gni_m": 15676720.021,
    "nl_gni_m": 789719.0,
    "nl_own_resources_pct_gni": 1.14,
    "nl_customs_m": 3175.481,
@@ -484,6 +631,8 @@
    "eu_scope": "EU-27",
    "expenditure_total_m": 227996.162,
    "expenditure_eu_ms_m": 147948.825,
+   "non_eu_m": 14281.351,
+   "earmarked_m": 62606.71,
    "expenditure_nl_m": 2624.425,
    "nl_share_of_eu_ms_pct": 1.77,
    "ngeu_total_m": 53617.795,
@@ -492,6 +641,11 @@
    "own_resources_total_m": 158632.144,
    "own_resources_nl_m": 9553.339,
    "revenue_total_m": 239596.016,
+   "eu_customs_m": 19036.803,
+   "eu_vat_m": 17933.928,
+   "eu_gni_resource_m": 115819.166,
+   "eu_plastics_m": 5830.503,
+   "eu_gni_m": 14478881.496,
    "nl_gni_m": 854872.0,
    "nl_own_resources_pct_gni": 1.12,
    "nl_customs_m": 2957.396,
@@ -505,6 +659,8 @@
    "eu_scope": "EU-27",
    "expenditure_total_m": 243320.654,
    "expenditure_eu_ms_m": 150936.58,
+   "non_eu_m": 16389.063,
+   "earmarked_m": 71836.798,
    "expenditure_nl_m": 3510.838,
    "nl_share_of_eu_ms_pct": 2.33,
    "ngeu_total_m": 63456.472,
@@ -513,6 +669,11 @@
    "own_resources_total_m": 155758.389,
    "own_resources_nl_m": 9801.823,
    "revenue_total_m": 245264.815,
+   "eu_customs_m": 25857.23,
+   "eu_vat_m": 19665.68,
+   "eu_gni_resource_m": 103880.359,
+   "eu_plastics_m": 6337.337,
+   "eu_gni_m": 15803026.275,
    "nl_gni_m": 903086.907,
    "nl_own_resources_pct_gni": 1.09,
    "nl_customs_m": 3709.2,
@@ -526,6 +687,8 @@
    "eu_scope": "EU-27",
    "expenditure_total_m": 239186.19,
    "expenditure_eu_ms_m": 143396.05,
+   "non_eu_m": 17073.223,
+   "earmarked_m": 74747.941,
    "expenditure_nl_m": 2886.185,
    "nl_share_of_eu_ms_pct": 2.01,
    "ngeu_total_m": 66129.449,
@@ -534,6 +697,11 @@
    "own_resources_total_m": 149535.853,
    "own_resources_nl_m": 9139.3,
    "revenue_total_m": 248360.67,
+   "eu_customs_m": 22081.301,
+   "eu_vat_m": 22482.073,
+   "eu_gni_resource_m": 97702.158,
+   "eu_plastics_m": 7225.075,
+   "eu_gni_m": 16985527.8,
    "nl_gni_m": 1026977.694,
    "nl_own_resources_pct_gni": 0.89,
    "nl_customs_m": 3334.212,
@@ -547,6 +715,8 @@
    "eu_scope": "EU-27",
    "expenditure_total_m": 246988.298,
    "expenditure_eu_ms_m": 122957.113,
+   "non_eu_m": 19828.933,
+   "earmarked_m": 98175.856,
    "expenditure_nl_m": 3152.701,
    "nl_share_of_eu_ms_pct": 2.56,
    "ngeu_total_m": 73080.359,
@@ -555,6 +725,11 @@
    "own_resources_total_m": 141046.924,
    "own_resources_nl_m": 8097.11,
    "revenue_total_m": 250609.48,
+   "eu_customs_m": 20066.448,
+   "eu_vat_m": 23438.378,
+   "eu_gni_resource_m": 90333.902,
+   "eu_plastics_m": 7185.22,
+   "eu_gni_m": 17909293.234,
    "nl_gni_m": 1118634.437,
    "nl_own_resources_pct_gni": 0.72,
    "nl_customs_m": 2636.132,
@@ -568,6 +743,8 @@
    "eu_scope": "EU-27",
    "expenditure_total_m": 216372.551,
    "expenditure_eu_ms_m": 133966.775,
+   "non_eu_m": 17366.809,
+   "earmarked_m": 57623.816,
    "expenditure_nl_m": 3084.999,
    "nl_share_of_eu_ms_pct": 2.3,
    "ngeu_total_m": 41739.349,
@@ -576,6 +753,11 @@
    "own_resources_total_m": 155418.365,
    "own_resources_nl_m": 9847.122,
    "revenue_total_m": 224398.482,
+   "eu_customs_m": 23038.329,
+   "eu_vat_m": 23859.879,
+   "eu_gni_resource_m": 101682.109,
+   "eu_plastics_m": 6863.214,
+   "eu_gni_m": 18732649.222,
    "nl_gni_m": 1154544.0,
    "nl_own_resources_pct_gni": 0.85,
    "nl_customs_m": 3406.666,
@@ -5394,6 +5576,1132 @@
   ]
  },
  "member_states": {
+  "2021": [
+   {
+    "code": "PL",
+    "expenditure_m": 18727.397,
+    "ngeu_m": 232.311,
+    "own_resources_m": 6817.155,
+    "customs_m": 1121.99,
+    "vat_m": 765.505,
+    "gni_resource_m": 4290.375,
+    "plastics_m": 361.224,
+    "rebate_m": 278.062,
+    "gni_m": 556421.005,
+    "own_resources_pct_gni": 1.23,
+    "expenditure_pct_gni": 3.37
+   },
+   {
+    "code": "IT",
+    "expenditure_m": 16745.605,
+    "ngeu_m": 10198.049,
+    "own_resources_m": 20082.525,
+    "customs_m": 1867.91,
+    "vat_m": 2058.714,
+    "gni_resource_m": 14451.005,
+    "plastics_m": 744.439,
+    "rebate_m": 960.457,
+    "gni_m": 1796755.0,
+    "own_resources_pct_gni": 1.12,
+    "expenditure_pct_gni": 0.93
+   },
+   {
+    "code": "ES",
+    "expenditure_m": 16190.158,
+    "ngeu_m": 20281.477,
+    "own_resources_m": 14244.69,
+    "customs_m": 1528.036,
+    "vat_m": 1655.033,
+    "gni_resource_m": 9923.333,
+    "plastics_m": 478.754,
+    "rebate_m": 659.534,
+    "gni_m": 1211336.0,
+    "own_resources_pct_gni": 1.18,
+    "expenditure_pct_gni": 1.34
+   },
+   {
+    "code": "FR",
+    "expenditure_m": 15729.34,
+    "ngeu_m": 5567.222,
+    "own_resources_m": 28109.419,
+    "customs_m": 1766.165,
+    "vat_m": 3399.509,
+    "gni_resource_m": 20344.325,
+    "plastics_m": 1247.248,
+    "rebate_m": 1352.144,
+    "gni_m": 2522221.715,
+    "own_resources_pct_gni": 1.11,
+    "expenditure_pct_gni": 0.62
+   },
+   {
+    "code": "DE",
+    "expenditure_m": 11834.279,
+    "ngeu_m": 2484.228,
+    "own_resources_m": 37406.557,
+    "customs_m": 3819.535,
+    "vat_m": 4416.28,
+    "gni_resource_m": 29565.821,
+    "plastics_m": 1357.308,
+    "rebate_m": -1752.924,
+    "gni_m": 3678522.0,
+    "own_resources_pct_gni": 1.02,
+    "expenditure_pct_gni": 0.32
+   },
+   {
+    "code": "BE",
+    "expenditure_m": 9639.886,
+    "ngeu_m": 810.064,
+    "own_resources_m": 6689.739,
+    "customs_m": 1723.926,
+    "vat_m": 590.408,
+    "gni_resource_m": 3960.928,
+    "plastics_m": 151.013,
+    "rebate_m": 263.255,
+    "gni_m": 511225.527,
+    "own_resources_pct_gni": 1.31,
+    "expenditure_pct_gni": 1.89
+   },
+   {
+    "code": "RO",
+    "expenditure_m": 6637.781,
+    "ngeu_m": 1975.068,
+    "own_resources_m": 2568.584,
+    "customs_m": 217.349,
+    "vat_m": 230.571,
+    "gni_resource_m": 1881.699,
+    "plastics_m": 114.841,
+    "rebate_m": 124.125,
+    "gni_m": 236558.099,
+    "own_resources_pct_gni": 1.09,
+    "expenditure_pct_gni": 2.81
+   },
+   {
+    "code": "EL",
+    "expenditure_m": 6282.261,
+    "ngeu_m": 3466.44,
+    "own_resources_m": 2003.978,
+    "customs_m": 214.145,
+    "vat_m": 234.982,
+    "gni_resource_m": 1412.911,
+    "plastics_m": 48.034,
+    "rebate_m": 93.906,
+    "gni_m": 181904.128,
+    "own_resources_pct_gni": 1.1,
+    "expenditure_pct_gni": 3.45
+   },
+   {
+    "code": "HU",
+    "expenditure_m": 5973.71,
+    "ngeu_m": 260.235,
+    "own_resources_m": 1767.282,
+    "customs_m": 199.412,
+    "vat_m": 172.723,
+    "gni_resource_m": 1168.983,
+    "plastics_m": 150.415,
+    "rebate_m": 75.75,
+    "gni_m": 149280.924,
+    "own_resources_pct_gni": 1.18,
+    "expenditure_pct_gni": 4.0
+   },
+   {
+    "code": "PT",
+    "expenditure_m": 5633.352,
+    "ngeu_m": 2851.376,
+    "own_resources_m": 2501.818,
+    "customs_m": 170.736,
+    "vat_m": 315.648,
+    "gni_resource_m": 1732.958,
+    "plastics_m": 167.299,
+    "rebate_m": 115.178,
+    "gni_m": 208838.77,
+    "own_resources_pct_gni": 1.2,
+    "expenditure_pct_gni": 2.7
+   },
+   {
+    "code": "CZ",
+    "expenditure_m": 5407.479,
+    "ngeu_m": 1033.302,
+    "own_resources_m": 2554.031,
+    "customs_m": 297.932,
+    "vat_m": 277.116,
+    "gni_resource_m": 1805.722,
+    "plastics_m": 52.58,
+    "rebate_m": 120.682,
+    "gni_m": 229137.15,
+    "own_resources_pct_gni": 1.11,
+    "expenditure_pct_gni": 2.36
+   },
+   {
+    "code": "SK",
+    "expenditure_m": 2743.123,
+    "ngeu_m": 1024.858,
+    "own_resources_m": 1345.467,
+    "customs_m": 371.56,
+    "vat_m": 110.377,
+    "gni_resource_m": 778.214,
+    "plastics_m": 33.594,
+    "rebate_m": 51.722,
+    "gni_m": 96002.614,
+    "own_resources_pct_gni": 1.4,
+    "expenditure_pct_gni": 2.86
+   },
+   {
+    "code": "IE",
+    "expenditure_m": 2686.45,
+    "ngeu_m": 10.975,
+    "own_resources_m": 3389.618,
+    "customs_m": 389.947,
+    "vat_m": 284.618,
+    "gni_resource_m": 2409.102,
+    "plastics_m": 145.763,
+    "rebate_m": 160.116,
+    "gni_m": 315180.153,
+    "own_resources_pct_gni": 1.08,
+    "expenditure_pct_gni": 0.85
+   },
+   {
+    "code": "NL",
+    "expenditure_m": 2624.425,
+    "ngeu_m": 58.019,
+    "own_resources_m": 9553.339,
+    "customs_m": 2957.396,
+    "vat_m": 1049.051,
+    "gni_resource_m": 6833.216,
+    "plastics_m": 205.092,
+    "rebate_m": -1491.416,
+    "gni_m": 854872.0,
+    "own_resources_pct_gni": 1.12,
+    "expenditure_pct_gni": 0.31
+   },
+   {
+    "code": "BG",
+    "expenditure_m": 2560.625,
+    "ngeu_m": 186.215,
+    "own_resources_m": 833.306,
+    "customs_m": 160.051,
+    "vat_m": 93.781,
+    "gni_resource_m": 522.569,
+    "plastics_m": 22.174,
+    "rebate_m": 34.731,
+    "gni_m": 65661.867,
+    "own_resources_pct_gni": 1.27,
+    "expenditure_pct_gni": 3.9
+   },
+   {
+    "code": "LU",
+    "expenditure_m": 2492.587,
+    "ngeu_m": 91.691,
+    "own_resources_m": 472.508,
+    "customs_m": 16.364,
+    "vat_m": 64.497,
+    "gni_resource_m": 354.097,
+    "plastics_m": 14.016,
+    "rebate_m": 23.534,
+    "gni_m": 52669.88,
+    "own_resources_pct_gni": 0.9,
+    "expenditure_pct_gni": 4.73
+   },
+   {
+    "code": "HR",
+    "expenditure_m": 2352.043,
+    "ngeu_m": 881.901,
+    "own_resources_m": 606.424,
+    "customs_m": 42.006,
+    "vat_m": 79.728,
+    "gni_resource_m": 437.714,
+    "plastics_m": 17.862,
+    "rebate_m": 29.114,
+    "gni_m": 57351.603,
+    "own_resources_pct_gni": 1.06,
+    "expenditure_pct_gni": 4.1
+   },
+   {
+    "code": "AT",
+    "expenditure_m": 2224.644,
+    "ngeu_m": 479.004,
+    "own_resources_m": 3764.428,
+    "customs_m": 215.911,
+    "vat_m": 534.859,
+    "gni_resource_m": 3216.058,
+    "plastics_m": 156.078,
+    "rebate_m": -358.478,
+    "gni_m": 401152.535,
+    "own_resources_pct_gni": 0.94,
+    "expenditure_pct_gni": 0.55
+   },
+   {
+    "code": "LT",
+    "expenditure_m": 2172.881,
+    "ngeu_m": 324.729,
+    "own_resources_m": 628.77,
+    "customs_m": 123.193,
+    "vat_m": 61.424,
+    "gni_resource_m": 406.405,
+    "plastics_m": 10.737,
+    "rebate_m": 27.011,
+    "gni_m": 53701.171,
+    "own_resources_pct_gni": 1.17,
+    "expenditure_pct_gni": 4.05
+   },
+   {
+    "code": "SE",
+    "expenditure_m": 2070.981,
+    "ngeu_m": 37.359,
+    "own_resources_m": 4896.933,
+    "customs_m": 522.864,
+    "vat_m": 680.922,
+    "gni_resource_m": 4363.071,
+    "plastics_m": 99.851,
+    "rebate_m": -769.775,
+    "gni_m": 546115.965,
+    "own_resources_pct_gni": 0.9,
+    "expenditure_pct_gni": 0.38
+   },
+   {
+    "code": "DK",
+    "expenditure_m": 1637.253,
+    "ngeu_m": 225.079,
+    "own_resources_m": 3403.592,
+    "customs_m": 361.017,
+    "vat_m": 373.867,
+    "gni_resource_m": 2743.751,
+    "plastics_m": 124.59,
+    "rebate_m": -199.671,
+    "gni_m": 346451.761,
+    "own_resources_pct_gni": 0.98,
+    "expenditure_pct_gni": 0.47
+   },
+   {
+    "code": "FI",
+    "expenditure_m": 1600.202,
+    "ngeu_m": 59.47,
+    "own_resources_m": 2709.297,
+    "customs_m": 156.764,
+    "vat_m": 285.934,
+    "gni_resource_m": 2060.261,
+    "plastics_m": 69.407,
+    "rebate_m": 136.931,
+    "gni_m": 257217.0,
+    "own_resources_pct_gni": 1.05,
+    "expenditure_pct_gni": 0.62
+   },
+   {
+    "code": "LV",
+    "expenditure_m": 1243.648,
+    "ngeu_m": 267.839,
+    "own_resources_m": 384.147,
+    "customs_m": 59.321,
+    "vat_m": 40.634,
+    "gni_resource_m": 252.597,
+    "plastics_m": 14.807,
+    "rebate_m": 16.788,
+    "gni_m": 32823.374,
+    "own_resources_pct_gni": 1.17,
+    "expenditure_pct_gni": 3.79
+   },
+   {
+    "code": "EE",
+    "expenditure_m": 1081.845,
+    "ngeu_m": 169.152,
+    "own_resources_m": 353.035,
+    "customs_m": 42.696,
+    "vat_m": 41.041,
+    "gni_resource_m": 231.435,
+    "plastics_m": 22.481,
+    "rebate_m": 15.382,
+    "gni_m": 30306.873,
+    "own_resources_pct_gni": 1.16,
+    "expenditure_pct_gni": 3.57
+   },
+   {
+    "code": "SI",
+    "expenditure_m": 1010.763,
+    "ngeu_m": 259.849,
+    "own_resources_m": 625.295,
+    "customs_m": 126.418,
+    "vat_m": 66.308,
+    "gni_resource_m": 395.916,
+    "plastics_m": 10.339,
+    "rebate_m": 26.314,
+    "gni_m": 51956.13,
+    "own_resources_pct_gni": 1.2,
+    "expenditure_pct_gni": 1.95
+   },
+   {
+    "code": "CY",
+    "expenditure_m": 424.292,
+    "ngeu_m": 143.03,
+    "own_resources_m": 252.416,
+    "customs_m": 30.861,
+    "vat_m": 31.827,
+    "gni_resource_m": 174.736,
+    "plastics_m": 3.378,
+    "rebate_m": 11.613,
+    "gni_m": 21864.532,
+    "own_resources_pct_gni": 1.15,
+    "expenditure_pct_gni": 1.94
+   },
+   {
+    "code": "MT",
+    "expenditure_m": 221.815,
+    "ngeu_m": 76.562,
+    "own_resources_m": 207.857,
+    "customs_m": 73.365,
+    "vat_m": 18.572,
+    "gni_resource_m": 101.964,
+    "plastics_m": 7.179,
+    "rebate_m": 6.777,
+    "gni_m": 13353.72,
+    "own_resources_pct_gni": 1.56,
+    "expenditure_pct_gni": 1.66
+   }
+  ],
+  "2022": [
+   {
+    "code": "PL",
+    "expenditure_m": 18318.979,
+    "ngeu_m": 1254.223,
+    "own_resources_m": 7178.59,
+    "customs_m": 1350.311,
+    "vat_m": 897.578,
+    "gni_resource_m": 4070.154,
+    "plastics_m": 554.959,
+    "rebate_m": 305.589,
+    "gni_m": 626514.198,
+    "own_resources_pct_gni": 1.15,
+    "expenditure_pct_gni": 2.92
+   },
+   {
+    "code": "FR",
+    "expenditure_m": 16892.3,
+    "ngeu_m": 8244.646,
+    "own_resources_m": 26476.175,
+    "customs_m": 2259.699,
+    "vat_m": 3619.074,
+    "gni_resource_m": 17943.475,
+    "plastics_m": 1305.596,
+    "rebate_m": 1348.331,
+    "gni_m": 2718476.542,
+    "own_resources_pct_gni": 0.97,
+    "expenditure_pct_gni": 0.62
+   },
+   {
+    "code": "IT",
+    "expenditure_m": 14592.518,
+    "ngeu_m": 22413.822,
+    "own_resources_m": 19510.402,
+    "customs_m": 2784.889,
+    "vat_m": 2156.048,
+    "gni_resource_m": 12813.418,
+    "plastics_m": 793.206,
+    "rebate_m": 962.842,
+    "gni_m": 1931503.6,
+    "own_resources_pct_gni": 1.01,
+    "expenditure_pct_gni": 0.76
+   },
+   {
+    "code": "ES",
+    "expenditure_m": 14248.385,
+    "ngeu_m": 15282.147,
+    "own_resources_m": 13794.023,
+    "customs_m": 2040.243,
+    "vat_m": 1815.242,
+    "gni_resource_m": 8780.538,
+    "plastics_m": 498.201,
+    "rebate_m": 659.798,
+    "gni_m": 1330768.0,
+    "own_resources_pct_gni": 1.04,
+    "expenditure_pct_gni": 1.07
+   },
+   {
+    "code": "DE",
+    "expenditure_m": 14159.615,
+    "ngeu_m": 686.976,
+    "own_resources_m": 35704.255,
+    "customs_m": 4893.982,
+    "vat_m": 4837.575,
+    "gni_resource_m": 26390.014,
+    "plastics_m": 1376.98,
+    "rebate_m": -1793.471,
+    "gni_m": 3998940.0,
+    "own_resources_pct_gni": 0.89,
+    "expenditure_pct_gni": 0.35
+   },
+   {
+    "code": "BE",
+    "expenditure_m": 11212.222,
+    "ngeu_m": 196.019,
+    "own_resources_m": 7767.569,
+    "customs_m": 3029.583,
+    "vat_m": 680.361,
+    "gni_resource_m": 3636.814,
+    "plastics_m": 147.529,
+    "rebate_m": 273.282,
+    "gni_m": 552983.906,
+    "own_resources_pct_gni": 1.4,
+    "expenditure_pct_gni": 2.03
+   },
+   {
+    "code": "RO",
+    "expenditure_m": 8161.873,
+    "ngeu_m": 2733.772,
+    "own_resources_m": 2645.792,
+    "customs_m": 296.704,
+    "vat_m": 251.123,
+    "gni_resource_m": 1768.757,
+    "plastics_m": 196.307,
+    "rebate_m": 132.902,
+    "gni_m": 278170.681,
+    "own_resources_pct_gni": 0.95,
+    "expenditure_pct_gni": 2.93
+   },
+   {
+    "code": "HU",
+    "expenditure_m": 6062.066,
+    "ngeu_m": 632.586,
+    "own_resources_m": 1842.499,
+    "customs_m": 366.619,
+    "vat_m": 190.436,
+    "gni_resource_m": 1018.125,
+    "plastics_m": 191.185,
+    "rebate_m": 76.134,
+    "gni_m": 165004.528,
+    "own_resources_pct_gni": 1.12,
+    "expenditure_pct_gni": 3.67
+   },
+   {
+    "code": "EL",
+    "expenditure_m": 5851.218,
+    "ngeu_m": 2593.15,
+    "own_resources_m": 2415.741,
+    "customs_m": 690.301,
+    "vat_m": 226.018,
+    "gni_resource_m": 1329.661,
+    "plastics_m": 69.846,
+    "rebate_m": 99.915,
+    "gni_m": 203136.084,
+    "own_resources_pct_gni": 1.19,
+    "expenditure_pct_gni": 2.88
+   },
+   {
+    "code": "CZ",
+    "expenditure_m": 5294.635,
+    "ngeu_m": 446.555,
+    "own_resources_m": 2646.648,
+    "customs_m": 394.938,
+    "vat_m": 330.526,
+    "gni_resource_m": 1738.402,
+    "plastics_m": 52.039,
+    "rebate_m": 130.744,
+    "gni_m": 264650.246,
+    "own_resources_pct_gni": 1.0,
+    "expenditure_pct_gni": 2.0
+   },
+   {
+    "code": "PT",
+    "expenditure_m": 5274.392,
+    "ngeu_m": 1184.345,
+    "own_resources_m": 2463.43,
+    "customs_m": 332.033,
+    "vat_m": 337.611,
+    "gni_resource_m": 1512.067,
+    "plastics_m": 168.098,
+    "rebate_m": 113.622,
+    "gni_m": 235882.5,
+    "own_resources_pct_gni": 1.04,
+    "expenditure_pct_gni": 2.24
+   },
+   {
+    "code": "NL",
+    "expenditure_m": 3510.838,
+    "ngeu_m": 203.25,
+    "own_resources_m": 9801.823,
+    "customs_m": 3709.2,
+    "vat_m": 1245.233,
+    "gni_resource_m": 6181.737,
+    "plastics_m": 177.346,
+    "rebate_m": -1511.693,
+    "gni_m": 903086.907,
+    "own_resources_pct_gni": 1.09,
+    "expenditure_pct_gni": 0.39
+   },
+   {
+    "code": "SK",
+    "expenditure_m": 3176.899,
+    "ngeu_m": 753.003,
+    "own_resources_m": 1031.108,
+    "customs_m": 115.11,
+    "vat_m": 124.889,
+    "gni_resource_m": 703.986,
+    "plastics_m": 34.223,
+    "rebate_m": 52.9,
+    "gni_m": 107817.1,
+    "own_resources_pct_gni": 0.96,
+    "expenditure_pct_gni": 2.95
+   },
+   {
+    "code": "BG",
+    "expenditure_m": 2343.671,
+    "ngeu_m": 1661.963,
+    "own_resources_m": 854.212,
+    "customs_m": 166.154,
+    "vat_m": 110.761,
+    "gni_resource_m": 496.069,
+    "plastics_m": 43.952,
+    "rebate_m": 37.276,
+    "gni_m": 82144.565,
+    "own_resources_pct_gni": 1.04,
+    "expenditure_pct_gni": 2.85
+   },
+   {
+    "code": "IE",
+    "expenditure_m": 2340.616,
+    "ngeu_m": 87.599,
+    "own_resources_m": 3496.127,
+    "customs_m": 482.218,
+    "vat_m": 323.101,
+    "gni_resource_m": 2319.758,
+    "plastics_m": 196.736,
+    "rebate_m": 174.314,
+    "gni_m": 364122.724,
+    "own_resources_pct_gni": 0.96,
+    "expenditure_pct_gni": 0.64
+   },
+   {
+    "code": "LT",
+    "expenditure_m": 2283.666,
+    "ngeu_m": 304.118,
+    "own_resources_m": 654.953,
+    "customs_m": 151.592,
+    "vat_m": 69.666,
+    "gni_resource_m": 391.365,
+    "plastics_m": 12.92,
+    "rebate_m": 29.408,
+    "gni_m": 64322.572,
+    "own_resources_pct_gni": 1.02,
+    "expenditure_pct_gni": 3.55
+   },
+   {
+    "code": "AT",
+    "expenditure_m": 2265.849,
+    "ngeu_m": 368.99,
+    "own_resources_m": 3579.658,
+    "customs_m": 288.822,
+    "vat_m": 598.183,
+    "gni_resource_m": 2901.482,
+    "plastics_m": 154.381,
+    "rebate_m": -363.211,
+    "gni_m": 444907.282,
+    "own_resources_pct_gni": 0.8,
+    "expenditure_pct_gni": 0.51
+   },
+   {
+    "code": "DK",
+    "expenditure_m": 2186.126,
+    "ngeu_m": 68.704,
+    "own_resources_m": 3234.605,
+    "customs_m": 466.128,
+    "vat_m": 417.86,
+    "gni_resource_m": 2444.383,
+    "plastics_m": 110.199,
+    "rebate_m": -203.966,
+    "gni_m": 390341.396,
+    "own_resources_pct_gni": 0.83,
+    "expenditure_pct_gni": 0.56
+   },
+   {
+    "code": "SE",
+    "expenditure_m": 2124.395,
+    "ngeu_m": 173.781,
+    "own_resources_m": 4430.345,
+    "customs_m": 642.717,
+    "vat_m": 729.516,
+    "gni_resource_m": 3748.677,
+    "plastics_m": 92.932,
+    "rebate_m": -783.497,
+    "gni_m": 578653.499,
+    "own_resources_pct_gni": 0.77,
+    "expenditure_pct_gni": 0.37
+   },
+   {
+    "code": "HR",
+    "expenditure_m": 2059.617,
+    "ngeu_m": 1493.563,
+    "own_resources_m": 609.605,
+    "customs_m": 62.603,
+    "vat_m": 90.616,
+    "gni_resource_m": 405.885,
+    "plastics_m": 20.003,
+    "rebate_m": 30.499,
+    "gni_m": 67160.942,
+    "own_resources_pct_gni": 0.91,
+    "expenditure_pct_gni": 3.07
+   },
+   {
+    "code": "FI",
+    "expenditure_m": 1773.1,
+    "ngeu_m": 501.434,
+    "own_resources_m": 2528.961,
+    "customs_m": 223.132,
+    "vat_m": 297.033,
+    "gni_resource_m": 1812.414,
+    "plastics_m": 60.191,
+    "rebate_m": 136.191,
+    "gni_m": 266331.0,
+    "own_resources_pct_gni": 0.95,
+    "expenditure_pct_gni": 0.67
+   },
+   {
+    "code": "LV",
+    "expenditure_m": 1375.184,
+    "ngeu_m": 239.808,
+    "own_resources_m": 381.918,
+    "customs_m": 66.039,
+    "vat_m": 48.034,
+    "gni_resource_m": 235.31,
+    "plastics_m": 14.853,
+    "rebate_m": 17.682,
+    "gni_m": 38507.507,
+    "own_resources_pct_gni": 0.99,
+    "expenditure_pct_gni": 3.57
+   },
+   {
+    "code": "EE",
+    "expenditure_m": 1253.04,
+    "ngeu_m": 172.989,
+    "own_resources_m": 373.747,
+    "customs_m": 66.188,
+    "vat_m": 48.464,
+    "gni_resource_m": 218.661,
+    "plastics_m": 24.004,
+    "rebate_m": 16.431,
+    "gni_m": 35828.499,
+    "own_resources_pct_gni": 1.04,
+    "expenditure_pct_gni": 3.5
+   },
+   {
+    "code": "SI",
+    "expenditure_m": 944.3,
+    "ngeu_m": 59.502,
+    "own_resources_m": 715.772,
+    "customs_m": 221.105,
+    "vat_m": 78.684,
+    "gni_resource_m": 372.799,
+    "plastics_m": 15.17,
+    "rebate_m": 28.013,
+    "gni_m": 58289.216,
+    "own_resources_pct_gni": 1.23,
+    "expenditure_pct_gni": 1.62
+   },
+   {
+    "code": "CY",
+    "expenditure_m": 488.158,
+    "ngeu_m": 158.867,
+    "own_resources_m": 248.959,
+    "customs_m": 39.239,
+    "vat_m": 35.319,
+    "gni_resource_m": 158.186,
+    "plastics_m": 4.329,
+    "rebate_m": 11.887,
+    "gni_m": 24995.794,
+    "own_resources_pct_gni": 1.0,
+    "expenditure_pct_gni": 1.95
+   },
+   {
+    "code": "MT",
+    "expenditure_m": 264.355,
+    "ngeu_m": 53.89,
+    "own_resources_m": 155.542,
+    "customs_m": 21.433,
+    "vat_m": 19.644,
+    "gni_resource_m": 98.192,
+    "plastics_m": 8.895,
+    "rebate_m": 7.378,
+    "gni_m": 15419.472,
+    "own_resources_pct_gni": 1.01,
+    "expenditure_pct_gni": 1.71
+   }
+  ],
+  "2023": [
+   {
+    "code": "FR",
+    "expenditure_m": 16498.432,
+    "ngeu_m": 12321.435,
+    "own_resources_m": 25831.007,
+    "customs_m": 2011.642,
+    "vat_m": 4152.576,
+    "gni_resource_m": 16674.493,
+    "plastics_m": 1564.21,
+    "rebate_m": 1428.087,
+    "gni_m": 2855317.951,
+    "own_resources_pct_gni": 0.9,
+    "expenditure_pct_gni": 0.58
+   },
+   {
+    "code": "PL",
+    "expenditure_m": 14137.4,
+    "ngeu_m": 1118.657,
+    "own_resources_m": 7135.626,
+    "customs_m": 981.999,
+    "vat_m": 1086.706,
+    "gni_resource_m": 4162.476,
+    "plastics_m": 546.302,
+    "rebate_m": 358.142,
+    "gni_m": 720859.579,
+    "own_resources_pct_gni": 0.99,
+    "expenditure_pct_gni": 1.96
+   },
+   {
+    "code": "DE",
+    "expenditure_m": 14064.523,
+    "ngeu_m": 5372.017,
+    "own_resources_m": 33817.731,
+    "customs_m": 4485.885,
+    "vat_m": 5306.25,
+    "gni_resource_m": 24538.779,
+    "plastics_m": 1423.265,
+    "rebate_m": -1936.448,
+    "gni_m": 4286159.0,
+    "own_resources_pct_gni": 0.79,
+    "expenditure_pct_gni": 0.33
+   },
+   {
+    "code": "IT",
+    "expenditure_m": 12803.655,
+    "ngeu_m": 16946.96,
+    "own_resources_m": 18755.467,
+    "customs_m": 2280.166,
+    "vat_m": 2718.798,
+    "gni_resource_m": 11881.813,
+    "plastics_m": 855.317,
+    "rebate_m": 1017.618,
+    "gni_m": 2081729.0,
+    "own_resources_pct_gni": 0.9,
+    "expenditure_pct_gni": 0.62
+   },
+   {
+    "code": "ES",
+    "expenditure_m": 12122.134,
+    "ngeu_m": 9268.396,
+    "own_resources_m": 13585.317,
+    "customs_m": 1968.276,
+    "vat_m": 2047.69,
+    "gni_resource_m": 8182.172,
+    "plastics_m": 686.417,
+    "rebate_m": 700.762,
+    "gni_m": 1451260.244,
+    "own_resources_pct_gni": 0.94,
+    "expenditure_pct_gni": 0.84
+   },
+   {
+    "code": "BE",
+    "expenditure_m": 11576.065,
+    "ngeu_m": 229.155,
+    "own_resources_m": 6812.376,
+    "customs_m": 2280.774,
+    "vat_m": 702.681,
+    "gni_resource_m": 3370.789,
+    "plastics_m": 169.441,
+    "rebate_m": 288.691,
+    "gni_m": 597051.305,
+    "own_resources_pct_gni": 1.14,
+    "expenditure_pct_gni": 1.94
+   },
+   {
+    "code": "RO",
+    "expenditure_m": 8654.621,
+    "ngeu_m": 2734.018,
+    "own_resources_m": 2804.54,
+    "customs_m": 261.262,
+    "vat_m": 344.71,
+    "gni_resource_m": 1824.77,
+    "plastics_m": 217.574,
+    "rebate_m": 156.224,
+    "gni_m": 316779.103,
+    "own_resources_pct_gni": 0.89,
+    "expenditure_pct_gni": 2.73
+   },
+   {
+    "code": "HU",
+    "expenditure_m": 6418.87,
+    "ngeu_m": 425.256,
+    "own_resources_m": 2012.49,
+    "customs_m": 280.069,
+    "vat_m": 259.884,
+    "gni_resource_m": 1116.939,
+    "plastics_m": 259.912,
+    "rebate_m": 95.686,
+    "gni_m": 189558.117,
+    "own_resources_pct_gni": 1.06,
+    "expenditure_pct_gni": 3.39
+   },
+   {
+    "code": "EL",
+    "expenditure_m": 5852.224,
+    "ngeu_m": 3669.541,
+    "own_resources_m": 1972.6,
+    "customs_m": 231.381,
+    "vat_m": 274.399,
+    "gni_resource_m": 1286.052,
+    "plastics_m": 70.624,
+    "rebate_m": 110.144,
+    "gni_m": 216871.181,
+    "own_resources_pct_gni": 0.91,
+    "expenditure_pct_gni": 2.7
+   },
+   {
+    "code": "CZ",
+    "expenditure_m": 5551.968,
+    "ngeu_m": 1552.195,
+    "own_resources_m": 2766.519,
+    "customs_m": 392.919,
+    "vat_m": 383.518,
+    "gni_resource_m": 1750.764,
+    "plastics_m": 89.634,
+    "rebate_m": 149.685,
+    "gni_m": 297860.55,
+    "own_resources_pct_gni": 0.93,
+    "expenditure_pct_gni": 1.86
+   },
+   {
+    "code": "PT",
+    "expenditure_m": 4518.458,
+    "ngeu_m": 4140.959,
+    "own_resources_m": 2403.597,
+    "customs_m": 237.821,
+    "vat_m": 375.123,
+    "gni_resource_m": 1470.211,
+    "plastics_m": 194.526,
+    "rebate_m": 125.916,
+    "gni_m": 260554.08,
+    "own_resources_pct_gni": 0.92,
+    "expenditure_pct_gni": 1.73
+   },
+   {
+    "code": "SK",
+    "expenditure_m": 3546.432,
+    "ngeu_m": 1600.693,
+    "own_resources_m": 1051.117,
+    "customs_m": 113.712,
+    "vat_m": 161.428,
+    "gni_resource_m": 688.605,
+    "plastics_m": 28.396,
+    "rebate_m": 58.976,
+    "gni_m": 119640.5,
+    "own_resources_pct_gni": 0.88,
+    "expenditure_pct_gni": 2.96
+   },
+   {
+    "code": "HR",
+    "expenditure_m": 3042.882,
+    "ngeu_m": 1214.694,
+    "own_resources_m": 655.379,
+    "customs_m": 59.251,
+    "vat_m": 110.241,
+    "gni_resource_m": 425.064,
+    "plastics_m": 24.419,
+    "rebate_m": 36.405,
+    "gni_m": 76541.134,
+    "own_resources_pct_gni": 0.86,
+    "expenditure_pct_gni": 3.98
+   },
+   {
+    "code": "NL",
+    "expenditure_m": 2886.185,
+    "ngeu_m": 288.756,
+    "own_resources_m": 9139.3,
+    "customs_m": 3334.212,
+    "vat_m": 1409.352,
+    "gni_resource_m": 5780.531,
+    "plastics_m": 233.215,
+    "rebate_m": -1618.011,
+    "gni_m": 1026977.694,
+    "own_resources_pct_gni": 0.89,
+    "expenditure_pct_gni": 0.28
+   },
+   {
+    "code": "BG",
+    "expenditure_m": 2811.8,
+    "ngeu_m": 128.168,
+    "own_resources_m": 883.786,
+    "customs_m": 127.329,
+    "vat_m": 136.762,
+    "gni_resource_m": 534.813,
+    "plastics_m": 39.078,
+    "rebate_m": 45.804,
+    "gni_m": 89250.165,
+    "own_resources_pct_gni": 0.99,
+    "expenditure_pct_gni": 3.15
+   },
+   {
+    "code": "LU",
+    "expenditure_m": 2511.474,
+    "ngeu_m": 69.306,
+    "own_resources_m": 458.509,
+    "customs_m": 14.905,
+    "vat_m": 83.157,
+    "gni_resource_m": 320.633,
+    "plastics_m": 12.354,
+    "rebate_m": 27.461,
+    "gni_m": 53189.4,
+    "own_resources_pct_gni": 0.86,
+    "expenditure_pct_gni": 4.72
+   },
+   {
+    "code": "LT",
+    "expenditure_m": 2278.794,
+    "ngeu_m": 623.156,
+    "own_resources_m": 668.423,
+    "customs_m": 95.338,
+    "vat_m": 96.713,
+    "gni_resource_m": 416.927,
+    "plastics_m": 23.737,
+    "rebate_m": 35.708,
+    "gni_m": 69573.764,
+    "own_resources_pct_gni": 0.96,
+    "expenditure_pct_gni": 3.28
+   },
+   {
+    "code": "IE",
+    "expenditure_m": 2263.902,
+    "ngeu_m": 86.827,
+    "own_resources_m": 3535.596,
+    "customs_m": 445.05,
+    "vat_m": 371.281,
+    "gni_resource_m": 2330.751,
+    "plastics_m": 188.896,
+    "rebate_m": 199.617,
+    "gni_m": 389574.756,
+    "own_resources_pct_gni": 0.91,
+    "expenditure_pct_gni": 0.58
+   },
+   {
+    "code": "AT",
+    "expenditure_m": 2167.002,
+    "ngeu_m": 884.364,
+    "own_resources_m": 3487.662,
+    "customs_m": 250.483,
+    "vat_m": 678.358,
+    "gni_resource_m": 2771.805,
+    "plastics_m": 171.122,
+    "rebate_m": -384.104,
+    "gni_m": 474411.062,
+    "own_resources_pct_gni": 0.74,
+    "expenditure_pct_gni": 0.46
+   },
+   {
+    "code": "SE",
+    "expenditure_m": 2081.35,
+    "ngeu_m": 252.7,
+    "own_resources_m": 3724.12,
+    "customs_m": 536.663,
+    "vat_m": 701.798,
+    "gni_resource_m": 3223.563,
+    "plastics_m": 124.953,
+    "rebate_m": -862.857,
+    "gni_m": 570139.274,
+    "own_resources_pct_gni": 0.65,
+    "expenditure_pct_gni": 0.37
+   },
+   {
+    "code": "DK",
+    "expenditure_m": 1775.524,
+    "ngeu_m": 396.613,
+    "own_resources_m": 3023.171,
+    "customs_m": 375.063,
+    "vat_m": 477.511,
+    "gni_resource_m": 2250.445,
+    "plastics_m": 141.388,
+    "rebate_m": -221.235,
+    "gni_m": 383131.26,
+    "own_resources_pct_gni": 0.79,
+    "expenditure_pct_gni": 0.46
+   },
+   {
+    "code": "FI",
+    "expenditure_m": 1516.991,
+    "ngeu_m": 178.624,
+    "own_resources_m": 2324.326,
+    "customs_m": 161.889,
+    "vat_m": 325.878,
+    "gni_resource_m": 1609.753,
+    "plastics_m": 88.938,
+    "rebate_m": 137.867,
+    "gni_m": 277131.0,
+    "own_resources_pct_gni": 0.84,
+    "expenditure_pct_gni": 0.55
+   },
+   {
+    "code": "LV",
+    "expenditure_m": 1499.12,
+    "ngeu_m": 170.643,
+    "own_resources_m": 387.466,
+    "customs_m": 41.776,
+    "vat_m": 60.081,
+    "gni_resource_m": 247.027,
+    "plastics_m": 17.426,
+    "rebate_m": 21.157,
+    "gni_m": 39841.549,
+    "own_resources_pct_gni": 0.97,
+    "expenditure_pct_gni": 3.76
+   },
+   {
+    "code": "EE",
+    "expenditure_m": 1194.218,
+    "ngeu_m": 297.817,
+    "own_resources_m": 354.8,
+    "customs_m": 34.829,
+    "vat_m": 56.523,
+    "gni_resource_m": 223.523,
+    "plastics_m": 20.782,
+    "rebate_m": 19.144,
+    "gni_m": 36865.163,
+    "own_resources_pct_gni": 0.96,
+    "expenditure_pct_gni": 3.24
+   },
+   {
+    "code": "SI",
+    "expenditure_m": 951.921,
+    "ngeu_m": 476.858,
+    "own_resources_m": 677.703,
+    "customs_m": 166.026,
+    "vat_m": 95.276,
+    "gni_resource_m": 367.363,
+    "plastics_m": 17.574,
+    "rebate_m": 31.463,
+    "gni_m": 61849.046,
+    "own_resources_pct_gni": 1.1,
+    "expenditure_pct_gni": 1.54
+   },
+   {
+    "code": "CY",
+    "expenditure_m": 392.817,
+    "ngeu_m": 78.336,
+    "own_resources_m": 258.708,
+    "customs_m": 44.968,
+    "vat_m": 40.172,
+    "gni_resource_m": 154.895,
+    "plastics_m": 5.407,
+    "rebate_m": 13.266,
+    "gni_m": 26666.453,
+    "own_resources_pct_gni": 0.97,
+    "expenditure_pct_gni": 1.47
+   },
+   {
+    "code": "MT",
+    "expenditure_m": 277.287,
+    "ngeu_m": 89.125,
+    "own_resources_m": 112.433,
+    "customs_m": -28.471,
+    "vat_m": 25.209,
+    "gni_resource_m": 97.202,
+    "plastics_m": 10.168,
+    "rebate_m": 8.325,
+    "gni_m": 16745.47,
+    "own_resources_pct_gni": 0.67,
+    "expenditure_pct_gni": 1.66
+   }
+  ],
   "2024": [
    {
     "code": "FR",
@@ -5401,6 +6709,10 @@
     "ngeu_m": 8872.955,
     "own_resources_m": 24330.027,
     "customs_m": 1947.097,
+    "vat_m": 4293.63,
+    "gni_resource_m": 15100.615,
+    "plastics_m": 1498.46,
+    "rebate_m": 1490.226,
     "gni_m": 2970748.922,
     "own_resources_pct_gni": 0.82,
     "expenditure_pct_gni": 0.55
@@ -5411,6 +6723,10 @@
     "ngeu_m": 9388.654,
     "own_resources_m": 17998.383,
     "customs_m": 2255.248,
+    "vat_m": 2933.398,
+    "gni_resource_m": 10959.74,
+    "plastics_m": 768.418,
+    "rebate_m": 1081.578,
     "gni_m": 2178170.7,
     "own_resources_pct_gni": 0.83,
     "expenditure_pct_gni": 0.61
@@ -5421,6 +6737,10 @@
     "ngeu_m": 15221.674,
     "own_resources_m": 31381.233,
     "customs_m": 4021.785,
+    "vat_m": 5439.899,
+    "gni_resource_m": 22619.548,
+    "plastics_m": 1377.577,
+    "rebate_m": -2077.576,
     "gni_m": 4458995.0,
     "own_resources_pct_gni": 0.7,
     "expenditure_pct_gni": 0.28
@@ -5431,6 +6751,10 @@
     "ngeu_m": 17023.283,
     "own_resources_m": 13255.542,
     "customs_m": 1941.315,
+    "vat_m": 2109.878,
+    "gni_resource_m": 7780.996,
+    "plastics_m": 655.474,
+    "rebate_m": 767.879,
     "gni_m": 1584040.548,
     "own_resources_pct_gni": 0.84,
     "expenditure_pct_gni": 0.8
@@ -5441,6 +6765,10 @@
     "ngeu_m": 665.896,
     "own_resources_m": 6833.665,
     "customs_m": 2502.478,
+    "vat_m": 724.372,
+    "gni_resource_m": 3142.382,
+    "plastics_m": 154.323,
+    "rebate_m": 310.11,
     "gni_m": 620704.227,
     "own_resources_pct_gni": 1.1,
     "expenditure_pct_gni": 1.85
@@ -5451,6 +6779,10 @@
     "ngeu_m": 6387.97,
     "own_resources_m": 7421.288,
     "customs_m": 1158.049,
+    "vat_m": 1225.408,
+    "gni_resource_m": 4157.607,
+    "plastics_m": 470.005,
+    "rebate_m": 410.218,
     "gni_m": 814614.896,
     "own_resources_pct_gni": 0.91,
     "expenditure_pct_gni": 1.12
@@ -5461,6 +6793,10 @@
     "ngeu_m": 1018.973,
     "own_resources_m": 2847.915,
     "customs_m": 284.28,
+    "vat_m": 377.748,
+    "gni_resource_m": 1748.678,
+    "plastics_m": 264.632,
+    "rebate_m": 172.577,
     "gni_m": 344067.909,
     "own_resources_pct_gni": 0.83,
     "expenditure_pct_gni": 1.53
@@ -5471,6 +6807,10 @@
     "ngeu_m": 998.089,
     "own_resources_m": 2036.396,
     "customs_m": 269.289,
+    "vat_m": 302.338,
+    "gni_resource_m": 1164.942,
+    "plastics_m": 184.863,
+    "rebate_m": 114.964,
     "gni_m": 230167.711,
     "own_resources_pct_gni": 0.88,
     "expenditure_pct_gni": 2.22
@@ -5481,6 +6821,10 @@
     "ngeu_m": 169.22,
     "own_resources_m": 1767.846,
     "customs_m": 231.138,
+    "vat_m": 234.839,
+    "gni_resource_m": 1005.057,
+    "plastics_m": 197.374,
+    "rebate_m": 99.439,
     "gni_m": 201111.019,
     "own_resources_pct_gni": 0.88,
     "expenditure_pct_gni": 1.72
@@ -5491,6 +6835,10 @@
     "ngeu_m": 2868.278,
     "own_resources_m": 2374.37,
     "customs_m": 245.326,
+    "vat_m": 409.848,
+    "gni_resource_m": 1390.272,
+    "plastics_m": 191.724,
+    "rebate_m": 137.201,
     "gni_m": 279951.97,
     "own_resources_pct_gni": 0.85,
     "expenditure_pct_gni": 1.14
@@ -5501,6 +6849,10 @@
     "ngeu_m": 1364.483,
     "own_resources_m": 8097.11,
     "customs_m": 2636.132,
+    "vat_m": 1467.433,
+    "gni_resource_m": 5473.377,
+    "plastics_m": 235.308,
+    "rebate_m": -1715.14,
     "gni_m": 1118634.437,
     "own_resources_pct_gni": 0.72,
     "expenditure_pct_gni": 0.28
@@ -5511,6 +6863,10 @@
     "ngeu_m": 2939.375,
     "own_resources_m": 2476.303,
     "customs_m": 339.057,
+    "vat_m": 383.643,
+    "gni_resource_m": 1504.605,
+    "plastics_m": 100.491,
+    "rebate_m": 148.507,
     "gni_m": 304902.983,
     "own_resources_pct_gni": 0.81,
     "expenditure_pct_gni": 1.02
@@ -5521,6 +6877,10 @@
     "ngeu_m": 13.616,
     "own_resources_m": 409.527,
     "customs_m": 14.504,
+    "vat_m": 81.287,
+    "gni_resource_m": 275.739,
+    "plastics_m": 10.786,
+    "rebate_m": 27.212,
     "gni_m": 60862.824,
     "own_resources_pct_gni": 0.67,
     "expenditure_pct_gni": 4.62
@@ -5531,6 +6891,10 @@
     "ngeu_m": 670.43,
     "own_resources_m": 841.92,
     "customs_m": -47.861,
+    "vat_m": 153.933,
+    "gni_resource_m": 648.638,
+    "plastics_m": 23.197,
+    "rebate_m": 64.012,
     "gni_m": 128024.77,
     "own_resources_pct_gni": 0.66,
     "expenditure_pct_gni": 1.72
@@ -5541,6 +6905,10 @@
     "ngeu_m": 337.206,
     "own_resources_m": 3325.382,
     "customs_m": 430.55,
+    "vat_m": 399.136,
+    "gni_resource_m": 2073.621,
+    "plastics_m": 217.437,
+    "rebate_m": 204.638,
     "gni_m": 404041.178,
     "own_resources_pct_gni": 0.82,
     "expenditure_pct_gni": 0.54
@@ -5551,6 +6919,10 @@
     "ngeu_m": 413.293,
     "own_resources_m": 859.721,
     "customs_m": 126.5,
+    "vat_m": 134.124,
+    "gni_resource_m": 491.69,
+    "plastics_m": 58.884,
+    "rebate_m": 48.523,
     "gni_m": 98843.571,
     "own_resources_pct_gni": 0.87,
     "expenditure_pct_gni": 2.09
@@ -5561,6 +6933,10 @@
     "ngeu_m": 193.73,
     "own_resources_m": 3206.901,
     "customs_m": 208.875,
+    "vat_m": 703.968,
+    "gni_resource_m": 2531.319,
+    "plastics_m": 176.252,
+    "rebate_m": -413.513,
     "gni_m": 479233.522,
     "own_resources_pct_gni": 0.67,
     "expenditure_pct_gni": 0.42
@@ -5571,6 +6947,10 @@
     "ngeu_m": 208.289,
     "own_resources_m": 3575.513,
     "customs_m": 533.824,
+    "vat_m": 738.69,
+    "gni_resource_m": 2992.821,
+    "plastics_m": 236.044,
+    "rebate_m": -925.865,
     "gni_m": 588723.878,
     "own_resources_pct_gni": 0.61,
     "expenditure_pct_gni": 0.34
@@ -5581,6 +6961,10 @@
     "ngeu_m": 492.48,
     "own_resources_m": 2757.603,
     "customs_m": 363.683,
+    "vat_m": 450.877,
+    "gni_resource_m": 2047.612,
+    "plastics_m": 135.675,
+    "rebate_m": -240.244,
     "gni_m": 410557.221,
     "own_resources_pct_gni": 0.67,
     "expenditure_pct_gni": 0.45
@@ -5591,6 +6975,10 @@
     "ngeu_m": 142.176,
     "own_resources_m": 636.566,
     "customs_m": 92.062,
+    "vat_m": 97.025,
+    "gni_resource_m": 374.624,
+    "plastics_m": 35.885,
+    "rebate_m": 36.97,
     "gni_m": 76173.6,
     "own_resources_pct_gni": 0.84,
     "expenditure_pct_gni": 2.41
@@ -5601,6 +6989,10 @@
     "ngeu_m": 719.826,
     "own_resources_m": 688.623,
     "customs_m": 62.977,
+    "vat_m": 125.634,
+    "gni_resource_m": 426.17,
+    "plastics_m": 31.784,
+    "rebate_m": 42.057,
     "gni_m": 85942.83,
     "own_resources_pct_gni": 0.8,
     "expenditure_pct_gni": 2.02
@@ -5611,6 +7003,10 @@
     "ngeu_m": 529.894,
     "own_resources_m": 2183.364,
     "customs_m": 137.598,
+    "vat_m": 371.795,
+    "gni_resource_m": 1441.517,
+    "plastics_m": 90.196,
+    "rebate_m": 142.258,
     "gni_m": 277061.18,
     "own_resources_pct_gni": 0.79,
     "expenditure_pct_gni": 0.59
@@ -5621,6 +7017,10 @@
     "ngeu_m": 360.787,
     "own_resources_m": 353.956,
     "customs_m": 45.445,
+    "vat_m": 56.998,
+    "gni_resource_m": 212.506,
+    "plastics_m": 18.035,
+    "rebate_m": 20.971,
     "gni_m": 39225.099,
     "own_resources_pct_gni": 0.9,
     "expenditure_pct_gni": 3.39
@@ -5631,6 +7031,10 @@
     "ngeu_m": 294.867,
     "own_resources_m": 649.851,
     "customs_m": 168.622,
+    "vat_m": 94.258,
+    "gni_resource_m": 334.882,
+    "plastics_m": 19.04,
+    "rebate_m": 33.048,
     "gni_m": 66363.856,
     "own_resources_pct_gni": 0.98,
     "expenditure_pct_gni": 1.47
@@ -5641,6 +7045,10 @@
     "ngeu_m": 281.708,
     "own_resources_m": 319.13,
     "customs_m": 32.94,
+    "vat_m": 56.977,
+    "gni_resource_m": 193.274,
+    "plastics_m": 16.866,
+    "rebate_m": 19.074,
     "gni_m": 38282.316,
     "own_resources_pct_gni": 0.83,
     "expenditure_pct_gni": 2.37
@@ -5651,6 +7059,10 @@
     "ngeu_m": 99.016,
     "own_resources_m": 254.808,
     "customs_m": 44.702,
+    "vat_m": 43.004,
+    "gni_resource_m": 145.876,
+    "plastics_m": 6.831,
+    "rebate_m": 14.396,
     "gni_m": 30394.207,
     "own_resources_pct_gni": 0.84,
     "expenditure_pct_gni": 1.06
@@ -5661,6 +7073,10 @@
     "ngeu_m": 70.142,
     "own_resources_m": 162.411,
     "customs_m": 19.262,
+    "vat_m": 28.24,
+    "gni_resource_m": 95.795,
+    "plastics_m": 9.659,
+    "rebate_m": 9.454,
     "gni_m": 19452.86,
     "own_resources_pct_gni": 0.83,
     "expenditure_pct_gni": 1.35
@@ -5673,6 +7089,10 @@
     "ngeu_m": 2244.355,
     "own_resources_m": 25865.164,
     "customs_m": 2131.228,
+    "vat_m": 4198.034,
+    "gni_resource_m": 16634.574,
+    "plastics_m": 1395.279,
+    "rebate_m": 1506.048,
     "gni_m": 3036989.294,
     "own_resources_pct_gni": 0.85,
     "expenditure_pct_gni": 0.54
@@ -5683,6 +7103,10 @@
     "ngeu_m": 10161.615,
     "own_resources_m": 19456.326,
     "customs_m": 2454.368,
+    "vat_m": 2861.492,
+    "gni_resource_m": 12269.166,
+    "plastics_m": 760.484,
+    "rebate_m": 1110.816,
     "gni_m": 2260634.8,
     "own_resources_pct_gni": 0.86,
     "expenditure_pct_gni": 0.59
@@ -5693,6 +7117,10 @@
     "ngeu_m": 2396.857,
     "own_resources_m": 8312.393,
     "customs_m": 1355.874,
+    "vat_m": 1180.484,
+    "gni_resource_m": 4898.109,
+    "plastics_m": 434.458,
+    "rebate_m": 443.467,
     "gni_m": 893193.445,
     "own_resources_pct_gni": 0.93,
     "expenditure_pct_gni": 1.48
@@ -5703,6 +7131,10 @@
     "ngeu_m": 345.414,
     "own_resources_m": 34050.534,
     "customs_m": 4418.203,
+    "vat_m": 5581.591,
+    "gni_resource_m": 24977.047,
+    "plastics_m": 1248.51,
+    "rebate_m": -2174.817,
     "gni_m": 4631723.0,
     "own_resources_pct_gni": 0.74,
     "expenditure_pct_gni": 0.26
@@ -5713,6 +7145,10 @@
     "ngeu_m": 1402.2,
     "own_resources_m": 7483.274,
     "customs_m": 2774.575,
+    "vat_m": 728.88,
+    "gni_resource_m": 3524.079,
+    "plastics_m": 136.678,
+    "rebate_m": 319.06,
     "gni_m": 650919.406,
     "own_resources_pct_gni": 1.15,
     "expenditure_pct_gni": 1.85
@@ -5723,6 +7159,10 @@
     "ngeu_m": 7471.236,
     "own_resources_m": 15181.64,
     "customs_m": 2175.654,
+    "vat_m": 2275.405,
+    "gni_resource_m": 9099.028,
+    "plastics_m": 807.753,
+    "rebate_m": 823.801,
     "gni_m": 1681512.36,
     "own_resources_pct_gni": 0.9,
     "expenditure_pct_gni": 0.68
@@ -5733,6 +7173,10 @@
     "ngeu_m": 132.304,
     "own_resources_m": 3219.236,
     "customs_m": 368.718,
+    "vat_m": 403.055,
+    "gni_resource_m": 2018.386,
+    "plastics_m": 246.279,
+    "rebate_m": 182.797,
     "gni_m": 369604.508,
     "own_resources_pct_gni": 0.87,
     "expenditure_pct_gni": 2.36
@@ -5743,6 +7187,10 @@
     "ngeu_m": 3612.402,
     "own_resources_m": 2186.377,
     "customs_m": 300.441,
+    "vat_m": 325.101,
+    "gni_resource_m": 1331.489,
+    "plastics_m": 108.796,
+    "rebate_m": 120.549,
     "gni_m": 242221.449,
     "own_resources_pct_gni": 0.9,
     "expenditure_pct_gni": 2.36
@@ -5753,6 +7201,10 @@
     "ngeu_m": 1320.798,
     "own_resources_m": 2804.21,
     "customs_m": 374.768,
+    "vat_m": 407.457,
+    "gni_resource_m": 1778.633,
+    "plastics_m": 82.4,
+    "rebate_m": 160.953,
     "gni_m": 335604.887,
     "own_resources_pct_gni": 0.84,
     "expenditure_pct_gni": 1.38
@@ -5763,6 +7215,10 @@
     "ngeu_m": 1338.015,
     "own_resources_m": 2674.493,
     "customs_m": 278.867,
+    "vat_m": 441.231,
+    "gni_resource_m": 1609.683,
+    "plastics_m": 198.975,
+    "rebate_m": 145.736,
     "gni_m": 301552.03,
     "own_resources_pct_gni": 0.89,
     "expenditure_pct_gni": 1.26
@@ -5773,6 +7229,10 @@
     "ngeu_m": 3.409,
     "own_resources_m": 1998.466,
     "customs_m": 270.011,
+    "vat_m": 245.041,
+    "gni_resource_m": 1162.025,
+    "plastics_m": 216.295,
+    "rebate_m": 105.094,
     "gni_m": 213698.046,
     "own_resources_pct_gni": 0.94,
     "expenditure_pct_gni": 1.76
@@ -5783,6 +7243,10 @@
     "ngeu_m": 1129.495,
     "own_resources_m": 9847.122,
     "customs_m": 3406.666,
+    "vat_m": 1499.292,
+    "gni_resource_m": 6463.778,
+    "plastics_m": 213.58,
+    "rebate_m": -1736.193,
     "gni_m": 1154544.0,
     "own_resources_pct_gni": 0.85,
     "expenditure_pct_gni": 0.27
@@ -5793,6 +7257,10 @@
     "ngeu_m": 12.012,
     "own_resources_m": 459.191,
     "customs_m": 13.548,
+    "vat_m": 87.299,
+    "gni_resource_m": 318.48,
+    "plastics_m": 11.029,
+    "rebate_m": 28.834,
     "gni_m": 59847.554,
     "own_resources_pct_gni": 0.77,
     "expenditure_pct_gni": 4.77
@@ -5803,6 +7271,10 @@
     "ngeu_m": 292.303,
     "own_resources_m": 3465.293,
     "customs_m": 466.676,
+    "vat_m": 418.93,
+    "gni_resource_m": 2185.529,
+    "plastics_m": 196.287,
+    "rebate_m": 197.872,
     "gni_m": 437688.563,
     "own_resources_pct_gni": 0.79,
     "expenditure_pct_gni": 0.53
@@ -5813,6 +7285,10 @@
     "ngeu_m": 557.427,
     "own_resources_m": 1145.6,
     "customs_m": 136.11,
+    "vat_m": 175.142,
+    "gni_resource_m": 731.2,
+    "plastics_m": 36.946,
+    "rebate_m": 66.201,
     "gni_m": 133465.786,
     "own_resources_pct_gni": 0.86,
     "expenditure_pct_gni": 1.72
@@ -5823,6 +7299,10 @@
     "ngeu_m": 1469.843,
     "own_resources_m": 988.984,
     "customs_m": 146.184,
+    "vat_m": 159.621,
+    "gni_resource_m": 582.322,
+    "plastics_m": 48.135,
+    "rebate_m": 52.722,
     "gni_m": 111043.524,
     "own_resources_pct_gni": 0.89,
     "expenditure_pct_gni": 2.02
@@ -5833,6 +7313,10 @@
     "ngeu_m": 136.541,
     "own_resources_m": 3110.482,
     "customs_m": 402.513,
+    "vat_m": 459.81,
+    "gni_resource_m": 2355.649,
+    "plastics_m": 134.506,
+    "rebate_m": -241.996,
     "gni_m": 421467.667,
     "own_resources_pct_gni": 0.74,
     "expenditure_pct_gni": 0.51
@@ -5843,6 +7327,10 @@
     "ngeu_m": 82.122,
     "own_resources_m": 738.803,
     "customs_m": 111.579,
+    "vat_m": 103.9,
+    "gni_resource_m": 443.505,
+    "plastics_m": 39.665,
+    "rebate_m": 40.154,
     "gni_m": 82208.199,
     "own_resources_pct_gni": 0.9,
     "expenditure_pct_gni": 2.56
@@ -5853,6 +7341,10 @@
     "ngeu_m": 1998.476,
     "own_resources_m": 3385.898,
     "customs_m": 236.859,
+    "vat_m": 721.213,
+    "gni_resource_m": 2700.591,
+    "plastics_m": 165.498,
+    "rebate_m": -438.262,
     "gni_m": 509527.69,
     "own_resources_pct_gni": 0.66,
     "expenditure_pct_gni": 0.41
@@ -5863,6 +7355,10 @@
     "ngeu_m": 1446.189,
     "own_resources_m": 3974.858,
     "customs_m": 632.791,
+    "vat_m": 762.038,
+    "gni_resource_m": 3413.337,
+    "plastics_m": 193.101,
+    "rebate_m": -1026.409,
     "gni_m": 622848.227,
     "own_resources_pct_gni": 0.64,
     "expenditure_pct_gni": 0.32
@@ -5873,6 +7369,10 @@
     "ngeu_m": 1064.493,
     "own_resources_m": 785.625,
     "customs_m": 70.097,
+    "vat_m": 137.176,
+    "gni_resource_m": 500.442,
+    "plastics_m": 32.602,
+    "rebate_m": 45.309,
     "gni_m": 93002.299,
     "own_resources_pct_gni": 0.84,
     "expenditure_pct_gni": 1.97
@@ -5883,6 +7383,10 @@
     "ngeu_m": 678.812,
     "own_resources_m": 2330.403,
     "customs_m": 142.191,
+    "vat_m": 390.411,
+    "gni_resource_m": 1568.416,
+    "plastics_m": 87.385,
+    "rebate_m": 142.0,
     "gni_m": 282325.0,
     "own_resources_pct_gni": 0.83,
     "expenditure_pct_gni": 0.6
@@ -5893,6 +7397,10 @@
     "ngeu_m": 319.747,
     "own_resources_m": 372.901,
     "customs_m": 50.051,
+    "vat_m": 61.051,
+    "gni_resource_m": 225.154,
+    "plastics_m": 16.259,
+    "rebate_m": 20.385,
     "gni_m": 42130.607,
     "own_resources_pct_gni": 0.89,
     "expenditure_pct_gni": 3.46
@@ -5903,6 +7411,10 @@
     "ngeu_m": 117.022,
     "own_resources_m": 355.381,
     "customs_m": 36.568,
+    "vat_m": 61.09,
+    "gni_resource_m": 222.868,
+    "plastics_m": 14.677,
+    "rebate_m": 20.178,
     "gni_m": 40769.701,
     "own_resources_pct_gni": 0.87,
     "expenditure_pct_gni": 2.17
@@ -5913,6 +7425,10 @@
     "ngeu_m": 317.432,
     "own_resources_m": 737.738,
     "customs_m": 207.535,
+    "vat_m": 96.136,
+    "gni_resource_m": 380.415,
+    "plastics_m": 19.209,
+    "rebate_m": 34.442,
     "gni_m": 69732.415,
     "own_resources_pct_gni": 1.06,
     "expenditure_pct_gni": 1.22
@@ -5923,6 +7439,10 @@
     "ngeu_m": 172.465,
     "own_resources_m": 294.153,
     "customs_m": 47.984,
+    "vat_m": 47.857,
+    "gni_resource_m": 174.59,
+    "plastics_m": 7.915,
+    "rebate_m": 15.807,
     "gni_m": 32421.564,
     "own_resources_pct_gni": 0.91,
     "expenditure_pct_gni": 1.67
@@ -5933,10 +7453,4276 @@
     "ngeu_m": 34.374,
     "own_resources_m": 193.821,
     "customs_m": 28.269,
+    "vat_m": 31.142,
+    "gni_resource_m": 113.612,
+    "plastics_m": 10.511,
+    "rebate_m": 10.286,
     "gni_m": 21973.2,
     "own_resources_pct_gni": 0.88,
     "expenditure_pct_gni": 1.77
    }
+  ]
+ },
+ "member_state_timelines": {
+  "BE": [
+   [
+    2000,
+    4239.18,
+    3388.643,
+    null
+   ],
+   [
+    2001,
+    3988.05,
+    3531.619,
+    null
+   ],
+   [
+    2002,
+    4338.792,
+    3017.885,
+    null
+   ],
+   [
+    2003,
+    4477.13,
+    3486.059,
+    null
+   ],
+   [
+    2004,
+    5163.559,
+    3848.95,
+    null
+   ],
+   [
+    2005,
+    5575.881,
+    4023.754,
+    null
+   ],
+   [
+    2006,
+    5625.058,
+    4156.082,
+    null
+   ],
+   [
+    2007,
+    5678.773,
+    4371.86,
+    null
+   ],
+   [
+    2008,
+    6107.558,
+    4630.984,
+    null
+   ],
+   [
+    2009,
+    5629.33,
+    4661.421,
+    null
+   ],
+   [
+    2010,
+    6145.066,
+    4783.177,
+    null
+   ],
+   [
+    2011,
+    6796.707,
+    4926.542,
+    null
+   ],
+   [
+    2012,
+    6969.066,
+    5243.565,
+    null
+   ],
+   [
+    2013,
+    7209.473,
+    5290.764,
+    null
+   ],
+   [
+    2014,
+    7044.275,
+    5232.722,
+    null
+   ],
+   [
+    2015,
+    6951.915,
+    5470.726,
+    null
+   ],
+   [
+    2016,
+    7333.053,
+    6061.929,
+    null
+   ],
+   [
+    2017,
+    7357.858,
+    5092.52,
+    null
+   ],
+   [
+    2018,
+    8496.297,
+    5923.887,
+    null
+   ],
+   [
+    2019,
+    8776.943,
+    6097.024,
+    null
+   ],
+   [
+    2020,
+    9051.46,
+    6595.039,
+    null
+   ],
+   [
+    2021,
+    9639.886,
+    6689.739,
+    810.064
+   ],
+   [
+    2022,
+    11212.222,
+    7767.569,
+    196.019
+   ],
+   [
+    2023,
+    11576.065,
+    6812.376,
+    229.155
+   ],
+   [
+    2024,
+    11455.691,
+    6833.665,
+    665.896
+   ],
+   [
+    2025,
+    12036.539,
+    7483.274,
+    1402.2
+   ]
+  ],
+  "BG": [
+   [
+    2000,
+    90.232,
+    0.0,
+    null
+   ],
+   [
+    2001,
+    159.536,
+    0.0,
+    null
+   ],
+   [
+    2002,
+    143.106,
+    0.0,
+    null
+   ],
+   [
+    2003,
+    175.898,
+    0.0,
+    null
+   ],
+   [
+    2004,
+    291.963,
+    0.0,
+    null
+   ],
+   [
+    2005,
+    285.979,
+    0.0,
+    null
+   ],
+   [
+    2006,
+    360.577,
+    0.0,
+    null
+   ],
+   [
+    2007,
+    591.475,
+    290.775,
+    null
+   ],
+   [
+    2008,
+    971.574,
+    363.703,
+    null
+   ],
+   [
+    2009,
+    978.64,
+    389.551,
+    null
+   ],
+   [
+    2010,
+    1222.451,
+    352.574,
+    null
+   ],
+   [
+    2011,
+    1107.114,
+    395.201,
+    null
+   ],
+   [
+    2012,
+    1732.484,
+    416.933,
+    null
+   ],
+   [
+    2013,
+    1976.863,
+    477.558,
+    null
+   ],
+   [
+    2014,
+    2255.443,
+    460.535,
+    null
+   ],
+   [
+    2015,
+    2729.548,
+    483.967,
+    null
+   ],
+   [
+    2016,
+    2345.409,
+    466.763,
+    null
+   ],
+   [
+    2017,
+    1895.657,
+    454.899,
+    null
+   ],
+   [
+    2018,
+    2168.566,
+    583.529,
+    null
+   ],
+   [
+    2019,
+    2204.762,
+    579.912,
+    null
+   ],
+   [
+    2020,
+    2229.129,
+    672.994,
+    null
+   ],
+   [
+    2021,
+    2560.625,
+    833.306,
+    186.215
+   ],
+   [
+    2022,
+    2343.671,
+    854.212,
+    1661.963
+   ],
+   [
+    2023,
+    2811.8,
+    883.786,
+    128.168
+   ],
+   [
+    2024,
+    2066.615,
+    859.721,
+    413.293
+   ],
+   [
+    2025,
+    2240.123,
+    988.984,
+    1469.843
+   ]
+  ],
+  "CZ": [
+   [
+    2000,
+    100.302,
+    0.0,
+    null
+   ],
+   [
+    2001,
+    99.079,
+    0.0,
+    null
+   ],
+   [
+    2002,
+    254.43,
+    0.0,
+    null
+   ],
+   [
+    2003,
+    228.13,
+    0.0,
+    null
+   ],
+   [
+    2004,
+    815.686,
+    565.168,
+    null
+   ],
+   [
+    2005,
+    1074.867,
+    990.193,
+    null
+   ],
+   [
+    2006,
+    1330.033,
+    1035.262,
+    null
+   ],
+   [
+    2007,
+    1721.01,
+    1166.981,
+    null
+   ],
+   [
+    2008,
+    2441.102,
+    1396.012,
+    null
+   ],
+   [
+    2009,
+    2948.572,
+    1374.137,
+    null
+   ],
+   [
+    2010,
+    3415.609,
+    1497.693,
+    null
+   ],
+   [
+    2011,
+    3029.066,
+    1682.546,
+    null
+   ],
+   [
+    2012,
+    4529.43,
+    1593.969,
+    null
+   ],
+   [
+    2013,
+    4893.122,
+    1616.634,
+    null
+   ],
+   [
+    2014,
+    4377.193,
+    1506.657,
+    null
+   ],
+   [
+    2015,
+    7074.674,
+    1542.395,
+    null
+   ],
+   [
+    2016,
+    4690.034,
+    1733.225,
+    null
+   ],
+   [
+    2017,
+    3894.711,
+    1548.935,
+    null
+   ],
+   [
+    2018,
+    4121.382,
+    1986.761,
+    null
+   ],
+   [
+    2019,
+    5275.538,
+    1998.973,
+    null
+   ],
+   [
+    2020,
+    5536.411,
+    2273.096,
+    null
+   ],
+   [
+    2021,
+    5407.479,
+    2554.031,
+    1033.302
+   ],
+   [
+    2022,
+    5294.635,
+    2646.648,
+    446.555
+   ],
+   [
+    2023,
+    5551.968,
+    2766.519,
+    1552.195
+   ],
+   [
+    2024,
+    3108.5,
+    2476.303,
+    2939.375
+   ],
+   [
+    2025,
+    4637.75,
+    2804.21,
+    1320.798
+   ]
+  ],
+  "DK": [
+   [
+    2000,
+    1642.796,
+    1684.844,
+    null
+   ],
+   [
+    2001,
+    1350.467,
+    1777.702,
+    null
+   ],
+   [
+    2002,
+    1468.995,
+    1687.894,
+    null
+   ],
+   [
+    2003,
+    1489.756,
+    1775.759,
+    null
+   ],
+   [
+    2004,
+    1591.042,
+    1940.141,
+    null
+   ],
+   [
+    2005,
+    1552.426,
+    1989.019,
+    null
+   ],
+   [
+    2006,
+    1501.883,
+    2192.989,
+    null
+   ],
+   [
+    2007,
+    1449.172,
+    2219.0,
+    null
+   ],
+   [
+    2008,
+    1557.199,
+    2301.206,
+    null
+   ],
+   [
+    2009,
+    1327.956,
+    2490.859,
+    null
+   ],
+   [
+    2010,
+    1525.71,
+    2380.497,
+    null
+   ],
+   [
+    2011,
+    1473.067,
+    2448.308,
+    null
+   ],
+   [
+    2012,
+    1440.726,
+    2697.478,
+    null
+   ],
+   [
+    2013,
+    1434.759,
+    2899.351,
+    null
+   ],
+   [
+    2014,
+    1511.668,
+    2507.599,
+    null
+   ],
+   [
+    2015,
+    1528.628,
+    2521.242,
+    null
+   ],
+   [
+    2016,
+    1431.245,
+    2391.23,
+    null
+   ],
+   [
+    2017,
+    1458.818,
+    2268.9,
+    null
+   ],
+   [
+    2018,
+    1414.617,
+    2878.719,
+    null
+   ],
+   [
+    2019,
+    1500.261,
+    2744.578,
+    null
+   ],
+   [
+    2020,
+    1530.367,
+    3157.366,
+    null
+   ],
+   [
+    2021,
+    1637.253,
+    3403.592,
+    225.079
+   ],
+   [
+    2022,
+    2186.126,
+    3234.605,
+    68.704
+   ],
+   [
+    2023,
+    1775.524,
+    3023.171,
+    396.613
+   ],
+   [
+    2024,
+    1842.399,
+    2757.603,
+    492.48
+   ],
+   [
+    2025,
+    2147.483,
+    3110.482,
+    136.541
+   ]
+  ],
+  "DE": [
+   [
+    2000,
+    10256.517,
+    21774.869,
+    null
+   ],
+   [
+    2001,
+    10246.901,
+    19727.187,
+    null
+   ],
+   [
+    2002,
+    11697.257,
+    17582.212,
+    null
+   ],
+   [
+    2003,
+    10594.908,
+    19203.089,
+    null
+   ],
+   [
+    2004,
+    11745.478,
+    20229.76,
+    null
+   ],
+   [
+    2005,
+    12284.139,
+    20136.306,
+    null
+   ],
+   [
+    2006,
+    12242.444,
+    20501.183,
+    null
+   ],
+   [
+    2007,
+    12483.614,
+    21710.034,
+    null
+   ],
+   [
+    2008,
+    11193.78,
+    22215.262,
+    null
+   ],
+   [
+    2009,
+    11713.273,
+    20509.932,
+    null
+   ],
+   [
+    2010,
+    11825.22,
+    23772.613,
+    null
+   ],
+   [
+    2011,
+    12132.983,
+    23127.094,
+    null
+   ],
+   [
+    2012,
+    12245.239,
+    26213.801,
+    null
+   ],
+   [
+    2013,
+    13056.163,
+    29376.158,
+    null
+   ],
+   [
+    2014,
+    11484.48,
+    29142.991,
+    null
+   ],
+   [
+    2015,
+    11013.254,
+    28125.467,
+    null
+   ],
+   [
+    2016,
+    10082.254,
+    25426.381,
+    null
+   ],
+   [
+    2017,
+    10926.913,
+    23682.514,
+    null
+   ],
+   [
+    2018,
+    12017.435,
+    29266.487,
+    null
+   ],
+   [
+    2019,
+    12214.161,
+    29912.054,
+    null
+   ],
+   [
+    2020,
+    12565.581,
+    31934.952,
+    null
+   ],
+   [
+    2021,
+    11834.279,
+    37406.557,
+    2484.228
+   ],
+   [
+    2022,
+    14159.615,
+    35704.255,
+    686.976
+   ],
+   [
+    2023,
+    14064.523,
+    33817.731,
+    5372.017
+   ],
+   [
+    2024,
+    12619.812,
+    31381.233,
+    15221.674
+   ],
+   [
+    2025,
+    12212.704,
+    34050.534,
+    345.414
+   ]
+  ],
+  "EE": [
+   [
+    2000,
+    44.609,
+    0.0,
+    null
+   ],
+   [
+    2001,
+    33.167,
+    0.0,
+    null
+   ],
+   [
+    2002,
+    43.188,
+    0.0,
+    null
+   ],
+   [
+    2003,
+    75.161,
+    0.0,
+    null
+   ],
+   [
+    2004,
+    202.008,
+    55.375,
+    null
+   ],
+   [
+    2005,
+    248.724,
+    99.716,
+    null
+   ],
+   [
+    2006,
+    300.036,
+    130.297,
+    null
+   ],
+   [
+    2007,
+    376.933,
+    176.677,
+    null
+   ],
+   [
+    2008,
+    368.33,
+    161.238,
+    null
+   ],
+   [
+    2009,
+    716.416,
+    158.49,
+    null
+   ],
+   [
+    2010,
+    807.881,
+    142.363,
+    null
+   ],
+   [
+    2011,
+    504.687,
+    158.566,
+    null
+   ],
+   [
+    2012,
+    954.213,
+    175.661,
+    null
+   ],
+   [
+    2013,
+    973.328,
+    211.947,
+    null
+   ],
+   [
+    2014,
+    667.596,
+    200.395,
+    null
+   ],
+   [
+    2015,
+    442.569,
+    210.056,
+    null
+   ],
+   [
+    2016,
+    673.711,
+    217.68,
+    null
+   ],
+   [
+    2017,
+    647.777,
+    184.295,
+    null
+   ],
+   [
+    2018,
+    758.736,
+    243.163,
+    null
+   ],
+   [
+    2019,
+    1169.212,
+    272.024,
+    null
+   ],
+   [
+    2020,
+    1084.672,
+    311.562,
+    null
+   ],
+   [
+    2021,
+    1081.845,
+    353.035,
+    169.152
+   ],
+   [
+    2022,
+    1253.04,
+    373.747,
+    172.989
+   ],
+   [
+    2023,
+    1194.218,
+    354.8,
+    297.817
+   ],
+   [
+    2024,
+    906.214,
+    319.13,
+    281.708
+   ],
+   [
+    2025,
+    884.546,
+    355.381,
+    117.022
+   ]
+  ],
+  "IE": [
+   [
+    2000,
+    2617.18,
+    1074.431,
+    null
+   ],
+   [
+    2001,
+    2310.491,
+    1211.315,
+    null
+   ],
+   [
+    2002,
+    2597.474,
+    1018.839,
+    null
+   ],
+   [
+    2003,
+    2690.213,
+    1127.551,
+    null
+   ],
+   [
+    2004,
+    2814.817,
+    1250.476,
+    null
+   ],
+   [
+    2005,
+    2493.565,
+    1442.469,
+    null
+   ],
+   [
+    2006,
+    2461.781,
+    1482.017,
+    null
+   ],
+   [
+    2007,
+    2156.674,
+    1586.373,
+    null
+   ],
+   [
+    2008,
+    2051.628,
+    1576.583,
+    null
+   ],
+   [
+    2009,
+    1378.021,
+    1533.633,
+    null
+   ],
+   [
+    2010,
+    2065.558,
+    1394.28,
+    null
+   ],
+   [
+    2011,
+    1639.451,
+    1338.71,
+    null
+   ],
+   [
+    2012,
+    2013.247,
+    1439.175,
+    null
+   ],
+   [
+    2013,
+    1874.29,
+    1731.225,
+    null
+   ],
+   [
+    2014,
+    1563.124,
+    1650.624,
+    null
+   ],
+   [
+    2015,
+    2008.637,
+    1839.344,
+    null
+   ],
+   [
+    2016,
+    2037.688,
+    2130.395,
+    null
+   ],
+   [
+    2017,
+    1818.324,
+    2062.008,
+    null
+   ],
+   [
+    2018,
+    2062.542,
+    2605.286,
+    null
+   ],
+   [
+    2019,
+    2070.836,
+    2299.843,
+    null
+   ],
+   [
+    2020,
+    2254.72,
+    2614.86,
+    null
+   ],
+   [
+    2021,
+    2686.45,
+    3389.618,
+    10.975
+   ],
+   [
+    2022,
+    2340.616,
+    3496.127,
+    87.599
+   ],
+   [
+    2023,
+    2263.902,
+    3535.596,
+    86.827
+   ],
+   [
+    2024,
+    2188.182,
+    3325.382,
+    337.206
+   ],
+   [
+    2025,
+    2299.776,
+    3465.293,
+    292.303
+   ]
+  ],
+  "EL": [
+   [
+    2000,
+    5528.559,
+    1333.812,
+    null
+   ],
+   [
+    2001,
+    5727.881,
+    1350.083,
+    null
+   ],
+   [
+    2002,
+    4683.342,
+    1337.46,
+    null
+   ],
+   [
+    2003,
+    4850.009,
+    1533.729,
+    null
+   ],
+   [
+    2004,
+    5808.102,
+    1742.271,
+    null
+   ],
+   [
+    2005,
+    5596.27,
+    1801.555,
+    null
+   ],
+   [
+    2006,
+    6833.708,
+    1834.148,
+    null
+   ],
+   [
+    2007,
+    8429.084,
+    3019.936,
+    null
+   ],
+   [
+    2008,
+    8513.996,
+    2327.94,
+    null
+   ],
+   [
+    2009,
+    5434.027,
+    2424.769,
+    null
+   ],
+   [
+    2010,
+    5748.711,
+    2310.139,
+    null
+   ],
+   [
+    2011,
+    6536.932,
+    1903.05,
+    null
+   ],
+   [
+    2012,
+    6352.875,
+    1804.496,
+    null
+   ],
+   [
+    2013,
+    7214.554,
+    1906.444,
+    null
+   ],
+   [
+    2014,
+    7094.973,
+    1949.829,
+    null
+   ],
+   [
+    2015,
+    6209.664,
+    1342.775,
+    null
+   ],
+   [
+    2016,
+    5849.9,
+    1728.54,
+    null
+   ],
+   [
+    2017,
+    5130.072,
+    1408.499,
+    null
+   ],
+   [
+    2018,
+    4870.078,
+    1667.926,
+    null
+   ],
+   [
+    2019,
+    5257.708,
+    1755.614,
+    null
+   ],
+   [
+    2020,
+    7414.453,
+    1857.221,
+    null
+   ],
+   [
+    2021,
+    6282.261,
+    2003.978,
+    3466.44
+   ],
+   [
+    2022,
+    5851.218,
+    2415.741,
+    2593.15
+   ],
+   [
+    2023,
+    5852.224,
+    1972.6,
+    3669.541
+   ],
+   [
+    2024,
+    5100.584,
+    2036.396,
+    998.089
+   ],
+   [
+    2025,
+    5710.239,
+    2186.377,
+    3612.402
+   ]
+  ],
+  "ES": [
+   [
+    2000,
+    10803.666,
+    6445.388,
+    null
+   ],
+   [
+    2001,
+    13557.942,
+    6591.502,
+    null
+   ],
+   [
+    2002,
+    15210.892,
+    6551.19,
+    null
+   ],
+   [
+    2003,
+    15875.099,
+    7429.571,
+    null
+   ],
+   [
+    2004,
+    16356.653,
+    8383.612,
+    null
+   ],
+   [
+    2005,
+    14823.567,
+    9474.917,
+    null
+   ],
+   [
+    2006,
+    12882.979,
+    9799.724,
+    null
+   ],
+   [
+    2007,
+    12795.93,
+    9838.151,
+    null
+   ],
+   [
+    2008,
+    12093.835,
+    9966.067,
+    null
+   ],
+   [
+    2009,
+    11614.197,
+    11169.866,
+    null
+   ],
+   [
+    2010,
+    13190.457,
+    10095.396,
+    null
+   ],
+   [
+    2011,
+    13599.008,
+    11046.304,
+    null
+   ],
+   [
+    2012,
+    14257.203,
+    10746.518,
+    null
+   ],
+   [
+    2013,
+    13752.179,
+    11368.717,
+    null
+   ],
+   [
+    2014,
+    11538.519,
+    11110.964,
+    null
+   ],
+   [
+    2015,
+    13695.711,
+    10089.435,
+    null
+   ],
+   [
+    2016,
+    11592.9,
+    11520.244,
+    null
+   ],
+   [
+    2017,
+    9664.124,
+    9615.741,
+    null
+   ],
+   [
+    2018,
+    12273.311,
+    11841.959,
+    null
+   ],
+   [
+    2019,
+    11266.813,
+    11810.159,
+    null
+   ],
+   [
+    2020,
+    12810.071,
+    12378.457,
+    null
+   ],
+   [
+    2021,
+    16190.158,
+    14244.69,
+    20281.477
+   ],
+   [
+    2022,
+    14248.385,
+    13794.023,
+    15282.147
+   ],
+   [
+    2023,
+    12122.134,
+    13585.317,
+    9268.396
+   ],
+   [
+    2024,
+    12610.332,
+    13255.542,
+    17023.283
+   ],
+   [
+    2025,
+    11511.419,
+    15181.64,
+    7471.236
+   ]
+  ],
+  "FR": [
+   [
+    2000,
+    12377.792,
+    14510.9,
+    null
+   ],
+   [
+    2001,
+    11674.503,
+    14471.327,
+    null
+   ],
+   [
+    2002,
+    12155.693,
+    14152.317,
+    null
+   ],
+   [
+    2003,
+    13359.062,
+    15154.059,
+    null
+   ],
+   [
+    2004,
+    12944.934,
+    16013.478,
+    null
+   ],
+   [
+    2005,
+    13620.45,
+    16854.091,
+    null
+   ],
+   [
+    2006,
+    13496.193,
+    16635.874,
+    null
+   ],
+   [
+    2007,
+    13897.236,
+    16988.878,
+    null
+   ],
+   [
+    2008,
+    13721.826,
+    18025.074,
+    null
+   ],
+   [
+    2009,
+    13631.894,
+    20093.013,
+    null
+   ],
+   [
+    2010,
+    13105.054,
+    19580.848,
+    null
+   ],
+   [
+    2011,
+    13162.332,
+    19617.176,
+    null
+   ],
+   [
+    2012,
+    12890.313,
+    21296.216,
+    null
+   ],
+   [
+    2013,
+    14239.319,
+    23291.596,
+    null
+   ],
+   [
+    2014,
+    13479.082,
+    20967.677,
+    null
+   ],
+   [
+    2015,
+    14468.406,
+    20606.201,
+    null
+   ],
+   [
+    2016,
+    11274.987,
+    22176.527,
+    null
+   ],
+   [
+    2017,
+    13505.052,
+    17902.888,
+    null
+   ],
+   [
+    2018,
+    15036.246,
+    22220.505,
+    null
+   ],
+   [
+    2019,
+    15085.633,
+    22783.752,
+    null
+   ],
+   [
+    2020,
+    15848.854,
+    25342.207,
+    null
+   ],
+   [
+    2021,
+    15729.34,
+    28109.419,
+    5567.222
+   ],
+   [
+    2022,
+    16892.3,
+    26476.175,
+    8244.646
+   ],
+   [
+    2023,
+    16498.432,
+    25831.007,
+    12321.435
+   ],
+   [
+    2024,
+    16455.756,
+    24330.027,
+    8872.955
+   ],
+   [
+    2025,
+    16391.298,
+    25865.164,
+    2244.355
+   ]
+  ],
+  "HR": [
+   [
+    2000,
+    13.957,
+    0.0,
+    null
+   ],
+   [
+    2001,
+    16.206,
+    0.0,
+    null
+   ],
+   [
+    2002,
+    9.263,
+    0.0,
+    null
+   ],
+   [
+    2003,
+    27.572,
+    0.0,
+    null
+   ],
+   [
+    2004,
+    24.263,
+    0.0,
+    null
+   ],
+   [
+    2005,
+    45.187,
+    0.0,
+    null
+   ],
+   [
+    2006,
+    103.48,
+    0.0,
+    null
+   ],
+   [
+    2007,
+    77.485,
+    0.0,
+    null
+   ],
+   [
+    2008,
+    135.146,
+    0.0,
+    null
+   ],
+   [
+    2009,
+    106.848,
+    0.0,
+    null
+   ],
+   [
+    2010,
+    87.652,
+    0.0,
+    null
+   ],
+   [
+    2011,
+    113.174,
+    0.0,
+    null
+   ],
+   [
+    2012,
+    103.564,
+    0.0,
+    null
+   ],
+   [
+    2013,
+    289.959,
+    238.243,
+    null
+   ],
+   [
+    2014,
+    584.273,
+    429.756,
+    null
+   ],
+   [
+    2015,
+    604.552,
+    397.13,
+    null
+   ],
+   [
+    2016,
+    921.366,
+    450.686,
+    null
+   ],
+   [
+    2017,
+    663.098,
+    405.031,
+    null
+   ],
+   [
+    2018,
+    1120.275,
+    487.459,
+    null
+   ],
+   [
+    2019,
+    2073.675,
+    487.703,
+    null
+   ],
+   [
+    2020,
+    2688.38,
+    540.855,
+    null
+   ],
+   [
+    2021,
+    2352.043,
+    606.424,
+    881.901
+   ],
+   [
+    2022,
+    2059.617,
+    609.605,
+    1493.563
+   ],
+   [
+    2023,
+    3042.882,
+    655.379,
+    1214.694
+   ],
+   [
+    2024,
+    1737.297,
+    688.623,
+    719.826
+   ],
+   [
+    2025,
+    1833.005,
+    785.625,
+    1064.493
+   ]
+  ],
+  "IT": [
+   [
+    2000,
+    10811.561,
+    10999.913,
+    null
+   ],
+   [
+    2001,
+    8598.813,
+    11612.466,
+    null
+   ],
+   [
+    2002,
+    8200.041,
+    11279.479,
+    null
+   ],
+   [
+    2003,
+    10625.85,
+    11758.772,
+    null
+   ],
+   [
+    2004,
+    10366.969,
+    13786.045,
+    null
+   ],
+   [
+    2005,
+    10696.278,
+    13546.663,
+    null
+   ],
+   [
+    2006,
+    10922.329,
+    13506.792,
+    null
+   ],
+   [
+    2007,
+    11315.26,
+    14024.159,
+    null
+   ],
+   [
+    2008,
+    10306.44,
+    15144.502,
+    null
+   ],
+   [
+    2009,
+    9372.307,
+    15418.064,
+    null
+   ],
+   [
+    2010,
+    9497.469,
+    15332.365,
+    null
+   ],
+   [
+    2011,
+    9585.871,
+    16077.964,
+    null
+   ],
+   [
+    2012,
+    10956.937,
+    16543.582,
+    null
+   ],
+   [
+    2013,
+    12554.263,
+    17167.916,
+    null
+   ],
+   [
+    2014,
+    10695.247,
+    15888.643,
+    null
+   ],
+   [
+    2015,
+    12338.478,
+    15920.289,
+    null
+   ],
+   [
+    2016,
+    11592.057,
+    16615.652,
+    null
+   ],
+   [
+    2017,
+    9795.329,
+    13840.169,
+    null
+   ],
+   [
+    2018,
+    10351.543,
+    17032.077,
+    null
+   ],
+   [
+    2019,
+    11386.157,
+    16799.238,
+    null
+   ],
+   [
+    2020,
+    11862.743,
+    18180.446,
+    null
+   ],
+   [
+    2021,
+    16745.605,
+    20082.525,
+    10198.049
+   ],
+   [
+    2022,
+    14592.518,
+    19510.402,
+    22413.822
+   ],
+   [
+    2023,
+    12803.655,
+    18755.467,
+    16946.96
+   ],
+   [
+    2024,
+    13268.707,
+    17998.383,
+    9388.654
+   ],
+   [
+    2025,
+    13258.054,
+    19456.326,
+    10161.615
+   ]
+  ],
+  "CY": [
+   [
+    2000,
+    4.37,
+    0.0,
+    null
+   ],
+   [
+    2001,
+    8.216,
+    0.0,
+    null
+   ],
+   [
+    2002,
+    17.373,
+    0.0,
+    null
+   ],
+   [
+    2003,
+    17.001,
+    0.0,
+    null
+   ],
+   [
+    2004,
+    147.482,
+    94.982,
+    null
+   ],
+   [
+    2005,
+    215.269,
+    150.005,
+    null
+   ],
+   [
+    2006,
+    239.57,
+    153.34,
+    null
+   ],
+   [
+    2007,
+    126.798,
+    170.289,
+    null
+   ],
+   [
+    2008,
+    130.091,
+    179.875,
+    null
+   ],
+   [
+    2009,
+    172.348,
+    199.447,
+    null
+   ],
+   [
+    2010,
+    177.984,
+    184.508,
+    null
+   ],
+   [
+    2011,
+    183.569,
+    184.779,
+    null
+   ],
+   [
+    2012,
+    154.535,
+    185.208,
+    null
+   ],
+   [
+    2013,
+    227.072,
+    184.834,
+    null
+   ],
+   [
+    2014,
+    272.947,
+    160.647,
+    null
+   ],
+   [
+    2015,
+    203.267,
+    230.224,
+    null
+   ],
+   [
+    2016,
+    185.08,
+    182.866,
+    null
+   ],
+   [
+    2017,
+    206.654,
+    158.939,
+    null
+   ],
+   [
+    2018,
+    263.862,
+    203.352,
+    null
+   ],
+   [
+    2019,
+    266.369,
+    209.327,
+    null
+   ],
+   [
+    2020,
+    232.795,
+    245.004,
+    null
+   ],
+   [
+    2021,
+    424.292,
+    252.416,
+    143.03
+   ],
+   [
+    2022,
+    488.158,
+    248.959,
+    158.867
+   ],
+   [
+    2023,
+    392.817,
+    258.708,
+    78.336
+   ],
+   [
+    2024,
+    320.87,
+    254.808,
+    99.016
+   ],
+   [
+    2025,
+    541.761,
+    294.153,
+    172.465
+   ]
+  ],
+  "LV": [
+   [
+    2000,
+    50.896,
+    0.0,
+    null
+   ],
+   [
+    2001,
+    56.628,
+    0.0,
+    null
+   ],
+   [
+    2002,
+    54.048,
+    0.0,
+    null
+   ],
+   [
+    2003,
+    79.285,
+    0.0,
+    null
+   ],
+   [
+    2004,
+    267.003,
+    67.482,
+    null
+   ],
+   [
+    2005,
+    385.011,
+    129.75,
+    null
+   ],
+   [
+    2006,
+    402.585,
+    155.126,
+    null
+   ],
+   [
+    2007,
+    674.963,
+    198.989,
+    null
+   ],
+   [
+    2008,
+    610.44,
+    215.576,
+    null
+   ],
+   [
+    2009,
+    710.314,
+    215.634,
+    null
+   ],
+   [
+    2010,
+    843.649,
+    175.04,
+    null
+   ],
+   [
+    2011,
+    910.979,
+    182.318,
+    null
+   ],
+   [
+    2012,
+    1179.495,
+    229.09,
+    null
+   ],
+   [
+    2013,
+    1063.21,
+    269.01,
+    null
+   ],
+   [
+    2014,
+    1062.193,
+    269.986,
+    null
+   ],
+   [
+    2015,
+    981.613,
+    235.603,
+    null
+   ],
+   [
+    2016,
+    734.105,
+    259.588,
+    null
+   ],
+   [
+    2017,
+    736.713,
+    218.716,
+    null
+   ],
+   [
+    2018,
+    1211.794,
+    276.682,
+    null
+   ],
+   [
+    2019,
+    1374.528,
+    287.348,
+    null
+   ],
+   [
+    2020,
+    1323.533,
+    323.536,
+    null
+   ],
+   [
+    2021,
+    1243.648,
+    384.147,
+    267.839
+   ],
+   [
+    2022,
+    1375.184,
+    381.918,
+    239.808
+   ],
+   [
+    2023,
+    1499.12,
+    387.466,
+    170.643
+   ],
+   [
+    2024,
+    1327.968,
+    353.956,
+    360.787
+   ],
+   [
+    2025,
+    1459.083,
+    372.901,
+    319.747
+   ]
+  ],
+  "LT": [
+   [
+    2000,
+    48.206,
+    0.0,
+    null
+   ],
+   [
+    2001,
+    70.39,
+    0.0,
+    null
+   ],
+   [
+    2002,
+    99.962,
+    0.0,
+    null
+   ],
+   [
+    2003,
+    307.33,
+    0.0,
+    null
+   ],
+   [
+    2004,
+    487.578,
+    119.304,
+    null
+   ],
+   [
+    2005,
+    665.599,
+    207.001,
+    null
+   ],
+   [
+    2006,
+    799.792,
+    233.832,
+    null
+   ],
+   [
+    2007,
+    1043.757,
+    270.968,
+    null
+   ],
+   [
+    2008,
+    1134.465,
+    329.163,
+    null
+   ],
+   [
+    2009,
+    1790.323,
+    322.257,
+    null
+   ],
+   [
+    2010,
+    1601.936,
+    269.111,
+    null
+   ],
+   [
+    2011,
+    1652.802,
+    302.014,
+    null
+   ],
+   [
+    2012,
+    1832.55,
+    342.672,
+    null
+   ],
+   [
+    2013,
+    1881.205,
+    404.77,
+    null
+   ],
+   [
+    2014,
+    1885.919,
+    384.694,
+    null
+   ],
+   [
+    2015,
+    877.226,
+    389.703,
+    null
+   ],
+   [
+    2016,
+    1477.406,
+    408.809,
+    null
+   ],
+   [
+    2017,
+    1574.688,
+    353.864,
+    null
+   ],
+   [
+    2018,
+    2070.639,
+    447.06,
+    null
+   ],
+   [
+    2019,
+    1549.738,
+    468.741,
+    null
+   ],
+   [
+    2020,
+    2593.785,
+    547.794,
+    null
+   ],
+   [
+    2021,
+    2172.881,
+    628.77,
+    324.729
+   ],
+   [
+    2022,
+    2283.666,
+    654.953,
+    304.118
+   ],
+   [
+    2023,
+    2278.794,
+    668.423,
+    623.156
+   ],
+   [
+    2024,
+    1833.179,
+    636.566,
+    142.176
+   ],
+   [
+    2025,
+    2104.778,
+    738.803,
+    82.122
+   ]
+  ],
+  "LU": [
+   [
+    2000,
+    885.153,
+    185.445,
+    null
+   ],
+   [
+    2001,
+    889.702,
+    256.5,
+    null
+   ],
+   [
+    2002,
+    954.132,
+    183.849,
+    null
+   ],
+   [
+    2003,
+    1095.801,
+    204.524,
+    null
+   ],
+   [
+    2004,
+    1132.01,
+    231.268,
+    null
+   ],
+   [
+    2005,
+    1105.756,
+    227.03,
+    null
+   ],
+   [
+    2006,
+    1164.706,
+    217.247,
+    null
+   ],
+   [
+    2007,
+    1255.896,
+    295.773,
+    null
+   ],
+   [
+    2008,
+    1409.759,
+    259.398,
+    null
+   ],
+   [
+    2009,
+    1453.555,
+    286.71,
+    null
+   ],
+   [
+    2010,
+    1554.265,
+    261.206,
+    null
+   ],
+   [
+    2011,
+    1548.518,
+    293.123,
+    null
+   ],
+   [
+    2012,
+    1530.205,
+    276.426,
+    null
+   ],
+   [
+    2013,
+    1598.236,
+    321.8,
+    null
+   ],
+   [
+    2014,
+    1713.943,
+    246.154,
+    null
+   ],
+   [
+    2015,
+    1649.42,
+    366.761,
+    null
+   ],
+   [
+    2016,
+    1787.65,
+    335.522,
+    null
+   ],
+   [
+    2017,
+    1827.114,
+    328.994,
+    null
+   ],
+   [
+    2018,
+    2007.978,
+    377.012,
+    null
+   ],
+   [
+    2019,
+    2061.099,
+    385.081,
+    null
+   ],
+   [
+    2020,
+    2444.719,
+    407.354,
+    null
+   ],
+   [
+    2021,
+    2492.587,
+    472.508,
+    91.691
+   ],
+   [
+    2023,
+    2511.474,
+    458.509,
+    69.306
+   ],
+   [
+    2024,
+    2811.59,
+    409.527,
+    13.616
+   ],
+   [
+    2025,
+    2853.549,
+    459.191,
+    12.012
+   ]
+  ],
+  "HU": [
+   [
+    2000,
+    155.691,
+    0.0,
+    null
+   ],
+   [
+    2001,
+    195.161,
+    0.0,
+    null
+   ],
+   [
+    2002,
+    139.781,
+    0.0,
+    null
+   ],
+   [
+    2003,
+    189.67,
+    0.0,
+    null
+   ],
+   [
+    2004,
+    713.389,
+    537.067,
+    null
+   ],
+   [
+    2005,
+    1356.961,
+    833.197,
+    null
+   ],
+   [
+    2006,
+    1842.151,
+    782.501,
+    null
+   ],
+   [
+    2007,
+    2427.575,
+    870.231,
+    null
+   ],
+   [
+    2008,
+    2002.627,
+    947.057,
+    null
+   ],
+   [
+    2009,
+    3568.639,
+    908.912,
+    null
+   ],
+   [
+    2010,
+    3650.043,
+    955.032,
+    null
+   ],
+   [
+    2011,
+    5330.92,
+    937.413,
+    null
+   ],
+   [
+    2012,
+    4177.119,
+    928.367,
+    null
+   ],
+   [
+    2013,
+    5909.829,
+    1011.092,
+    null
+   ],
+   [
+    2014,
+    6620.214,
+    995.822,
+    null
+   ],
+   [
+    2015,
+    5629.08,
+    1073.569,
+    null
+   ],
+   [
+    2016,
+    4546.108,
+    1111.708,
+    null
+   ],
+   [
+    2017,
+    4049.137,
+    969.783,
+    null
+   ],
+   [
+    2018,
+    6298.112,
+    1268.916,
+    null
+   ],
+   [
+    2019,
+    6202.469,
+    1289.726,
+    null
+   ],
+   [
+    2020,
+    6143.658,
+    1475.565,
+    null
+   ],
+   [
+    2021,
+    5973.71,
+    1767.282,
+    260.235
+   ],
+   [
+    2022,
+    6062.066,
+    1842.499,
+    632.586
+   ],
+   [
+    2023,
+    6418.87,
+    2012.49,
+    425.256
+   ],
+   [
+    2024,
+    3452.916,
+    1767.846,
+    169.22
+   ],
+   [
+    2025,
+    3768.376,
+    1998.466,
+    3.409
+   ]
+  ],
+  "MT": [
+   [
+    2000,
+    2.523,
+    0.0,
+    null
+   ],
+   [
+    2001,
+    5.116,
+    0.0,
+    null
+   ],
+   [
+    2002,
+    13.895,
+    0.0,
+    null
+   ],
+   [
+    2003,
+    10.405,
+    0.0,
+    null
+   ],
+   [
+    2004,
+    78.745,
+    33.048,
+    null
+   ],
+   [
+    2005,
+    134.718,
+    50.142,
+    null
+   ],
+   [
+    2006,
+    157.025,
+    50.246,
+    null
+   ],
+   [
+    2007,
+    89.307,
+    57.031,
+    null
+   ],
+   [
+    2008,
+    87.394,
+    60.081,
+    null
+   ],
+   [
+    2009,
+    71.508,
+    64.263,
+    null
+   ],
+   [
+    2010,
+    112.361,
+    61.223,
+    null
+   ],
+   [
+    2011,
+    135.244,
+    66.463,
+    null
+   ],
+   [
+    2012,
+    141.18,
+    68.636,
+    null
+   ],
+   [
+    2013,
+    173.699,
+    86.423,
+    null
+   ],
+   [
+    2014,
+    254.914,
+    76.127,
+    null
+   ],
+   [
+    2015,
+    134.183,
+    104.118,
+    null
+   ],
+   [
+    2016,
+    207.54,
+    95.147,
+    null
+   ],
+   [
+    2017,
+    201.31,
+    94.146,
+    null
+   ],
+   [
+    2018,
+    155.96,
+    115.411,
+    null
+   ],
+   [
+    2019,
+    260.047,
+    123.265,
+    null
+   ],
+   [
+    2020,
+    204.712,
+    129.269,
+    null
+   ],
+   [
+    2021,
+    221.815,
+    207.857,
+    76.562
+   ],
+   [
+    2022,
+    264.355,
+    155.542,
+    53.89
+   ],
+   [
+    2023,
+    277.287,
+    112.433,
+    89.125
+   ],
+   [
+    2024,
+    262.815,
+    162.411,
+    70.142
+   ],
+   [
+    2025,
+    388.087,
+    193.821,
+    34.374
+   ]
+  ],
+  "NL": [
+   [
+    2000,
+    2241.218,
+    5496.731,
+    null
+   ],
+   [
+    2001,
+    1676.426,
+    5516.975,
+    null
+   ],
+   [
+    2002,
+    1585.465,
+    4467.385,
+    null
+   ],
+   [
+    2003,
+    1991.596,
+    4919.626,
+    null
+   ],
+   [
+    2004,
+    2115.817,
+    5268.8,
+    null
+   ],
+   [
+    2005,
+    2093.545,
+    5947.053,
+    null
+   ],
+   [
+    2006,
+    2190.356,
+    6131.458,
+    null
+   ],
+   [
+    2007,
+    1916.433,
+    6302.785,
+    null
+   ],
+   [
+    2008,
+    2267.039,
+    6668.685,
+    null
+   ],
+   [
+    2009,
+    1849.518,
+    3337.022,
+    null
+   ],
+   [
+    2010,
+    2146.103,
+    5613.561,
+    null
+   ],
+   [
+    2011,
+    2064.323,
+    5868.918,
+    null
+   ],
+   [
+    2012,
+    2123.581,
+    6080.219,
+    null
+   ],
+   [
+    2013,
+    2264.067,
+    6552.143,
+    null
+   ],
+   [
+    2014,
+    2014.428,
+    8372.703,
+    null
+   ],
+   [
+    2015,
+    2359.175,
+    7947.136,
+    null
+   ],
+   [
+    2016,
+    2289.005,
+    4918.315,
+    null
+   ],
+   [
+    2017,
+    2417.209,
+    5848.655,
+    null
+   ],
+   [
+    2018,
+    2464.315,
+    7347.657,
+    null
+   ],
+   [
+    2019,
+    2557.079,
+    8055.11,
+    null
+   ],
+   [
+    2020,
+    2735.198,
+    9021.268,
+    null
+   ],
+   [
+    2021,
+    2624.425,
+    9553.339,
+    58.019
+   ],
+   [
+    2022,
+    3510.838,
+    9801.823,
+    203.25
+   ],
+   [
+    2023,
+    2886.185,
+    9139.3,
+    288.756
+   ],
+   [
+    2024,
+    3152.701,
+    8097.11,
+    1364.483
+   ],
+   [
+    2025,
+    3084.999,
+    9847.122,
+    1129.495
+   ]
+  ],
+  "AT": [
+   [
+    2000,
+    1398.37,
+    2093.65,
+    null
+   ],
+   [
+    2001,
+    1394.43,
+    2091.038,
+    null
+   ],
+   [
+    2002,
+    1560.187,
+    1808.742,
+    null
+   ],
+   [
+    2003,
+    1577.274,
+    1935.996,
+    null
+   ],
+   [
+    2004,
+    1620.529,
+    2046.56,
+    null
+   ],
+   [
+    2005,
+    1786.238,
+    2144.033,
+    null
+   ],
+   [
+    2006,
+    1830.096,
+    2209.195,
+    null
+   ],
+   [
+    2007,
+    1598.438,
+    2218.081,
+    null
+   ],
+   [
+    2008,
+    1777.342,
+    2194.389,
+    null
+   ],
+   [
+    2009,
+    1816.588,
+    2315.843,
+    null
+   ],
+   [
+    2010,
+    1821.648,
+    2626.878,
+    null
+   ],
+   [
+    2011,
+    1875.81,
+    2688.668,
+    null
+   ],
+   [
+    2012,
+    1855.968,
+    2942.177,
+    null
+   ],
+   [
+    2013,
+    1861.963,
+    3191.418,
+    null
+   ],
+   [
+    2014,
+    1572.582,
+    2869.517,
+    null
+   ],
+   [
+    2015,
+    1787.447,
+    2726.368,
+    null
+   ],
+   [
+    2016,
+    1939.945,
+    3156.84,
+    null
+   ],
+   [
+    2017,
+    1742.934,
+    2649.552,
+    null
+   ],
+   [
+    2018,
+    1950.585,
+    3486.771,
+    null
+   ],
+   [
+    2019,
+    2022.821,
+    3368.711,
+    null
+   ],
+   [
+    2020,
+    2115.911,
+    3759.683,
+    null
+   ],
+   [
+    2021,
+    2224.644,
+    3764.428,
+    479.004
+   ],
+   [
+    2022,
+    2265.849,
+    3579.658,
+    368.99
+   ],
+   [
+    2023,
+    2167.002,
+    3487.662,
+    884.364
+   ],
+   [
+    2024,
+    2012.145,
+    3206.901,
+    193.73
+   ],
+   [
+    2025,
+    2094.808,
+    3385.898,
+    1998.476
+   ]
+  ],
+  "PL": [
+   [
+    2000,
+    248.046,
+    0.0,
+    null
+   ],
+   [
+    2001,
+    328.266,
+    0.0,
+    null
+   ],
+   [
+    2002,
+    532.407,
+    0.0,
+    null
+   ],
+   [
+    2003,
+    684.131,
+    0.0,
+    null
+   ],
+   [
+    2004,
+    2720.256,
+    1310.745,
+    null
+   ],
+   [
+    2005,
+    4029.158,
+    2327.236,
+    null
+   ],
+   [
+    2006,
+    5305.584,
+    2446.574,
+    null
+   ],
+   [
+    2007,
+    7786.406,
+    2808.566,
+    null
+   ],
+   [
+    2008,
+    7639.457,
+    3472.532,
+    null
+   ],
+   [
+    2009,
+    9252.925,
+    3133.947,
+    null
+   ],
+   [
+    2010,
+    11821.95,
+    3656.794,
+    null
+   ],
+   [
+    2011,
+    14440.598,
+    3580.381,
+    null
+   ],
+   [
+    2012,
+    15735.823,
+    3908.262,
+    null
+   ],
+   [
+    2013,
+    16179.459,
+    4214.444,
+    null
+   ],
+   [
+    2014,
+    17436.082,
+    3954.635,
+    null
+   ],
+   [
+    2015,
+    13357.681,
+    4236.403,
+    null
+   ],
+   [
+    2016,
+    10637.812,
+    4300.356,
+    null
+   ],
+   [
+    2017,
+    11921.308,
+    3715.988,
+    null
+   ],
+   [
+    2018,
+    16349.509,
+    4718.154,
+    null
+   ],
+   [
+    2019,
+    16365.517,
+    5040.964,
+    null
+   ],
+   [
+    2020,
+    18091.78,
+    5673.807,
+    null
+   ],
+   [
+    2021,
+    18727.397,
+    6817.155,
+    232.311
+   ],
+   [
+    2022,
+    18318.979,
+    7178.59,
+    1254.223
+   ],
+   [
+    2023,
+    14137.4,
+    7135.626,
+    1118.657
+   ],
+   [
+    2024,
+    9147.83,
+    7421.288,
+    6387.97
+   ],
+   [
+    2025,
+    13180.303,
+    8312.393,
+    2396.857
+   ]
+  ],
+  "PT": [
+   [
+    2000,
+    3210.093,
+    1254.977,
+    null
+   ],
+   [
+    2001,
+    2923.15,
+    1266.035,
+    null
+   ],
+   [
+    2002,
+    3866.501,
+    1187.292,
+    null
+   ],
+   [
+    2003,
+    4769.756,
+    1292.951,
+    null
+   ],
+   [
+    2004,
+    4414.403,
+    1332.347,
+    null
+   ],
+   [
+    2005,
+    3880.607,
+    1526.979,
+    null
+   ],
+   [
+    2006,
+    3634.804,
+    1378.441,
+    null
+   ],
+   [
+    2007,
+    3904.374,
+    1460.417,
+    null
+   ],
+   [
+    2008,
+    4116.577,
+    1465.706,
+    null
+   ],
+   [
+    2009,
+    3724.14,
+    1636.714,
+    null
+   ],
+   [
+    2010,
+    4378.775,
+    1847.918,
+    null
+   ],
+   [
+    2011,
+    4715.264,
+    1734.369,
+    null
+   ],
+   [
+    2012,
+    6788.886,
+    1765.498,
+    null
+   ],
+   [
+    2013,
+    6162.779,
+    1792.958,
+    null
+   ],
+   [
+    2014,
+    4943.023,
+    1747.883,
+    null
+   ],
+   [
+    2015,
+    2595.393,
+    1646.439,
+    null
+   ],
+   [
+    2016,
+    3384.351,
+    1802.893,
+    null
+   ],
+   [
+    2017,
+    3976.136,
+    1531.846,
+    null
+   ],
+   [
+    2018,
+    5011.964,
+    1875.262,
+    null
+   ],
+   [
+    2019,
+    4366.532,
+    1904.527,
+    null
+   ],
+   [
+    2020,
+    5309.974,
+    2172.985,
+    null
+   ],
+   [
+    2021,
+    5633.352,
+    2501.818,
+    2851.376
+   ],
+   [
+    2022,
+    5274.392,
+    2463.43,
+    1184.345
+   ],
+   [
+    2023,
+    4518.458,
+    2403.597,
+    4140.959
+   ],
+   [
+    2024,
+    3181.317,
+    2374.37,
+    2868.278
+   ],
+   [
+    2025,
+    3809.837,
+    2674.493,
+    1338.015
+   ]
+  ],
+  "RO": [
+   [
+    2000,
+    158.327,
+    0.0,
+    null
+   ],
+   [
+    2001,
+    247.517,
+    0.0,
+    null
+   ],
+   [
+    2002,
+    239.931,
+    0.0,
+    null
+   ],
+   [
+    2003,
+    302.997,
+    0.0,
+    null
+   ],
+   [
+    2004,
+    572.18,
+    0.0,
+    null
+   ],
+   [
+    2005,
+    634.459,
+    0.0,
+    null
+   ],
+   [
+    2006,
+    693.148,
+    0.0,
+    null
+   ],
+   [
+    2007,
+    1602.38,
+    1089.437,
+    null
+   ],
+   [
+    2008,
+    2666.168,
+    1217.611,
+    null
+   ],
+   [
+    2009,
+    2951.218,
+    1342.322,
+    null
+   ],
+   [
+    2010,
+    2317.411,
+    1143.078,
+    null
+   ],
+   [
+    2011,
+    2659.471,
+    1225.933,
+    null
+   ],
+   [
+    2012,
+    3445.542,
+    1457.097,
+    null
+   ],
+   [
+    2013,
+    5560.576,
+    1474.294,
+    null
+   ],
+   [
+    2014,
+    5943.874,
+    1458.92,
+    null
+   ],
+   [
+    2015,
+    6538.026,
+    1446.383,
+    null
+   ],
+   [
+    2016,
+    7359.905,
+    1570.226,
+    null
+   ],
+   [
+    2017,
+    4741.641,
+    1390.956,
+    null
+   ],
+   [
+    2018,
+    4865.033,
+    1830.537,
+    null
+   ],
+   [
+    2019,
+    5133.188,
+    1899.85,
+    null
+   ],
+   [
+    2020,
+    6978.042,
+    2235.995,
+    null
+   ],
+   [
+    2021,
+    6637.781,
+    2568.584,
+    1975.068
+   ],
+   [
+    2022,
+    8161.873,
+    2645.792,
+    2733.772
+   ],
+   [
+    2023,
+    8654.621,
+    2804.54,
+    2734.018
+   ],
+   [
+    2024,
+    5268.459,
+    2847.915,
+    1018.973
+   ],
+   [
+    2025,
+    8714.797,
+    3219.236,
+    132.304
+   ]
+  ],
+  "SI": [
+   [
+    2000,
+    34.185,
+    0.0,
+    null
+   ],
+   [
+    2001,
+    55.668,
+    0.0,
+    null
+   ],
+   [
+    2002,
+    67.618,
+    0.0,
+    null
+   ],
+   [
+    2003,
+    58.627,
+    0.0,
+    null
+   ],
+   [
+    2004,
+    281.956,
+    170.447,
+    null
+   ],
+   [
+    2005,
+    366.07,
+    274.745,
+    null
+   ],
+   [
+    2006,
+    406.028,
+    279.059,
+    null
+   ],
+   [
+    2007,
+    390.089,
+    359.373,
+    null
+   ],
+   [
+    2008,
+    456.44,
+    408.469,
+    null
+   ],
+   [
+    2009,
+    616.348,
+    427.658,
+    null
+   ],
+   [
+    2010,
+    755.737,
+    386.591,
+    null
+   ],
+   [
+    2011,
+    846.978,
+    401.136,
+    null
+   ],
+   [
+    2012,
+    931.836,
+    398.497,
+    null
+   ],
+   [
+    2013,
+    813.595,
+    425.623,
+    null
+   ],
+   [
+    2014,
+    1142.49,
+    384.967,
+    null
+   ],
+   [
+    2015,
+    939.946,
+    403.38,
+    null
+   ],
+   [
+    2016,
+    544.884,
+    427.423,
+    null
+   ],
+   [
+    2017,
+    475.835,
+    359.67,
+    null
+   ],
+   [
+    2018,
+    926.756,
+    456.104,
+    null
+   ],
+   [
+    2019,
+    936.154,
+    484.15,
+    null
+   ],
+   [
+    2020,
+    1050.731,
+    534.427,
+    null
+   ],
+   [
+    2021,
+    1010.763,
+    625.295,
+    259.849
+   ],
+   [
+    2022,
+    944.3,
+    715.772,
+    59.502
+   ],
+   [
+    2023,
+    951.921,
+    677.703,
+    476.858
+   ],
+   [
+    2024,
+    973.846,
+    649.851,
+    294.867
+   ],
+   [
+    2025,
+    848.522,
+    737.738,
+    317.432
+   ]
+  ],
+  "SK": [
+   [
+    2000,
+    61.77,
+    0.0,
+    null
+   ],
+   [
+    2001,
+    69.104,
+    0.0,
+    null
+   ],
+   [
+    2002,
+    121.697,
+    0.0,
+    null
+   ],
+   [
+    2003,
+    103.977,
+    0.0,
+    null
+   ],
+   [
+    2004,
+    388.07,
+    219.554,
+    null
+   ],
+   [
+    2005,
+    609.461,
+    358.984,
+    null
+   ],
+   [
+    2006,
+    696.24,
+    401.553,
+    null
+   ],
+   [
+    2007,
+    1082.555,
+    519.186,
+    null
+   ],
+   [
+    2008,
+    1241.776,
+    594.949,
+    null
+   ],
+   [
+    2009,
+    1192.388,
+    711.62,
+    null
+   ],
+   [
+    2010,
+    1905.027,
+    647.33,
+    null
+   ],
+   [
+    2011,
+    1785.123,
+    693.696,
+    null
+   ],
+   [
+    2012,
+    2286.825,
+    742.758,
+    null
+   ],
+   [
+    2013,
+    2026.077,
+    799.349,
+    null
+   ],
+   [
+    2014,
+    1668.773,
+    720.221,
+    null
+   ],
+   [
+    2015,
+    3734.782,
+    696.815,
+    null
+   ],
+   [
+    2016,
+    2662.756,
+    778.798,
+    null
+   ],
+   [
+    2017,
+    1645.238,
+    693.059,
+    null
+   ],
+   [
+    2018,
+    2457.193,
+    857.019,
+    null
+   ],
+   [
+    2019,
+    2304.395,
+    834.484,
+    null
+   ],
+   [
+    2020,
+    2593.57,
+    957.011,
+    null
+   ],
+   [
+    2021,
+    2743.123,
+    1345.467,
+    1024.858
+   ],
+   [
+    2022,
+    3176.899,
+    1031.108,
+    753.003
+   ],
+   [
+    2023,
+    3546.432,
+    1051.117,
+    1600.693
+   ],
+   [
+    2024,
+    2205.095,
+    841.92,
+    670.43
+   ],
+   [
+    2025,
+    2289.198,
+    1145.6,
+    557.427
+   ]
+  ],
+  "FI": [
+   [
+    2000,
+    1392.685,
+    1225.695,
+    null
+   ],
+   [
+    2001,
+    1019.153,
+    1233.17,
+    null
+   ],
+   [
+    2002,
+    1208.083,
+    1184.466,
+    null
+   ],
+   [
+    2003,
+    1348.02,
+    1337.945,
+    null
+   ],
+   [
+    2004,
+    1374.796,
+    1443.31,
+    null
+   ],
+   [
+    2005,
+    1350.652,
+    1464.911,
+    null
+   ],
+   [
+    2006,
+    1280.379,
+    1559.939,
+    null
+   ],
+   [
+    2007,
+    1423.446,
+    1629.395,
+    null
+   ],
+   [
+    2008,
+    1321.279,
+    1710.039,
+    null
+   ],
+   [
+    2009,
+    1207.784,
+    1813.906,
+    null
+   ],
+   [
+    2010,
+    1309.603,
+    1702.194,
+    null
+   ],
+   [
+    2011,
+    1293.001,
+    1955.177,
+    null
+   ],
+   [
+    2012,
+    1324.12,
+    2001.927,
+    null
+   ],
+   [
+    2013,
+    1496.776,
+    2159.085,
+    null
+   ],
+   [
+    2014,
+    1061.94,
+    1904.083,
+    null
+   ],
+   [
+    2015,
+    1329.99,
+    1854.128,
+    null
+   ],
+   [
+    2016,
+    1530.761,
+    2094.66,
+    null
+   ],
+   [
+    2017,
+    1500.613,
+    1734.893,
+    null
+   ],
+   [
+    2018,
+    1482.591,
+    2156.546,
+    null
+   ],
+   [
+    2019,
+    1541.976,
+    2166.613,
+    null
+   ],
+   [
+    2020,
+    1557.681,
+    2457.609,
+    null
+   ],
+   [
+    2021,
+    1600.202,
+    2709.297,
+    59.47
+   ],
+   [
+    2022,
+    1773.1,
+    2528.961,
+    501.434
+   ],
+   [
+    2023,
+    1516.991,
+    2324.326,
+    178.624
+   ],
+   [
+    2024,
+    1638.007,
+    2183.364,
+    529.894
+   ],
+   [
+    2025,
+    1702.022,
+    2330.403,
+    678.812
+   ]
+  ],
+  "SE": [
+   [
+    2000,
+    1200.906,
+    2632.908,
+    null
+   ],
+   [
+    2001,
+    1082.006,
+    2337.745,
+    null
+   ],
+   [
+    2002,
+    1236.518,
+    2086.164,
+    null
+   ],
+   [
+    2003,
+    1451.175,
+    2501.324,
+    null
+   ],
+   [
+    2004,
+    1450.799,
+    2680.576,
+    null
+   ],
+   [
+    2005,
+    1562.572,
+    2654.283,
+    null
+   ],
+   [
+    2006,
+    1573.408,
+    2697.694,
+    null
+   ],
+   [
+    2007,
+    1658.966,
+    2915.157,
+    null
+   ],
+   [
+    2008,
+    1464.006,
+    3223.063,
+    null
+   ],
+   [
+    2009,
+    1451.873,
+    1855.358,
+    null
+   ],
+   [
+    2010,
+    1646.16,
+    3243.127,
+    null
+   ],
+   [
+    2011,
+    1757.025,
+    3333.579,
+    null
+   ],
+   [
+    2012,
+    1566.004,
+    3754.09,
+    null
+   ],
+   [
+    2013,
+    1661.003,
+    4211.479,
+    null
+   ],
+   [
+    2014,
+    1691.039,
+    4294.265,
+    null
+   ],
+   [
+    2015,
+    1467.73,
+    4019.314,
+    null
+   ],
+   [
+    2016,
+    1711.943,
+    3190.301,
+    null
+   ],
+   [
+    2017,
+    1503.708,
+    3155.116,
+    null
+   ],
+   [
+    2018,
+    1811.783,
+    3797.589,
+    null
+   ],
+   [
+    2019,
+    1705.23,
+    3561.688,
+    null
+   ],
+   [
+    2020,
+    2190.712,
+    4580.124,
+    null
+   ],
+   [
+    2021,
+    2070.981,
+    4896.933,
+    37.359
+   ],
+   [
+    2022,
+    2124.395,
+    4430.345,
+    173.781
+   ],
+   [
+    2023,
+    2081.35,
+    3724.12,
+    252.7
+   ],
+   [
+    2024,
+    2008.287,
+    3575.513,
+    208.289
+   ],
+   [
+    2025,
+    1963.72,
+    3974.858,
+    1446.189
+   ]
   ]
  }
 }

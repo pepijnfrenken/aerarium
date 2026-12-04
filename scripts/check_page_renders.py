@@ -121,7 +121,9 @@ PAGES = [("index.html", "data"), ("state.html", "state-data"), ("eu.html", "eu-d
 # scale rule.
 MONEY_TABLES = [
     "st-spend-table", "st-chapter-table", "st-join-table", "st-outside-table", "budget-table",
-    "eu-bud-table", "eu-ms-table", "eu-p-table", "eu-f-nl-prog-table", "eu-f-nl-ben-table", "eu-f-countries-table",
+    "eu-bud-table", "eu-ms-table", "eu-p-table", "eu-p-donors-top-table", "eu-p-donations-table",
+    "eu-tt-aff-table", "eu-tt-found-table", "eu-tt-reg-table", "eu-lob-spenders-table",
+    "eu-lob-consult-table", "eu-f-dg-table", "eu-f-prog-table", "eu-f-ben-table", "eu-f-countries-table",
 ]
 
 

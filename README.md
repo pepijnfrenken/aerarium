@@ -24,19 +24,16 @@ The site ships as three standalone, bilingual (`EN` / `NL`) pages with zero netw
 | [Parties & Gifts (`index.html`)](https://pepijnfrenken.github.io/aerarium/) | [The State (`state.html`)](https://pepijnfrenken.github.io/aerarium/state.html) | [European Union (`eu.html`)](https://pepijnfrenken.github.io/aerarium/eu.html) |
 |---|---|---|
 | [![Parties & Gifts ledger](docs/assets/preview-parties.png)](https://pepijnfrenken.github.io/aerarium/) | [![The State ledger](docs/assets/preview-state.png)](https://pepijnfrenken.github.io/aerarium/state.html) | [![European Union ledger](docs/assets/preview-eu.png)](https://pepijnfrenken.github.io/aerarium/eu.html) |
-| **Explore Parties** · **2025 Election** · **Who Gives** · **Foundations & Subsidies** · **Notes & Sources** | **Explore Ministries** · **Revenue & Taxes** · **Cost of Government** · **Audits (Rekenkamer)** · **Methodology & Sources** | **Explore EU Budget** · **EU Parties & Foundations** · **FTS Beneficiaries & NL Join** · **Audits (ECA) & Chain** · **Methodology & Sources** |
+| **Explore Parties** · **2025 Election** · **Who Gives** · **Foundations & Subsidies** · **Notes & Sources** | **Explore Ministries** · **Revenue & Taxes** · **Cost of Government** · **Audits (Rekenkamer)** · **Methodology & Sources** | **Budget & Funds** · **Parties & Donations** · **Think Tanks & Foundations** · **Lobbying Register** · **FTS Beneficiaries** · **Audits & Sources** |
 
-## Scope: national, and now European
+## Scope: national and European
 
-The ledger starts at the Rijk and works down from the appropriation. The European layer is now open beside it: MFF
-headings, programmes and budget lines down to FTS beneficiaries, European party and foundation financing published by
-the APPF and the Parliament, and European Court of Auditors findings. The chain, the rungs and the join rules are
-declared in `docs/SCOPE-EU.md`. Municipal, provincial and waterschap money stays parked until this layer closes.
+The national ledger starts at the Rijk and works down from the appropriation; municipal, provincial, and waterschap money remains parked as separate future modules alongside `assets/eu.js`. Beside it stands the standalone **European Union** ledger covering the 2000–2025 EU budget across all 27 Member States and flagship funds, European political parties and APPF donations, EU think tanks and foundations, EU Transparency Register lobbying, Commission FTS contracts, and European Court of Auditors findings (`docs/SCOPE-EU.md`).
 
 ## What it does
 
 The register tells you a party got money. It does not tell you who gave it, what an entity is for, or whether the
-money arrived before an election. AERARIUM joins eleven public source families across the Netherlands and the EU:
+money arrived before an election. AERARIUM joins twelve public source families across the Netherlands and the EU:
 
 | source | what it gives |
 |---|---|
@@ -46,10 +43,11 @@ money arrived before an election. AERARIUM joins eleven public source families a
 | the parties' own Wfpp reports | the per-entity split, the neveninstellingen list, the spending |
 | Algemene Rekenkamer publications | audit findings, attached by document classification because no key exists |
 | CBS StatLine (CC-BY 4.0) | population (`85496NED`), government tax & premium revenues (`84120NED`), household income (`84493NED`), cost-of-government layers (`84116NED`, `84122NED`), and labour/origin context (`85456NED`) |
-| European Commission DG BUDG (CC BY 4.0) | EU budget spending and revenue 2000–2025 by MFF heading, programme, NGEU recovery funds, and all 27 Member States |
-| Commission Financial Transparency System (CC BY 4.0) | 106,358 contracted direct/indirect commitments in 2024 across 424 budget lines, including 3,429 Netherlands beneficiary records |
+| European Commission DG BUDG (CC BY 4.0) | EU budget spending and revenue 2000–2025 by MFF heading, flagship fund, NGEU recovery fund, and all 27 Member States |
+| Commission Financial Transparency System (CC BY 4.0) | 106,358 contracted direct/indirect commitments in 2024 across 424 budget lines (`23,354` distinct beneficiaries, `€95.3 bn` deduplicated) |
 | European Parliament funding PDFs (2004–2025) | maximum awarded ceilings and settled final grant payments to European political parties and foundations |
-| APPF register & EP documents | statutory registration list for European political parties and foundations |
+| APPF register & Donations workbooks (2022–2026) | statutory parties/foundations, `€12.8 m` party member contributions, and `365` named legal-person donations (`€3.06 m`) |
+| EU Transparency Register & EP passes (CC BY 4.0) | `17,424` registered lobbying organisations, `8,958` EP passes, `69,626` FTE lobbyists, and `746` Category IV think tanks |
 | European Court of Auditors (CC BY 4.0) | Annual Report 2024 and Special Report 32/2026 assurance findings (Rung 6, aggregate-only) |
 
 Every figure carries its source, its vintage and the document that holds it. Where a chain breaks, the break is
@@ -117,14 +115,10 @@ the finding.
   ministry, an article or a finding — forming **1.202** chapter attachments, of which 574 sit on a publication the
   publisher files as a study, an attention note or an appendix. No PDF text has been read, so no euro is graded at
   rung 6 and no count of findings is published.
-- **The EU ledger reaches €216 bn in 2025 spending, and shows where the Brussels–NL chain breaks.** In the
-  Commission's 2000–2025 series, 2025 EU expenditure totals **€216 bn** (`€134 bn` allocated across EU-27,
-  **€3.08 bn** to the Netherlands alongside **€9.85 bn** in Dutch own resources including customs). On the political
-  track (`FINDING-010`), Parliament awarded **€45.4 m** in 2025 ceilings to 12 European parties and **€23.7 m** to
-  10 foundations, yet **2024 and 2025 carry no published final payment** (`€402 m` paid to parties through 2023 on
-  `€583 m` of cumulative ceilings). In the 2024 FTS export (`FINDING-011`: 106,358 records, €135 bn), 3,429 Dutch
-  records hold **€2.22 bn** deduplicated across 948 names, and **0 of the 27** Dutch party institutes appear
-  against **3 of 3** positive research controls (`TNO`, `SEO Economisch Onderzoek`, `Mondiaal FNV`).
+- **The EU budget reaches €216 bn in 2025 across all 27 Member States, while EU political money and lobbying span four separate registers.**
+  In the Commission's 2000–2025 series, 2025 expenditure totals **€216 bn** (`€134 bn` allocated across EU-27, **€41.7 bn** NextGenerationEU, and `€17.4 bn` external/non-EU). On the political track (`FINDING-010`, `PROBE-019`), Parliament awarded **€45.4 m** in 2025 ceilings to 12 European parties and **€23.7 m** to 10 political foundations (`2024–2025` final payments unpublished; `€402 m` paid to parties through 2023 on `€583 m` of cumulative ceilings), alongside **€12.8 m** in APPF member contributions (`2022–2024`) and **365 named corporate/organisational donations** worth **€3.06 m** (`2022–2026`).
+- **EU lobbying & think tanks total 17,424 organisations, 8,958 Parliament passes, and €1.74 bn–€2.06 bn in declared spend (`PROBE-020`), beside €95.3 bn in deduplicated 2024 FTS contracts.**
+  The June 2026 EU Transparency Register records `746` Category IV think tanks and research institutes (`€18.3 bn` non-outlier declared grants across the register, plus a flagged **€260 bn** single-entry typo by *Diakonie Deutschland* in `<grants>`). In Commission direct/indirect management (`FINDING-011`, `PROBE-016`: `106,358` rows, `€135 bn` printed), deduplicating by legal commitment leaves **€95.3 bn** across `23,354` distinct beneficiaries (`76.8%` Direct management; `0 of 27` Dutch party institutes matched vs `3 of 3` controls).
 
 ## Layout
 
@@ -135,7 +129,7 @@ provenance list, and future sub-national layers (municipal, provincial, water-bo
 using the shared helpers in `window.AER` (`assets/app.js`).
 
 <details>
-<summary>Full repository &amp; artifact tree (all 48 tracked files in <code>out/</code>)</summary>
+<summary>Full repository &amp; artifact tree (all 50 tracked files in <code>out/</code>)</summary>
 
 ```text
 out/index.html                         party ledger: markup + party & provenance payloads, no network
@@ -178,12 +172,14 @@ out/debts-2025.json                    debts, in two disjoint periods that are n
 out/eu-budget.json                     EU budget structure & MFF headings inventory (PROBE-012)
 out/eu-budget-series.json              2000-2025 EU spending, NGEU & own-resources series across EU-27 (DG BUDG)
 out/eu-party-funding.json              APPF & EP statutory party/foundation funding overview (PROBE-011)
+out/eu-party-donations.json            APPF contributions & named corporate donations 2022-2026 (PROBE-019)
 out/eu-party-amounts-parties.json      European Parliament grant ceilings & finals for EU parties (2004-2025)
 out/eu-party-amounts-foundations.json  European Parliament grant ceilings & finals for EU foundations (2008-2025)
 out/eu-party-amounts-legacy.json       historic 2004-2011 EP party/foundation PDF editions comparison
 out/eu-party-amount-index.json         consolidated index across EP party & foundation series
+out/eu-lobbying.json                   EU Transparency Register (June 2026), EP passes & Cat. IV think tanks (PROBE-020)
 out/eu-fts.json                        Commission FTS endpoint & threshold probe (PROBE-013)
-out/eu-fts-2024.json                   2024 Commission FTS summary, top countries/programmes & NL watch slice (no addresses)
+out/eu-fts-2024.json                   2024 Commission FTS EU-wide summary, countries/programmes & watch slice (no addresses)
 out/eu-nl-overlap.json                 0/27 Dutch party-institute matches vs 3/3 controls in FTS 2024
 out/eu-eca.json                        European Court of Auditors Annual Report & SR 32/2026 metrics (PROBE-014)
 docs/INDEX.md                          what each document is, and which are load-bearing
@@ -217,7 +213,7 @@ bash scripts/fetch_tk2025.sh
 .venv/bin/python scripts/build_manifest.py      # writes docs/MANIFEST.md, incl. the rebuild order
 .venv/bin/python scripts/check_page_renders.py  # executes the page's script under node
 .venv/bin/python scripts/verify_bindings.py     # prints its own verdict line; the current run reports
-                                                 # "254 checks: 19 through the prose-figure parser", the rest
+                                                 # "260 checks: 23 through the prose-figure parser", the rest
                                                  # comparing an artifact, a document or the rendered page
                                                  # --canary proves the checker can fail
 ```
@@ -262,7 +258,7 @@ seven-digit integer: a reader should never have to divide by a thousand to under
 - A balance is not a floor, and a percentage whose numerator and denominator cover different periods is not a share.
 - No motive is inferred. The registers record transactions; where a reason is documented, it is quoted and attributed.
 - **The gate prints its own count.** `scripts/verify_bindings.py` ends with a verdict line that begins
-  **`254 checks: 19 through the prose-figure parser`**; the rest compare an artifact, a document or the rendered
+  **`260 checks: 23 through the prose-figure parser`**; the rest compare an artifact, a document or the rendered
   page against the thing it describes. The count is read off that line rather than maintained here, so it cannot
   drift from the gate unnoticed: adding or removing a check changes the line, not this sentence. Saying "237 bound
   figures" would overstate what the gate reads, which is the defect the gate exists to catch: every figure the
@@ -294,12 +290,11 @@ it, and indexing 92 of them together is a different act from the state publishin
   data is required by statute (Wfpp), not licensed as open data, and it is not described as CC-0 here.
 - **Algemene Rekenkamer** publication pages state no licence either; the corpus is used for classification and is not
   republished.
-- **European Commission (DG BUDG 2000–2025 XLSX & Financial Transparency System 2024)** datasets are licensed under
-  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by the European Commission.
+- **European Commission (DG BUDG 2000–2025 XLSX, Financial Transparency System 2024 & Transparency Register)** datasets are licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by the European Commission / Joint Transparency Register Secretariat; street addresses, postcodes, phones, and individual accredited lobbyist names are omitted in published JSON outputs.
 - **European Court of Auditors** reports are licensed under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by the European Union.
-- **European Parliament & APPF** funding PDFs and statutory registers are public Union documents used for extraction and
-  verification; street addresses and postal codes from FTS watch rows are omitted in published JSON outputs.
+- **European Parliament & APPF** funding PDFs, statutory registers, and Contributions & Donations workbooks are public Union documents used for extraction and verification.
 
 ## Why this repository exists
 

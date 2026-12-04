@@ -1916,11 +1916,45 @@ _ed_nlo = _ed["fts"]["nl_overlap"]
 _ok_eu_fts = (_ed_nlo["summary"]["targets_matched"] == nlo["summary"]["targets_matched"] == 0
               and _ed_nlo["summary"]["controls_found"] == nlo["summary"]["controls_found"] == 3
               and _ed_nlo["corpus"]["netherlands_records"] == _c["netherlands_records"]
+              and _ed["fts"]["eu_summary"]["distinct_beneficiaries"] == _fts24["eu_summary"]["distinct_beneficiaries"]
               and all("Address" not in r and "Postal code" not in r for r in _fts24["watch"]["rows"]))
-print(f"{'PASS' if _ok_eu_fts else 'FAIL'}  eu-data NL overlap and FTS watch PII guard hold "
-      f"({len(_fts24['watch']['rows'])} watch rows, 0 street addresses)")
+print(f"{'PASS' if _ok_eu_fts else 'FAIL'}  eu-data FTS EU-wide & watch PII guard hold "
+      f"({_ed['fts']['eu_summary']['distinct_beneficiaries']} EU beneficiaries, {len(_fts24['watch']['rows'])} watch rows, 0 street addresses)")
 if not _ok_eu_fts:
     fails.append("eu-data FTS overlap or watch PII guard failed")
+
+_don = json.loads((OUT / "eu-party-donations.json").read_text(encoding="utf-8"))
+_lob = json.loads((OUT / "eu-lobbying.json").read_text(encoding="utf-8"))
+
+checked += 1
+_ok_don = (_ed["parties"]["donations"]["summary"] == _don["summary"]
+           and _don["summary"]["named_legal_donations_rows"] > 300
+           and _don["statutory_rules"]["annual_donor_cap_eur"] == 18000)
+print(f"{'PASS' if _ok_don else 'FAIL'}  eu-data APPF donations match eu-party-donations.json "
+      f"({_don['summary']['named_legal_donations_rows']} named legal gifts, EUR {_don['summary']['named_legal_donations_total_eur']/1e6:.2f} m)")
+if not _ok_don:
+    fails.append("eu-data donations drifted from eu-party-donations.json")
+
+checked += 1
+_ok_lob = (_ed["lobbying"]["summary"] == _lob["summary"]
+           and _ed["think_tanks"]["register_think_tanks"]["summary"] == _lob["think_tanks"]["summary"]
+           and all("address" not in x and "postCode" not in x and "phone" not in x
+                   for x in _lob["top_spenders"] + _lob["top_consultancies"] + _lob["think_tanks"]["top_organisations"]))
+print(f"{'PASS' if _ok_lob else 'FAIL'}  eu-data lobbying & think tanks match eu-lobbying.json and omit PII "
+      f"({_lob['summary']['total_organisations']} orgs, {_lob['summary']['total_ep_passes']} EP passes)")
+if not _ok_lob:
+    fails.append("eu-data lobbying drifted from eu-lobbying.json or leaked PII")
+
+p19 = REPO / "docs" / "PROBE-019-eu-appf-donations-and-contributions.md"
+p20 = REPO / "docs" / "PROBE-020-eu-transparency-register-lobbying.md"
+bind("PROBE-019 party contributions", p19, r"European political parties: \*\*EUR ([\d.]+) m\*\*",
+     _don["summary"]["annual_parties_contrib_eur"] / 1e6, tol=0.06)
+bind("PROBE-019 named donations total", p19, r"totalling \*\*EUR ([\d.]+) m\*\*",
+     _don["summary"]["named_legal_donations_total_eur"] / 1e6, tol=0.02)
+bind("PROBE-020 declared lobby spend mid", p20, r"lower bound / \*\*EUR ([\d.]+) bn\*\*",
+     _lob["summary"]["declared_cost_mid_eur"] / 1e9, tol=0.02)
+bind("PROBE-020 grants excl outlier", p20, r"unadjusted XML grant sum from \*\*EUR ([\d.]+) bn\*\*",
+     _lob["summary"]["declared_grants_excl_single_outlier_eur"] / 1e9, tol=0.06)
 
 # The README states how many checks read a figure and how many checks exist. Both are compared against the run's own
 # totals, after every bind has executed, because a hard-coded pair drifts the moment a bind is added.

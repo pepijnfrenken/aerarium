@@ -129,7 +129,11 @@ PIPELINE: list[dict] = [
     {"step": "scripts/eu/fetch_budget.py", "writes": ["eu-budget.json"], "reads": [],
      "note": "Commission budget chain: what is machine-readable per rung; network only"},
     {"step": "scripts/eu/ingest_budget_series.py", "writes": ["eu-budget-series.json"], "reads": [],
-     "note": "Commission 2000-2025 EU budget spending & revenue XLSX (CC BY 4.0) parsed into multi-year MFF and NL series"},
+     "note": "Commission 2000-2025 EU budget spending & revenue XLSX (CC BY 4.0) across all 27 Member States & MFF funds"},
+    {"step": "scripts/eu/ingest_appf_donations.py", "writes": ["eu-party-donations.json"], "reads": [],
+     "note": "APPF annual accounts (2022-2024) & immediate >€12k disclosures (2025-2026) for EU parties & foundations"},
+    {"step": "scripts/eu/ingest_transparency_register.py", "writes": ["eu-lobbying.json"], "reads": [],
+     "note": "EU Transparency Register June 2026 XML (17,424 orgs, 746 think tanks) & EP accredited passes (8,958); org-level only"},
     # Acquisition steps added with the CBS and overhead tabs. They read the network, not local files, which is why
     # their reads are empty and why a cold rebuild needs the network: without them the state payload cannot order.
     {"step": "scripts/fetch_budget_series.py", "writes": ["budget-trajectory.json"], "reads": [],
@@ -155,9 +159,10 @@ PIPELINE: list[dict] = [
              "them rather than mentioning them"},
     {"step": "scripts/eu/build_eu_payload.py", "writes": ["eu-data.json"],
      "reads": ["eu-budget-series.json", "eu-party-amounts-parties.json", "eu-party-amounts-foundations.json",
-               "eu-party-amounts-legacy.json", "eu-fts-2024.json", "eu-nl-overlap.json", "eu-eca.json",
+               "eu-party-amounts-legacy.json", "eu-party-donations.json", "eu-lobbying.json",
+               "eu-fts-2024.json", "eu-nl-overlap.json", "eu-eca.json",
                "eu-party-funding.json", "eu-budget.json", "eu-fts.json", "provenance.json"],
-     "note": "assembles the EU ledger payload rendered by out/eu.html"},
+     "note": "assembles the EU-wide ledger payload rendered by out/eu.html"},
     # Three pages, one ledger each: each page carries only its own ledger payload and the small provenance payload,
     # so neither page has to embed another ledger's data to show where its numbers come from.
     {"step": "scripts/reembed_view.py", "writes": ["index.html", "state.html", "eu.html"],

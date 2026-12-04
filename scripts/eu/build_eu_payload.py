@@ -109,10 +109,67 @@ def main() -> int:
     appf = load("eu-party-funding.json")
     bud_probe = load("eu-budget.json")
     fts_probe = load("eu-fts.json")
+    appf_don = load("eu-party-donations.json")
+    lobby = load("eu-lobbying.json")
     prov = load("provenance.json")
 
     party_ents, party_yearly = group_ep_entities(parties_art["data"])
     found_ents, found_yearly = group_ep_entities(foundations_art["data"])
+
+    # Attach APPF contributions/donations 2022-2026 & affiliated entity to EP parties & foundations
+    ent_don_map = {(e["recipient_class"], e["recipient_abbr"]): e for e in appf_don.get("entity_summaries", [])}
+    aff_by_party = {a["party_abbr"]: a for a in appf_don.get("party_foundation_affiliations", []) if a.get("party_abbr")}
+    aff_by_found = {a["foundation_abbr"]: a for a in appf_don.get("party_foundation_affiliations", []) if a.get("foundation_abbr")}
+
+    ABBR_RULES = [
+        ("patriots for europe foundation", "PfE"), ("identity and democracy foundation", "PfE"),
+        ("martens", "WMCES"), ("progressive studies", "FEPS"), ("liberal forum", "ELF"),
+        ("european democrats", "IED"), ("green european foundation", "GEF"), ("coppieters", "Coppieters"),
+        ("new direction", "ND"), ("transform", "TE"), ("sallux", "Sallux"), ("christian politics", "Sallux"),
+        ("for the people", "FtP"), ("sovereignism", "Sovereignism"),
+        ("european people", "EPP"), ("socialists", "PES"), ("liberals and democrats", "ALDE"),
+        ("european democratic party", "EDP"), ("green party", "EGP"), ("free alliance", "EFA"),
+        ("patriots.eu", "Patriots.eu"), ("identity and democracy", "Patriots.eu"), ("european nationals", "Patriots.eu"),
+        ("conservatives and reformists", "ECR"), ("christian political", "ECPP"),
+        ("left alliance", "ELA"), ("european left", "EL"), ("sovereign nations", "ESN"),
+    ]
+
+    def match_abbr(name: str) -> str | None:
+        low = (name or "").lower()
+        for needle, code in ABBR_RULES:
+            if needle in low:
+                return code
+        return None
+
+    for ent in party_ents:
+        abbr = match_abbr(ent["name"])
+        ent["abbr"] = abbr
+        if abbr:
+            ad = ent_don_map.get(("parties", abbr))
+            if ad:
+                ent["appf_contrib_2022_2024_eur"] = ad["contrib_2022_2024_eur"]
+                ent["appf_donations_2022_2024_eur"] = ad["donations_2022_2024_eur"]
+                ent["appf_donations_2025_2026_eur"] = ad["donations_immediate_2025_2026_eur"]
+                ent["member_contributors_listed"] = ad["max_member_contributors_listed"]
+            af = aff_by_party.get(abbr)
+            if af:
+                ent["affiliated_foundation"] = af.get("foundation_abbr")
+                ent["affiliated_foundation_name"] = af.get("foundation_name")
+
+    for ent in found_ents:
+        abbr = match_abbr(ent["name"])
+        ent["abbr"] = abbr
+        if abbr:
+            ad = ent_don_map.get(("foundations", abbr))
+            if ad:
+                ent["appf_contrib_2022_2024_eur"] = ad["contrib_2022_2024_eur"]
+                ent["appf_donations_2022_2024_eur"] = ad["donations_2022_2024_eur"]
+                ent["appf_donations_2025_2026_eur"] = ad["donations_immediate_2025_2026_eur"]
+                ent["member_contributors_listed"] = ad["max_member_contributors_listed"]
+            af = aff_by_found.get(abbr)
+            if af:
+                ent["affiliated_party"] = af.get("party_abbr")
+                ent["affiliated_party_name"] = af.get("party_name")
 
     p25 = [r for r in parties_art["data"] if r["year"] == 2025]
     f25 = [r for r in foundations_art["data"] if r["year"] == 2025]
@@ -154,9 +211,15 @@ def main() -> int:
         },
         {
             "id": "appf",
-            "label": "APPF — Authority for European Political Parties and European Political Foundations register",
-            "url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties",
-            "licence": "Copyright APPF; no open-data licence stated",
+            "label": "APPF — Statutory register & Contributions/Donations workbooks (2022–2026)",
+            "url": "https://www.appf.europa.eu/en/donations-and-contributions",
+            "licence": "Copyright APPF; no separate open-data licence stated",
+        },
+        {
+            "id": "transparency_register",
+            "label": "EU Transparency Register — Registered organisations (June 2026, 17,424) & EP passes (8,958)",
+            "url": lobby["sources"]["organisations"]["url"],
+            "licence": "CC BY 4.0 (European Commission / data.europa.eu)",
         },
         {
             "id": "eca",
@@ -191,9 +254,9 @@ def main() -> int:
         {
             "rung": 4,
             "national": "Recipient in the recipient register",
-            "european": "Beneficiary in Financial Transparency System + named EP parties/foundations",
+            "european": "FTS beneficiaries (106,358 rows) + APPF donations (365) + Lobbying register (17,424)",
             "status": "named",
-            "note": "106,358 direct/indirect FTS records (€135.2 bn contracted; 3,429 NL records); 19 EU parties & 15 foundations named in EP PDFs.",
+            "note": "FTS carries 23,354 distinct direct/indirect beneficiaries (€95.3 bn dedup.); APPF lists legal-person donations >€12k; Transparency Register lists 17,424 lobbyists & 746 think tanks.",
         },
         {
             "rung": 5,
@@ -266,14 +329,36 @@ def main() -> int:
                 }
                 for s in legacy_art.get("sources", [])
             ],
+            "donations": {
+                "statutory_rules": appf_don["statutory_rules"],
+                "summary": appf_don["summary"],
+                "by_year": appf_don["by_year"],
+                "affiliations": appf_don["party_foundation_affiliations"],
+                "top_corporate_donors": appf_don["top_corporate_donors"][:40],
+                "donors_by_country": appf_don["donors_by_country"],
+                "named_donations": appf_don["named_donations"],
+            },
+        },
+        "think_tanks": {
+            "foundations_count": len(found_ents),
+            "register_think_tanks": lobby["think_tanks"],
+        },
+        "lobbying": {
+            "summary": lobby["summary"],
+            "privacy_note": lobby["privacy_note"],
+            "by_category": lobby["by_category"],
+            "by_country": lobby["by_country"],
+            "by_policy_interest": lobby["by_policy_interest"],
+            "top_spenders": lobby["top_spenders"],
+            "top_consultancies": lobby["top_consultancies"],
         },
         "fts": {
             "counts": fts24["counts"],
             "structure": fts24["structure"],
             "amounts": fts24["amounts"],
+            "eu_summary": fts24.get("eu_summary", {}),
             "top_countries": fts24.get("top_countries", []),
             "top_programmes": fts24.get("top_programmes", []),
-            "nl_summary": fts24.get("nl_summary", {}),
             "watch_summary": fts24["watch"]["summary"],
             "fuzzy_hits": fuzzy_hits,
             "nl_overlap": {

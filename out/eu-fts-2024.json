@@ -368,6 +368,1296 @@
    "contracted_eur": "430872643.12"
   }
  ],
+ "eu_summary": {
+  "distinct_beneficiaries": 23354,
+  "contracted_eur_deduplicated": "95252439639.18",
+  "by_beneficiary_type": [
+   {
+    "type": "Member States",
+    "records": 1533,
+    "distinct_beneficiaries": 28,
+    "contracted_eur_deduplicated": "41679888722.95"
+   },
+   {
+    "type": "Private Companies",
+    "records": 80997,
+    "distinct_beneficiaries": 18220,
+    "contracted_eur_deduplicated": "20271108760.95"
+   },
+   {
+    "type": "Other public bodies",
+    "records": 20429,
+    "distinct_beneficiaries": 4317,
+    "contracted_eur_deduplicated": "11284149959.99"
+   },
+   {
+    "type": "International Organisations",
+    "records": 1835,
+    "distinct_beneficiaries": 145,
+    "contracted_eur_deduplicated": "5794046184.72"
+   },
+   {
+    "type": "Third States",
+    "records": 305,
+    "distinct_beneficiaries": 66,
+    "contracted_eur_deduplicated": "5336447512.34"
+   },
+   {
+    "type": "EU decentralised agencies",
+    "records": 201,
+    "distinct_beneficiaries": 35,
+    "contracted_eur_deduplicated": "4873422856.87"
+   },
+   {
+    "type": "EIB - European Investment Bank",
+    "records": 97,
+    "distinct_beneficiaries": 1,
+    "contracted_eur_deduplicated": "2132341469.83"
+   },
+   {
+    "type": "EU Joint Undertakings and PPP",
+    "records": 64,
+    "distinct_beneficiaries": 11,
+    "contracted_eur_deduplicated": "1890304586.17"
+   },
+   {
+    "type": "EU Institution & Bodies",
+    "records": 10,
+    "distinct_beneficiaries": 3,
+    "contracted_eur_deduplicated": "1473126670.93"
+   },
+   {
+    "type": "EU executive agencies",
+    "records": 54,
+    "distinct_beneficiaries": 6,
+    "contracted_eur_deduplicated": "260287721.14"
+   },
+   {
+    "type": "Regions-Provinces Member States",
+    "records": 288,
+    "distinct_beneficiaries": 112,
+    "contracted_eur_deduplicated": "130545298.74"
+   },
+   {
+    "type": "EC entities not consolidated",
+    "records": 14,
+    "distinct_beneficiaries": 7,
+    "contracted_eur_deduplicated": "82317624.28"
+   },
+   {
+    "type": "Private Persons",
+    "records": 484,
+    "distinct_beneficiaries": 398,
+    "contracted_eur_deduplicated": "21402873.13"
+   },
+   {
+    "type": "EFTA Countries",
+    "records": 24,
+    "distinct_beneficiaries": 3,
+    "contracted_eur_deduplicated": "19185220.57"
+   },
+   {
+    "type": "EIF",
+    "records": 1,
+    "distinct_beneficiaries": 1,
+    "contracted_eur_deduplicated": "2654552.82"
+   },
+   {
+    "type": "Intra-Commission",
+    "records": 21,
+    "distinct_beneficiaries": 1,
+    "contracted_eur_deduplicated": "1114298.59"
+   },
+   {
+    "type": "Regions-Provinces Third States",
+    "records": 1,
+    "distinct_beneficiaries": 1,
+    "contracted_eur_deduplicated": "95325.16"
+   }
+  ],
+  "by_management_type": [
+   {
+    "type": "Direct management",
+    "records": 103099,
+    "contracted_eur_deduplicated": "73147272448.57"
+   },
+   {
+    "type": "Indirect management",
+    "records": 3259,
+    "contracted_eur_deduplicated": "22105167190.61"
+   }
+  ],
+  "by_ngo_nfpo": [
+   {
+    "bucket": "Private / Public / Other",
+    "records": 85540,
+    "distinct_beneficiaries": 14254,
+    "contracted_eur_deduplicated": "86357163314.37"
+   },
+   {
+    "bucket": "Other NFPO",
+    "records": 12354,
+    "distinct_beneficiaries": 4924,
+    "contracted_eur_deduplicated": "4917187801.28"
+   },
+   {
+    "bucket": "NGO",
+    "records": 8464,
+    "distinct_beneficiaries": 4179,
+    "contracted_eur_deduplicated": "3978088523.53"
+   }
+  ],
+  "top_departments": [
+   {
+    "department": "ECFIN - Directorate-General for Economic and Financial Affairs",
+    "records": 377,
+    "contracted_eur_deduplicated": "39892375930.30"
+   },
+   {
+    "department": "X - NEAR - Directorate-General for Neighbourhood and Enlargement Negotiations",
+    "records": 2902,
+    "contracted_eur_deduplicated": "7412854157.69"
+   },
+   {
+    "department": "X - INEA - Innovation and Networks Executive Agency",
+    "records": 10472,
+    "contracted_eur_deduplicated": "7001728766.47"
+   },
+   {
+    "department": "INTPA - Directorate-General for International Partnerships",
+    "records": 8168,
+    "contracted_eur_deduplicated": "6999442596.24"
+   },
+   {
+    "department": "DEFIS - Directorate-General for Defence Industry and Space",
+    "records": 1104,
+    "contracted_eur_deduplicated": "3722178659.77"
+   },
+   {
+    "department": "EAC - Directorate-General  for Education, Youth, Sport and Culture",
+    "records": 3584,
+    "contracted_eur_deduplicated": "3616531266.73"
+   },
+   {
+    "department": "REA - European Research Executive Agency",
+    "records": 11910,
+    "contracted_eur_deduplicated": "3233316909.80"
+   },
+   {
+    "department": "RTD - Directorate-General for Research and Innovation",
+    "records": 2585,
+    "contracted_eur_deduplicated": "2790074568.58"
+   },
+   {
+    "department": "HADEA - European Health and Digital Executive Agency",
+    "records": 6073,
+    "contracted_eur_deduplicated": "2527066812.33"
+   },
+   {
+    "department": "X - ERC - European Research Council Executive Agency",
+    "records": 1858,
+    "contracted_eur_deduplicated": "2170526215.37"
+   },
+   {
+    "department": "ECHO - Directorate-General  for European Civil Protection and Humanitarian Aid Operations",
+    "records": 1746,
+    "contracted_eur_deduplicated": "2032188308.50"
+   },
+   {
+    "department": "HOME - Directorate-General for Migration and Home Affairs",
+    "records": 790,
+    "contracted_eur_deduplicated": "1684649494.48"
+   },
+   {
+    "department": "CNECT - Directorate-General for Communications Networks, Content and Technology",
+    "records": 3263,
+    "contracted_eur_deduplicated": "1579004058.21"
+   },
+   {
+    "department": "BUDG - Directorate-General for Budget",
+    "records": 2462,
+    "contracted_eur_deduplicated": "1506418269.13"
+   },
+   {
+    "department": "EACEA - Education, Audiovisual and Culture Executive Agency",
+    "records": 10791,
+    "contracted_eur_deduplicated": "1393956174.23"
+   },
+   {
+    "department": "X - IEEA - Executive Agency for Small and Medium-sized Enterprises",
+    "records": 3201,
+    "contracted_eur_deduplicated": "1120195282.73"
+   },
+   {
+    "department": "FPI - Service for Foreign Policy Instruments",
+    "records": 530,
+    "contracted_eur_deduplicated": "822753725.59"
+   },
+   {
+    "department": "ENER - Directorate-General for Energy",
+    "records": 787,
+    "contracted_eur_deduplicated": "585937816.30"
+   },
+   {
+    "department": "REGIO - Directorate-General for Regional and Urban Policy",
+    "records": 740,
+    "contracted_eur_deduplicated": "574299815.69"
+   },
+   {
+    "department": "SANTE - Directorate-General for Health and Food Safety",
+    "records": 936,
+    "contracted_eur_deduplicated": "476674488.40"
+   }
+  ],
+  "top_contract_types": [
+   {
+    "contract_type": "Recovery and Resilience Facility (non-repayable financial support)",
+    "records": 15,
+    "contracted_eur_deduplicated": "41192077185.67"
+   },
+   {
+    "contract_type": "-",
+    "records": 3711,
+    "contracted_eur_deduplicated": "23860850785.10"
+   },
+   {
+    "contract_type": "Action Grant",
+    "records": 51884,
+    "contracted_eur_deduplicated": "23068876866.35"
+   },
+   {
+    "contract_type": "Operating Grant",
+    "records": 406,
+    "contracted_eur_deduplicated": "3228702780.51"
+   },
+   {
+    "contract_type": "IT: Operational Support & Maintenance",
+    "records": 32724,
+    "contracted_eur_deduplicated": "991212317.09"
+   },
+   {
+    "contract_type": "Advisory: non-IT",
+    "records": 4788,
+    "contracted_eur_deduplicated": "713909945.31"
+   },
+   {
+    "contract_type": "Advisory: Research & Development",
+    "records": 604,
+    "contracted_eur_deduplicated": "408185601.66"
+   },
+   {
+    "contract_type": "Rent & Operating lease: building/land",
+    "records": 208,
+    "contracted_eur_deduplicated": "351981081.41"
+   },
+   {
+    "contract_type": "Other Office Expense",
+    "records": 684,
+    "contracted_eur_deduplicated": "316585986.29"
+   },
+   {
+    "contract_type": "Communication",
+    "records": 2286,
+    "contracted_eur_deduplicated": "211565186.96"
+   },
+   {
+    "contract_type": "Events, Conferences, External Meetings",
+    "records": 1425,
+    "contracted_eur_deduplicated": "193841862.63"
+   },
+   {
+    "contract_type": "Equipment installation",
+    "records": 1596,
+    "contracted_eur_deduplicated": "157135328.88"
+   },
+   {
+    "contract_type": "Advisory: Studies",
+    "records": 1341,
+    "contracted_eur_deduplicated": "112887863.54"
+   },
+   {
+    "contract_type": "Advisory: HR",
+    "records": 420,
+    "contracted_eur_deduplicated": "110094266.29"
+   },
+   {
+    "contract_type": "Building: Maintenance",
+    "records": 667,
+    "contracted_eur_deduplicated": "100794958.90"
+   }
+  ],
+  "top_programmes": [
+   {
+    "programme": "2.2.21 - European Recovery and Resilience Facility (incl. Technical Support Instrument)",
+    "records": 448,
+    "contracted_eur_deduplicated": "39823498208.50"
+   },
+   {
+    "programme": "1.0.11 - Horizon Europe",
+    "records": 31614,
+    "contracted_eur_deduplicated": "13638566848.70"
+   },
+   {
+    "programme": "6.0.111 - Neighbourhood, Development and International Cooperation Instrument - Global Europe ( NDICI - Global Europe )",
+    "records": 11931,
+    "contracted_eur_deduplicated": "9970305777.31"
+   },
+   {
+    "programme": "2.2.32 - Erasmus+",
+    "records": 6092,
+    "contracted_eur_deduplicated": "3847093186.70"
+   },
+   {
+    "programme": "O.0.4 - Ukraine Facility",
+    "records": 216,
+    "contracted_eur_deduplicated": "3492612662.57"
+   },
+   {
+    "programme": "1.0.221 - Connecting Europe Facility (CEF) - Transport",
+    "records": 1393,
+    "contracted_eur_deduplicated": "2199335340.95"
+   },
+   {
+    "programme": "1.0.41 - European Space Programme",
+    "records": 336,
+    "contracted_eur_deduplicated": "1830975234.54"
+   },
+   {
+    "programme": "6.0.12 - Humanitarian Aid (HUMA)",
+    "records": 1336,
+    "contracted_eur_deduplicated": "1717060660.95"
+   },
+   {
+    "programme": "6.0.21 - Pre-Accession Assistance (IPA III)",
+    "records": 2304,
+    "contracted_eur_deduplicated": "1662343893.03"
+   },
+   {
+    "programme": "2.1.122 - Cohesion Fund (CF), contribution to the Connecting Europe Facility (CEF) - Transport",
+    "records": 293,
+    "contracted_eur_deduplicated": "1564811212.24"
+   },
+   {
+    "programme": "2.2.23 - Financing cost of the European Union Recovery Instrument (EURI)",
+    "records": 134,
+    "contracted_eur_deduplicated": "1479795682.35"
+   },
+   {
+    "programme": "1.0.23 - Digital Europe Programme",
+    "records": 3066,
+    "contracted_eur_deduplicated": "1092049186.05"
+   },
+   {
+    "programme": "4.0.2DAG - Decentralised agencies",
+    "records": 4,
+    "contracted_eur_deduplicated": "1090436017.00"
+   },
+   {
+    "programme": "2.2.25 - EU4Health",
+    "records": 1193,
+    "contracted_eur_deduplicated": "733299471.11"
+   },
+   {
+    "programme": "5.0.212 - European Defence Fund (Non Research)",
+    "records": 519,
+    "contracted_eur_deduplicated": "730511170.09"
+   },
+   {
+    "programme": "3.2.21 - Programme for Environment and Climate Action (LIFE)",
+    "records": 2476,
+    "contracted_eur_deduplicated": "665038928.42"
+   },
+   {
+    "programme": "1.0.31 - Single Market Programme (incl. SMEs)",
+    "records": 6352,
+    "contracted_eur_deduplicated": "563695352.75"
+   },
+   {
+    "programme": "5.0.24 - Defence Industrial Reinforcement Instrument",
+    "records": 61,
+    "contracted_eur_deduplicated": "502527022.48"
+   },
+   {
+    "programme": "1.0.222 - Connecting Europe Facility (CEF) - Energy",
+    "records": 101,
+    "contracted_eur_deduplicated": "432187743.29"
+   },
+   {
+    "programme": "1.0.13 - International Thermonuclear Experimental Reactor (ITER)",
+    "records": 33,
+    "contracted_eur_deduplicated": "429640429.35"
+   },
+   {
+    "programme": "6.0.15 - MFA+",
+    "records": 2,
+    "contracted_eur_deduplicated": "415999583.30"
+   },
+   {
+    "programme": "S.0.11 - European Solidarity Reserve",
+    "records": 1,
+    "contracted_eur_deduplicated": "400000000.00"
+   },
+   {
+    "programme": "5.0.22 - Military Mobility",
+    "records": 102,
+    "contracted_eur_deduplicated": "389311790.85"
+   },
+   {
+    "programme": "6.0.13 - Common Foreign and Security Policy (CFSP)",
+    "records": 107,
+    "contracted_eur_deduplicated": "380652978.49"
+   },
+   {
+    "programme": "O.0.1 - Innovation Fund (IF)",
+    "records": 139,
+    "contracted_eur_deduplicated": "364395724.59"
+   }
+  ],
+  "all_countries": [
+   {
+    "country": "Germany",
+    "is_eu27": true,
+    "records": 6097,
+    "distinct_beneficiaries": 1805,
+    "contracted_eur": "18014050996.49",
+    "contracted_eur_deduplicated": "15239173106.51"
+   },
+   {
+    "country": "Italy",
+    "is_eu27": true,
+    "records": 6934,
+    "distinct_beneficiaries": 2042,
+    "contracted_eur": "23260662712.76",
+    "contracted_eur_deduplicated": "12896165492.03"
+   },
+   {
+    "country": "Spain",
+    "is_eu27": true,
+    "records": 6887,
+    "distinct_beneficiaries": 1965,
+    "contracted_eur": "22912355822.19",
+    "contracted_eur_deduplicated": "12821317962.23"
+   },
+   {
+    "country": "Poland",
+    "is_eu27": true,
+    "records": 1636,
+    "distinct_beneficiaries": 731,
+    "contracted_eur": "21820497935.88",
+    "contracted_eur_deduplicated": "11741641469.66"
+   },
+   {
+    "country": "Belgium",
+    "is_eu27": true,
+    "records": 26614,
+    "distinct_beneficiaries": 1611,
+    "contracted_eur": "8545353156.01",
+    "contracted_eur_deduplicated": "6854793056.59"
+   },
+   {
+    "country": "France",
+    "is_eu27": true,
+    "records": 7050,
+    "distinct_beneficiaries": 1748,
+    "contracted_eur": "6016284793.75",
+    "contracted_eur_deduplicated": "5023974615.18"
+   },
+   {
+    "country": "Luxembourg",
+    "is_eu27": true,
+    "records": 13629,
+    "distinct_beneficiaries": 215,
+    "contracted_eur": "4426327077.48",
+    "contracted_eur_deduplicated": "3320090206.84"
+   },
+   {
+    "country": "Ukraine",
+    "is_eu27": false,
+    "records": 590,
+    "distinct_beneficiaries": 308,
+    "contracted_eur": "3164110034.35",
+    "contracted_eur_deduplicated": "3154731157.41"
+   },
+   {
+    "country": "Netherlands",
+    "is_eu27": true,
+    "records": 3429,
+    "distinct_beneficiaries": 948,
+    "contracted_eur": "2372570665.54",
+    "contracted_eur_deduplicated": "2221277353.71"
+   },
+   {
+    "country": "Czech Republic",
+    "is_eu27": false,
+    "records": 1325,
+    "distinct_beneficiaries": 345,
+    "contracted_eur": "2262938092.57",
+    "contracted_eur_deduplicated": "2080878626.97"
+   },
+   {
+    "country": "United States",
+    "is_eu27": false,
+    "records": 939,
+    "distinct_beneficiaries": 94,
+    "contracted_eur": "1794949688.60",
+    "contracted_eur_deduplicated": "1581926742.34"
+   },
+   {
+    "country": "Switzerland",
+    "is_eu27": false,
+    "records": 601,
+    "distinct_beneficiaries": 89,
+    "contracted_eur": "1703140643.72",
+    "contracted_eur_deduplicated": "1373582524.44"
+   },
+   {
+    "country": "Portugal",
+    "is_eu27": true,
+    "records": 1950,
+    "distinct_beneficiaries": 670,
+    "contracted_eur": "1242376838.32",
+    "contracted_eur_deduplicated": "1203803090.38"
+   },
+   {
+    "country": "United Kingdom",
+    "is_eu27": false,
+    "records": 1442,
+    "distinct_beneficiaries": 407,
+    "contracted_eur": "1247263501.21",
+    "contracted_eur_deduplicated": "1134860692.19"
+   },
+   {
+    "country": "Denmark",
+    "is_eu27": true,
+    "records": 1677,
+    "distinct_beneficiaries": 393,
+    "contracted_eur": "1114454886.67",
+    "contracted_eur_deduplicated": "1014383691.37"
+   },
+   {
+    "country": "Türkiye",
+    "is_eu27": false,
+    "records": 642,
+    "distinct_beneficiaries": 328,
+    "contracted_eur": "1127524865.86",
+    "contracted_eur_deduplicated": "963099362.90"
+   },
+   {
+    "country": "Austria",
+    "is_eu27": true,
+    "records": 1831,
+    "distinct_beneficiaries": 577,
+    "contracted_eur": "1027600651.97",
+    "contracted_eur_deduplicated": "962770710.35"
+   },
+   {
+    "country": "Greece",
+    "is_eu27": true,
+    "records": 3822,
+    "distinct_beneficiaries": 890,
+    "contracted_eur": "1002578625.85",
+    "contracted_eur_deduplicated": "922869767.95"
+   },
+   {
+    "country": "Sweden",
+    "is_eu27": true,
+    "records": 1545,
+    "distinct_beneficiaries": 433,
+    "contracted_eur": "935198878.04",
+    "contracted_eur_deduplicated": "839234997.98"
+   },
+   {
+    "country": "Norway",
+    "is_eu27": false,
+    "records": 1134,
+    "distinct_beneficiaries": 306,
+    "contracted_eur": "856821905.75",
+    "contracted_eur_deduplicated": "789084935.27"
+   },
+   {
+    "country": "Finland",
+    "is_eu27": true,
+    "records": 1298,
+    "distinct_beneficiaries": 368,
+    "contracted_eur": "828067947.99",
+    "contracted_eur_deduplicated": "776848662.88"
+   },
+   {
+    "country": "Ireland",
+    "is_eu27": true,
+    "records": 1301,
+    "distinct_beneficiaries": 354,
+    "contracted_eur": "859817977.76",
+    "contracted_eur_deduplicated": "718517273.79"
+   },
+   {
+    "country": "Hungary",
+    "is_eu27": true,
+    "records": 716,
+    "distinct_beneficiaries": 374,
+    "contracted_eur": "760179541.34",
+    "contracted_eur_deduplicated": "712121307.19"
+   },
+   {
+    "country": "Estonia",
+    "is_eu27": true,
+    "records": 570,
+    "distinct_beneficiaries": 189,
+    "contracted_eur": "702354373.93",
+    "contracted_eur_deduplicated": "641844945.60"
+   },
+   {
+    "country": "Romania",
+    "is_eu27": true,
+    "records": 1249,
+    "distinct_beneficiaries": 533,
+    "contracted_eur": "987753045.77",
+    "contracted_eur_deduplicated": "627903559.16"
+   },
+   {
+    "country": "Lithuania",
+    "is_eu27": true,
+    "records": 745,
+    "distinct_beneficiaries": 261,
+    "contracted_eur": "609008206.04",
+    "contracted_eur_deduplicated": "572465788.88"
+   },
+   {
+    "country": "Latvia",
+    "is_eu27": true,
+    "records": 403,
+    "distinct_beneficiaries": 163,
+    "contracted_eur": "406462278.37",
+    "contracted_eur_deduplicated": "375340382.28"
+   },
+   {
+    "country": "Slovakia",
+    "is_eu27": true,
+    "records": 616,
+    "distinct_beneficiaries": 256,
+    "contracted_eur": "389699240.68",
+    "contracted_eur_deduplicated": "370992249.80"
+   },
+   {
+    "country": "Slovenia",
+    "is_eu27": true,
+    "records": 905,
+    "distinct_beneficiaries": 384,
+    "contracted_eur": "304367371.18",
+    "contracted_eur_deduplicated": "286952562.08"
+   },
+   {
+    "country": "Morocco",
+    "is_eu27": false,
+    "records": 100,
+    "distinct_beneficiaries": 54,
+    "contracted_eur": "269590876.79",
+    "contracted_eur_deduplicated": "256384801.95"
+   },
+   {
+    "country": "Bulgaria",
+    "is_eu27": true,
+    "records": 786,
+    "distinct_beneficiaries": 361,
+    "contracted_eur": "278302776.68",
+    "contracted_eur_deduplicated": "251443994.95"
+   },
+   {
+    "country": "Serbia",
+    "is_eu27": false,
+    "records": 586,
+    "distinct_beneficiaries": 328,
+    "contracted_eur": "314728203.41",
+    "contracted_eur_deduplicated": "230447878.15"
+   },
+   {
+    "country": "Israel",
+    "is_eu27": false,
+    "records": 298,
+    "distinct_beneficiaries": 94,
+    "contracted_eur": "237400414.56",
+    "contracted_eur_deduplicated": "227016225.91"
+   },
+   {
+    "country": "Palestine",
+    "is_eu27": false,
+    "records": 80,
+    "distinct_beneficiaries": 46,
+    "contracted_eur": "306234012.71",
+    "contracted_eur_deduplicated": "199218275.04"
+   },
+   {
+    "country": "Malta",
+    "is_eu27": true,
+    "records": 223,
+    "distinct_beneficiaries": 84,
+    "contracted_eur": "213744457.79",
+    "contracted_eur_deduplicated": "192915837.53"
+   },
+   {
+    "country": "Croatia",
+    "is_eu27": true,
+    "records": 733,
+    "distinct_beneficiaries": 365,
+    "contracted_eur": "222771904.91",
+    "contracted_eur_deduplicated": "190380499.19"
+   },
+   {
+    "country": "Tunisia",
+    "is_eu27": false,
+    "records": 96,
+    "distinct_beneficiaries": 43,
+    "contracted_eur": "157950270.66",
+    "contracted_eur_deduplicated": "153821594.15"
+   },
+   {
+    "country": "Cyprus",
+    "is_eu27": true,
+    "records": 901,
+    "distinct_beneficiaries": 243,
+    "contracted_eur": "164265136.88",
+    "contracted_eur_deduplicated": "149821188.74"
+   },
+   {
+    "country": "Jordan",
+    "is_eu27": false,
+    "records": 87,
+    "distinct_beneficiaries": 44,
+    "contracted_eur": "161174849.00",
+    "contracted_eur_deduplicated": "130646191.87"
+   },
+   {
+    "country": "Ivory coast",
+    "is_eu27": false,
+    "records": 37,
+    "distinct_beneficiaries": 12,
+    "contracted_eur": "129793041.59",
+    "contracted_eur_deduplicated": "129760541.57"
+   },
+   {
+    "country": "Kenya",
+    "is_eu27": false,
+    "records": 223,
+    "distinct_beneficiaries": 82,
+    "contracted_eur": "114954870.12",
+    "contracted_eur_deduplicated": "106980092.60"
+   },
+   {
+    "country": "Malawi",
+    "is_eu27": false,
+    "records": 39,
+    "distinct_beneficiaries": 29,
+    "contracted_eur": "104800110.28",
+    "contracted_eur_deduplicated": "104800110.28"
+   },
+   {
+    "country": "Mauritania",
+    "is_eu27": false,
+    "records": 8,
+    "distinct_beneficiaries": 6,
+    "contracted_eur": "96520000.00",
+    "contracted_eur_deduplicated": "96520000.00"
+   },
+   {
+    "country": "North Macedonia",
+    "is_eu27": false,
+    "records": 265,
+    "distinct_beneficiaries": 162,
+    "contracted_eur": "113713630.02",
+    "contracted_eur_deduplicated": "90324568.13"
+   },
+   {
+    "country": "Zambia",
+    "is_eu27": false,
+    "records": 35,
+    "distinct_beneficiaries": 20,
+    "contracted_eur": "75847156.34",
+    "contracted_eur_deduplicated": "75312756.38"
+   }
+  ],
+  "top_beneficiaries": [
+   {
+    "name": "BUNDESREPUBLIK DEUTSCHLAND - COMMISSION REPUBLIQUE FEDERALE D ALLEMAGNE*FEDERAL REPUBLIC OF GERMANY",
+    "country": "Germany",
+    "city": ".",
+    "beneficiary_type": "Member States",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 113,
+    "primary_programme": "1.0.11 - Horizon Europe",
+    "responsible_department": "X - INEA - Innovation and Networks Executive Agency",
+    "contracted_eur_deduplicated": "10271219550.73"
+   },
+   {
+    "name": "REPUBBLICA ITALIANA* REPUBLIQUE ITALIENNE ITALIAN REPUBLIC",
+    "country": "Italy",
+    "city": "-",
+    "beneficiary_type": "Member States",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 90,
+    "primary_programme": "1.0.11 - Horizon Europe",
+    "responsible_department": "REA - European Research Executive Agency",
+    "contracted_eur_deduplicated": "10008868196.51"
+   },
+   {
+    "name": "RZECZPOSPOLITA POLSKA*REPUBLIQUE DEPOLOGNE REPUBLIC OF POLAND",
+    "country": "Poland",
+    "city": "-",
+    "beneficiary_type": "Member States",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 59,
+    "primary_programme": "1.0.31 - Single Market Programme (incl. SMEs)",
+    "responsible_department": "ESTAT - Eurostat",
+    "contracted_eur_deduplicated": "9999451043.34"
+   },
+   {
+    "name": "REINO DE ESPANA*ROYAUME D ESPAGNEKINGDOM OF SPAIN",
+    "country": "Spain",
+    "city": "-",
+    "beneficiary_type": "Member States",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 69,
+    "primary_programme": "1.0.11 - Horizon Europe",
+    "responsible_department": "ECHO - Directorate-General  for European Civil Protection and Humanitarian Aid Operations",
+    "contracted_eur_deduplicated": "9976272400.51"
+   },
+   {
+    "name": "UKRAINA*UKRAINE",
+    "country": "Ukraine",
+    "city": "-",
+    "beneficiary_type": "Third States",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 13,
+    "primary_programme": "1.0.11 - Horizon Europe",
+    "responsible_department": "X - INEA - Innovation and Networks Executive Agency",
+    "contracted_eur_deduplicated": "3050203503.11"
+   },
+   {
+    "name": "EUROPEAN INVESTMENT BANK*BANQUE EUROPEENNE D INVESTISSEMENT",
+    "country": "Luxembourg",
+    "city": "LUXEMBOURG",
+    "beneficiary_type": "EIB - European Investment Bank",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 97,
+    "primary_programme": "6.0.111 - Neighbourhood, Development and International Cooperation Instrument - Global Europe ( NDICI - Global Europe )",
+    "responsible_department": "INTPA - Directorate-General for International Partnerships",
+    "contracted_eur_deduplicated": "2132341469.83"
+   },
+   {
+    "name": "COMMISSION EUROPEENNE*EUROPEAN COMMISSION",
+    "country": "Belgium",
+    "city": "BRUXELLES",
+    "beneficiary_type": "EU Institution & Bodies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 3,
+    "primary_programme": "6.0.15 - MFA+",
+    "responsible_department": "BUDG - Directorate-General for Budget",
+    "contracted_eur_deduplicated": "1472693787.67"
+   },
+   {
+    "name": "EUROPEAN UNION AGENCY FOR THE SPACE PROGRAMME",
+    "country": "Czech Republic",
+    "city": "PRAHA",
+    "beneficiary_type": "EU decentralised agencies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 21,
+    "primary_programme": "1.0.41 - European Space Programme",
+    "responsible_department": "DEFIS - Directorate-General for Defence Industry and Space",
+    "contracted_eur_deduplicated": "1372166034.45"
+   },
+   {
+    "name": "DEUTSCHE GESELLSCHAFT FUR INTERNATIONALE  ZUSAMMENARBEIT (GIZ) GMBH",
+    "country": "Germany",
+    "city": "ESCHBORN",
+    "beneficiary_type": "Private Companies",
+    "nfpo": "Yes",
+    "ngo": "No",
+    "records": 199,
+    "primary_programme": "6.0.111 - Neighbourhood, Development and International Cooperation Instrument - Global Europe ( NDICI - Global Europe )",
+    "responsible_department": "INTPA - Directorate-General for International Partnerships",
+    "contracted_eur_deduplicated": "895484850.40"
+   },
+   {
+    "name": "EUROPEAN BORDER AND COAST GUARD AGENCY",
+    "country": "Poland",
+    "city": "WARSZAWA",
+    "beneficiary_type": "EU decentralised agencies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 4,
+    "primary_programme": "4.0.2DAG - Decentralised agencies",
+    "responsible_department": "HOME - Directorate-General for Migration and Home Affairs",
+    "contracted_eur_deduplicated": "819329442.00"
+   },
+   {
+    "name": "TURKIYE CUMHURIYETI*REPUBLIC OF TURKIYE",
+    "country": "Türkiye",
+    "city": "-",
+    "beneficiary_type": "Third States",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 35,
+    "primary_programme": "6.0.21 - Pre-Accession Assistance (IPA III)",
+    "responsible_department": "X - NEAR - Directorate-General for Neighbourhood and Enlargement Negotiations",
+    "contracted_eur_deduplicated": "720224166.52"
+   },
+   {
+    "name": "KREDITANSTALT FUR WIEDERAUFBAU",
+    "country": "Germany",
+    "city": "FRANKFURT AM MAIN",
+    "beneficiary_type": "Other public bodies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 29,
+    "primary_programme": "6.0.111 - Neighbourhood, Development and International Cooperation Instrument - Global Europe ( NDICI - Global Europe )",
+    "responsible_department": "X - NEAR - Directorate-General for Neighbourhood and Enlargement Negotiations",
+    "contracted_eur_deduplicated": "679118500.00"
+   },
+   {
+    "name": "EUROPEAN BANK FOR RECONSTRUCTION AND DEVELOPMENT*BANQUE EUROPEENNE POUR LA RECONSTRUCTION ET LE DEVELOPPEMENT",
+    "country": "United Kingdom",
+    "city": "LONDON",
+    "beneficiary_type": "International Organisations",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 43,
+    "primary_programme": "6.0.111 - Neighbourhood, Development and International Cooperation Instrument - Global Europe ( NDICI - Global Europe )",
+    "responsible_department": "X - NEAR - Directorate-General for Neighbourhood and Enlargement Negotiations",
+    "contracted_eur_deduplicated": "654804880.89"
+   },
+   {
+    "name": "UNITED NATIONS CHILDREN'S FUND*LE FFONDS DES NATIONS UNIES POUR L'ENFANCE",
+    "country": "United States",
+    "city": "NEW YORK",
+    "beneficiary_type": "International Organisations",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 163,
+    "primary_programme": "6.0.12 - Humanitarian Aid (HUMA)",
+    "responsible_department": "ECHO - Directorate-General  for European Civil Protection and Humanitarian Aid Operations",
+    "contracted_eur_deduplicated": "553525584.50"
+   },
+   {
+    "name": "CHIPS JOINT UNDERTAKING",
+    "country": "Belgium",
+    "city": "BRUXELLES",
+    "beneficiary_type": "EU Joint Undertakings and PPP",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 11,
+    "primary_programme": "1.0.11 - Horizon Europe",
+    "responsible_department": "CNECT - Directorate-General for Communications Networks, Content and Technology",
+    "contracted_eur_deduplicated": "527264318.70"
+   },
+   {
+    "name": "EUROPEAN INSTITUTE OF INNOVATION AND TECHNOLOGY*EIT",
+    "country": "Hungary",
+    "city": "BUDAPEST",
+    "beneficiary_type": "EU decentralised agencies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 10,
+    "primary_programme": "1.0.11 - Horizon Europe",
+    "responsible_department": "GROW - Directorate-General for Internal Market, Industry, Entrepreneurship and SMEs",
+    "contracted_eur_deduplicated": "438714923.60"
+   },
+   {
+    "name": "FUSION FOR ENERGY (EUROPEAN JOINT UNDERTAKING AND THE DEVELOPMENT OF FUSION OF ENERGY*FUSION A DES FINS ENERGETIQUES F4E",
+    "country": "Spain",
+    "city": "BARCELONA",
+    "beneficiary_type": "EU decentralised agencies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 4,
+    "primary_programme": "1.0.13 - International Thermonuclear Experimental Reactor (ITER)",
+    "responsible_department": "ENER - Directorate-General for Energy",
+    "contracted_eur_deduplicated": "428002426.00"
+   },
+   {
+    "name": "INTERNATIONAL ORGANIZATION FOR MIGRATION",
+    "country": "Switzerland",
+    "city": "GENEVE",
+    "beneficiary_type": "International Organisations",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 128,
+    "primary_programme": "6.0.12 - Humanitarian Aid (HUMA)",
+    "responsible_department": "ECHO - Directorate-General  for European Civil Protection and Humanitarian Aid Operations",
+    "contracted_eur_deduplicated": "400396454.53"
+   },
+   {
+    "name": "UNITED NATIONS DEVELOPMENT PROGRAMME*PROGRAMME DES NATIONS UNIES POURLE DEVELOPPEMENT",
+    "country": "United States",
+    "city": "NEW YORK",
+    "beneficiary_type": "International Organisations",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 87,
+    "primary_programme": "6.0.111 - Neighbourhood, Development and International Cooperation Instrument - Global Europe ( NDICI - Global Europe )",
+    "responsible_department": "INTPA - Directorate-General for International Partnerships",
+    "contracted_eur_deduplicated": "378413763.73"
+   },
+   {
+    "name": "INFRAESTRUTURAS DE PORTUGAL SA",
+    "country": "Portugal",
+    "city": "LISBOA",
+    "beneficiary_type": "Private Companies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 4,
+    "primary_programme": "2.1.122 - Cohesion Fund (CF), contribution to the Connecting Europe Facility (CEF) - Transport",
+    "responsible_department": "X - INEA - Innovation and Networks Executive Agency",
+    "contracted_eur_deduplicated": "376938149.81"
+   },
+   {
+    "name": "AGENCE FRANCAISE DE DEVELOPPEMENT",
+    "country": "France",
+    "city": "PARIS 12",
+    "beneficiary_type": "Other public bodies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 59,
+    "primary_programme": "6.0.111 - Neighbourhood, Development and International Cooperation Instrument - Global Europe ( NDICI - Global Europe )",
+    "responsible_department": "INTPA - Directorate-General for International Partnerships",
+    "contracted_eur_deduplicated": "353211518.28"
+   },
+   {
+    "name": "EUROPEAN SPACE AGENCY*AGENCE SPATIALE EUROPEENNE",
+    "country": "France",
+    "city": "PARIS",
+    "beneficiary_type": "International Organisations",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 20,
+    "primary_programme": "1.0.41 - European Space Programme",
+    "responsible_department": "DEFIS - Directorate-General for Defence Industry and Space",
+    "contracted_eur_deduplicated": "351600084.27"
+   },
+   {
+    "name": "WORLD FOOD PROGRAMME*PROGRAMME ALIMENTAIRE MONDIAL",
+    "country": "Italy",
+    "city": "ROMA",
+    "beneficiary_type": "International Organisations",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 112,
+    "primary_programme": "6.0.12 - Humanitarian Aid (HUMA)",
+    "responsible_department": "ECHO - Directorate-General  for European Civil Protection and Humanitarian Aid Operations",
+    "contracted_eur_deduplicated": "351503000.00"
+   },
+   {
+    "name": "AGENCE ERASMUS+ FRANCE / EDUCATIONFORMATION",
+    "country": "France",
+    "city": "BORDEAUX",
+    "beneficiary_type": "Other public bodies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 12,
+    "primary_programme": "2.2.32 - Erasmus+",
+    "responsible_department": "EAC - Directorate-General  for Education, Youth, Sport and Culture",
+    "contracted_eur_deduplicated": "335697412.09"
+   },
+   {
+    "name": "TUNNEL EURALPIN LYON TURIN",
+    "country": "France",
+    "city": "CHAMBERY",
+    "beneficiary_type": "Private Companies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 3,
+    "primary_programme": "1.0.221 - Connecting Europe Facility (CEF) - Transport",
+    "responsible_department": "X - INEA - Innovation and Networks Executive Agency",
+    "contracted_eur_deduplicated": "332414056.60"
+   },
+   {
+    "name": "UNITED NATIONS ORGANISATION*ORGANISATION DES NATIONS UNIES",
+    "country": "United States",
+    "city": "NEW YORK",
+    "beneficiary_type": "International Organisations",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 134,
+    "primary_programme": "6.0.111 - Neighbourhood, Development and International Cooperation Instrument - Global Europe ( NDICI - Global Europe )",
+    "responsible_department": "INTPA - Directorate-General for International Partnerships",
+    "contracted_eur_deduplicated": "317051385.15"
+   },
+   {
+    "name": "EXPERTISE FRANCE",
+    "country": "France",
+    "city": "PARIS",
+    "beneficiary_type": "Private Companies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 103,
+    "primary_programme": "6.0.111 - Neighbourhood, Development and International Cooperation Instrument - Global Europe ( NDICI - Global Europe )",
+    "responsible_department": "INTPA - Directorate-General for International Partnerships",
+    "contracted_eur_deduplicated": "314738322.11"
+   },
+   {
+    "name": "SPRAVA ZELEZNIC STATNI ORGANIZACE",
+    "country": "Czech Republic",
+    "city": "PRAHA",
+    "beneficiary_type": "Other public bodies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 27,
+    "primary_programme": "2.1.122 - Cohesion Fund (CF), contribution to the Connecting Europe Facility (CEF) - Transport",
+    "responsible_department": "X - INEA - Innovation and Networks Executive Agency",
+    "contracted_eur_deduplicated": "289321933.00"
+   },
+   {
+    "name": "EUROPEAN UNION AGENCY FOR THE OPERATIONAL MANAGEMENT OF LARGE-SCALE ITSYSTEMS IN THE AREA OF FREEDOM, SECURITY AND JUSTICE*EU-LISA",
+    "country": "Estonia",
+    "city": "TALLINN",
+    "beneficiary_type": "EU decentralised agencies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 4,
+    "primary_programme": "1.0.23 - Digital Europe Programme",
+    "responsible_department": "JUST - Directorate-General for Justice and Consumers",
+    "contracted_eur_deduplicated": "284714575.00"
+   },
+   {
+    "name": "SES ASTRA SA*ASTRA",
+    "country": "Luxembourg",
+    "city": "BETZDORF",
+    "beneficiary_type": "Private Companies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 4,
+    "primary_programme": "1.0.4SC - Union Secure Connectivity",
+    "responsible_department": "DEFIS - Directorate-General for Defence Industry and Space",
+    "contracted_eur_deduplicated": "273200000.00"
+   },
+   {
+    "name": "SERVICIO ESPANOL PARA LA INTERNACIONALIZACION DE LA EDUCACION",
+    "country": "Spain",
+    "city": "MADRID",
+    "beneficiary_type": "Other public bodies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 9,
+    "primary_programme": "2.2.32 - Erasmus+",
+    "responsible_department": "EAC - Directorate-General  for Education, Youth, Sport and Culture",
+    "contracted_eur_deduplicated": "271323457.00"
+   },
+   {
+    "name": "AL MAMLAKA AL MAGHREBIA*ROYAUME DUMAROC KINGDOM OF MOROCCO",
+    "country": "Morocco",
+    "city": "-",
+    "beneficiary_type": "Third States",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 9,
+    "primary_programme": "6.0.111 - Neighbourhood, Development and International Cooperation Instrument - Global Europe ( NDICI - Global Europe )",
+    "responsible_department": "X - NEAR - Directorate-General for Neighbourhood and Enlargement Negotiations",
+    "contracted_eur_deduplicated": "248929688.42"
+   },
+   {
+    "name": "INDIRE ISTITUTO NAZIONALE DI DOCUMENTAZION PER L'INNOVAZIONE E LA RICERCA EDUCATIVA*",
+    "country": "Italy",
+    "city": "FIRENZE",
+    "beneficiary_type": "Other public bodies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 10,
+    "primary_programme": "2.2.32 - Erasmus+",
+    "responsible_department": "EAC - Directorate-General  for Education, Youth, Sport and Culture",
+    "contracted_eur_deduplicated": "221758612.85"
+   },
+   {
+    "name": "UNITED NATIONS HIGH COMMISSIONER FOR REFUGEES*HAUT COMMISSARIAT DES NATIONS UNIES POUR LES REFUGIES",
+    "country": "Switzerland",
+    "city": "GENEVE",
+    "beneficiary_type": "International Organisations",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 75,
+    "primary_programme": "6.0.12 - Humanitarian Aid (HUMA)",
+    "responsible_department": "ECHO - Directorate-General  for European Civil Protection and Humanitarian Aid Operations",
+    "contracted_eur_deduplicated": "218880873.00"
+   },
+   {
+    "name": "FUNDACJA ROZWOJU SYSTEMU EDUKACJI*FOUNDATION FOR THE DEVELOPMENT OF THE EDUCATIONAL SYSTEM",
+    "country": "Poland",
+    "city": "WARSZAWA",
+    "beneficiary_type": "Private Companies",
+    "nfpo": "Yes",
+    "ngo": "Yes",
+    "records": 27,
+    "primary_programme": "2.2.32 - Erasmus+",
+    "responsible_department": "EAC - Directorate-General  for Education, Youth, Sport and Culture",
+    "contracted_eur_deduplicated": "217270137.00"
+   },
+   {
+    "name": "EUROPEAN UNION AGENCY FOR LAW ENFORCEMENT COOPERATION (EUROPOL)",
+    "country": "Netherlands",
+    "city": "DEN HAAG",
+    "beneficiary_type": "EU decentralised agencies",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 9,
+    "primary_programme": "1.0.23 - Digital Europe Programme",
+    "responsible_department": "CNECT - Directorate-General for Communications Networks, Content and Technology",
+    "contracted_eur_deduplicated": "216442598.87"
+   },
+   {
+    "name": "EESTI VABARIIK*REPUBLIQUE D ESTONIEREPUBLIC OF ESTONIA",
+    "country": "Estonia",
+    "city": "-",
+    "beneficiary_type": "Member States",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 95,
+    "primary_programme": "1.0.11 - Horizon Europe",
+    "responsible_department": "EAC - Directorate-General  for Education, Youth, Sport and Culture",
+    "contracted_eur_deduplicated": "213579343.18"
+   },
+   {
+    "name": "EUROPEAN CYBERSECURITY INDUSTRIAL,TECHNOLOGY AND RESEARCH COMPETENCECENTRE",
+    "country": "Romania",
+    "city": "BUCHAREST",
+    "beneficiary_type": "EU Joint Undertakings and PPP",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 10,
+    "primary_programme": "1.0.23 - Digital Europe Programme",
+    "responsible_department": "CNECT - Directorate-General for Communications Networks, Content and Technology",
+    "contracted_eur_deduplicated": "213087630.22"
+   },
+   {
+    "name": "LATVIJAS REPUBLIKA*REPUBLIQUE DE LETTONIE REPUBLIC OF LATVIA",
+    "country": "Latvia",
+    "city": "RIGA",
+    "beneficiary_type": "Member States",
+    "nfpo": "No",
+    "ngo": "No",
+    "records": 56,
+    "primary_programme": "1.0.31 - Single Market Programme (incl. SMEs)",
+    "responsible_department": "ESTAT - Eurostat",
+    "contracted_eur_deduplicated": "207126067.09"
+   },
+   {
+    "name": "ENABEL, BELGISCH ONTWIKKELINGSAGENTSCHAP*ENABEL, AGENCE BELGE DE DEVELOPPEMENT",
+    "country": "Belgium",
+    "city": "BRUXELLES",
+    "beneficiary_type": "Private Companies",
+    "nfpo": "Yes",
+    "ngo": "No",
+    "records": 32,
+    "primary_programme": "6.0.111 - Neighbourhood, Development and International Cooperation Instrument - Global Europe ( NDICI - Global Europe )",
+    "responsible_department": "INTPA - Directorate-General for International Partnerships",
+    "contracted_eur_deduplicated": "202900010.00"
+   }
+  ]
+ },
  "nl_summary": {
   "records": 3429,
   "distinct_beneficiaries": 948,

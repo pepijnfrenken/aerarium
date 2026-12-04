@@ -399,12 +399,13 @@ body.show-all .subpanel{display:block}
 .filterbar{
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px 0;
 }
-.filterbar input{
+.filterbar input,.filterbar select{
   font-family:var(--sans);font-size:12px;padding:6px 10px;
   border:1px solid var(--rule);border-radius:4px;background:var(--panel);color:var(--ink);
-  min-width:220px;
+  min-width:200px;
 }
-.filterbar input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.filterbar select{min-width:160px}
+.filterbar input:focus,.filterbar select:focus{outline:2px solid var(--accent);border-color:var(--accent)}
 
 /* visual stacked proportion bar (for state join / rung 6) */
 .propbar-wrap{
@@ -1026,6 +1027,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .rev-tk-val{font-family:var(--num);font-size:14px;font-weight:700;color:var(--ink);margin-top:2px}
 .rev-tk-sub{font-size:11px;color:#4a4e52;margin-top:2px;line-height:1.35}
 
+#eu-f-dg-table table,#eu-f-prog-table table{table-layout:fixed}
+#eu-f-dg-table th:nth-child(1),#eu-f-prog-table th:nth-child(1){width:60%}
+#eu-f-dg-table th:nth-child(2),#eu-f-prog-table th:nth-child(2){width:16%}
+#eu-f-dg-table th:nth-child(3),#eu-f-prog-table th:nth-child(3){width:24%}
+#eu-f-dg-table th,#eu-f-prog-table th{white-space:normal}
 @media (max-width:920px){
   .rev-two-col,.rev-soc-grid,.rev-bridge,.rev-takeaways{grid-template-columns:1fr}
   .rev-detail-card{position:static}

@@ -248,6 +248,22 @@ def main() -> int:
     # Aggregate summaries for EU-wide and Netherlands breakdown (deduplicated by (LC, normalized name)).
     country_agg: dict[str, dict] = {}
     prog_agg: dict[str, dict] = {}
+    eu_pair_max: dict[tuple[str, str], float] = {}
+    eu_ben_meta: dict[str, dict] = {}
+    eu_prog_pairs: dict[tuple[str, str, str], float] = {}
+    eu_type_pairs: dict[tuple[str, str, str], float] = {}
+    eu_type_records: dict[str, int] = {}
+    eu_type_bens: dict[str, set[str]] = {}
+    eu_mgmt_pairs: dict[tuple[str, str, str], float] = {}
+    eu_mgmt_records: dict[str, int] = {}
+    eu_ngo_pairs: dict[tuple[str, str, str], float] = {}
+    eu_ngo_records: dict[str, int] = {}
+    eu_ngo_bens: dict[str, set[str]] = {}
+    eu_dg_pairs: dict[tuple[str, str, str], float] = {}
+    eu_dg_records: dict[str, int] = {}
+    eu_ctype_pairs: dict[tuple[str, str, str], float] = {}
+    eu_ctype_records: dict[str, int] = {}
+    eu_ctry_pairs: dict[tuple[str, str, str], float] = {}
     nl_prog_pairs: dict[tuple[str, str, str], float] = {}
     nl_prog_counts: dict[str, int] = {}
     nl_ben_pairs: dict[tuple[str, str], float] = {}
@@ -278,6 +294,13 @@ def main() -> int:
         country_i = index["Beneficiary country"]
         line_i = index["Budget line number"]
         prog_i = index["Programme name"]
+        city_i = index.get("City", -1)
+        btype_i = index.get("Beneficiary type", -1)
+        nfpo_i = index.get("Not-for-profit organisation (NFPO)", -1)
+        ngo_i = index.get("Non-governmental organisation (NGO)", -1)
+        dg_i = index.get("Responsible department", -1)
+        ctype_i = index.get("Type of contract*", -1)
+        mgmt_i = index.get("Management type", -1)
 
         records = 0
         for row in reader:
@@ -318,10 +341,62 @@ def main() -> int:
             pa["records"] += 1
             pa["contracted_eur"] += primary_val
 
+            val_f = float(primary_val)
+            b_name = row[name_i]
+            bk_eu = (lc, b_name)
+            if val_f > eu_pair_max.get(bk_eu, -1.0):
+                eu_pair_max[bk_eu] = val_f
+            btype = (row[btype_i] if btype_i >= 0 else "") or "(blank)"
+            nfpo = (row[nfpo_i] if nfpo_i >= 0 else "") or "No"
+            ngo = (row[ngo_i] if ngo_i >= 0 else "") or "No"
+            dg_name = (row[dg_i] if dg_i >= 0 else "") or "(blank)"
+            ctype = (row[ctype_i] if ctype_i >= 0 else "") or "(blank)"
+            mgmt = (row[mgmt_i] if mgmt_i >= 0 else "") or "(blank)"
+
+            bm_eu = eu_ben_meta.get(b_name)
+            if bm_eu is None:
+                bm_eu = {
+                    "name": b_name,
+                    "country": c_name,
+                    "city": row[city_i] if city_i >= 0 else "",
+                    "beneficiary_type": btype,
+                    "nfpo": nfpo,
+                    "ngo": ngo,
+                    "records": 0,
+                    "programmes": {},
+                    "dgs": {},
+                }
+                eu_ben_meta[b_name] = bm_eu
+            bm_eu["records"] += 1
+            bm_eu["programmes"][p_name] = bm_eu["programmes"].get(p_name, 0) + 1
+            bm_eu["dgs"][dg_name] = bm_eu["dgs"].get(dg_name, 0) + 1
+
+            for ddict, key in (
+                (eu_prog_pairs, (p_name, lc, b_name)),
+                (eu_type_pairs, (btype, lc, b_name)),
+                (eu_mgmt_pairs, (mgmt, lc, b_name)),
+                (eu_dg_pairs, (dg_name, lc, b_name)),
+                (eu_ctype_pairs, (ctype, lc, b_name)),
+                (eu_ctry_pairs, (c_name, lc, b_name)),
+            ):
+                if val_f > ddict.get(key, -1.0):
+                    ddict[key] = val_f
+            eu_type_records[btype] = eu_type_records.get(btype, 0) + 1
+            eu_type_bens.setdefault(btype, set()).add(b_name)
+            eu_mgmt_records[mgmt] = eu_mgmt_records.get(mgmt, 0) + 1
+            eu_dg_records[dg_name] = eu_dg_records.get(dg_name, 0) + 1
+            eu_ctype_records[ctype] = eu_ctype_records.get(ctype, 0) + 1
+
+            ngo_bucket = "NGO" if ngo == "Yes" else ("Other NFPO" if nfpo == "Yes" else "Private / Public / Other")
+            ngk = (ngo_bucket, lc, b_name)
+            if val_f > eu_ngo_pairs.get(ngk, -1.0):
+                eu_ngo_pairs[ngk] = val_f
+            eu_ngo_records[ngo_bucket] = eu_ngo_records.get(ngo_bucket, 0) + 1
+            eu_ngo_bens.setdefault(ngo_bucket, set()).add(b_name)
+
             if c_name == "Netherlands":
                 nl_prog_counts[p_name] = nl_prog_counts.get(p_name, 0) + 1
                 pk = (p_name, lc, row[name_i])
-                val_f = float(primary_val)
                 if val_f > nl_prog_pairs.get(pk, -1.0):
                     nl_prog_pairs[pk] = val_f
                 bk = (lc, row[name_i])
@@ -503,6 +578,97 @@ def main() -> int:
             "contracted_eur_deduplicated": f"{tot:.2f}",
         })
 
+    # EU-wide deduplicated summaries
+    def sum_by_first(pairs_dict: dict[tuple[str, str, str], float]) -> dict[str, float]:
+        out: dict[str, float] = {}
+        for (k, _lc, _ben), val in pairs_dict.items():
+            out[k] = out.get(k, 0.0) + val
+        return out
+
+    eu_ben_totals: dict[str, float] = {}
+    for (_lc, b_name), val in eu_pair_max.items():
+        eu_ben_totals[b_name] = eu_ben_totals.get(b_name, 0.0) + val
+    eu_top_beneficiaries = []
+    for b_name, tot in sorted(eu_ben_totals.items(), key=lambda kv: -kv[1])[:40]:
+        bm = eu_ben_meta[b_name]
+        top_p = max(bm["programmes"].items(), key=lambda kv: kv[1])[0] if bm["programmes"] else ""
+        top_dg = max(bm["dgs"].items(), key=lambda kv: kv[1])[0] if bm["dgs"] else ""
+        eu_top_beneficiaries.append({
+            "name": b_name,
+            "country": bm["country"],
+            "city": bm["city"],
+            "beneficiary_type": bm["beneficiary_type"],
+            "nfpo": bm["nfpo"],
+            "ngo": bm["ngo"],
+            "records": bm["records"],
+            "primary_programme": top_p,
+            "responsible_department": top_dg,
+            "contracted_eur_deduplicated": f"{tot:.2f}",
+        })
+
+    eu_type_tots = sum_by_first(eu_type_pairs)
+    eu_mgmt_tots = sum_by_first(eu_mgmt_pairs)
+    eu_ngo_tots = sum_by_first(eu_ngo_pairs)
+    eu_dg_tots = sum_by_first(eu_dg_pairs)
+    eu_ctype_tots = sum_by_first(eu_ctype_pairs)
+    eu_prog_tots = sum_by_first(eu_prog_pairs)
+    eu_ctry_tots = sum_by_first(eu_ctry_pairs)
+
+    EU27_NAMES = {
+        "Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus", "Czechia", "Denmark", "Estonia",
+        "Finland", "France", "Germany", "Greece", "Hungary", "Ireland", "Italy", "Latvia",
+        "Lithuania", "Luxembourg", "Malta", "Netherlands", "Poland", "Portugal", "Romania",
+        "Slovakia", "Slovenia", "Spain", "Sweden",
+    }
+
+    eu_summary = {
+        "distinct_beneficiaries": len(eu_ben_meta),
+        "contracted_eur_deduplicated": f"{sum(eu_ben_totals.values()):.2f}",
+        "by_beneficiary_type": [
+            {
+                "type": k, "records": eu_type_records[k],
+                "distinct_beneficiaries": len(eu_type_bens[k]),
+                "contracted_eur_deduplicated": f"{tot:.2f}",
+            }
+            for k, tot in sorted(eu_type_tots.items(), key=lambda kv: -kv[1])
+        ],
+        "by_management_type": [
+            {"type": k, "records": eu_mgmt_records[k], "contracted_eur_deduplicated": f"{tot:.2f}"}
+            for k, tot in sorted(eu_mgmt_tots.items(), key=lambda kv: -kv[1])
+        ],
+        "by_ngo_nfpo": [
+            {
+                "bucket": k, "records": eu_ngo_records[k],
+                "distinct_beneficiaries": len(eu_ngo_bens[k]),
+                "contracted_eur_deduplicated": f"{tot:.2f}",
+            }
+            for k, tot in sorted(eu_ngo_tots.items(), key=lambda kv: -kv[1])
+        ],
+        "top_departments": [
+            {"department": k, "records": eu_dg_records[k], "contracted_eur_deduplicated": f"{tot:.2f}"}
+            for k, tot in sorted(eu_dg_tots.items(), key=lambda kv: -kv[1])[:20]
+        ],
+        "top_contract_types": [
+            {"contract_type": k, "records": eu_ctype_records[k], "contracted_eur_deduplicated": f"{tot:.2f}"}
+            for k, tot in sorted(eu_ctype_tots.items(), key=lambda kv: -kv[1])[:15]
+        ],
+        "top_programmes": [
+            {"programme": k, "records": prog_agg[k]["records"], "contracted_eur_deduplicated": f"{tot:.2f}"}
+            for k, tot in sorted(eu_prog_tots.items(), key=lambda kv: -kv[1])[:25]
+        ],
+        "all_countries": [
+            {
+                "country": k, "is_eu27": k in EU27_NAMES,
+                "records": country_agg[k]["records"],
+                "distinct_beneficiaries": len(country_agg[k]["beneficiaries"]),
+                "contracted_eur": fmt_decimal(country_agg[k]["contracted_eur"]),
+                "contracted_eur_deduplicated": f"{tot:.2f}",
+            }
+            for k, tot in sorted(eu_ctry_tots.items(), key=lambda kv: -kv[1])[:45]
+        ],
+        "top_beneficiaries": eu_top_beneficiaries,
+    }
+
     doc = {
         "provenance": {
             "url": FTS_URL,
@@ -546,6 +712,7 @@ def main() -> int:
         },
         "top_countries": top_countries,
         "top_programmes": top_programmes,
+        "eu_summary": eu_summary,
         "nl_summary": {
             "records": nl_records,
             "distinct_beneficiaries": len(nl_ben_meta),

@@ -123,11 +123,14 @@ def parse_sheet(ws, year: int) -> tuple[dict, list[dict], dict[str, dict] | None
     own_nl = cell(r_own, c_nl)
     gni_nl = cell(r_gni, c_nl)
 
+    eu_own_col = c_eu if year < 2021 else c_tot
     summary = {
         "year": year,
         "eu_scope": eu_label or "",
         "expenditure_total_m": exp_tot,
         "expenditure_eu_ms_m": exp_ms,
+        "non_eu_m": cell(r_exp, c_noneu),
+        "earmarked_m": cell(r_exp, c_ear),
         "expenditure_nl_m": exp_nl,
         "nl_share_of_eu_ms_pct": round(100 * exp_nl / exp_ms, 2) if (exp_nl is not None and exp_ms) else None,
         "ngeu_total_m": cell(r_ngeu, c_tot),
@@ -136,6 +139,11 @@ def parse_sheet(ws, year: int) -> tuple[dict, list[dict], dict[str, dict] | None
         "own_resources_total_m": own_tot,
         "own_resources_nl_m": own_nl,
         "revenue_total_m": cell(r_rev, rev_col),
+        "eu_customs_m": cell(r_tor, eu_own_col),
+        "eu_vat_m": cell(r_vat, eu_own_col),
+        "eu_gni_resource_m": cell(r_gnir, eu_own_col),
+        "eu_plastics_m": cell(r_plast, eu_own_col),
+        "eu_gni_m": cell(r_gni, c_eu),
         "nl_gni_m": gni_nl,
         "nl_own_resources_pct_gni": round(100 * own_nl / gni_nl, 2) if (own_nl is not None and gni_nl) else None,
         "nl_customs_m": cell(r_tor, c_nl),
@@ -169,28 +177,30 @@ def parse_sheet(ws, year: int) -> tuple[dict, list[dict], dict[str, dict] | None
                 "nl_m": cell(r, c_nl),
             })
 
-    ms_map: dict[str, dict] | None = None
-    if year in (2024, 2025):
-        ms_map = {}
-        for ms in EU27_CODES:
-            if ms not in hdr:
-                continue
-            ci = hdr.index(ms)
-            e_ms = cell(r_exp, ci)
-            ng_ms = cell(r_ngeu, ci)
-            ow_ms = cell(r_own, ci)
-            cu_ms = cell(r_tor, ci)
-            gn_ms = cell(r_gni, ci)
-            ms_map[ms] = {
-                "code": ms,
-                "expenditure_m": e_ms,
-                "ngeu_m": ng_ms,
-                "own_resources_m": ow_ms,
-                "customs_m": cu_ms,
-                "gni_m": gn_ms,
-                "own_resources_pct_gni": round(100 * ow_ms / gn_ms, 2) if (ow_ms is not None and gn_ms) else None,
-                "expenditure_pct_gni": round(100 * e_ms / gn_ms, 2) if (e_ms is not None and gn_ms) else None,
-            }
+    ms_map: dict[str, dict] = {}
+    for ms in EU27_CODES:
+        if ms not in hdr:
+            continue
+        ci = hdr.index(ms)
+        e_ms = cell(r_exp, ci)
+        ng_ms = cell(r_ngeu, ci)
+        ow_ms = cell(r_own, ci)
+        cu_ms = cell(r_tor, ci)
+        gn_ms = cell(r_gni, ci)
+        ms_map[ms] = {
+            "code": ms,
+            "expenditure_m": e_ms,
+            "ngeu_m": ng_ms,
+            "own_resources_m": ow_ms,
+            "customs_m": cu_ms,
+            "vat_m": cell(r_vat, ci),
+            "gni_resource_m": cell(r_gnir, ci),
+            "plastics_m": cell(r_plast, ci),
+            "rebate_m": cell(r_rebate, ci),
+            "gni_m": gn_ms,
+            "own_resources_pct_gni": round(100 * ow_ms / gn_ms, 2) if (ow_ms is not None and gn_ms) else None,
+            "expenditure_pct_gni": round(100 * e_ms / gn_ms, 2) if (e_ms is not None and gn_ms) else None,
+        }
 
     return summary, headings, ms_map
 
@@ -204,14 +214,19 @@ def main() -> int:
     timeline: list[dict] = []
     headings_by_year: dict[str, list[dict]] = {}
     member_states: dict[str, list[dict]] = {}
+    ms_timelines: dict[str, list[list]] = {ms: [] for ms in EU27_CODES}
 
     for y in range(2000, 2026):
         summary, headings, ms_map = parse_sheet(wb[str(y)], y)
         timeline.append(summary)
         if headings:
             headings_by_year[str(y)] = headings
-        if ms_map is not None:
+        if y >= 2021 and ms_map:
             member_states[str(y)] = sorted(ms_map.values(), key=lambda m: -(m["expenditure_m"] or 0.0))
+        for ms in EU27_CODES:
+            row_ms = ms_map.get(ms)
+            if row_ms and (row_ms["expenditure_m"] is not None or row_ms["own_resources_m"] is not None):
+                ms_timelines[ms].append([y, row_ms["expenditure_m"], row_ms["own_resources_m"], row_ms["ngeu_m"]])
 
     payload = {
         "generated_by": "scripts/eu/ingest_budget_series.py",
@@ -224,14 +239,15 @@ def main() -> int:
             "unit": "EUR million",
             "caveat": (
                 "Member State allocated expenditure excludes external action, administration, and unallocated "
-                "items, and Traditional Own Resources (customs duties) reflect the port of entry (Rotterdam "
-                "for NL) rather than purely national tax incidence."
+                "items, and Traditional Own Resources (customs duties) reflect the port of entry (e.g. Rotterdam, "
+                "Antwerp, Hamburg) rather than purely national tax incidence."
             ),
         },
         "years": [r["year"] for r in timeline],
         "timeline": timeline,
         "headings_by_year": headings_by_year,
         "member_states": member_states,
+        "member_state_timelines": ms_timelines,
     }
     OUT_JSON.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     last = timeline[-1]
