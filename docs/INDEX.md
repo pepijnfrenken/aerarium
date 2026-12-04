@@ -27,6 +27,7 @@ documents they correct, not in a changelog.
 | 008 | `FINDING-008-the-appropriation-never-carried.md` | €178,5bn of recipient money has no **realised** appropriation line behind it: premium- and fund-financed flows, graded as financed outside the appropriation. |
 | 009 | `FINDING-009-the-join-covers-46-percent.md` | The join covers 48,6% of realised expenditure; the other 50,4% is a vocabulary gap, not a disclosure failure. Also the correction that removed the draft phase from every appropriation in 008. |
 | 010 | `FINDING-010-eu-party-money-and-where-the-chain-stops.md` | What Europe pays its parties: EUR 45.4 m to 12 parties and EUR 23.7 m to 10 foundations as ceilings in 2025, and payments followable only to 2022 and 2023. |
+| 011 | `FINDING-011-no-party-institute-in-the-commission-register.md` | 3.429 Dutch beneficiaries in the Commission's 2024 register worth EUR 2.22 bn, and none of the 27 party institutes among them, with a matcher that finds TNO 80 times. |
 
 ## Probes — what a source returns
 
