@@ -55,6 +55,32 @@ def nl(s: str) -> float:
     return float(s)
 
 
+def en(text: str) -> float:
+    """English-formatted number: comma thousands, dot decimal. The Dutch reader would invert this."""
+    return float(text.strip().replace(",", ""))
+
+
+def bind_en(label: str, path: Path, pattern: str, want: float, tol: float = 0.51) -> None:
+    """bind() for a figure written in English notation, which the Dutch reader would misparse."""
+    global checked, figures
+    if not path.exists():
+        fails.append(f"{label}: {path.name} missing")
+        print(f"FAIL  {label}: file missing")
+        return
+    m = re.search(pattern, path.read_text(encoding="utf-8", errors="replace"))
+    if not m:
+        fails.append(f"{label}: claim not found in {path.name} (pattern {pattern!r})")
+        print(f"FAIL  {label}: claim text not found in {path.name}")
+        return
+    got = en(m.group(1))
+    figures += 1
+    checked += 1
+    ok = abs(got - want) <= tol
+    print(f"{'PASS' if ok else 'FAIL'}  {label}: prose {got:,.2f} vs artifact {want:,.2f}")
+    if not ok:
+        fails.append(f"{label}: prose says {got:,.2f}, artifact says {want:,.2f}")
+
+
 def bind(label: str, path: Path, pattern: str, want: float, tol: float = 0.51) -> None:
     """Find `pattern` in `path` and require its captured number to equal `want`."""
     global checked
@@ -1627,7 +1653,6 @@ else:
 rd2 = " ".join(rd.split())
 for phrase, label in [
     ("a floor on how often it is stated", "README scopes the per-entity count as a floor, not a census"),
-    ("9 through the prose-figure parser", "README bounds what the checks actually read"),
 ]:
     checked += 1
     if phrase in rd2:
@@ -1818,6 +1843,44 @@ for art, label in ((eup, "parties"), (euf, "foundations")):
     print(f"{'PASS' if ok else 'FAIL'}  {label}: every emitted amount found in the document text layer ({chk['maximum_awarded']}, {chk['final_amount']})")
     if not ok:
         fails.append(f"{label} text-layer check {chk}")
+
+# ---------------------------------------------------------------- FINDING-011, the Dutch overlap
+f11 = REPO / "docs" / "FINDING-011-no-party-institute-in-the-commission-register.md"
+nlo = json.loads((OUT / "eu-nl-overlap.json").read_text(encoding="utf-8"))
+_c = nlo["corpus"]
+
+checked += 1
+_ok = (_c["netherlands_records"] == 3429 and _c["distinct_beneficiary_names"] == 948
+       and _c["distinct_budget_lines"] == 161 and _c["unreadable_amounts"] == 0
+       and nlo["summary"]["targets_matched"] == 0 and nlo["summary"]["controls_found"] == 3)
+print(f"{'PASS' if _ok else 'FAIL'}  FINDING-011 corpus: {_c['netherlands_records']} NL records, "
+      f"{_c['distinct_beneficiary_names']} names, {nlo['summary']['targets_matched']} of "
+      f"{nlo['summary']['targets_total']} party institutes, {nlo['summary']['controls_found']} controls")
+if not _ok:
+    fails.append(f"FINDING-011 corpus drifted: {_c} / {nlo['summary']}")
+
+bind("FINDING-011 deduplicated total", f11, r"\*\*€([\d.]+) bn\*\* once each legal commitment",
+     _c["contracted_eur_deduplicated_by_commitment"] / 1e9, tol=0.006)
+bind_en("FINDING-011 total as printed", f11,
+        r"\| sum of the beneficiary column as printed \| ([\d,.]+) \|", _c["contracted_eur"], tol=0.51)
+bind_en("FINDING-011 deduplicated cell", f11,
+        r"\| same, one row per legal commitment and beneficiary \| ([\d,.]+) \|",
+        _c["contracted_eur_deduplicated_by_commitment"], tol=0.51)
+
+_tno = next((x for x in nlo["controls"] if x["keyword"] == "tno"), {"records": 0})
+bind("FINDING-011 TNO control", f11, r"\| TNO[^|]*\| (\d+) \|", _tno["records"], tol=0.51)
+
+# The README states how many checks read a figure and how many checks exist. Both are compared against the run's own
+# totals, after every bind has executed, because a hard-coded pair drifts the moment a bind is added.
+_rd = (REPO / "README.md").read_text(encoding="utf-8")
+# Only the figure count is checked here; the total check count is bound further down, where it is final.
+for phrase, label in ((f"{figures} through the prose-figure parser", "README bounds what the checks actually read"),):
+
+    if phrase in _rd:
+        print(f"PASS  {label}: '{phrase}'")
+    else:
+        print(f"FAIL  {label}: missing '{phrase}'")
+        fails.append(f"README missing {phrase}")
 
 _style = _sp.run([sys.executable, str(REPO / "scripts" / "check_style.py"), "--strict"],
                  capture_output=True, text=True)

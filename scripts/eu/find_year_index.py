@@ -6,6 +6,7 @@ import concurrent.futures
 import json
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import subprocess
 from urllib.parse import urljoin, urlsplit
 
@@ -18,6 +19,8 @@ PAGES = {BASE, SECTION} | {
         'audit-reports-and-donations', 'authority', 'legal-framework',
     )
 }
+CDX_PAGE_LISTS = ('root', 'section', 'european-political-parties',
+                  'european-political-foundations', 'audit-reports-and-donations', 'wildcard')
 
 
 class Links(HTMLParser):
@@ -60,14 +63,107 @@ def replay(row):
     return record
 
 
+def measure(url, name):
+    body = RAW / f'eu5-amount-{name}.body'
+    headers = RAW / f'eu5-amount-{name}.headers'
+    result = subprocess.run([
+        'curl', '-sS', '-L', '--max-time', '12', '-D', str(headers), '-o', str(body),
+        '-w', '%{http_code}\t%{content_type}\t%{size_download}\t%{url_effective}', url,
+    ], capture_output=True, text=True)
+    status, content_type, size, effective = result.stdout.split('\t')
+    record = dict(url=url, effective_url=effective, status=int(status),
+                  content_type=content_type, bytes=int(size), pdf=False,
+                  saved_as=str(body), headers=str(headers))
+    if result.returncode:
+        record['error'] = result.stderr.strip()
+    elif record['status'] == 200 and body.exists():
+        with body.open('rb') as stream:
+            record['pdf'] = stream.read(5) == b'%PDF-'
+        if record['pdf']:
+            subprocess.run(['pdftotext', '-f', '1', '-l', '1', '-layout', str(body),
+                            str(body.with_suffix('.txt'))], check=False)
+    return record
+
+
+def measure_amounts():
+    pattern = re.compile(r'^(?:en-)?(?:grant|funding)[-_]amounts[-_](parties|foundations).*\.pdf$', re.I)
+    candidates = {}
+    for label in ('party', 'foundation', 'legacy-prefix'):
+        path = RAW / f'eu5-pdf-cdx-{label}.body'
+        for row in sorted(json.loads(path.read_text())[1:], key=lambda row: row[1]):
+            _, stamp, original, _, status, _, _ = row
+            parsed = urlsplit(original)
+            name = Path(parsed.path).name
+            match = pattern.fullmatch(name)
+            if status != '200' or parsed.query or not match or name.endswith('2026.pdf'):
+                continue
+            item = candidates.setdefault(name, dict(name=name, recipient_class=match[1].lower(),
+                                                    original=original, capture_records=[], linked_from=[]))
+            item['capture_records'].append(dict(timestamp=stamp, original=original,
+                                                url=f'https://web.archive.org/web/{stamp}id_/{original}'))
+    sources = (
+        ('oldest', '20191114033217', 'european-political-parties'),
+        ('oldest-foundation', '20191114041709', 'european-political-foundations'),
+    )
+    for label, stamp, page in sources:
+        original = f'https://europarl.europa.eu{SECTION}/{page}'
+        links = Links()
+        links.feed((RAW / f'eu5-replay-{label}.body').read_text())
+        for href in links.hrefs:
+            url = urljoin(original, href)
+            name = Path(urlsplit(url).path).name
+            match = pattern.fullmatch(name)
+            if match:
+                item = candidates.setdefault(name, dict(name=name, recipient_class=match[1].lower(),
+                                                        original=url, capture_records=[], linked_from=[]))
+                item['linked_from'].append(f'https://web.archive.org/web/{stamp}id_/{original}')
+
+    def check(item):
+        name = item['name']
+        item['origin'] = measure(item['original'], f'{name}-origin')
+        item['archive_attempts'] = []
+        for capture in item['capture_records'][:3]:
+            result = measure(capture['url'], f"{name}-{capture['timestamp']}")
+            item['archive_attempts'].append(result)
+            if result['pdf']:
+                break
+        return item
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        return list(pool.map(check, candidates.values()))
+
+
+def retry_amounts(previous, names):
+    items = json.loads(Path(previous).read_text())
+    for item in items:
+        attempts = item['archive_attempts']
+        name = item['name']
+        if name not in names or any(attempt['pdf'] for attempt in attempts):
+            continue
+        if item['capture_records']:
+            capture = item['capture_records'][0]
+            result = measure(capture['url'], f"{name}-{capture['timestamp']}-retry")
+            attempts.append(result)
+    return items
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--replay', action='store_true', help='fetch missing representative replays with curl')
     parser.add_argument('--funded-pages', action='store_true', help='replay the two funded-recipient pages first')
     parser.add_argument('--one-per-year', action='store_true', help='replay one representative per page and year')
+    parser.add_argument('--measure-amounts', action='store_true', help='measure discovered amount PDFs')
+    parser.add_argument('--retry-amounts', metavar='JSON', help='reuse measured origins and retry selected archived PDFs')
+    parser.add_argument('--name', action='append', default=[], help='PDF basename to retry')
     flags = parser.parse_args()
-    rows = {tuple(row) for f in RAW.glob('eu5-wayback-*.body')
-            for row in json.loads(f.read_text())[1:]}
+    if flags.measure_amounts:
+        print(json.dumps(measure_amounts(), ensure_ascii=False, indent=2))
+        return
+    if flags.retry_amounts:
+        print(json.dumps(retry_amounts(flags.retry_amounts, flags.name), ensure_ascii=False, indent=2))
+        return
+    rows = {tuple(row) for name in CDX_PAGE_LISTS
+            for row in json.loads((RAW / f'eu5-wayback-{name}.body').read_text())[1:]}
     rows = sorted(rows, key=lambda row: (row[1], row[2], row[4]))
     captures = [row for row in rows if urlsplit(row[2]).path.lower().rstrip('/') in PAGES]
     groups = {}

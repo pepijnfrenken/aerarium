@@ -1,0 +1,328 @@
+{
+ "source": {
+  "file": "eu4-fts-2024.csv",
+  "sha256": "98a580f802135323a9715c24ec59345beccffd0ab063302a2ec552eab399d4fb",
+  "note": "the Financial Transparency System 2024 export; see PROBE-016 for URL, status and licence"
+ },
+ "rule": {
+  "match": "every distinctive token of the register name appears, in order, as a whole token of the FTS name",
+  "stop_tokens": [
+   "and",
+   "association",
+   "b.v.",
+   "bv",
+   "center",
+   "centre",
+   "centrum",
+   "de",
+   "den",
+   "der",
+   "en",
+   "fonds",
+   "for",
+   "foundation",
+   "foundation.",
+   "fund",
+   "het",
+   "institute",
+   "instituut",
+   "nv",
+   "of",
+   "onderzoek",
+   "research",
+   "stichting",
+   "studies",
+   "the",
+   "van",
+   "vereniging",
+   "voor"
+  ],
+  "why": "no shared key exists; the FTS carries no usable registration number"
+ },
+ "corpus": {
+  "netherlands_records": 3429,
+  "distinct_beneficiary_names": 948,
+  "contracted_eur": 2372570665.54,
+  "unreadable_amounts": 0,
+  "contracted_eur_deduplicated_by_commitment": 2221277353.71,
+  "commitment_beneficiary_pairs": 2791,
+  "dedupe_note": "as printed sums every row; deduplicated keeps one row per legal commitment and beneficiary",
+  "distinct_budget_lines": 161,
+  "distinct_programmes": 66
+ },
+ "targets": [
+  {
+   "entity": "Animal Politics Foundation",
+   "tokens": [
+    "animal",
+    "politics"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Anne Frank Stichting",
+   "tokens": [
+    "anne",
+    "frank"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Anne Vondeling Stichting",
+   "tokens": [
+    "anne",
+    "vondeling"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Clingendael",
+   "tokens": [
+    "clingendael"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Edmund Burke Stichting",
+   "tokens": [
+    "edmund",
+    "burke"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Eduardo Frei Stichting",
+   "tokens": [
+    "eduardo",
+    "frei"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "FICDD",
+   "tokens": [
+    "ficdd"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Foundation Max van der Stoel",
+   "tokens": [
+    "max",
+    "stoel"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "FvD International",
+   "tokens": [
+    "fvd",
+    "international"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Groen van Prinsterer Stichting (CU)",
+   "tokens": [
+    "groen",
+    "prinsterer",
+    "cu"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "GroenLinks International",
+   "tokens": [
+    "groenlinks",
+    "international"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "HCSS",
+   "tokens": [
+    "hcss"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Haya van Somerenstichting",
+   "tokens": [
+    "haya",
+    "somerenstichting"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "IDI (D66)",
+   "tokens": [
+    "idi",
+    "d66"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Mr. Hans van Mierlo Stichting",
+   "tokens": [
+    "mr",
+    "hans",
+    "mierlo"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Nicolaas G. Pierson Stichting",
+   "tokens": [
+    "nicolaas",
+    "g",
+    "pierson"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "ProDemos",
+   "tokens": [
+    "prodemos"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Rathenau Instituut",
+   "tokens": [
+    "rathenau"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "SGP-Internationaal",
+   "tokens": [
+    "sgp",
+    "internationaal"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "SP Internationaal",
+   "tokens": [
+    "sp",
+    "internationaal"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Teldersstichting",
+   "tokens": [
+    "teldersstichting"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Volt There",
+   "tokens": [
+    "volt",
+    "there"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "WRR",
+   "tokens": [
+    "wrr"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Wetenschappelijk Bureau GroenLinks",
+   "tokens": [
+    "wetenschappelijk",
+    "bureau",
+    "groenlinks"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Wetenschappelijk Bureau SP",
+   "tokens": [
+    "wetenschappelijk",
+    "bureau",
+    "sp"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Wetenschappelijk Instituut CDA",
+   "tokens": [
+    "wetenschappelijk",
+    "cda"
+   ],
+   "matched_records": 0,
+   "rows": []
+  },
+  {
+   "entity": "Wiardi Beckman Stichting",
+   "tokens": [
+    "wiardi",
+    "beckman"
+   ],
+   "matched_records": 0,
+   "rows": []
+  }
+ ],
+ "controls": [
+  {
+   "keyword": "mondiaal fnv",
+   "records": 1,
+   "names": [
+    "MONDIAAL FNV"
+   ],
+   "expected_fragment": "MONDIAAL FNV"
+  },
+  {
+   "keyword": "seo economisch",
+   "records": 3,
+   "names": [
+    "STICHTING SEO ECONOMISCH ONDERZOEK"
+   ],
+   "expected_fragment": "STICHTING SEO ECONOMISCH ONDERZOEK"
+  },
+  {
+   "keyword": "tno",
+   "records": 80,
+   "names": [
+    "NEDERLANDSE ORGANISATIE VOOR TOEGEPAST NATUURWETENSCHAPPELIJK ONDERZOEK TNO"
+   ],
+   "expected_fragment": "NEDERLANDSE ORGANISATIE VOOR TOEGEPAST"
+  }
+ ],
+ "summary": {
+  "targets_total": 27,
+  "targets_matched": 0,
+  "controls_expected": 3,
+  "controls_found": 3
+ }
+}

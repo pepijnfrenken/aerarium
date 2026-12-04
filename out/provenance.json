@@ -61,6 +61,12 @@
    "file": "FINDING-010-eu-party-money-and-where-the-chain-stops.md",
    "claim": "What Europe pays its parties: EUR 45.4 m to 12 parties and EUR 23.7 m to 10 foundations as ceilings in 2025, and payments followable only to 2022 and 2023.",
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/FINDING-010-eu-party-money-and-where-the-chain-stops.md"
+  },
+  {
+   "ref": "011",
+   "file": "FINDING-011-no-party-institute-in-the-commission-register.md",
+   "claim": "3.429 Dutch beneficiaries in the Commission's 2024 register worth EUR 2.22 bn, and none of the 27 party institutes among them, with a matcher that finds TNO 80 times.",
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/FINDING-011-no-party-institute-in-the-commission-register.md"
   }
  ],
  "probes": [
@@ -199,6 +205,11 @@
    "name": "eu-fts.json",
    "bytes": 2712,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-fts.json"
+  },
+  {
+   "name": "eu-nl-overlap.json",
+   "bytes": 5525,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-nl-overlap.json"
   },
   {
    "name": "eu-party-amounts-foundations.json",
