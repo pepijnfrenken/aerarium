@@ -84,9 +84,9 @@ do not add up to 1,160.
 Each watch row is kept as the full 39-field record plus `_matches`, one block per rule that fired: the field, the
 matched string, the rule, a fuzzy flag, and for party aliases the published name and cleaned alias. The party alias
 cleaning cuts at `*`, drops parenthetical former names, removes address tokens observed in the contaminated PDF
-identity column, folds diacritics and collapses a repeated token. The alias files were repaired by another lane at
-10:56 UTC; the hashes actually used are `efe1f7ce…a276` (parties) and `b94c6288…6bbd` (foundations), recorded in
-`watch.alias_sources`.
+identity column, folds diacritics and collapses a repeated token. The current alias hashes used are recorded in
+`watch.alias_sources`, and `Address`/`Postal code` are omitted from `watch.rows` (keeping `City` and `NUTS2` alongside
+top-country, top-programme, and Netherlands beneficiary summaries).
 
 ## Licence
 
@@ -106,7 +106,7 @@ python3 scripts/eu/ingest_fts.py
 ```
 
 The script is stdlib-only, uses `csv.reader`, and streams both passes (SHA-256, then aggregation). It writes
-`out/eu-fts-2024.json` (3.1 MB). Recomputing any number in this probe means reading that file: `counts`, `structure`,
+`out/eu-fts-2024.json` (1.2 MB). Recomputing any number in this probe means reading that file: `counts`, `structure`,
 `amounts.totals` and `watch.summary` are the four blocks the prose draws on.
 
 ## Confidence

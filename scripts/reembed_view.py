@@ -39,6 +39,7 @@ PAGES: dict[str, list[tuple[str, str]]] = {
         ("prov-data", "provenance.json"),
     ],
     "state.html": [("state-data", "state-data.json"), ("prov-data", "provenance.json")],
+    "eu.html": [("eu-data", "eu-data.json"), ("prov-data", "provenance.json")],
 }
 
 
@@ -65,8 +66,10 @@ def asset_stamp(name: str) -> str:
 
 def version_assets(page: str) -> str:
     js = asset_stamp("assets/app.js")
+    eu_js = asset_stamp("assets/eu.js")
     css = asset_stamp("assets/styles.css")
     page = re.sub(r'src="assets/app\.js(?:\?v=[^"]*)?"', f'src="assets/app.js?v={js}"', page)
+    page = re.sub(r'src="assets/eu\.js(?:\?v=[^"]*)?"', f'src="assets/eu.js?v={eu_js}"', page)
     page = re.sub(r'href="assets/styles\.css(?:\?v=[^"]*)?"', f'href="assets/styles.css?v={css}"', page)
     return page
 
@@ -112,10 +115,11 @@ def main() -> int:
         path.write_text(page, encoding="utf-8", newline="\n")
         report[page_name] = lines + [f"  page: {before:,} -> {len(page):,} bytes"]
 
-        # One page must not carry the other page's ledger: that is the regression the split exists to prevent.
-        other = "state-data" if page_name == "index.html" else "data"
-        if block_re(other).search(page):
-            failures.append(f"{page_name} still embeds the {other} block")
+        # One page must not carry another page's ledger: that is the regression the split exists to prevent.
+        own = {bid for bid, _ in blocks}
+        for other in {"data", "state-data", "eu-data"} - own:
+            if block_re(other).search(page):
+                failures.append(f"{page_name} still embeds the {other} block")
 
     for name, lines in report.items():
         print(f"embedded payloads into {name}:")
@@ -134,6 +138,14 @@ def main() -> int:
     state = json.loads(_sm.group(2))
     print(f"state page: sources={len(state.get('sources', []))} year={state.get('year')} "
           f"sections={len(re.findall(r'<section id=', st))}")
+    eu_html = (OUT / "eu.html").read_text(encoding="utf-8")
+    _em = block_re("eu-data").search(eu_html)
+    assert _em, "eu.html lost its eu-data block"
+    eu_data = json.loads(_em.group(2))
+    print(f"eu page: parties={len(eu_data.get('parties', {}).get('parties_entities_list', []))} "
+          f"foundations={len(eu_data.get('parties', {}).get('foundations_entities_list', []))} "
+          f"budget_years={len(eu_data.get('budget', {}).get('years', []))} "
+          f"sections={len(re.findall(r'<section id=', eu_html))}")
 
     if failures:
         for f in failures:

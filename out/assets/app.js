@@ -1363,6 +1363,42 @@
     });
   }
 
+  function sharedTable(head, rows){
+    var h = '<table><thead><tr>' + head.map(function(c){ return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
+    h += rows.map(function(r){
+      return '<tr>' + r.map(function(c, i){ return '<t' + (i === 0 ? 'h' : 'd') + '>' + c + '</t' + (i === 0 ? 'h' : 'd') + '>'; }).join('') + '</tr>';
+    }).join('');
+    return h + '</tbody></table>';
+  }
+
+  function renderSourcesStrip(elId, sources){
+    var el = document.getElementById(elId);
+    if (!el || !sources) return;
+    el.innerHTML = sources.map(function(s){
+      return '<div class="srccard">' +
+        '<div class="sid">' + esc(s.id) + '</div>' +
+        '<div class="slabel"><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a></div>' +
+        '<div class="slic">' + esc(s.licence) + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  if (typeof window !== 'undefined') {
+    window.AER = Object.assign(window.AER || {}, {
+      esc: esc,
+      sig: sig,
+      fmtEurCompact: fmtEurCompact,
+      fmtEurExact: fmtEurExact,
+      fmtPct: fmtPct,
+      arr: arr,
+      packCircles: packCircles,
+      renderBubbleSVG: renderBubbleSVG,
+      table: sharedTable,
+      renderSourcesStrip: renderSourcesStrip,
+      activateView: activateView
+    });
+  }
+
   /* ==========================================================================================
      5. PARTY BUBBLE EXPLORER + DOSSIER + COMPARISON (index.html)
      ========================================================================================== */
@@ -4107,6 +4143,7 @@
     en: {
       tab_parties: 'Parties and gifts',
       tab_state: 'The State',
+      tab_eu: 'European Union',
       src_closed: 'Sources loaded ▾',
       src_open: 'Sources loaded ▴',
       show_all: 'Show all at once',
@@ -4241,6 +4278,7 @@
     nl: {
       tab_parties: 'Partijen en giften',
       tab_state: 'Het Rijk',
+      tab_eu: 'Europese Unie',
       src_closed: 'Bronnen geladen ▾',
       src_open: 'Bronnen geladen ▴',
       show_all: 'Alles tegelijk tonen',
@@ -4824,9 +4862,29 @@
       if (typeof window !== 'undefined' && typeof window.__aerariumRefreshOverhead === 'function') {
         window.__aerariumRefreshOverhead();
       }
+      if (typeof window !== 'undefined' && Array.isArray(window.__aerariumRefreshers)) {
+        window.__aerariumRefreshers.forEach(function(fn){ try { fn(curLang); } catch (e) {} });
+      }
     } finally {
       isApplying = false;
     }
+  }
+
+  if (typeof window !== 'undefined') {
+    window.AER = Object.assign(window.AER || {}, {
+      getLang: function(){ return curLang; },
+      registerI18n: function(ext){
+        if (ext && ext.en) Object.assign(I18N.en, ext.en);
+        if (ext && ext.nl) Object.assign(I18N.nl, ext.nl);
+        if (ext && ext.exact) Object.assign(NL_EXACT, ext.exact);
+        if (ext && ext.regex) ext.regex.forEach(function(r){ NL_REGEX.push(r); });
+        if (curLang === 'nl') applyLang('nl');
+      },
+      onLangChange: function(fn){
+        window.__aerariumRefreshers = window.__aerariumRefreshers || [];
+        window.__aerariumRefreshers.push(fn);
+      }
+    });
   }
 
   // Re-apply NL translations whenever any interactive explorer panel updates
@@ -4961,6 +5019,14 @@
     });
     document.addEventListener('keydown', function(e){
       if (e.key === 'Escape') closePop();
+    });
+  }
+
+  if (typeof window !== 'undefined') {
+    window.AER = Object.assign(window.AER || {}, {
+      registerGlossary: function(entries){
+        if (entries) Object.assign(GLOSSARY, entries);
+      }
     });
   }
 })();

@@ -51,11 +51,11 @@ So the page is the unit, and a party block ends where the year sequence falls ba
 
 | file | rows | blocks | unnamed rows | final-amount nulls | amounts found in the text layer |
 |---|---:|---:|---:|---:|---|
-| parties | 236 | 19 | 0 | 34 | 236 of 236 maximums, 202 of 202 finals |
+| parties | 236 | 19 | 0 | 29 | 236 of 236 maximums, 207 of 207 finals |
 | foundations | 195 | 15 | 0 | 22 | 195 of 195 maximums, 173 of 173 finals |
 
 A null final amount is published that way: a year can carry a maximum awarded with the final amount not yet settled, and
-copying the maximum across would invent a payment. Thirty-three party rows and twenty-two foundation rows are in that
+copying the maximum across would invent a payment. Twenty-nine party rows and twenty-two foundation rows are in that
 state, including every 2025 row.
 
 2025, maximum awarded:
@@ -85,7 +85,7 @@ row band by nearest position, one name per block.
 
 Result: **zero unnamed rows in either file**, and the two names that had been lost outright are back, Patriots.eu and
 European Green Foundation among them. The parser also checks itself: every amount it emits must appear, in the
-publisher's own thousands notation, in the document's text layer. All 236 party maximums, all 202 party finals, all 195
+publisher's own thousands notation, in the document's text layer. All 236 party maximums, all 207 party finals, all 195
 foundation maximums and all 173 foundation finals do.
 
 ## What the chain needs next

@@ -905,15 +905,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 /* Revenue & Taxes + Who Gives / Who Takes (state.html) */
 .rev-card{
   background:var(--panel);border:1px solid var(--rule);border-radius:6px;
-  padding:14px 16px;margin-bottom:14px;
+  padding:14px 16px;margin-bottom:14px;min-width:0;
 }
+.rev-card .tablewrap td{white-space:normal;overflow-wrap:anywhere}
+.rev-card .tablewrap td.n,.rev-card .tablewrap td .n,.rev-card .tablewrap td .nw{white-space:nowrap}
+#eu-f-nl-prog-table table{table-layout:fixed}
+#eu-f-nl-prog-table th:nth-child(1){width:60%}
+#eu-f-nl-prog-table th:nth-child(2){width:14%}
+#eu-f-nl-prog-table th:nth-child(3){width:26%}
+#eu-f-nl-prog-table th{white-space:normal}
 .rev-card-head{
   display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;
   margin-bottom:10px;
 }
 .rev-card-head h4{margin:0;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ink)}
 .rev-two-col{
-  display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-bottom:14px;
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-bottom:14px;
 }
 .rev-soc-grid{
   display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:14px;align-items:start;

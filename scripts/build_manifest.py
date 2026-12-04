@@ -48,6 +48,10 @@ CURATED: dict[str, str] = {
         "The page's application script, extracted from the inline <script>. Editable source, not generated; "
         "scripts/check_page_renders.py resolves and executes this file against the embedded payload."
     ),
+    "assets/eu.js": (
+        "The European ledger module (out/eu.html), built on the shared window.AER helpers exposed by assets/app.js. "
+        "Editable source, not generated; checked under Node by scripts/check_page_renders.py."
+    ),
     "index.html": (
         "The reader-facing page shell: hand-written markup, CSS and browser code. Only the embedded JSON payload "
         "is generated (by export_view.py, then reembed_view.py). The shell has no generator, which is why the "
@@ -102,28 +106,30 @@ PIPELINE: list[dict] = [
                "party-lineage.json", "seats.json", "donor-typology.json"],
      "note": "the derivation has to land in the payload, so the export runs twice; this pass repeats pass one's "
              "loaders and adds the typology"},
-    # The European layer (docs/SCOPE-EU.md). Each probe step writes one shape summary; the parser writes the only
-    # artifact in this layer that carries amounts, and it reads two PDFs that are deliberately not in the repository
-    # (the Parliament's host gates them behind a WAF, so they are fetched by hand and parsed locally).
+    # The European layer (docs/SCOPE-EU.md). Each probe step writes one shape summary; parse_ep_amounts runs before
+    # ingest_fts because ingest_fts builds the party/foundation watch aliases from those parsed JSON files.
     {"step": "scripts/eu/fetch_appf.py", "writes": ["eu-party-funding.json"], "reads": [],
      "note": "Authority and Parliament pages: names and pointers, no money; network only"},
     {"step": "scripts/eu/find_year_index.py", "writes": ["eu-party-amount-index.json"], "reads": [],
      "note": "earlier years of the two amount PDFs: Wayback captures and verified PDF bodies; network only"},
+    {"step": "scripts/eu/parse_ep_legacy.py", "writes": ["eu-party-amounts-legacy.json"], "reads": [],
+     "note": "the 2004-2019 editions: their own layout, spaces as thousands separators, dash and N/A as null"},
+    {"step": "scripts/eu/parse_ep_amounts.py",
+     "writes": ["eu-party-amounts-parties.json", "eu-party-amounts-foundations.json"], "reads": [],
+     "note": "reads the Parliament's two amount PDFs from .eu-probe/ (not tracked) and emits one row per party-year"},
     {"step": "scripts/eu/join_nl_recipients.py", "writes": ["eu-nl-overlap.json"], "reads": ["thinktanks.json"],
      "note": "joins the FTS Dutch records to the party-institute register, with a control set; reads the .eu-probe CSV"},
-    {"step": "scripts/eu/ingest_fts.py", "writes": ["eu-fts-2024.json"], "reads": [],
-     "note": "106,358-record FTS export: structure, amount columns and the NL watch rows; network plus .eu-probe CSV"},
+    {"step": "scripts/eu/ingest_fts.py", "writes": ["eu-fts-2024.json"],
+     "reads": ["eu-party-amounts-parties.json", "eu-party-amounts-foundations.json"],
+     "note": "106,358-record FTS export: structure, amount columns and compact NL watch rows; network plus .eu-probe CSV"},
     {"step": "scripts/eu/fetch_fts.py", "writes": ["eu-fts.json"], "reads": [],
      "note": "Financial Transparency System: beneficiary export shape; network only"},
     {"step": "scripts/eu/fetch_eca.py", "writes": ["eu-eca.json"], "reads": [],
      "note": "European Court of Auditors report index shape; network only"},
     {"step": "scripts/eu/fetch_budget.py", "writes": ["eu-budget.json"], "reads": [],
      "note": "Commission budget chain: what is machine-readable per rung; network only"},
-    {"step": "scripts/eu/parse_ep_legacy.py", "writes": ["eu-party-amounts-legacy.json"], "reads": [],
-     "note": "the 2004-2019 editions: their own layout, spaces as thousands separators, dash and N/A as null"},
-    {"step": "scripts/eu/parse_ep_amounts.py",
-     "writes": ["eu-party-amounts-parties.json", "eu-party-amounts-foundations.json"], "reads": [],
-     "note": "reads the Parliament's two amount PDFs from .eu-probe/ (not tracked) and emits one row per party-year"},
+    {"step": "scripts/eu/ingest_budget_series.py", "writes": ["eu-budget-series.json"], "reads": [],
+     "note": "Commission 2000-2025 EU budget spending & revenue XLSX (CC BY 4.0) parsed into multi-year MFF and NL series"},
     # Acquisition steps added with the CBS and overhead tabs. They read the network, not local files, which is why
     # their reads are empty and why a cold rebuild needs the network: without them the state payload cannot order.
     {"step": "scripts/fetch_budget_series.py", "writes": ["budget-trajectory.json"], "reads": [],
@@ -147,18 +153,24 @@ PIPELINE: list[dict] = [
                "rekenkamer-verdicts-2025.json"],
      "note": "the CBS, revenue and budget-trajectory payloads are inputs to the state page, so this step declares "
              "them rather than mentioning them"},
-    # Two pages, one ledger each: the party page carries the party payload and both pages carry the small
-    # provenance payload, so neither page has to embed the other's data to show where its numbers come from.
-    {"step": "scripts/reembed_view.py", "writes": ["index.html", "state.html"],
-     "reads": ["index.html", "state.html", "view-data.json", "state-data.json", "provenance.json",
-               "gift-timing.json"],
+    {"step": "scripts/eu/build_eu_payload.py", "writes": ["eu-data.json"],
+     "reads": ["eu-budget-series.json", "eu-party-amounts-parties.json", "eu-party-amounts-foundations.json",
+               "eu-party-amounts-legacy.json", "eu-fts-2024.json", "eu-nl-overlap.json", "eu-eca.json",
+               "eu-party-funding.json", "eu-budget.json", "eu-fts.json", "provenance.json"],
+     "note": "assembles the EU ledger payload rendered by out/eu.html"},
+    # Three pages, one ledger each: each page carries only its own ledger payload and the small provenance payload,
+    # so neither page has to embed another ledger's data to show where its numbers come from.
+    {"step": "scripts/reembed_view.py", "writes": ["index.html", "state.html", "eu.html"],
+     "reads": ["index.html", "state.html", "eu.html", "view-data.json", "state-data.json", "eu-data.json",
+               "provenance.json", "gift-timing.json"],
      # The stamp is the assets' own content hash, so this step must read them. They are hand-maintained sources, not
      # outputs of an earlier step, which is why they are optional reads rather than reads.
-     "optional_reads": ["assets/app.js", "assets/styles.css"],
+     "optional_reads": ["assets/app.js", "assets/eu.js", "assets/styles.css"],
      "note": "injects each page's payload into the markup that owns the block, and stamps the asset URLs with the "
              "assets' current content hashes so a cached script cannot arrive beside a new page"},
-    {"step": "scripts/check_page_renders.py", "writes": [], "reads": ["index.html", "assets/app.js"],
-     "note": "executes the page's script against the embedded payload under node",
+    {"step": "scripts/check_page_renders.py", "writes": [],
+     "reads": ["index.html", "state.html", "eu.html", "assets/app.js", "assets/eu.js"],
+     "note": "executes each page's script against its embedded payload under node",
      },
     {"step": "scripts/build_manifest.py", "writes": [], "reads": [], "note": "this file"},
     {"step": "scripts/verify_bindings.py", "writes": [], "reads": [],
@@ -180,7 +192,7 @@ def check_declarations(steps: list[dict], artifacts: set[str]) -> list[str]:
     """
     problems: list[str] = []
     for i, step in enumerate(steps, 1):
-        m = re.search(r"(scripts/[\w_]+\.py|src/[\w/]+\.py)", step["step"])
+        m = re.search(r"(scripts/[\w_/]+\.py|src/[\w/]+\.py)", step["step"])
         if not m or m.group(1) in CHECKERS:
             continue
         src_path = ROOT / m.group(1)

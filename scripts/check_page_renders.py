@@ -44,11 +44,13 @@ function __el(id) {
 }
 const __payload = globalThis.__PAYLOAD__ || '';
 const __state = globalThis.__STATE__ || '';
+const __eu = globalThis.__EU__ || '';
 const __prov = globalThis.__PROV__ || '';
 const __timing = globalThis.__TIMING__ || '';
 const __byId = {
   data: Object.assign(__el('data'), { textContent: __payload }),
   'state-data': Object.assign(__el('state-data'), { textContent: __state }),
+  'eu-data': Object.assign(__el('eu-data'), { textContent: __eu }),
   'prov-data': Object.assign(__el('prov-data'), { textContent: __prov }),
   'timing-data': Object.assign(__el('timing-data'), { textContent: __timing }),
 };
@@ -113,11 +115,14 @@ def extract(html: str, page: pathlib.Path | None = None) -> tuple[str, str, str]
     return payload, "\n".join(parts), state
 
 
-PAGES = [("index.html", "data"), ("state.html", "state-data")]
+PAGES = [("index.html", "data"), ("state.html", "state-data"), ("eu.html", "eu-data")]
 
 # Tables whose cells are amounts. Everything else may carry identifiers (KvK, dossier numbers) and is not held to the
 # scale rule.
-MONEY_TABLES = ["st-spend-table", "st-chapter-table", "st-join-table", "st-outside-table", "budget-table"]
+MONEY_TABLES = [
+    "st-spend-table", "st-chapter-table", "st-join-table", "st-outside-table", "budget-table",
+    "eu-bud-table", "eu-ms-table", "eu-p-table", "eu-f-nl-prog-table", "eu-f-nl-ben-table", "eu-f-countries-table",
+]
 
 
 def main() -> int:
@@ -134,7 +139,9 @@ def main() -> int:
         return 2
     wanted = [(name, bid) for name, bid in PAGES]
     if len(sys.argv) > 1:
-        wanted = [(sys.argv[1], "data" if "index" in sys.argv[1] else "state-data")]
+        arg = sys.argv[1]
+        bid = "data" if "index" in arg else ("eu-data" if "eu" in arg else "state-data")
+        wanted = [(arg, bid)]
     for name, bid in wanted:
         if not (ROOT / "out" / name).exists():
             print(f"out/{name} missing", file=sys.stderr)
@@ -200,7 +207,9 @@ def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
     if not app:
         print(f"could not extract the app script from {page.name}", file=sys.stderr)
         return 2
-    own = payload if payload_id == "data" else state
+    me = re.search(r'<script[^>]*id="eu-data"[^>]*>(.*?)</script>', page_text, re.S)
+    eu_data = me.group(1) if me else ""
+    own = payload if payload_id == "data" else (eu_data if payload_id == "eu-data" else state)
     if not own:
         print(f"FAIL  {page.name} draws its ledger but carries no #{payload_id} payload")
         return 1
@@ -242,6 +251,7 @@ def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
     harness = (
         "globalThis.__PAYLOAD__ = " + json.dumps(payload) + ";\n"
         + "globalThis.__STATE__ = " + json.dumps(state) + ";\n"
+        + "globalThis.__EU__ = " + json.dumps(eu_data) + ";\n"
         + "globalThis.__PROV__ = " + json.dumps(prov) + ";\n"
         + "globalThis.__TIMING__ = " + json.dumps(timing) + ";\n"
         + PRELUDE

@@ -46,9 +46,8 @@ COUNTRIES = {
     "Malta", "Netherlands", "Poland", "Portugal", "Romania", "Slovakia", "Slovenia", "Spain", "Sweden",
 }
 YEAR = re.compile(r"^((?:19|20)\d{2})(?:/(\d{1,2}))?$")
-# A final amount can carry footnote asterisks ("305.740**"). Without this the token fails the amount pattern and the
-# row silently loses its published payment, which is how a published 2023 final disappeared from this artifact.
-AMOUNT = re.compile(r"^\d{1,3}(?:\.\d{3})+\*{0,3}$")
+# A final amount can carry footnote asterisks ("305.740**") or be a single printed digit ("0", "0**").
+AMOUNT = re.compile(r"^(?:\d{1,3}(?:\.\d{3})+|\d{1,3})\*{0,3}$")
 POSTCODE = re.compile(r"^\d{4,5}$")
 WEBSITE = re.compile(r"www\.|\.(?:eu|org|com|net)$", re.I)
 ADDRESS_WORDS = {
@@ -215,7 +214,7 @@ def parse(pdf: Path, kind: str) -> dict:
         "rows": len(data),
         "blocks": blocks_total,
         "unnamed_rows": sum(1 for d in data if not d["party_or_foundation"]),
-        "max_amount_nul": sum(1 for d in data if d["maximum_awarded_eur"] is None),
+        "max_amount_null": sum(1 for d in data if d["maximum_awarded_eur"] is None),
         "final_amount_null": sum(1 for d in data if d["final_amount_eur"] is None),
         "data": data,
     }
@@ -226,4 +225,4 @@ if __name__ == "__main__":
     res = parse(src, kind)
     dest.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{dest}: {res['rows']} rows in {res['blocks']} blocks; unnamed {res['unnamed_rows']}, "
-          f"null max {res['max_amount_nul']}, null final {res['final_amount_null']}")
+          f"null max {res['max_amount_null']}, null final {res['final_amount_null']}")

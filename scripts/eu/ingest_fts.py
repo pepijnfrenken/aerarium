@@ -245,6 +245,14 @@ def main() -> int:
     nl_rows = 0
     fuzzy_party_rows = 0
 
+    # Aggregate summaries for EU-wide and Netherlands breakdown (deduplicated by (LC, normalized name)).
+    country_agg: dict[str, dict] = {}
+    prog_agg: dict[str, dict] = {}
+    nl_prog_pairs: dict[tuple[str, str, str], float] = {}
+    nl_prog_counts: dict[str, int] = {}
+    nl_ben_pairs: dict[tuple[str, str], float] = {}
+    nl_ben_meta: dict[str, dict] = {}
+
     with open(args.csv, encoding="utf-8-sig", newline="") as fh:
         reader = csv.reader(fh)
         try:
@@ -296,6 +304,38 @@ def main() -> int:
 
             if row[country_i] == "Netherlands":
                 nl_records += 1
+
+            # Aggregate country, programme, and NL summaries from the primary per-beneficiary contracted column.
+            primary_val = parse_amount(amt_str) or Decimal(0)
+            c_name = row[country_i] or "(blank)"
+            ca = country_agg.setdefault(c_name, {"country": c_name, "records": 0, "beneficiaries": set(), "contracted_eur": Decimal(0)})
+            ca["records"] += 1
+            ca["beneficiaries"].add(row[name_i])
+            ca["contracted_eur"] += primary_val
+
+            p_name = row[prog_i] or "(blank)"
+            pa = prog_agg.setdefault(p_name, {"programme": p_name, "records": 0, "contracted_eur": Decimal(0)})
+            pa["records"] += 1
+            pa["contracted_eur"] += primary_val
+
+            if c_name == "Netherlands":
+                nl_prog_counts[p_name] = nl_prog_counts.get(p_name, 0) + 1
+                pk = (p_name, lc, row[name_i])
+                val_f = float(primary_val)
+                if val_f > nl_prog_pairs.get(pk, -1.0):
+                    nl_prog_pairs[pk] = val_f
+                bk = (lc, row[name_i])
+                if val_f > nl_ben_pairs.get(bk, -1.0):
+                    nl_ben_pairs[bk] = val_f
+                bm = nl_ben_meta.setdefault(row[name_i], {
+                    "name": row[name_i],
+                    "city": row[index.get("City", -1)] if "City" in index else "",
+                    "nfpo": row[index.get("Not-for-profit organisation (NFPO)", -1)] if "Not-for-profit organisation (NFPO)" in index else "",
+                    "records": 0,
+                    "programmes": {},
+                })
+                bm["records"] += 1
+                bm["programmes"][p_name] = bm["programmes"].get(p_name, 0) + 1
 
             for f in amount_fields:
                 raw = row[index[f]]
@@ -368,7 +408,13 @@ def main() -> int:
                         fuzzy_party_rows += 1
                 if has_nl:
                     nl_rows += 1
-                record = {f: row[i] for i, f in enumerate(fields)}
+                WATCH_KEEP = (
+                    "Year", "Reference of the Legal Commitment (LC)", "Reference (Budget)",
+                    "Name of beneficiary", "City", "Beneficiary country", "NUTS2",
+                    "Not-for-profit organisation (NFPO)", "Budget line number",
+                    "Budget line name", "Programme name", primary_field,
+                )
+                record = {k: row[index[k]] for k in WATCH_KEEP if k in index}
                 record["_matches"] = matches
                 watch_rows.append(record)
                 watch_primary_total += Decimal(
@@ -406,6 +452,55 @@ def main() -> int:
             "numeric_records": amount_counts[f],
             "zero_records": amount_zero[f],
             "unparseable_values": dict(sorted(amount_unparsed[f].items())),
+        })
+
+    top_countries = sorted(
+        (
+            {
+                "country": v["country"],
+                "records": v["records"],
+                "distinct_beneficiaries": len(v["beneficiaries"]),
+                "contracted_eur": fmt_decimal(v["contracted_eur"]),
+            }
+            for v in country_agg.values()
+        ),
+        key=lambda x: -float(x["contracted_eur"]),
+    )[:20]
+
+    top_programmes = sorted(
+        (
+            {
+                "programme": v["programme"],
+                "records": v["records"],
+                "contracted_eur": fmt_decimal(v["contracted_eur"]),
+            }
+            for v in prog_agg.values()
+        ),
+        key=lambda x: -float(x["contracted_eur"]),
+    )[:20]
+
+    nl_prog_totals: dict[str, float] = {}
+    for (p_name, _lc, _ben), val_f in nl_prog_pairs.items():
+        nl_prog_totals[p_name] = nl_prog_totals.get(p_name, 0.0) + val_f
+    nl_top_programmes = [
+        {"programme": p, "records": nl_prog_counts.get(p, 0), "contracted_eur_deduplicated": f"{tot:.2f}"}
+        for p, tot in sorted(nl_prog_totals.items(), key=lambda kv: -kv[1])[:15]
+    ]
+
+    nl_ben_totals: dict[str, float] = {}
+    for (_lc, b_name), val_f in nl_ben_pairs.items():
+        nl_ben_totals[b_name] = nl_ben_totals.get(b_name, 0.0) + val_f
+    nl_top_beneficiaries = []
+    for b_name, tot in sorted(nl_ben_totals.items(), key=lambda kv: -kv[1])[:25]:
+        bm = nl_ben_meta[b_name]
+        top_p = max(bm["programmes"].items(), key=lambda kv: kv[1])[0] if bm["programmes"] else ""
+        nl_top_beneficiaries.append({
+            "name": b_name,
+            "city": bm["city"],
+            "nfpo": bm["nfpo"],
+            "records": bm["records"],
+            "primary_programme": top_p,
+            "contracted_eur_deduplicated": f"{tot:.2f}",
         })
 
     doc = {
@@ -449,6 +544,16 @@ def main() -> int:
             ),
             "totals": totals_out,
         },
+        "top_countries": top_countries,
+        "top_programmes": top_programmes,
+        "nl_summary": {
+            "records": nl_records,
+            "distinct_beneficiaries": len(nl_ben_meta),
+            "contracted_eur": fmt_decimal(country_agg.get("Netherlands", {}).get("contracted_eur", Decimal(0))),
+            "contracted_eur_deduplicated": f"{sum(nl_ben_totals.values()):.2f}",
+            "top_programmes": nl_top_programmes,
+            "top_beneficiaries": nl_top_beneficiaries,
+        },
         "watch": {
             "party_alias_rule": (
                 "Each party/foundation name in out/eu-party-amounts-{parties,foundations}.json is "
@@ -478,7 +583,7 @@ def main() -> int:
     }
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as fh:
+    with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
 

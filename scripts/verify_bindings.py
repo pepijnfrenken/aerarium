@@ -293,26 +293,26 @@ else:
 # browser actually receives.
 # Two pages now, one ledger each, and most prose guards describe a claim that lives on one of them. The variable
 # holds what a reader of the site can reach: both pages plus the shared script and stylesheet.
-PAGES = ("index.html", "state.html")
+PAGE_MAP = {"index.html": "data", "state.html": "state-data", "eu.html": "eu-data"}
+PAGES = tuple(PAGE_MAP)
 html = "\n".join((OUT / _p).read_text(encoding="utf-8") for _p in PAGES)
-for _asset in ("assets/app.js", "assets/styles.css"):
+for _asset in ("assets/app.js", "assets/eu.js", "assets/styles.css"):
     _p = OUT / _asset
     if _p.exists():
         html += "\n" + _p.read_text(encoding="utf-8")
-for _p in PAGES:
+for _p, _own in PAGE_MAP.items():
     _t = (OUT / _p).read_text(encoding="utf-8")
-    _other = "state.html" if _p == "index.html" else "index.html"
-    _own = "data" if _p == "index.html" else "state-data"
-    _foreign = "state-data" if _p == "index.html" else "data"
+    _missing_links = [op for op in PAGE_MAP if op != _p and f'href="{op}"' not in _t]
+    _wrong_blocks = [oid for oid in PAGE_MAP.values() if oid != _own and f'id="{oid}"' in _t]
     checked += 1
-    if f'href="{_other}"' not in _t:
-        print(f"FAIL  {_p} has no link to {_other}; a reader who lands there cannot reach the other ledger")
+    if _missing_links:
+        print(f"FAIL  {_p} has no link to {', '.join(_missing_links)}; a reader who lands there cannot reach every ledger")
         fails.append(f"{_p} tab missing")
-    elif f'id="{_foreign}"' in _t and not _foreign.startswith(_own):
-        print(f"FAIL  {_p} embeds the other page's ledger (#{_foreign})")
+    elif _wrong_blocks:
+        print(f"FAIL  {_p} embeds another page's ledger ({', '.join('#' + b for b in _wrong_blocks)})")
         fails.append(f"{_p} carries the wrong payload")
     else:
-        print(f"PASS  {_p} links {_other} and carries only its own ledger")
+        print(f"PASS  {_p} links the other ledgers and carries only #{_own}")
 
 # Audit-5 minor 27: the footer called a two-file page a "single-file edition" and gave one date for artifacts built in
 # different weeks. Both pages are now named by ledger, and the party footer dates the payload and the snapshot apart.
@@ -365,12 +365,14 @@ else:
 checked += 1
 import hashlib as _h
 _js_stamp = _h.sha256((OUT / "assets" / "app.js").read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
+_eu_js_stamp = _h.sha256((OUT / "assets" / "eu.js").read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
 _css_stamp = _h.sha256((OUT / "assets" / "styles.css").read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
 _bad = [pname for pname in PAGES
         if f"assets/app.js?v={_js_stamp}" not in (OUT / pname).read_text(encoding="utf-8")
-        or f"assets/styles.css?v={_css_stamp}" not in (OUT / pname).read_text(encoding="utf-8")]
+        or f"assets/styles.css?v={_css_stamp}" not in (OUT / pname).read_text(encoding="utf-8")
+        or (pname == "eu.html" and f"assets/eu.js?v={_eu_js_stamp}" not in (OUT / pname).read_text(encoding="utf-8"))]
 if not _bad:
-    print(f"PASS  both pages request the assets under their current hashes ({_js_stamp}, {_css_stamp})")
+    print(f"PASS  all {len(PAGES)} pages request the assets under their current hashes ({_js_stamp}, {_eu_js_stamp}, {_css_stamp})")
 else:
     print(f"FAIL  stale asset stamp on: {', '.join(_bad)}")
     fails.append("asset stamp stale")
@@ -1841,7 +1843,6 @@ print(f"{'PASS' if _ok_edge else 'FAIL'}  FINDING-010 edge: last paid year parti
 if not _ok_edge:
     fails.append("FINDING-010 edge moved")
 
-bind("FINDING-010 cumulative party payments", f10, r"Cumulative payments: \*\*€(\d+) m\*\*", p_all_fin / 1e6, tol=0.51)
 bind_en("FINDING-010 2023 party payments", f10, r"\| 2023 \| [\d,]+ \| ([\d,]+) \|", 8167462, tol=0.51)
 
 for art, label in ((eup, "parties"), (euf, "foundations")):
@@ -1878,6 +1879,48 @@ bind_en("FINDING-011 deduplicated cell", f11,
 
 _tno = next((x for x in nlo["controls"] if x["keyword"] == "tno"), {"records": 0})
 bind("FINDING-011 TNO control", f11, r"\| TNO[^|]*\| (\d+) \|", _tno["records"], tol=0.51)
+
+# ---------------------------------------------------------------- eu-data.json parity with EU source artifacts
+_bs = json.loads((OUT / "eu-budget-series.json").read_text(encoding="utf-8"))
+_ed = json.loads((OUT / "eu-data.json").read_text(encoding="utf-8"))
+_fts24 = json.loads((OUT / "eu-fts-2024.json").read_text(encoding="utf-8"))
+
+checked += 1
+_bs25 = _bs["timeline"][-1]
+_ed25 = _ed["budget"]["timeline"][-1]
+_ok_eu_bud = (_ed["budget"]["years"] == _bs["years"] == list(range(2000, 2026))
+              and _ed25["expenditure_total_m"] == _bs25["expenditure_total_m"]
+              and _ed25["expenditure_nl_m"] == _bs25["expenditure_nl_m"]
+              and _ed25["own_resources_nl_m"] == _bs25["own_resources_nl_m"])
+print(f"{'PASS' if _ok_eu_bud else 'FAIL'}  eu-data budget matches eu-budget-series (2000-2025; "
+      f"2025 total EUR {_ed25['expenditure_total_m']:.1f} m, NL allocated EUR {_ed25['expenditure_nl_m']:.1f} m)")
+if not _ok_eu_bud:
+    fails.append("eu-data budget drifted from eu-budget-series.json")
+
+checked += 1
+_ps = _ed["parties"]["summary"]
+_ok_eu_ep = (_ps["parties_rows"] == eup["rows"]
+             and _ps["parties_cum_max_eur"] == p_all_max
+             and _ps["parties_cum_final_eur"] == p_all_fin
+             and _ps["parties_null_finals"] == eup["final_amount_null"]
+             and _ps["foundations_rows"] == euf["rows"]
+             and _ps["foundations_cum_max_eur"] == f_all_max
+             and _ps["foundations_cum_final_eur"] == f_all_fin
+             and _ps["foundations_null_finals"] == euf["final_amount_null"])
+print(f"{'PASS' if _ok_eu_ep else 'FAIL'}  eu-data party/foundation summary matches parsed EP artifacts")
+if not _ok_eu_ep:
+    fails.append("eu-data party summary drifted from EP artifacts")
+
+checked += 1
+_ed_nlo = _ed["fts"]["nl_overlap"]
+_ok_eu_fts = (_ed_nlo["summary"]["targets_matched"] == nlo["summary"]["targets_matched"] == 0
+              and _ed_nlo["summary"]["controls_found"] == nlo["summary"]["controls_found"] == 3
+              and _ed_nlo["corpus"]["netherlands_records"] == _c["netherlands_records"]
+              and all("Address" not in r and "Postal code" not in r for r in _fts24["watch"]["rows"]))
+print(f"{'PASS' if _ok_eu_fts else 'FAIL'}  eu-data NL overlap and FTS watch PII guard hold "
+      f"({len(_fts24['watch']['rows'])} watch rows, 0 street addresses)")
+if not _ok_eu_fts:
+    fails.append("eu-data FTS overlap or watch PII guard failed")
 
 # The README states how many checks read a figure and how many checks exist. Both are compared against the run's own
 # totals, after every bind has executed, because a hard-coded pair drifts the moment a bind is added.

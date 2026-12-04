@@ -24,8 +24,7 @@ data/cache/
 out/gifts_donors.csv
 corpus/
 
-# raw probe responses for the EU layer; samples stay local, only the shape summary is committed
+# Local scratch / raw probe captures (gitignored)
 .eu-probe/
-
-# internal lane reports stay out of the repository
 .hc-report*.md
+.lane-scratch/

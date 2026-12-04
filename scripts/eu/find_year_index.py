@@ -11,7 +11,8 @@ import re
 import subprocess
 from urllib.parse import urljoin, urlsplit
 
-RAW = Path('.eu-probe')
+REPO = Path(__file__).resolve().parents[2]
+RAW = REPO / ".eu-probe"
 BASE = '/contracts-and-grants/en'
 SECTION = BASE + '/political-parties-and-foundations'
 PAGES = {BASE, SECTION} | {
@@ -55,7 +56,7 @@ def replay(row):
     body = prefix.with_suffix('.body')
     meta = prefix.with_suffix('.json')
     if meta.exists():
-        previous = json.loads(meta.read_text())
+        previous = json.loads(meta.read_text(encoding='utf-8'))
         if previous['status']:
             return extract_links(previous, body)
     result = subprocess.run([
@@ -69,7 +70,7 @@ def replay(row):
     if result.returncode:
         record['error'] = result.stderr.strip()
     extract_links(record, body)
-    meta.write_text(json.dumps(record, ensure_ascii=False) + '\n')
+    meta.write_text(json.dumps(record, ensure_ascii=False) + '\n', encoding='utf-8')
     return record
 
 
@@ -100,7 +101,7 @@ def measure_amounts():
     candidates = {}
     for label in ('party', 'foundation', 'legacy-prefix'):
         path = RAW / f'eu5-pdf-cdx-{label}.body'
-        for row in sorted(json.loads(path.read_text())[1:], key=lambda row: row[1]):
+        for row in sorted(json.loads(path.read_text(encoding='utf-8'))[1:], key=lambda row: row[1]):
             _, stamp, original, _, status, _, _ = row
             parsed = urlsplit(original)
             name = Path(parsed.path).name
@@ -118,7 +119,7 @@ def measure_amounts():
     for label, stamp, page in sources:
         original = f'https://europarl.europa.eu{SECTION}/{page}'
         links = Links()
-        links.feed((RAW / f'eu5-replay-{label}.body').read_text())
+        links.feed((RAW / f'eu5-replay-{label}.body').read_text(encoding='utf-8', errors='replace'))
         for href in links.hrefs:
             url = urljoin(original, href)
             name = Path(urlsplit(url).path).name
@@ -144,7 +145,7 @@ def measure_amounts():
 
 
 def retry_amounts(previous, names):
-    items = json.loads(Path(previous).read_text())
+    items = json.loads(Path(previous).read_text(encoding='utf-8'))
     for item in items:
         attempts = item['archive_attempts']
         name = item['name']
@@ -173,7 +174,7 @@ def main():
         print(json.dumps(retry_amounts(flags.retry_amounts, flags.name), ensure_ascii=False, indent=2))
         return
     rows = {tuple(row) for name in CDX_PAGE_LISTS
-            for row in json.loads((RAW / f'eu5-wayback-{name}.body').read_text())[1:]}
+            for row in json.loads((RAW / f'eu5-wayback-{name}.body').read_text(encoding='utf-8'))[1:]}
     rows = sorted(rows, key=lambda row: (row[1], row[2], row[4]))
     captures = [row for row in rows if urlsplit(row[2]).path.lower().rstrip('/') in PAGES]
     groups = {}
@@ -205,7 +206,7 @@ def main():
     else:
         for f in sorted(RAW.glob('eu5-replay-*.json')):
             key = f.stem.rsplit('-', 1)[-1]
-            result = extract_links(json.loads(f.read_text()), f.with_suffix('.body'))
+            result = extract_links(json.loads(f.read_text(encoding='utf-8')), f.with_suffix('.body'))
             if key not in indexed or result['pdf_links'] is not None:
                 indexed[key] = result
     print(json.dumps({

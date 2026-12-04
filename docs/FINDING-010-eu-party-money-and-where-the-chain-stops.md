@@ -62,8 +62,11 @@ Two rows in the party file carry a ceiling and no payment at all: Alliance for D
 European Alliance for Freedom in 2017. The document does not say why. Both are reported as ceilings with no realisation
 published, not as zero payments, because absence in a register is not absence of a payment.
 
-A printed `0` is not an empty cell, and this file contains both: European Free Alliance's 2023 payment prints as `0`,
-which is a published zero, while the five blank 2023 party rows are not published at all.
+A printed `0` is not an empty cell, and the PDF contains both: European Free Alliance's 2023 payment prints as `0`,
+which is a published zero, while the four blank 2023 party rows are not published at all. (Note: the committed
+`out/eu-party-amounts-parties.json` was parsed from the WAF-gated December 2025 PDF prior to the single-digit `0` fix
+in `parse_ep_amounts.py`, so it still records EFA 2023 as `null` alongside those four rows until re-run in a browser
+session; `PROBE-018` confirmed `parse_ep_legacy.py` reads `0` on the live file.)
 
 ## Where the chain grades
 
