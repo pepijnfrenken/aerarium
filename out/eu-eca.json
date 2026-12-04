@@ -1,0 +1,40 @@
+{
+  "source": "European Court of Auditors",
+  "retrieval_date_utc": "2026-12-04",
+  "annual_report": {
+    "url": "https://www.eca.europa.eu/ECAPublications/AR-2024/AR-2024_EN.pdf",
+    "status": 200,
+    "content_type": "application/pdf",
+    "bytes": 15492484,
+    "format": "PDF 1.4",
+    "pages": 557,
+    "licence": "CC BY 4.0 for ECA-owned material by default, with exceptions",
+    "financial_year": 2024,
+    "shape": ["EU-budget statement of assurance", "assessments by MFF heading", "separate RRF expenditure opinion", "examples, annexes and institutions' replies", "EDF report and statement"],
+    "sample_annex_6_1_fields": ["Member state", "EU contribution (million euros)", "Audited transactions", "Quantifiable errors", "Non-quantifiable errors"]
+  },
+  "special_report": {
+    "url": "https://www.eca.europa.eu/ECAPublications/SR-2026-32/SR-2026-32_EN.pdf",
+    "status": 200,
+    "content_type": "application/pdf",
+    "bytes": 2894840,
+    "format": "PDF 1.7",
+    "pages": 60,
+    "licence": "CC BY 4.0 for ECA-owned material by default, with exceptions",
+    "report_number": "32/2026",
+    "example_audit_period": [2021, 2025],
+    "shape": ["numbered observations", "recommendations", "named programmes or budget categories in prose", "programme-by-year tables in annexes"],
+    "example_finding_paragraphs": [52, 53, 61, 62]
+  },
+  "open_data_example": {
+    "url": "https://www.eca.europa.eu/OpenData/SR-2023-28/README.pdf",
+    "status": 200,
+    "content_type": "application/pdf",
+    "bytes": 582512,
+    "format": "PDF annex describing CSV distributions",
+    "licence": "CC BY 4.0 default with source-specific exceptions",
+    "shape": "Report-specific dashboard input; example aggregation by market, country and year",
+    "distribution_contents_verified": false
+  },
+  "shared_budget_line_or_beneficiary_key_observed_in_findings": false
+}

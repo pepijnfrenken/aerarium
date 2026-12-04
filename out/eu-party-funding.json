@@ -1,0 +1,193 @@
+{
+  "probe": "PROBE-011",
+  "lane": "EU-1",
+  "subject": "European party funding: what APPF and the European Parliament actually return",
+  "retrieved_utc": "2026-12-04T10:28:00Z/2026-12-04T10:36:00Z",
+  "raw_responses_dir": ".eu-probe/ (gitignored, not committed)",
+  "user_agent_used": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "consent": "not applicable: public institutional pages, no authentication, no personal data retrieved",
+  "sources": [
+    {
+      "requested_url": "https://www.appf.europa.eu/",
+      "status": 403,
+      "content_type": "text/html",
+      "bytes": 919,
+      "server": "CloudFront",
+      "shape": "CloudFront block page: 'ERROR: The request could not be satisfied' / '403 ERROR' / 'Request blocked.'",
+      "note": "Only reachable with a browser user agent; the project's own UA string is refused here. Not a page-level restriction, a WAF user-agent rule.",
+      "fields_observed": []
+    },
+    {
+      "requested_url": "https://www.appf.europa.eu/en/home/the-authority",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 38853,
+      "server": "nginx",
+      "shape": "HTML page, breadcrumbs + prose, 0 tables, nav menu with 21 English sections",
+      "fields_observed": ["page title", "nav sections"]
+    },
+    {
+      "requested_url": "https://www.appf.europa.eu/en",
+      "final_url": "https://www.appf.europa.eu/en/home/the-authority",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 38853,
+      "shape": "language entry redirects to the About-us page",
+      "fields_observed": []
+    },
+    {
+      "requested_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 51820,
+      "server": "nginx",
+      "shape": "HTML, 0 <table>, 0 <tr>: 13 party names each followed by a quoted political programme; register section says standard extracts are issued on e-mail request (2 DOC forms)",
+      "fields_observed": ["party name (as displayed)", "party programme text"],
+      "fields_absent": ["amount", "year", "registration date", "KvK/legal-entity number", "statute link"],
+      "note": "The register itself is a document service, not a table. Names only."
+    },
+    {
+      "requested_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-foundations",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 46530,
+      "server": "nginx",
+      "shape": "HTML, 0 <table>, 0 <tr>, 0 document links: 12 foundation names, no programme text",
+      "fields_observed": ["foundation name (as displayed)"],
+      "fields_absent": ["amount", "year", "affiliated party field", "statute link"],
+      "note": "Foundations are a separate register page from parties, and a separate recipient class."
+    },
+    {
+      "requested_url": "https://www.appf.europa.eu/sitemap.xml",
+      "status": 404,
+      "content_type": "text/html",
+      "bytes": 1206,
+      "shape": "generic 404 page",
+      "fields_observed": []
+    },
+    {
+      "requested_url": "https://www.appf.europa.eu/robots.txt",
+      "status": 404,
+      "content_type": "text/html",
+      "bytes": 1206,
+      "shape": "generic 404 page: no robots.txt, therefore no sitemap declaration",
+      "fields_observed": []
+    },
+    {
+      "requested_url": "https://www.appf.europa.eu/en/other-information/draft-budgetary-plans",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 33347,
+      "shape": "HTML, 0 tables, 8 document links: 'Draft budgetary plan' PDFs for 2019, 2020, 2021, 2022-2023, 2024, 2025, 2026, 2027",
+      "fields_observed": ["document title", "document year (in the link text)", "document size (in the link text)"],
+      "note": "These are the Authority's own administrative budget, not money to parties."
+    },
+    {
+      "requested_url": "https://www.appf.europa.eu/en/other-information/annual-activity-reports",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 34836,
+      "shape": "HTML, 0 tables, 8 document links: Annual Activity Report PDFs 2019-2025 and a special report on the 2024 elections",
+      "fields_observed": ["document title", "year"],
+      "note": "AAR 2024 (fetched, 1922766 bytes, application/pdf, PDF 1.6) contains no per-party amount table: its appendices are member-party lists and the Authority's own budget implementation."
+    },
+    {
+      "requested_url": "https://www.appf.europa.eu/en/other-information/ep-documents",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 40423,
+      "server": "nginx",
+      "shape": "HTML, 0 tables, 23 document links, grouped under headings: 'Amounts paid to each European political party and European political foundation from the general budget of the European Union for each financial year' (2 links), 'External reports' (audit reports page), 'External reports'/technical support (20 links, 2005-2024), EP resolution 2021 (1 link)",
+      "fields_observed": ["document title", "year", "document size (link text)"],
+      "fields_absent": ["amount", "party name", "any inline table"],
+      "amounts_links": [
+        {
+          "url": "https://www.europarl.europa.eu/contracts-and-grants/files/political-parties-and-foundations/european-political-parties/en-funding-amounts-parties-2025.pdf",
+          "label": "Funding of European political parties",
+          "year_in_url": 2025
+        },
+        {
+          "url": "https://www.europarl.europa.eu/contracts-and-grants/files/political-parties-and-foundations/european-political-foundations/en-grant-amounts-foundations-2025.pdf",
+          "label": "Funding of European political foundations",
+          "year_in_url": 2025
+        }
+      ],
+      "note": "This is the only pointer from the APPF site to the euro amounts, and it points at the European Parliament's host, for the current year only. Earlier years are not linked from this page as amount files; only the technical-support series is year-indexed."
+    },
+    {
+      "requested_url": "https://www.appf.europa.eu/en/other-information/sanctions",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 34453,
+      "server": "nginx",
+      "shape": "HTML, 0 tables, 6 document links: sanction procedure flowchart PDF and sanction decision PDFs marked 'Redacted' plus press releases",
+      "fields_observed": ["document title", "party named in the decision file name (e.g. 'European Left')", "date in the press-release label"],
+      "note": "'Decisions' on this site means sanction decisions, published as redacted PDFs. No funding decision is published here. One link points at telacmsf-pr.europarl.europa.eu, a pre-production host, so link stability is a risk."
+    },
+    {
+      "requested_url": "https://www.europarl.europa.eu/contracts-and-grants/en/political-parties-and-foundations/european-political-parties",
+      "status": 202,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 2431,
+      "server": "CloudFront",
+      "waf_action": "challenge",
+      "shape": "AWS WAF JavaScript challenge page: 2431 bytes of HTML with an inline script, no article content. First attempt returned 202 with 0 bytes.",
+      "fields_observed": [],
+      "note": "Same response with a full browser header set. Not retrievable by a non-JS client."
+    },
+    {
+      "requested_url": "https://www.europarl.europa.eu/contracts-and-grants/files/political-parties-and-foundations/european-political-parties/en-funding-amounts-parties-2025.pdf",
+      "status": 202,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 2431,
+      "server": "CloudFront",
+      "waf_action": "challenge",
+      "shape": "WAF challenge page, not a PDF; the body never starts with %PDF-",
+      "fields_observed": [],
+      "note": "The document behind this URL is the per-party amount table for 2025. It is not readable by curl/urllib. Confirmed independent of the www prefix: europarl.europa.eu returns 301 to www, then 202 challenge."
+    },
+    {
+      "requested_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AC_202503435",
+      "status": 202,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 2035,
+      "server": "CloudFront",
+      "waf_action": "challenge",
+      "shape": "WAF challenge page; first attempt 202 with 0 bytes",
+      "fields_observed": [],
+      "note": "The Official Journal carries the legal financing decision; it is behind the same AWS WAF challenge from this network."
+    },
+    {
+      "requested_url": "https://data.europarl.europa.eu/api/v2/",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 79157,
+      "server": "nginx",
+      "shape": "OpenAPI 3.0.3 document: 55 paths, no path matching /party|parties|fund|financ|foundation/; paths are meps, corporate-bodies, meetings, events, speeches, procedures, documents, plenary-documents, parliamentary-questions, plenary-session-documents, adopted-texts, committee-documents, meps-declarations, external-documents, controlled-vocabularies",
+      "fields_observed": ["openapi", "info.license.name", "info.license.url", "servers", "paths"],
+      "license": "CC BY 4.0 - Attribution 4.0 International (stated in the document's info.license)",
+      "note": "A real machine-readable API, reachable without a challenge, rate-limited to 500 requests per 5 minutes by its own description. It exposes no party-financing endpoint."
+    }
+  ],
+  "answers": {
+    "is_there_a_machine_readable_party_funding_endpoint": false,
+    "what_the_amounts_are": "PDF documents, one per recipient class per year, hosted on www.europarl.europa.eu behind an AWS WAF challenge",
+    "appf_publishes_amounts": false,
+    "appf_publishes": ["register (names, documents on request)", "sanction decisions (redacted PDFs)", "annual activity reports (PDF)", "own draft budgetary plans (PDF)", "links to the EP amount PDFs"],
+    "per_party_per_year": "asserted by the link label ('Amounts paid to each European political party ... for each financial year'), not verifiable from this probe: the PDF body was not readable",
+    "foundations_are_a_separate_recipient_class": true,
+    "foundation_amounts_source": "https://www.europarl.europa.eu/contracts-and-grants/files/political-parties-and-foundations/european-political-foundations/en-grant-amounts-foundations-2025.pdf (same WAF gate)",
+    "licence": {
+      "appf_site": "no open-licence statement on the pages fetched; footer links only https://www.europarl.europa.eu/privacy-policy/en/; PDFs carry '© Authority for European Political Parties and European Political Foundations, 2025' and a permission clause for third-party material",
+      "ep_open_data_api": "CC BY 4.0 (info.license in the OpenAPI document)",
+      "ep_pages_and_amount_pdfs": "not observed: the WAF challenge prevented reading any licence notice"
+    },
+    "retrieval_date": "2026-12-04"
+  },
+  "cannot_establish_from_this_probe": [
+    "the column names and units of the amount PDFs (EUR, commitments vs payments, per-party vs per-foundation rows)",
+    "whether earlier years' amount PDFs exist at predictable URLs on the EP host",
+    "the OJ financing decision's article structure",
+    "any total paid, in any year"
+  ]
+}

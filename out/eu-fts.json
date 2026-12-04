@@ -1,0 +1,49 @@
+{
+  "source": "European Commission Financial Transparency System",
+  "retrieval_date_utc": "2026-12-04",
+  "response": {
+    "url": "https://ec.europa.eu/budget/financial-transparency-system/download/2024_FTS_dataset_en.csv",
+    "status": 200,
+    "content_type": "text/csv",
+    "bytes": 106848485,
+    "format": "CSV",
+    "encoding": "UTF-8 with BOM",
+    "licence": "CC BY 4.0 Commission default for EU-owned content, subject to exceptions; no separate CSV licence in response",
+    "rows": 106358,
+    "column_count": 39,
+    "columns": [
+      "Year", "Budget", "Reference of the Legal Commitment (LC)", "Reference (Budget)",
+      "Name of beneficiary", "Main registration number of beneficiary", "VAT number of beneficiary",
+      "Not-for-profit organisation (NFPO)", "Non-governmental organisation (NGO)", "Coordinator",
+      "Address", "City", "Postal code", "Beneficiary country", "NUTS2",
+      "Beneficiary’s contracted amount (EUR)", "Beneficiary’s estimated contracted amount (EUR)",
+      "Beneficiary’s estimated consumed amount (EUR)", "Commitment contracted amount (EUR) (A)",
+      "Additional/Reduced amount (EUR) (B)", "Commitment  total amount (EUR) (A+B)",
+      "Commitment consumed amount (EUR)", "Source of (estimated) detailed amount", "Expense type",
+      "Call ID", "Project ID", "Project Acronym", "Subject of grant or contract", "Responsible department",
+      "Budget line number", "Budget line name", "Programme name", "Beneficiary Group Code", "Beneficiary type",
+      "Project start date", "Project end date", "Type of contract*", "Management type", "Benefiting country"
+    ]
+  },
+  "interfaces": {
+    "dashboard": "Qlik iframe in Analyse page",
+    "annual_download_formats": ["CSV", "XLSX"],
+    "first_listed_year": 2007,
+    "last_listed_year": 2025,
+    "documented_public_query_api_found": false
+  },
+  "narrow_query_shape": {
+    "method": "Local filters on downloaded CSV",
+    "filter_columns_in_order": ["Year", "Programme name", "Budget line number", "Beneficiary country", "Subject of grant or contract"],
+    "programme_year_rows": 3066,
+    "plus_line_and_country_rows": 225,
+    "plus_subject_rows": 2,
+    "distinct_legal_commitment_references": 1,
+    "distinct_printed_beneficiary_names": 2,
+    "rows_with_populated_registration_number": 0,
+    "rows_with_populated_vat_number": 0
+  },
+  "scope": "Direct and covered indirect management and the European Development Fund. The Commission says 2025 adds final recipients from decentralised agencies, joint undertakings and other EU institutions. Shared management generally has separate sources.",
+  "declared_public_procurement_exclusion_below_eur": 15000,
+  "year_meaning": "Commitment year"
+}
