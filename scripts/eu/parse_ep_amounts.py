@@ -46,7 +46,9 @@ COUNTRIES = {
     "Malta", "Netherlands", "Poland", "Portugal", "Romania", "Slovakia", "Slovenia", "Spain", "Sweden",
 }
 YEAR = re.compile(r"^((?:19|20)\d{2})(?:/(\d{1,2}))?$")
-AMOUNT = re.compile(r"^\d{1,3}(?:\.\d{3})+$")
+# A final amount can carry footnote asterisks ("305.740**"). Without this the token fails the amount pattern and the
+# row silently loses its published payment, which is how a published 2023 final disappeared from this artifact.
+AMOUNT = re.compile(r"^\d{1,3}(?:\.\d{3})+\*{0,3}$")
 POSTCODE = re.compile(r"^\d{4,5}$")
 WEBSITE = re.compile(r"www\.|\.(?:eu|org|com|net)$", re.I)
 ADDRESS_WORDS = {
@@ -95,7 +97,7 @@ def rows_on_page(blocks: list[dict]) -> list[dict]:
             continue
         amounts = sorted((wx, wt) for wx, wy, wt in words
                          if 478 <= wx < 570 and abs(wy - y0) < 1.2 and AMOUNT.match(wt))
-        rows.append({"y": y0, "year": int(m.group(1)), "amounts": [int(a.replace(".", "")) for _x, a in amounts]})
+        rows.append({"y": y0, "year": int(m.group(1)), "amounts": [int(a.replace(".", "").rstrip("*")) for _x, a in amounts]})
     rows.sort(key=lambda r: r["y"])
     return rows
 
@@ -159,7 +161,7 @@ def text_layer(pdf: Path) -> str:
     return subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
 
 
-def thousands(value: int) -> str:
+def thousands(value: int) -> str:  # noqa: D401 - publisher notation
     """The publisher's notation: 12000000 is written 12.000.000."""
     return f"{value:,}".replace(",", ".")
 

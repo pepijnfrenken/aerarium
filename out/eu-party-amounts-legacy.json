@@ -1,0 +1,1336 @@
+{
+ "schema": "eu-party-amounts-legacy/1",
+ "rows": 89,
+ "blocks": 24,
+ "unnamed_rows": 0,
+ "max_amount_nul": 4,
+ "final_amount_null": 34,
+ "na_final_count": 10,
+ "na_max_count": 0,
+ "dash_printed_null": 8,
+ "anomaly_cells": 0,
+ "text_layer_check": {
+  "maximum_awarded": "85/85",
+  "final_amount": "55/55",
+  "numeric_cells": 140,
+  "matched": 140
+ },
+ "sources": [
+  {
+   "kind": "parties",
+   "source": "legacy_parties_2004_2008.pdf",
+   "sha256": "3b20122b26826c16534ead8e8fbd1e7e8be2533de19a40ffa639a2ea326355a8",
+   "pages_with_rows": 1,
+   "rows": 50,
+   "blocks": 10,
+   "unnamed_rows": 0,
+   "max_amount_nul": 4,
+   "final_amount_null": 14,
+   "na_final_count": 10,
+   "na_max_count": 0,
+   "dash_printed_null": 8,
+   "anomaly_cells": 0,
+   "duplicate_words_removed": 0,
+   "text_layer_check": {
+    "maximum_awarded": "46/46",
+    "final_amount": "36/36",
+    "numeric_cells": 82,
+    "matched": 82,
+    "dash_cells_checked_as_printed_dash": 8
+   },
+   "data": [
+    {
+     "party_or_foundation": "European People's Party",
+     "year": 2004,
+     "maximum_awarded_eur": 1587587,
+     "final_amount_eur": 1051469,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European People's Party",
+     "year": 2005,
+     "maximum_awarded_eur": 2863693,
+     "final_amount_eur": 2398941,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European People's Party",
+     "year": 2006,
+     "maximum_awarded_eur": 2929841,
+     "final_amount_eur": 2914060,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European People's Party",
+     "year": 2007,
+     "maximum_awarded_eur": 3271810,
+     "final_amount_eur": 3156414,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European People's Party",
+     "year": 2008,
+     "maximum_awarded_eur": 3354754,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Party of European Socialists",
+     "year": 2004,
+     "maximum_awarded_eur": 1257000,
+     "final_amount_eur": 1093853,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Party of European Socialists",
+     "year": 2005,
+     "maximum_awarded_eur": 2489175,
+     "final_amount_eur": 2489175,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Party of European Socialists",
+     "year": 2006,
+     "maximum_awarded_eur": 2580000,
+     "final_amount_eur": 2580000,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Party of European Socialists",
+     "year": 2007,
+     "maximum_awarded_eur": 2994603,
+     "final_amount_eur": 2992218,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Party of European Socialists",
+     "year": 2008,
+     "maximum_awarded_eur": 3027647,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Liberal Democrat and Reform Party",
+     "year": 2004,
+     "maximum_awarded_eur": 618896,
+     "final_amount_eur": 462661,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Liberal Democrat and Reform Party",
+     "year": 2005,
+     "maximum_awarded_eur": 894454,
+     "final_amount_eur": 819563,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Liberal Democrat and Reform Party",
+     "year": 2006,
+     "maximum_awarded_eur": 883500,
+     "final_amount_eur": 883500,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Liberal Democrat and Reform Party",
+     "year": 2007,
+     "maximum_awarded_eur": 1133362,
+     "final_amount_eur": 1022344,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Liberal Democrat and Reform Party",
+     "year": 2008,
+     "maximum_awarded_eur": 1115665,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Federation of Green Parties (European Green Party)",
+     "year": 2004,
+     "maximum_awarded_eur": 306000,
+     "final_amount_eur": 171461,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Federation of Green Parties (European Green Party)",
+     "year": 2005,
+     "maximum_awarded_eur": 568261,
+     "final_amount_eur": 568261,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Federation of Green Parties (European Green Party)",
+     "year": 2006,
+     "maximum_awarded_eur": 581000,
+     "final_amount_eur": 581000,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Federation of Green Parties (European Green Party)",
+     "year": 2007,
+     "maximum_awarded_eur": 631750,
+     "final_amount_eur": 631750,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Federation of Green Parties (European Green Party)",
+     "year": 2008,
+     "maximum_awarded_eur": 641534,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Party of the European Left",
+     "year": 2004,
+     "maximum_awarded_eur": 210275,
+     "final_amount_eur": 120895,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Party of the European Left",
+     "year": 2005,
+     "maximum_awarded_eur": 365868,
+     "final_amount_eur": 365868,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Party of the European Left",
+     "year": 2006,
+     "maximum_awarded_eur": 518626,
+     "final_amount_eur": 439019,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Party of the European Left",
+     "year": 2007,
+     "maximum_awarded_eur": 526148,
+     "final_amount_eur": 524251,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Party of the European Left",
+     "year": 2008,
+     "maximum_awarded_eur": 536685,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Democratic Party",
+     "year": 2004,
+     "maximum_awarded_eur": 340425,
+     "final_amount_eur": 69862,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Democratic Party",
+     "year": 2005,
+     "maximum_awarded_eur": 459530,
+     "final_amount_eur": 253933,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Democratic Party",
+     "year": 2006,
+     "maximum_awarded_eur": 514797,
+     "final_amount_eur": 163571,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Democratic Party",
+     "year": 2007,
+     "maximum_awarded_eur": 526148,
+     "final_amount_eur": 152611,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Democratic Party",
+     "year": 2008,
+     "maximum_awarded_eur": 496291,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Alliance for Europe of the Nations",
+     "year": 2004,
+     "maximum_awarded_eur": 161250,
+     "final_amount_eur": 83964,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Alliance for Europe of the Nations",
+     "year": 2005,
+     "maximum_awarded_eur": 450000,
+     "final_amount_eur": 114330,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Alliance for Europe of the Nations",
+     "year": 2006,
+     "maximum_awarded_eur": 450000,
+     "final_amount_eur": 144809,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Alliance for Europe of the Nations",
+     "year": 2007,
+     "maximum_awarded_eur": 300000,
+     "final_amount_eur": 159138,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Alliance for Europe of the Nations",
+     "year": 2008,
+     "maximum_awarded_eur": 300000,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Alliance des Démocrates Indépendants en Europe",
+     "year": 2004,
+     "maximum_awarded_eur": null,
+     "final_amount_eur": null,
+     "page": 1,
+     "maximum_printed_dash": true,
+     "final_printed_dash": true
+    },
+    {
+     "party_or_foundation": "Alliance des Démocrates Indépendants en Europe",
+     "year": 2005,
+     "maximum_awarded_eur": null,
+     "final_amount_eur": null,
+     "page": 1,
+     "maximum_printed_dash": true,
+     "final_printed_dash": true
+    },
+    {
+     "party_or_foundation": "Alliance des Démocrates Indépendants en Europe",
+     "year": 2006,
+     "maximum_awarded_eur": 328125,
+     "final_amount_eur": 170064,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Alliance des Démocrates Indépendants en Europe",
+     "year": 2007,
+     "maximum_awarded_eur": 356250,
+     "final_amount_eur": 239410,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Alliance des Démocrates Indépendants en Europe",
+     "year": 2008,
+     "maximum_awarded_eur": 413990,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Free Alliance",
+     "year": 2004,
+     "maximum_awarded_eur": 165724,
+     "final_amount_eur": 163222,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Free Alliance",
+     "year": 2005,
+     "maximum_awarded_eur": 217906,
+     "final_amount_eur": 217906,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Free Alliance",
+     "year": 2006,
+     "maximum_awarded_eur": 222627,
+     "final_amount_eur": 220914,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Free Alliance",
+     "year": 2007,
+     "maximum_awarded_eur": 222541,
+     "final_amount_eur": 215198,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Free Alliance",
+     "year": 2008,
+     "maximum_awarded_eur": 226600,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "EUDemocrats",
+     "year": 2004,
+     "maximum_awarded_eur": null,
+     "final_amount_eur": null,
+     "page": 1,
+     "maximum_printed_dash": true,
+     "final_printed_dash": true
+    },
+    {
+     "party_or_foundation": "EUDemocrats",
+     "year": 2005,
+     "maximum_awarded_eur": null,
+     "final_amount_eur": null,
+     "page": 1,
+     "maximum_printed_dash": true,
+     "final_printed_dash": true
+    },
+    {
+     "party_or_foundation": "EUDemocrats",
+     "year": 2006,
+     "maximum_awarded_eur": 219825,
+     "final_amount_eur": 29670,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "EUDemocrats",
+     "year": 2007,
+     "maximum_awarded_eur": 234000,
+     "final_amount_eur": 226280,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "EUDemocrats",
+     "year": 2008,
+     "maximum_awarded_eur": 226700,
+     "final_amount_eur": null,
+     "page": 1
+    }
+   ],
+   "row_offset": 0
+  },
+  {
+   "kind": "foundations",
+   "source": "legacy_foundations_2011.pdf",
+   "sha256": "2106d30d3260ff92e9d22a3655db874388b42c019c2a905044c81d0f9c266a27",
+   "pages_with_rows": 1,
+   "rows": 39,
+   "blocks": 14,
+   "unnamed_rows": 0,
+   "max_amount_nul": 0,
+   "final_amount_null": 20,
+   "na_final_count": 0,
+   "na_max_count": 0,
+   "dash_printed_null": 0,
+   "anomaly_cells": 0,
+   "duplicate_words_removed": 0,
+   "text_layer_check": {
+    "maximum_awarded": "39/39",
+    "final_amount": "19/19",
+    "numeric_cells": 58,
+    "matched": 58,
+    "dash_cells_checked_as_printed_dash": 0
+   },
+   "data": [
+    {
+     "party_or_foundation": "Center Maurits Coppieters",
+     "year": 2008,
+     "maximum_awarded_eur": 106608,
+     "final_amount_eur": 106608,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Center Maurits Coppieters",
+     "year": 2009,
+     "maximum_awarded_eur": 147929,
+     "final_amount_eur": 146575,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Center Maurits Coppieters",
+     "year": 2010,
+     "maximum_awarded_eur": 212544,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Center Maurits Coppieters",
+     "year": 2011,
+     "maximum_awarded_eur": 252450,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Centre for European Studies",
+     "year": 2008,
+     "maximum_awarded_eur": 1500208,
+     "final_amount_eur": 1344892,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Centre for European Studies",
+     "year": 2009,
+     "maximum_awarded_eur": 2294292,
+     "final_amount_eur": 2276467,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Centre for European Studies",
+     "year": 2010,
+     "maximum_awarded_eur": 3288663,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Centre for European Studies",
+     "year": 2011,
+     "maximum_awarded_eur": 4075836,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Christian Political Foundation",
+     "year": 2011,
+     "maximum_awarded_eur": 150000,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Foundation for Freedom",
+     "year": 2011,
+     "maximum_awarded_eur": 244217,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Europa Osservatorio Sulle Politiche Dell'unione",
+     "year": 2008,
+     "maximum_awarded_eur": 232900,
+     "final_amount_eur": 232900,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Europa Osservatorio Sulle Politiche Dell'unione",
+     "year": 2009,
+     "maximum_awarded_eur": 322150,
+     "final_amount_eur": 0,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Liberal Forum",
+     "year": 2008,
+     "maximum_awarded_eur": 233750,
+     "final_amount_eur": 172187,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Liberal Forum",
+     "year": 2009,
+     "maximum_awarded_eur": 725200,
+     "final_amount_eur": 609356,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Liberal Forum",
+     "year": 2010,
+     "maximum_awarded_eur": 818438,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "European Liberal Forum",
+     "year": 2011,
+     "maximum_awarded_eur": 942819,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Fondation Politique Europeenne Pour La Democratie",
+     "year": 2008,
+     "maximum_awarded_eur": 190746,
+     "final_amount_eur": 120501,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Foundation for EU Democracy",
+     "year": 2008,
+     "maximum_awarded_eur": 103530,
+     "final_amount_eur": 69692,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Foundation for EU Democracy",
+     "year": 2009,
+     "maximum_awarded_eur": 153170,
+     "final_amount_eur": 153170,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Foundation for EU Democracy",
+     "year": 2010,
+     "maximum_awarded_eur": 152008,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Foundation for European Progressive Studies",
+     "year": 2008,
+     "maximum_awarded_eur": 1208700,
+     "final_amount_eur": 1208436,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Foundation for European Progressive Studies",
+     "year": 2009,
+     "maximum_awarded_eur": 1950000,
+     "final_amount_eur": 1946131,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Foundation for European Progressive Studies",
+     "year": 2010,
+     "maximum_awarded_eur": 2150000,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Foundation for European Progressive Studies",
+     "year": 2011,
+     "maximum_awarded_eur": 2714798,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Green European Foundation",
+     "year": 2008,
+     "maximum_awarded_eur": 302678,
+     "final_amount_eur": 270836,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Green European Foundation",
+     "year": 2009,
+     "maximum_awarded_eur": 414895,
+     "final_amount_eur": 405056,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Green European Foundation",
+     "year": 2010,
+     "maximum_awarded_eur": 684419,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Green European Foundation",
+     "year": 2011,
+     "maximum_awarded_eur": 850767,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Institute of European Democrats",
+     "year": 2008,
+     "maximum_awarded_eur": 233110,
+     "final_amount_eur": 101108,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Institute of European Democrats",
+     "year": 2009,
+     "maximum_awarded_eur": 317500,
+     "final_amount_eur": 111710,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Institute of European Democrats",
+     "year": 2010,
+     "maximum_awarded_eur": 337585,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Institute of European Democrats",
+     "year": 2011,
+     "maximum_awarded_eur": 392156,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "New Direction - Foundation for European Reform",
+     "year": 2010,
+     "maximum_awarded_eur": 659651,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "New Direction - Foundation for European Reform",
+     "year": 2011,
+     "maximum_awarded_eur": 747210,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Organisation for European Interstate Cooperation",
+     "year": 2011,
+     "maximum_awarded_eur": 170248,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Transform Europe",
+     "year": 2008,
+     "maximum_awarded_eur": 156400,
+     "final_amount_eur": 147090,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Transform Europe",
+     "year": 2009,
+     "maximum_awarded_eur": 362575,
+     "final_amount_eur": 362575,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Transform Europe",
+     "year": 2010,
+     "maximum_awarded_eur": 475542,
+     "final_amount_eur": null,
+     "page": 1
+    },
+    {
+     "party_or_foundation": "Transform Europe",
+     "year": 2011,
+     "maximum_awarded_eur": 554889,
+     "final_amount_eur": null,
+     "page": 1
+    }
+   ],
+   "row_offset": 50
+  }
+ ],
+ "data": [
+  {
+   "party_or_foundation": "European People's Party",
+   "year": 2004,
+   "maximum_awarded_eur": 1587587,
+   "final_amount_eur": 1051469,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European People's Party",
+   "year": 2005,
+   "maximum_awarded_eur": 2863693,
+   "final_amount_eur": 2398941,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European People's Party",
+   "year": 2006,
+   "maximum_awarded_eur": 2929841,
+   "final_amount_eur": 2914060,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European People's Party",
+   "year": 2007,
+   "maximum_awarded_eur": 3271810,
+   "final_amount_eur": 3156414,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European People's Party",
+   "year": 2008,
+   "maximum_awarded_eur": 3354754,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2004,
+   "maximum_awarded_eur": 1257000,
+   "final_amount_eur": 1093853,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2005,
+   "maximum_awarded_eur": 2489175,
+   "final_amount_eur": 2489175,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2006,
+   "maximum_awarded_eur": 2580000,
+   "final_amount_eur": 2580000,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2007,
+   "maximum_awarded_eur": 2994603,
+   "final_amount_eur": 2992218,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2008,
+   "maximum_awarded_eur": 3027647,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Liberal Democrat and Reform Party",
+   "year": 2004,
+   "maximum_awarded_eur": 618896,
+   "final_amount_eur": 462661,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Liberal Democrat and Reform Party",
+   "year": 2005,
+   "maximum_awarded_eur": 894454,
+   "final_amount_eur": 819563,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Liberal Democrat and Reform Party",
+   "year": 2006,
+   "maximum_awarded_eur": 883500,
+   "final_amount_eur": 883500,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Liberal Democrat and Reform Party",
+   "year": 2007,
+   "maximum_awarded_eur": 1133362,
+   "final_amount_eur": 1022344,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Liberal Democrat and Reform Party",
+   "year": 2008,
+   "maximum_awarded_eur": 1115665,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Federation of Green Parties (European Green Party)",
+   "year": 2004,
+   "maximum_awarded_eur": 306000,
+   "final_amount_eur": 171461,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Federation of Green Parties (European Green Party)",
+   "year": 2005,
+   "maximum_awarded_eur": 568261,
+   "final_amount_eur": 568261,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Federation of Green Parties (European Green Party)",
+   "year": 2006,
+   "maximum_awarded_eur": 581000,
+   "final_amount_eur": 581000,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Federation of Green Parties (European Green Party)",
+   "year": 2007,
+   "maximum_awarded_eur": 631750,
+   "final_amount_eur": 631750,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Federation of Green Parties (European Green Party)",
+   "year": 2008,
+   "maximum_awarded_eur": 641534,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2004,
+   "maximum_awarded_eur": 210275,
+   "final_amount_eur": 120895,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2005,
+   "maximum_awarded_eur": 365868,
+   "final_amount_eur": 365868,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2006,
+   "maximum_awarded_eur": 518626,
+   "final_amount_eur": 439019,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2007,
+   "maximum_awarded_eur": 526148,
+   "final_amount_eur": 524251,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2008,
+   "maximum_awarded_eur": 536685,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2004,
+   "maximum_awarded_eur": 340425,
+   "final_amount_eur": 69862,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2005,
+   "maximum_awarded_eur": 459530,
+   "final_amount_eur": 253933,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2006,
+   "maximum_awarded_eur": 514797,
+   "final_amount_eur": 163571,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2007,
+   "maximum_awarded_eur": 526148,
+   "final_amount_eur": 152611,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2008,
+   "maximum_awarded_eur": 496291,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance for Europe of the Nations",
+   "year": 2004,
+   "maximum_awarded_eur": 161250,
+   "final_amount_eur": 83964,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance for Europe of the Nations",
+   "year": 2005,
+   "maximum_awarded_eur": 450000,
+   "final_amount_eur": 114330,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance for Europe of the Nations",
+   "year": 2006,
+   "maximum_awarded_eur": 450000,
+   "final_amount_eur": 144809,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance for Europe of the Nations",
+   "year": 2007,
+   "maximum_awarded_eur": 300000,
+   "final_amount_eur": 159138,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance for Europe of the Nations",
+   "year": 2008,
+   "maximum_awarded_eur": 300000,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance des Démocrates Indépendants en Europe",
+   "year": 2004,
+   "maximum_awarded_eur": null,
+   "final_amount_eur": null,
+   "page": 1,
+   "maximum_printed_dash": true,
+   "final_printed_dash": true
+  },
+  {
+   "party_or_foundation": "Alliance des Démocrates Indépendants en Europe",
+   "year": 2005,
+   "maximum_awarded_eur": null,
+   "final_amount_eur": null,
+   "page": 1,
+   "maximum_printed_dash": true,
+   "final_printed_dash": true
+  },
+  {
+   "party_or_foundation": "Alliance des Démocrates Indépendants en Europe",
+   "year": 2006,
+   "maximum_awarded_eur": 328125,
+   "final_amount_eur": 170064,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance des Démocrates Indépendants en Europe",
+   "year": 2007,
+   "maximum_awarded_eur": 356250,
+   "final_amount_eur": 239410,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance des Démocrates Indépendants en Europe",
+   "year": 2008,
+   "maximum_awarded_eur": 413990,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Free Alliance",
+   "year": 2004,
+   "maximum_awarded_eur": 165724,
+   "final_amount_eur": 163222,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Free Alliance",
+   "year": 2005,
+   "maximum_awarded_eur": 217906,
+   "final_amount_eur": 217906,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Free Alliance",
+   "year": 2006,
+   "maximum_awarded_eur": 222627,
+   "final_amount_eur": 220914,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Free Alliance",
+   "year": 2007,
+   "maximum_awarded_eur": 222541,
+   "final_amount_eur": 215198,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Free Alliance",
+   "year": 2008,
+   "maximum_awarded_eur": 226600,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "EUDemocrats",
+   "year": 2004,
+   "maximum_awarded_eur": null,
+   "final_amount_eur": null,
+   "page": 1,
+   "maximum_printed_dash": true,
+   "final_printed_dash": true
+  },
+  {
+   "party_or_foundation": "EUDemocrats",
+   "year": 2005,
+   "maximum_awarded_eur": null,
+   "final_amount_eur": null,
+   "page": 1,
+   "maximum_printed_dash": true,
+   "final_printed_dash": true
+  },
+  {
+   "party_or_foundation": "EUDemocrats",
+   "year": 2006,
+   "maximum_awarded_eur": 219825,
+   "final_amount_eur": 29670,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "EUDemocrats",
+   "year": 2007,
+   "maximum_awarded_eur": 234000,
+   "final_amount_eur": 226280,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "EUDemocrats",
+   "year": 2008,
+   "maximum_awarded_eur": 226700,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Center Maurits Coppieters",
+   "year": 2008,
+   "maximum_awarded_eur": 106608,
+   "final_amount_eur": 106608,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Center Maurits Coppieters",
+   "year": 2009,
+   "maximum_awarded_eur": 147929,
+   "final_amount_eur": 146575,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Center Maurits Coppieters",
+   "year": 2010,
+   "maximum_awarded_eur": 212544,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Center Maurits Coppieters",
+   "year": 2011,
+   "maximum_awarded_eur": 252450,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Centre for European Studies",
+   "year": 2008,
+   "maximum_awarded_eur": 1500208,
+   "final_amount_eur": 1344892,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Centre for European Studies",
+   "year": 2009,
+   "maximum_awarded_eur": 2294292,
+   "final_amount_eur": 2276467,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Centre for European Studies",
+   "year": 2010,
+   "maximum_awarded_eur": 3288663,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Centre for European Studies",
+   "year": 2011,
+   "maximum_awarded_eur": 4075836,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Christian Political Foundation",
+   "year": 2011,
+   "maximum_awarded_eur": 150000,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Foundation for Freedom",
+   "year": 2011,
+   "maximum_awarded_eur": 244217,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Europa Osservatorio Sulle Politiche Dell'unione",
+   "year": 2008,
+   "maximum_awarded_eur": 232900,
+   "final_amount_eur": 232900,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Europa Osservatorio Sulle Politiche Dell'unione",
+   "year": 2009,
+   "maximum_awarded_eur": 322150,
+   "final_amount_eur": 0,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Liberal Forum",
+   "year": 2008,
+   "maximum_awarded_eur": 233750,
+   "final_amount_eur": 172187,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Liberal Forum",
+   "year": 2009,
+   "maximum_awarded_eur": 725200,
+   "final_amount_eur": 609356,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Liberal Forum",
+   "year": 2010,
+   "maximum_awarded_eur": 818438,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Liberal Forum",
+   "year": 2011,
+   "maximum_awarded_eur": 942819,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Fondation Politique Europeenne Pour La Democratie",
+   "year": 2008,
+   "maximum_awarded_eur": 190746,
+   "final_amount_eur": 120501,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Foundation for EU Democracy",
+   "year": 2008,
+   "maximum_awarded_eur": 103530,
+   "final_amount_eur": 69692,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Foundation for EU Democracy",
+   "year": 2009,
+   "maximum_awarded_eur": 153170,
+   "final_amount_eur": 153170,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Foundation for EU Democracy",
+   "year": 2010,
+   "maximum_awarded_eur": 152008,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Foundation for European Progressive Studies",
+   "year": 2008,
+   "maximum_awarded_eur": 1208700,
+   "final_amount_eur": 1208436,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Foundation for European Progressive Studies",
+   "year": 2009,
+   "maximum_awarded_eur": 1950000,
+   "final_amount_eur": 1946131,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Foundation for European Progressive Studies",
+   "year": 2010,
+   "maximum_awarded_eur": 2150000,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Foundation for European Progressive Studies",
+   "year": 2011,
+   "maximum_awarded_eur": 2714798,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Green European Foundation",
+   "year": 2008,
+   "maximum_awarded_eur": 302678,
+   "final_amount_eur": 270836,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Green European Foundation",
+   "year": 2009,
+   "maximum_awarded_eur": 414895,
+   "final_amount_eur": 405056,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Green European Foundation",
+   "year": 2010,
+   "maximum_awarded_eur": 684419,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Green European Foundation",
+   "year": 2011,
+   "maximum_awarded_eur": 850767,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Institute of European Democrats",
+   "year": 2008,
+   "maximum_awarded_eur": 233110,
+   "final_amount_eur": 101108,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Institute of European Democrats",
+   "year": 2009,
+   "maximum_awarded_eur": 317500,
+   "final_amount_eur": 111710,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Institute of European Democrats",
+   "year": 2010,
+   "maximum_awarded_eur": 337585,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Institute of European Democrats",
+   "year": 2011,
+   "maximum_awarded_eur": 392156,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "New Direction - Foundation for European Reform",
+   "year": 2010,
+   "maximum_awarded_eur": 659651,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "New Direction - Foundation for European Reform",
+   "year": 2011,
+   "maximum_awarded_eur": 747210,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Organisation for European Interstate Cooperation",
+   "year": 2011,
+   "maximum_awarded_eur": 170248,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Transform Europe",
+   "year": 2008,
+   "maximum_awarded_eur": 156400,
+   "final_amount_eur": 147090,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Transform Europe",
+   "year": 2009,
+   "maximum_awarded_eur": 362575,
+   "final_amount_eur": 362575,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Transform Europe",
+   "year": 2010,
+   "maximum_awarded_eur": 475542,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Transform Europe",
+   "year": 2011,
+   "maximum_awarded_eur": 554889,
+   "final_amount_eur": null,
+   "page": 1
+  }
+ ]
+}

@@ -2,7 +2,7 @@
  "kind": "parties",
  "text_layer_check": {
   "maximum_awarded": "236/236",
-  "final_amount": "202/202"
+  "final_amount": "207/207"
  },
  "source": "parties_2025.pdf",
  "sha256": "8cb7e9edd2253ecd8e6c1df38532e3cc476ac829e321ae60e8388eccd3a6c5d3",
@@ -10,7 +10,7 @@
  "blocks": 19,
  "unnamed_rows": 0,
  "max_amount_nul": 0,
- "final_amount_null": 34,
+ "final_amount_null": 29,
  "data": [
   {
    "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
@@ -149,7 +149,7 @@
    "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
    "year": 2023,
    "maximum_awarded_eur": 5199394,
-   "final_amount_eur": null,
+   "final_amount_eur": 4121409,
    "page": 1
   },
   {
@@ -268,7 +268,7 @@
    "party_or_foundation": "European Christian Political Movement",
    "year": 2023,
    "maximum_awarded_eur": 738788,
-   "final_amount_eur": null,
+   "final_amount_eur": 440811,
    "page": 1
   },
   {
@@ -534,7 +534,7 @@
    "party_or_foundation": "European Democratic Party",
    "year": 2023,
    "maximum_awarded_eur": 1219000,
-   "final_amount_eur": null,
+   "final_amount_eur": 305740,
    "page": 2
   },
   {
@@ -842,7 +842,7 @@
    "party_or_foundation": "European Green Party",
    "year": 2023,
    "maximum_awarded_eur": 4462000,
-   "final_amount_eur": null,
+   "final_amount_eur": 2554993,
    "page": 2
   },
   {
@@ -1311,7 +1311,7 @@
    "party_or_foundation": "Party of the European Left",
    "year": 2023,
    "maximum_awarded_eur": 1876500,
-   "final_amount_eur": null,
+   "final_amount_eur": 744509,
    "page": 3
   },
   {
