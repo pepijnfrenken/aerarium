@@ -23,3 +23,6 @@ data/cache/
 # Local unrestricted / fetched corpus artifacts (never committed)
 out/gifts_donors.csv
 corpus/
+
+# raw probe responses for the EU layer; samples stay local, only the shape summary is committed
+.eu-probe/
