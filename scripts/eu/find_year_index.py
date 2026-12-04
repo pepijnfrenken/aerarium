@@ -3,6 +3,7 @@
 
 import argparse
 import concurrent.futures
+import gzip
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -33,16 +34,30 @@ class Links(HTMLParser):
             self.hrefs.extend(value for key, value in attrs if key == 'href' and value)
 
 
+def extract_links(record, body):
+    if record['status'] != 200 or 'html' not in record['content_type'] or record.get('error'):
+        return record
+    contents = body.read_bytes()
+    if contents.startswith(b'\x1f\x8b'):
+        contents = gzip.decompress(contents)
+    links = Links()
+    links.feed(contents.decode('utf-8', errors='replace'))
+    urls = {urljoin(record['original'], href) for href in links.hrefs}
+    record['pdf_links'] = sorted(u for u in urls if urlsplit(u).path.lower().endswith('.pdf'))
+    record['navigation_links'] = sorted(u for u in urls if urlsplit(u).path.lower().startswith(SECTION))
+    return record
+
+
 def replay(row):
     _, timestamp, original, _, _, digest, _ = row
     url = f'https://web.archive.org/web/{timestamp}id_/{original}'
     prefix = RAW / f'eu5-replay-{timestamp}-{digest}'
+    body = prefix.with_suffix('.body')
     meta = prefix.with_suffix('.json')
     if meta.exists():
         previous = json.loads(meta.read_text())
         if previous['status']:
-            return previous
-    body = prefix.with_suffix('.body')
+            return extract_links(previous, body)
     result = subprocess.run([
         'curl', '-sS', '--max-time', '12', '-D', str(prefix.with_suffix('.headers')),
         '-o', str(body), '-w', '%{http_code}\t%{content_type}\t%{size_download}', url,
@@ -53,12 +68,7 @@ def replay(row):
                   pdf_links=None, navigation_links=None)
     if result.returncode:
         record['error'] = result.stderr.strip()
-    if record['status'] == 200 and 'html' in content_type and not result.returncode:
-        links = Links()
-        links.feed(body.read_text(errors='replace'))
-        urls = set(urljoin(original, href) for href in links.hrefs)
-        record['pdf_links'] = sorted(u for u in urls if urlsplit(u).path.lower().endswith('.pdf'))
-        record['navigation_links'] = sorted(u for u in urls if urlsplit(u).path.lower().startswith(SECTION))
+    extract_links(record, body)
     meta.write_text(json.dumps(record, ensure_ascii=False) + '\n')
     return record
 
@@ -195,7 +205,7 @@ def main():
     else:
         for f in sorted(RAW.glob('eu5-replay-*.json')):
             key = f.stem.rsplit('-', 1)[-1]
-            result = json.loads(f.read_text())
+            result = extract_links(json.loads(f.read_text()), f.with_suffix('.body'))
             if key not in indexed or result['pdf_links'] is not None:
                 indexed[key] = result
     print(json.dumps({

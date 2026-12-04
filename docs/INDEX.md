@@ -47,6 +47,7 @@ documents they correct, not in a changelog.
 | 014 | `PROBE-014-eu-audit-what-the-eca-publishes.md` | The Court of Auditors attaches assurance to MFF spending areas and names programmes in prose; nothing machine-readable attaches a finding to a budget line. |
 | 015 | `PROBE-015-eu-party-amounts-are-a-pdf.md` | The party money is a WAF-gated PDF whose rows sit 0.11 points apart: 235 party-years and 195 foundation-years parsed, EUR 44.36 m to 11 parties and EUR 23.66 m to 10 foundations in 2025. |
 | 016 | `PROBE-016-eu-fts-2024-export.md` | The Financial Transparency System export read whole: 106.358 records, 28.788 commitments, 424 budget lines, and no European party or foundation among the beneficiaries. |
+| 017 | `PROBE-017-eu-earlier-years-where-they-exist.md` | Earlier editions do exist at real URLs: 15 edition years 2011-2025 verified as PDFs, rows starting 2004 for parties and late 2008 for foundations, every link traceable to a Wayback capture or a Parliament page. |
 
 **Numbering gaps are real, not typos.** `PROBE-002` and `PROBE-003` do not exist — they were never written, and
 the numbers were not reused. A gap in a series that is not announced reads as a lost document, so it is announced
