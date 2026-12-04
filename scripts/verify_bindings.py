@@ -1827,13 +1827,22 @@ bind("FINDING-010 cumulative party payments", f10, r"Cumulative payments: \*\*â‚
 # The two structural claims: no payment after 2022 for parties, after 2023 for foundations, and every amount
 # the parser emitted is also in the document's own text layer.
 checked += 1
+# The first version of this check asserted 2022 for parties and passed, because the artifact and the check shared one
+# error: footnoted final amounts ("305.740**") failed the amount pattern and were dropped. The check now fixes the year
+# AND the shape of the edge, so a silently thinner 2023 cannot pass as a complete one.
 _party_final_years = {r["year"] for r in eup["data"] if r["final_amount_eur"] is not None}
 _found_final_years = {r["year"] for r in euf["data"] if r["final_amount_eur"] is not None}
-if max(_party_final_years) == 2022 and max(_found_final_years) == 2023:
-    print(f"PASS  FINDING-010 last paid year: parties {max(_party_final_years)}, foundations {max(_found_final_years)}")
-else:
-    fails.append(f"FINDING-010 last paid year moved: {max(_party_final_years)} / {max(_found_final_years)}")
-    print("FAIL  FINDING-010 last paid year moved")
+_party_2023_paid = [r for r in eup["data"] if r["year"] == 2023 and r["final_amount_eur"] is not None]
+_party_2023_rows = [r for r in eup["data"] if r["year"] == 2023]
+_ok_edge = (max(_party_final_years) == 2023 and max(_found_final_years) == 2023
+            and len(_party_2023_paid) == 5 and len(_party_2023_rows) == 10)
+print(f"{'PASS' if _ok_edge else 'FAIL'}  FINDING-010 edge: last paid year parties {max(_party_final_years)}, "
+      f"foundations {max(_found_final_years)}; 2023 parties paid {len(_party_2023_paid)} of {len(_party_2023_rows)}")
+if not _ok_edge:
+    fails.append("FINDING-010 edge moved")
+
+bind("FINDING-010 cumulative party payments", f10, r"Cumulative payments: \*\*â‚¬(\d+) m\*\*", p_all_fin / 1e6, tol=0.51)
+bind_en("FINDING-010 2023 party payments", f10, r"\| 2023 \| [\d,]+ \| ([\d,]+) \|", 8167462, tol=0.51)
 
 for art, label in ((eup, "parties"), (euf, "foundations")):
     checked += 1

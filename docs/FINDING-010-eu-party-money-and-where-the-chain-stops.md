@@ -1,11 +1,17 @@
 # FINDING-010 — what Europe pays its parties, and where the chain stops
 
+**Correction, first.** This finding said the last year with a published party payment was 2022. That was wrong, and the
+document corrected it: the 2025 edition prints a final amount for five of the ten 2023 party rows, and the parser was
+dropping them because a footnoted cell reads `305.740**` and failed the amount pattern. The figures below are recomputed
+from the corrected artifact. What survives is narrower: **2024 and 2025 carry no payment at all**, and 2023 is published
+for half the parties.
+
 The European Parliament publishes, per year, the maximum amount awarded to each European political party and each
 European political foundation, and — for older years — the final amount it actually paid. Both classes together received
 at most **€45.4 m** and **€23.7 m** in 2025. Neither is a payment: the 2025 column carries a ceiling and no final amount.
 
 That distinction is the finding. This layer follows the money to a ceiling in the current year and to a payment only in
-older years, and the line between the two sits at 2023 for parties and 2024 for foundations.
+older years, and the line between the two sits at 2024 for both classes.
 
 ## What the document carries
 
@@ -15,11 +21,11 @@ only from a browser session that has passed the host's challenge. The party file
 
 | class | rows | entities | years | ceiling published | payment published |
 |---|---:|---:|---|---|---|
-| parties | 236 | 19 | 2004–2025 | 236 of 236 | 202 of 236, through 2022 |
+| parties | 236 | 19 | 2004–2025 | 236 of 236 | 207 of 236, through 2023 |
 | foundations | 195 | 15 | 2008–2025 | 195 of 195 | 173 of 195, through 2023 |
 
 Every amount in the artifact is also found, in the publisher's own notation, in the document's text layer: 236 of 236,
-202 of 202, 195 of 195, 173 of 173. A reader who distrusts the parse can check any row against the PDF by eye.
+207 of 207, 195 of 195, 173 of 173. A reader who distrusts the parse can check any row against the PDF by eye.
 
 ## The series, at the edge
 
@@ -30,12 +36,15 @@ Ceiling and payment, by year, in euros:
 | 2018 | 30,244,435 | 28,149,801 | 19,084,628 | 17,201,650 |
 | 2019 | 47,295,218 | 45,354,051 | 19,700,000 | 18,771,920 |
 | 2022 | 43,921,638 | 34,357,107 | 22,895,929 | 19,929,189 |
-| 2023 | 43,623,105 | not published | 22,920,591 | 21,533,733 |
+| 2023 | 43,623,105 | 8,167,462 | 22,920,591 | 21,533,733 |
 | 2024 | 48,817,680 | not published | 23,843,021 | not published |
 | 2025 | 45,351,695 | not published | 23,662,163 | not published |
 
+The 2023 party figure is five rows, not ten: the other five print a ceiling with nothing in the payment column. The
+foundation file publishes all ten.
+
 Cumulative ceilings across the whole file: **€583 m** to parties over 22 years, **€296 m** to foundations over 18.
-Cumulative payments: **€394 m** and **€222 m**.
+Cumulative payments: **€402 m** and **€222 m**.
 
 ## Two places the series does not explain itself
 
@@ -53,6 +62,9 @@ Two rows in the party file carry a ceiling and no payment at all: Alliance for D
 European Alliance for Freedom in 2017. The document does not say why. Both are reported as ceilings with no realisation
 published, not as zero payments, because absence in a register is not absence of a payment.
 
+A printed `0` is not an empty cell, and this file contains both: European Free Alliance's 2023 payment prints as `0`,
+which is a published zero, while the five blank 2023 party rows are not published at all.
+
 ## Where the chain grades
 
 | rung | what it is here | grade |
@@ -61,12 +73,12 @@ published, not as zero payments, because absence in a register is not absence of
 | 2 | the appropriating decision per party per year | not published in machine-readable form |
 | 3 | the ceiling: maximum amount awarded | **reached for all 22 years** |
 | 4 | the recipient: the party or foundation, named | **reached, 19 parties and 15 foundations** |
-| 5 | the realisation: final amount paid | **reached through 2022 for parties, 2023 for foundations** |
+| 5 | the realisation: final amount paid | **through 2022 for every party row, through 2023 for foundations and for 5 of 10 party rows** |
 | 6 | a Court of Auditors finding on the line | prose only, see `PROBE-014` |
 
-So a euro to a European party currently grades at **rung 5 for 2022 and earlier, rung 3 for 2023 and later**. The chain
-did not break through error; it broke because the Parliament publishes a ceiling before it publishes a payment, and the
-lag is two to three years.
+So a euro to a European party grades at **rung 5 through 2022, partly at rung 5 in 2023, and rung 3 for 2024 and 2025**.
+The chain did not break through error; it broke because the Parliament publishes a ceiling before it publishes a payment,
+and the lag is one to two years.
 
 ## What this does not say
 

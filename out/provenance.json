@@ -159,6 +159,12 @@
    "file": "PROBE-017-eu-earlier-years-where-they-exist.md",
    "claim": "Earlier editions do exist at real URLs: 15 edition years 2011-2025 verified as PDFs, rows starting 2004 for parties and late 2008 for foundations, every link traceable to a Wayback capture or a Parliament page.",
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-017-eu-earlier-years-where-they-exist.md"
+  },
+  {
+   "ref": "018",
+   "file": "PROBE-018-eu-legacy-editions-parse.md",
+   "claim": "The older editions read: 89 rows from 2004-2008 parties and the 2011 foundations with every numeric cell found in the text layer, a printed dash and an N/A both null and counted apart.",
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-018-eu-legacy-editions-parse.md"
   }
  ],
  "artifacts": [
@@ -228,8 +234,13 @@
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-foundations.json"
   },
   {
+   "name": "eu-party-amounts-legacy.json",
+   "bytes": 32739,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-legacy.json"
+  },
+  {
    "name": "eu-party-amounts-parties.json",
-   "bytes": 42201,
+   "bytes": 42213,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-parties.json"
   },
   {

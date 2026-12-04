@@ -119,6 +119,8 @@ PIPELINE: list[dict] = [
      "note": "European Court of Auditors report index shape; network only"},
     {"step": "scripts/eu/fetch_budget.py", "writes": ["eu-budget.json"], "reads": [],
      "note": "Commission budget chain: what is machine-readable per rung; network only"},
+    {"step": "scripts/eu/parse_ep_legacy.py", "writes": ["eu-party-amounts-legacy.json"], "reads": [],
+     "note": "the 2004-2019 editions: their own layout, spaces as thousands separators, dash and N/A as null"},
     {"step": "scripts/eu/parse_ep_amounts.py",
      "writes": ["eu-party-amounts-parties.json", "eu-party-amounts-foundations.json"], "reads": [],
      "note": "reads the Parliament's two amount PDFs from .eu-probe/ (not tracked) and emits one row per party-year"},

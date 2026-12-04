@@ -191,7 +191,7 @@ bash scripts/fetch_tk2025.sh
 .venv/bin/python scripts/build_manifest.py      # writes docs/MANIFEST.md, incl. the rebuild order
 .venv/bin/python scripts/check_page_renders.py  # executes the page's script under node
 .venv/bin/python scripts/verify_bindings.py     # prints its own verdict line; the current run reports
-                                                 # "249 checks: 18 through the prose-figure parser", the rest
+                                                 # "251 checks: 20 through the prose-figure parser", the rest
                                                  # comparing an artifact, a document or the rendered page
                                                  # --canary proves the checker can fail
 ```
@@ -236,7 +236,7 @@ seven-digit integer: a reader should never have to divide by a thousand to under
 - A balance is not a floor, and a percentage whose numerator and denominator cover different periods is not a share.
 - No motive is inferred. The registers record transactions; where a reason is documented, it is quoted and attributed.
 - **The gate prints its own count.** `scripts/verify_bindings.py` ends with a verdict line that begins
-  **`249 checks: 18 through the prose-figure parser`**; the rest compare an artifact, a document or the rendered
+  **`251 checks: 20 through the prose-figure parser`**; the rest compare an artifact, a document or the rendered
   page against the thing it describes. The count is read off that line rather than maintained here, so it cannot
   drift from the gate unnoticed: adding or removing a check changes the line, not this sentence. Saying "237 bound
   figures" would overstate what the gate reads, which is the defect the gate exists to catch: every figure the
