@@ -1,0 +1,1657 @@
+{
+ "kind": "parties",
+ "source": "parties_2025.pdf",
+ "sha256": "8cb7e9edd2253ecd8e6c1df38532e3cc476ac829e321ae60e8388eccd3a6c5d3",
+ "rows": 235,
+ "blocks": 18,
+ "unnamed_rows": 0,
+ "max_amount_nul": 0,
+ "final_amount_null": 33,
+ "data": [
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2004,
+   "maximum_awarded_eur": 618896,
+   "final_amount_eur": 462661,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2005,
+   "maximum_awarded_eur": 894454,
+   "final_amount_eur": 819563,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2006,
+   "maximum_awarded_eur": 883500,
+   "final_amount_eur": 883500,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2007,
+   "maximum_awarded_eur": 1133362,
+   "final_amount_eur": 1022344,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2008,
+   "maximum_awarded_eur": 1115665,
+   "final_amount_eur": 1115665,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2009,
+   "maximum_awarded_eur": 1179191,
+   "final_amount_eur": 1179191,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2010,
+   "maximum_awarded_eur": 1553984,
+   "final_amount_eur": 1553984,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2011,
+   "maximum_awarded_eur": 1815770,
+   "final_amount_eur": 1815770,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2012,
+   "maximum_awarded_eur": 1950344,
+   "final_amount_eur": 1950344,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2013,
+   "maximum_awarded_eur": 2232476,
+   "final_amount_eur": 2232476,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2014,
+   "maximum_awarded_eur": 2812798,
+   "final_amount_eur": 2812798,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2015,
+   "maximum_awarded_eur": 2093480,
+   "final_amount_eur": 2093480,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2016,
+   "maximum_awarded_eur": 2337149,
+   "final_amount_eur": 2337149,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2017,
+   "maximum_awarded_eur": 2468649,
+   "final_amount_eur": 2449108,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2018,
+   "maximum_awarded_eur": 2958493,
+   "final_amount_eur": 2958493,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2019,
+   "maximum_awarded_eur": 4564976,
+   "final_amount_eur": 4564976,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2020,
+   "maximum_awarded_eur": 5420315,
+   "final_amount_eur": 5420315,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2021,
+   "maximum_awarded_eur": 5302504,
+   "final_amount_eur": 5302504,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2022,
+   "maximum_awarded_eur": 5273953,
+   "final_amount_eur": 5273953,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2023,
+   "maximum_awarded_eur": 5199394,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2024,
+   "maximum_awarded_eur": 5671527,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+   "year": 2025,
+   "maximum_awarded_eur": 3667004,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Europe of Sovereign Nations",
+   "year": 2025,
+   "maximum_awarded_eur": 1992976,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2010,
+   "maximum_awarded_eur": 209500,
+   "final_amount_eur": 208359,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2011,
+   "maximum_awarded_eur": 259852,
+   "final_amount_eur": 259852,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2012,
+   "maximum_awarded_eur": 241807,
+   "final_amount_eur": 241807,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2013,
+   "maximum_awarded_eur": 305012,
+   "final_amount_eur": 305012,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2014,
+   "maximum_awarded_eur": 387534,
+   "final_amount_eur": 387534,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2015,
+   "maximum_awarded_eur": 460950,
+   "final_amount_eur": 460950,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2016,
+   "maximum_awarded_eur": 547440,
+   "final_amount_eur": 493129,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2017,
+   "maximum_awarded_eur": 499993,
+   "final_amount_eur": 499993,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2018,
+   "maximum_awarded_eur": 703529,
+   "final_amount_eur": 703529,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2019,
+   "maximum_awarded_eur": 921217,
+   "final_amount_eur": 921217,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2020,
+   "maximum_awarded_eur": 598583,
+   "final_amount_eur": 598583,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2021,
+   "maximum_awarded_eur": 732817,
+   "final_amount_eur": 732817,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2022,
+   "maximum_awarded_eur": 803854,
+   "final_amount_eur": 794255,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2023,
+   "maximum_awarded_eur": 738788,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2024,
+   "maximum_awarded_eur": 885935,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "Koningin European Christian Political Movement",
+   "year": 2025,
+   "maximum_awarded_eur": 705262,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2010,
+   "maximum_awarded_eur": 1016275,
+   "final_amount_eur": 327164,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2011,
+   "maximum_awarded_eur": 1140478,
+   "final_amount_eur": 632626,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2012,
+   "maximum_awarded_eur": 1285913,
+   "final_amount_eur": 1138751,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2013,
+   "maximum_awarded_eur": 1402596,
+   "final_amount_eur": 1402596,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2014,
+   "maximum_awarded_eur": 1958083,
+   "final_amount_eur": 1943434,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2015,
+   "maximum_awarded_eur": 1951521,
+   "final_amount_eur": 1574463,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2016,
+   "maximum_awarded_eur": 2531682,
+   "final_amount_eur": 2291591,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2017,
+   "maximum_awarded_eur": 2468649,
+   "final_amount_eur": 1439310,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2018,
+   "maximum_awarded_eur": 2568211,
+   "final_amount_eur": 1986062,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2019,
+   "maximum_awarded_eur": 4262340,
+   "final_amount_eur": 4262340,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2020,
+   "maximum_awarded_eur": 3600000,
+   "final_amount_eur": 1563893,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2021,
+   "maximum_awarded_eur": 4143031,
+   "final_amount_eur": 1958597,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2022,
+   "maximum_awarded_eur": 4068450,
+   "final_amount_eur": 3056680,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2023,
+   "maximum_awarded_eur": 4117000,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2024,
+   "maximum_awarded_eur": 4436535,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+   "year": 2025,
+   "maximum_awarded_eur": 4890332,
+   "final_amount_eur": null,
+   "page": 1
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2004,
+   "maximum_awarded_eur": 340425,
+   "final_amount_eur": 69862,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2005,
+   "maximum_awarded_eur": 459530,
+   "final_amount_eur": 253933,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2006,
+   "maximum_awarded_eur": 514797,
+   "final_amount_eur": 163571,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2007,
+   "maximum_awarded_eur": 526148,
+   "final_amount_eur": 152611,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2008,
+   "maximum_awarded_eur": 496291,
+   "final_amount_eur": 407693,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2009,
+   "maximum_awarded_eur": 492487,
+   "final_amount_eur": 249084,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2010,
+   "maximum_awarded_eur": 505617,
+   "final_amount_eur": 423886,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2011,
+   "maximum_awarded_eur": 598555,
+   "final_amount_eur": 370916,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2012,
+   "maximum_awarded_eur": 550293,
+   "final_amount_eur": 362826,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2013,
+   "maximum_awarded_eur": 571946,
+   "final_amount_eur": 436636,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2014,
+   "maximum_awarded_eur": 653919,
+   "final_amount_eur": 564673,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2015,
+   "maximum_awarded_eur": 651950,
+   "final_amount_eur": 456896,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2016,
+   "maximum_awarded_eur": 588200,
+   "final_amount_eur": 517925,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2017,
+   "maximum_awarded_eur": 552500,
+   "final_amount_eur": 532072,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2018,
+   "maximum_awarded_eur": 625600,
+   "final_amount_eur": 625600,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2019,
+   "maximum_awarded_eur": 887400,
+   "final_amount_eur": 866725,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2020,
+   "maximum_awarded_eur": 855000,
+   "final_amount_eur": 652921,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2021,
+   "maximum_awarded_eur": 914400,
+   "final_amount_eur": 914400,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2022,
+   "maximum_awarded_eur": 1209013,
+   "final_amount_eur": 1209013,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2023,
+   "maximum_awarded_eur": 1219000,
+   "final_amount_eur": null,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2024,
+   "maximum_awarded_eur": 1329146,
+   "final_amount_eur": null,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "European Democratic Party",
+   "year": 2025,
+   "maximum_awarded_eur": 1027190,
+   "final_amount_eur": null,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2004,
+   "maximum_awarded_eur": 165724,
+   "final_amount_eur": 163222,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2005,
+   "maximum_awarded_eur": 217906,
+   "final_amount_eur": 217906,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2006,
+   "maximum_awarded_eur": 222627,
+   "final_amount_eur": 220914,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2007,
+   "maximum_awarded_eur": 222541,
+   "final_amount_eur": 215198,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2008,
+   "maximum_awarded_eur": 226600,
+   "final_amount_eur": 226600,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2009,
+   "maximum_awarded_eur": 226600,
+   "final_amount_eur": 226600,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2010,
+   "maximum_awarded_eur": 339965,
+   "final_amount_eur": 339152,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2011,
+   "maximum_awarded_eur": 395333,
+   "final_amount_eur": 392280,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2012,
+   "maximum_awarded_eur": 384185,
+   "final_amount_eur": 382259,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2013,
+   "maximum_awarded_eur": 438864,
+   "final_amount_eur": 438864,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2014,
+   "maximum_awarded_eur": 554614,
+   "final_amount_eur": 525955,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2015,
+   "maximum_awarded_eur": 709378,
+   "final_amount_eur": 635911,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2016,
+   "maximum_awarded_eur": 777490,
+   "final_amount_eur": 777490,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2017,
+   "maximum_awarded_eur": 781229,
+   "final_amount_eur": 779408,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2018,
+   "maximum_awarded_eur": 963717,
+   "final_amount_eur": 963717,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2019,
+   "maximum_awarded_eur": 1327049,
+   "final_amount_eur": 1327048,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2020,
+   "maximum_awarded_eur": 1134331,
+   "final_amount_eur": 1066097,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2021,
+   "maximum_awarded_eur": 1073839,
+   "final_amount_eur": 928957,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2022,
+   "maximum_awarded_eur": 1140921,
+   "final_amount_eur": 1054031,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2023,
+   "maximum_awarded_eur": 1087273,
+   "final_amount_eur": null,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2024,
+   "maximum_awarded_eur": 1117496,
+   "final_amount_eur": null,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "Boomkwekerijstraat European Free Alliance",
+   "year": 2025,
+   "maximum_awarded_eur": 898419,
+   "final_amount_eur": null,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2004,
+   "maximum_awarded_eur": 306000,
+   "final_amount_eur": 171461,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2005,
+   "maximum_awarded_eur": 568261,
+   "final_amount_eur": 568261,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2006,
+   "maximum_awarded_eur": 581000,
+   "final_amount_eur": 581000,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2007,
+   "maximum_awarded_eur": 631750,
+   "final_amount_eur": 631750,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2008,
+   "maximum_awarded_eur": 641534,
+   "final_amount_eur": 641534,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2009,
+   "maximum_awarded_eur": 643562,
+   "final_amount_eur": 643562,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2010,
+   "maximum_awarded_eur": 1054999,
+   "final_amount_eur": 1054999,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2011,
+   "maximum_awarded_eur": 1298539,
+   "final_amount_eur": 1298539,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2012,
+   "maximum_awarded_eur": 1333372,
+   "final_amount_eur": 1333372,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2013,
+   "maximum_awarded_eur": 1563218,
+   "final_amount_eur": 1563218,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2014,
+   "maximum_awarded_eur": 1917890,
+   "final_amount_eur": 1917890,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2015,
+   "maximum_awarded_eur": 1703093,
+   "final_amount_eur": 1665874,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2016,
+   "maximum_awarded_eur": 1798090,
+   "final_amount_eur": 1795489,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2017,
+   "maximum_awarded_eur": 1865999,
+   "final_amount_eur": 1865999,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2018,
+   "maximum_awarded_eur": 2308022,
+   "final_amount_eur": 2281485,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2019,
+   "maximum_awarded_eur": 3518721,
+   "final_amount_eur": 3518721,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2020,
+   "maximum_awarded_eur": 3932126,
+   "final_amount_eur": 3932126,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2021,
+   "maximum_awarded_eur": 4347644,
+   "final_amount_eur": 4347644,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2022,
+   "maximum_awarded_eur": 4477434,
+   "final_amount_eur": 4477434,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2023,
+   "maximum_awarded_eur": 4462000,
+   "final_amount_eur": null,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2024,
+   "maximum_awarded_eur": 4864548,
+   "final_amount_eur": null,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European Green Party",
+   "year": 2025,
+   "maximum_awarded_eur": 3216304,
+   "final_amount_eur": null,
+   "page": 2
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2004,
+   "maximum_awarded_eur": 1587587,
+   "final_amount_eur": 1051469,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2005,
+   "maximum_awarded_eur": 2863693,
+   "final_amount_eur": 2398941,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2006,
+   "maximum_awarded_eur": 2929841,
+   "final_amount_eur": 2914060,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2007,
+   "maximum_awarded_eur": 3271810,
+   "final_amount_eur": 3156414,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2008,
+   "maximum_awarded_eur": 3354754,
+   "final_amount_eur": 3354754,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2009,
+   "maximum_awarded_eur": 3485708,
+   "final_amount_eur": 3485708,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2010,
+   "maximum_awarded_eur": 4959462,
+   "final_amount_eur": 4959462,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2011,
+   "maximum_awarded_eur": 6183988,
+   "final_amount_eur": 6183988,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2012,
+   "maximum_awarded_eur": 6482715,
+   "final_amount_eur": 6482714,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2013,
+   "maximum_awarded_eur": 7276292,
+   "final_amount_eur": 6463606,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2014,
+   "maximum_awarded_eur": 9450842,
+   "final_amount_eur": 9326735,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2015,
+   "maximum_awarded_eur": 8091256,
+   "final_amount_eur": 8053043,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2016,
+   "maximum_awarded_eur": 8683552,
+   "final_amount_eur": 6917555,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2017,
+   "maximum_awarded_eur": 8893000,
+   "final_amount_eur": 8018034,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2018,
+   "maximum_awarded_eur": 9653986,
+   "final_amount_eur": 9653986,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2019,
+   "maximum_awarded_eur": 15663000,
+   "final_amount_eur": 15663000,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2020,
+   "maximum_awarded_eur": 11134961,
+   "final_amount_eur": 9814579,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2021,
+   "maximum_awarded_eur": 12327545,
+   "final_amount_eur": 10720235,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2022,
+   "maximum_awarded_eur": 12288571,
+   "final_amount_eur": 7882844,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2023,
+   "maximum_awarded_eur": 12397000,
+   "final_amount_eur": null,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2024,
+   "maximum_awarded_eur": 13593645,
+   "final_amount_eur": null,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "du European People's Party",
+   "year": 2025,
+   "maximum_awarded_eur": 12000000,
+   "final_amount_eur": null,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2004,
+   "maximum_awarded_eur": 1257000,
+   "final_amount_eur": 1093853,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2005,
+   "maximum_awarded_eur": 2489175,
+   "final_amount_eur": 2489175,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2006,
+   "maximum_awarded_eur": 2580000,
+   "final_amount_eur": 2580000,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2007,
+   "maximum_awarded_eur": 2994603,
+   "final_amount_eur": 2992218,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2008,
+   "maximum_awarded_eur": 3027647,
+   "final_amount_eur": 3027647,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2009,
+   "maximum_awarded_eur": 3100000,
+   "final_amount_eur": 3100000,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2010,
+   "maximum_awarded_eur": 3395323,
+   "final_amount_eur": 3395323,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2011,
+   "maximum_awarded_eur": 4117825,
+   "final_amount_eur": 4117825,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2012,
+   "maximum_awarded_eur": 4323313,
+   "final_amount_eur": 4323313,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2013,
+   "maximum_awarded_eur": 4985352,
+   "final_amount_eur": 4985351,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2014,
+   "maximum_awarded_eur": 6376706,
+   "final_amount_eur": 5297172,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2015,
+   "maximum_awarded_eur": 6541317,
+   "final_amount_eur": 5828179,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2016,
+   "maximum_awarded_eur": 7154167,
+   "final_amount_eur": 7154167,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2017,
+   "maximum_awarded_eur": 6941145,
+   "final_amount_eur": 6901688,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2018,
+   "maximum_awarded_eur": 6888502,
+   "final_amount_eur": 6238135,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2019,
+   "maximum_awarded_eur": 11475000,
+   "final_amount_eur": 11389064,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2020,
+   "maximum_awarded_eur": 9067500,
+   "final_amount_eur": 8335677,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2021,
+   "maximum_awarded_eur": 8116650,
+   "final_amount_eur": 7204815,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2022,
+   "maximum_awarded_eur": 8566650,
+   "final_amount_eur": 7948504,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2023,
+   "maximum_awarded_eur": 8526150,
+   "final_amount_eur": null,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2024,
+   "maximum_awarded_eur": 10678500,
+   "final_amount_eur": null,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of European Socialists",
+   "year": 2025,
+   "maximum_awarded_eur": 9139787,
+   "final_amount_eur": null,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2004,
+   "maximum_awarded_eur": 210275,
+   "final_amount_eur": 120895,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2005,
+   "maximum_awarded_eur": 365868,
+   "final_amount_eur": 365868,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2006,
+   "maximum_awarded_eur": 518626,
+   "final_amount_eur": 439019,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2007,
+   "maximum_awarded_eur": 526148,
+   "final_amount_eur": 524251,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2008,
+   "maximum_awarded_eur": 536685,
+   "final_amount_eur": 536539,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2009,
+   "maximum_awarded_eur": 562405,
+   "final_amount_eur": 562405,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2010,
+   "maximum_awarded_eur": 708080,
+   "final_amount_eur": 708080,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2011,
+   "maximum_awarded_eur": 846936,
+   "final_amount_eur": 846936,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2012,
+   "maximum_awarded_eur": 835049,
+   "final_amount_eur": 835049,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2013,
+   "maximum_awarded_eur": 947500,
+   "final_amount_eur": 947500,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2014,
+   "maximum_awarded_eur": 1219120,
+   "final_amount_eur": 1219120,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2015,
+   "maximum_awarded_eur": 1632113,
+   "final_amount_eur": 1484078,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2016,
+   "maximum_awarded_eur": 1594189,
+   "final_amount_eur": 1594189,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2017,
+   "maximum_awarded_eur": 1624939,
+   "final_amount_eur": 1342594,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2018,
+   "maximum_awarded_eur": 1700000,
+   "final_amount_eur": 1693202,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2019,
+   "maximum_awarded_eur": 2250000,
+   "final_amount_eur": 2225893,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2020,
+   "maximum_awarded_eur": 2160000,
+   "final_amount_eur": 2088523,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2021,
+   "maximum_awarded_eur": 1836000,
+   "final_amount_eur": 1836000,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2022,
+   "maximum_awarded_eur": 1850400,
+   "final_amount_eur": 1850400,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2023,
+   "maximum_awarded_eur": 1876500,
+   "final_amount_eur": null,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2024,
+   "maximum_awarded_eur": 1881000,
+   "final_amount_eur": null,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "Party of the European Left",
+   "year": 2025,
+   "maximum_awarded_eur": 1413504,
+   "final_amount_eur": null,
+   "page": 3
+  },
+  {
+   "party_or_foundation": "(formerly, Identity and Democracy Party)",
+   "year": 2015,
+   "maximum_awarded_eur": 1170746,
+   "final_amount_eur": 400778,
+   "page": 4
+  },
+  {
+   "party_or_foundation": "(formerly, Identity and Democracy Party)",
+   "year": 2016,
+   "maximum_awarded_eur": 1546439,
+   "final_amount_eur": 785076,
+   "page": 4
+  },
+  {
+   "party_or_foundation": "(formerly, Identity and Democracy Party)",
+   "year": 2017,
+   "maximum_awarded_eur": 1696660,
+   "final_amount_eur": 525296,
+   "page": 4
+  },
+  {
+   "party_or_foundation": "(formerly, Identity and Democracy Party)",
+   "year": 2018,
+   "maximum_awarded_eur": 1874375,
+   "final_amount_eur": 1045592,
+   "page": 4
+  },
+  {
+   "party_or_foundation": "(formerly, Identity and Democracy Party)",
+   "year": 2019,
+   "maximum_awarded_eur": 2425515,
+   "final_amount_eur": 615067,
+   "page": 4
+  },
+  {
+   "party_or_foundation": "(formerly, Identity and Democracy Party)",
+   "year": 2020,
+   "maximum_awarded_eur": 3932126,
+   "final_amount_eur": 604526,
+   "page": 4
+  },
+  {
+   "party_or_foundation": "(formerly, Identity and Democracy Party)",
+   "year": 2021,
+   "maximum_awarded_eur": 4620461,
+   "final_amount_eur": 1191906,
+   "page": 4
+  },
+  {
+   "party_or_foundation": "(formerly, Identity and Democracy Party)",
+   "year": 2022,
+   "maximum_awarded_eur": 4242392,
+   "final_amount_eur": 809993,
+   "page": 4
+  },
+  {
+   "party_or_foundation": "(formerly, Identity and Democracy Party)",
+   "year": 2023,
+   "maximum_awarded_eur": 4000000,
+   "final_amount_eur": null,
+   "page": 4
+  },
+  {
+   "party_or_foundation": "(formerly, Identity and Democracy Party)",
+   "year": 2024,
+   "maximum_awarded_eur": 4359348,
+   "final_amount_eur": null,
+   "page": 4
+  },
+  {
+   "party_or_foundation": "(formerly, Identity and Democracy Party)",
+   "year": 2025,
+   "maximum_awarded_eur": 5405417,
+   "final_amount_eur": null,
+   "page": 4
+  },
+  {
+   "party_or_foundation": "Delmar, European Alliance for Freedom****** Brared",
+   "year": 2011,
+   "maximum_awarded_eur": 372753,
+   "final_amount_eur": 368262,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Delmar, European Alliance for Freedom****** Brared",
+   "year": 2012,
+   "maximum_awarded_eur": 360455,
+   "final_amount_eur": 357089,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Delmar, European Alliance for Freedom****** Brared",
+   "year": 2013,
+   "maximum_awarded_eur": 385323,
+   "final_amount_eur": 384064,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Delmar, European Alliance for Freedom****** Brared",
+   "year": 2014,
+   "maximum_awarded_eur": 521198,
+   "final_amount_eur": 521198,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Delmar, European Alliance for Freedom****** Brared",
+   "year": 2015,
+   "maximum_awarded_eur": 496440,
+   "final_amount_eur": 494264,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Delmar, European Alliance for Freedom****** Brared",
+   "year": 2016,
+   "maximum_awarded_eur": 390696,
+   "final_amount_eur": 390696,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Delmar, European Alliance for Freedom****** Brared",
+   "year": 2017,
+   "maximum_awarded_eur": 419639,
+   "final_amount_eur": null,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Alliance Europeénne de Mouvements de Boofzheim Nationaux****** Matzenheim",
+   "year": 2012,
+   "maximum_awarded_eur": 289266,
+   "final_amount_eur": 186292,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Alliance Europeénne de Mouvements de Boofzheim Nationaux****** Matzenheim",
+   "year": 2013,
+   "maximum_awarded_eur": 385323,
+   "final_amount_eur": 350294,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Alliance Europeénne de Mouvements de Boofzheim Nationaux****** Matzenheim",
+   "year": 2014,
+   "maximum_awarded_eur": 454366,
+   "final_amount_eur": 363131,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Alliance Europeénne de Mouvements de Boofzheim Nationaux****** Matzenheim",
+   "year": 2015,
+   "maximum_awarded_eur": 354480,
+   "final_amount_eur": 292013,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Alliance Europeénne de Mouvements de Boofzheim Nationaux****** Matzenheim",
+   "year": 2016,
+   "maximum_awarded_eur": 391813,
+   "final_amount_eur": 228616,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Alliance Europeénne de Mouvements de Boofzheim Nationaux****** Matzenheim",
+   "year": 2017,
+   "maximum_awarded_eur": 419639,
+   "final_amount_eur": 342788,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Europeans United for Democracy (formerly Nordkystvejen EUDemocrats)****** DK-8961 Allingaabro",
+   "year": 2007,
+   "maximum_awarded_eur": 234000,
+   "final_amount_eur": 226280,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Europeans United for Democracy (formerly Nordkystvejen EUDemocrats)****** DK-8961 Allingaabro",
+   "year": 2008,
+   "maximum_awarded_eur": 226700,
+   "final_amount_eur": 153821,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Europeans United for Democracy (formerly Nordkystvejen EUDemocrats)****** DK-8961 Allingaabro",
+   "year": 2009,
+   "maximum_awarded_eur": 245274,
+   "final_amount_eur": 217167,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Europeans United for Democracy (formerly Nordkystvejen EUDemocrats)****** DK-8961 Allingaabro",
+   "year": 2010,
+   "maximum_awarded_eur": 211125,
+   "final_amount_eur": 176069,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Europeans United for Democracy (formerly Nordkystvejen EUDemocrats)****** DK-8961 Allingaabro",
+   "year": 2011,
+   "maximum_awarded_eur": 259852,
+   "final_amount_eur": 166803,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Europeans United for Democracy (formerly Nordkystvejen EUDemocrats)****** DK-8961 Allingaabro",
+   "year": 2012,
+   "maximum_awarded_eur": 241807,
+   "final_amount_eur": 195364,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Europeans United for Democracy (formerly Nordkystvejen EUDemocrats)****** DK-8961 Allingaabro",
+   "year": 2013,
+   "maximum_awarded_eur": 278242,
+   "final_amount_eur": 196644,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Europeans United for Democracy (formerly Nordkystvejen EUDemocrats)****** DK-8961 Allingaabro",
+   "year": 2014,
+   "maximum_awarded_eur": 353977,
+   "final_amount_eur": 273686,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Europeans United for Democracy (formerly Nordkystvejen EUDemocrats)****** DK-8961 Allingaabro",
+   "year": 2015,
+   "maximum_awarded_eur": 389970,
+   "final_amount_eur": 292428,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Europeans United for Democracy (formerly Nordkystvejen EUDemocrats)****** DK-8961 Allingaabro",
+   "year": 2016,
+   "maximum_awarded_eur": 430720,
+   "final_amount_eur": 238050,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "de Alliance for Direct Democracy in Europe******",
+   "year": 2015,
+   "maximum_awarded_eur": 1241725,
+   "final_amount_eur": 820725,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "de Alliance for Direct Democracy in Europe******",
+   "year": 2016,
+   "maximum_awarded_eur": 1403388,
+   "final_amount_eur": null,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Movement for Europe of Liberties and Cler, Democracy****** Paris",
+   "year": 2012,
+   "maximum_awarded_eur": 621482,
+   "final_amount_eur": 457730,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Movement for Europe of Liberties and Cler, Democracy****** Paris",
+   "year": 2013,
+   "maximum_awarded_eur": 813649,
+   "final_amount_eur": 585606,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Movement for Europe of Liberties and Cler, Democracy****** Paris",
+   "year": 2014,
+   "maximum_awarded_eur": 1052747,
+   "final_amount_eur": 634779,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Movement for Europe of Liberties and Cler, Democracy****** Paris",
+   "year": 2015,
+   "maximum_awarded_eur": 425460,
+   "final_amount_eur": 43689,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Bld du Prince Alliance for Europe of the Nations******",
+   "year": 2004,
+   "maximum_awarded_eur": 161250,
+   "final_amount_eur": 83964,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Bld du Prince Alliance for Europe of the Nations******",
+   "year": 2005,
+   "maximum_awarded_eur": 450000,
+   "final_amount_eur": 114330,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Bld du Prince Alliance for Europe of the Nations******",
+   "year": 2006,
+   "maximum_awarded_eur": 450000,
+   "final_amount_eur": 144809,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Bld du Prince Alliance for Europe of the Nations******",
+   "year": 2007,
+   "maximum_awarded_eur": 300000,
+   "final_amount_eur": 159138,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Bld du Prince Alliance for Europe of the Nations******",
+   "year": 2008,
+   "maximum_awarded_eur": 300000,
+   "final_amount_eur": 206376,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Bld du Prince Alliance for Europe of the Nations******",
+   "year": 2009,
+   "maximum_awarded_eur": 577150,
+   "final_amount_eur": 384558,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Europe****** Lyon",
+   "year": 2007,
+   "maximum_awarded_eur": 356250,
+   "final_amount_eur": 239410,
+   "page": 5
+  },
+  {
+   "party_or_foundation": "Europe****** Lyon",
+   "year": 2008,
+   "maximum_awarded_eur": 413990,
+   "final_amount_eur": 303051,
+   "page": 5
+  }
+ ]
+}
