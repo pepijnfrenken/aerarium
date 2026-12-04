@@ -26,6 +26,13 @@ The site ships as two standalone, bilingual (`EN` / `NL`) pages with zero networ
 | [![Parties & Gifts ledger](docs/assets/preview-parties.png)](https://pepijnfrenken.github.io/aerarium/) | [![The State ledger](docs/assets/preview-state.png)](https://pepijnfrenken.github.io/aerarium/state.html) |
 | **Explore Parties** · **2025 Election** · **Who Gives** · **Foundations & Subsidies** · **Notes & Sources** | **Explore Ministries** · **Revenue & Taxes** · **Cost of Government** · **Audits (Rekenkamer)** · **Methodology & Sources** |
 
+## Scope: national, and now European
+
+The ledger starts at the Rijk and works down from the appropriation. The European layer is now open beside it: MFF
+headings, programmes and budget lines down to FTS beneficiaries, European party and foundation financing published by
+the APPF and the Parliament, and European Court of Auditors findings. The chain, the rungs and the join rules are
+declared in `docs/SCOPE-EU.md`. Municipal, provincial and waterschap money stays parked until this layer closes.
+
 ## What it does
 
 The register tells you a party got money. It does not tell you who gave it, what an entity is for, or whether the
