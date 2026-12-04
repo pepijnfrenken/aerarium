@@ -81,3 +81,105 @@ def test_eu_data_payload_and_fts_privacy() -> None:
     for row in fts["watch"]["rows"]:
         assert "Address" not in row
         assert "Postal code" not in row
+
+
+def test_eu_political_profiles_and_ep_group_spectrum() -> None:
+    don = json.loads((OUT / "eu-party-donations.json").read_text(encoding="utf-8"))
+    ed = json.loads((OUT / "eu-data.json").read_text(encoding="utf-8"))
+
+    for profiles in (don["political_profiles"], ed["parties"]["donations"]["political_profiles"]):
+        assert len(profiles) == 12
+        non_null = [
+            p for p in profiles
+            if isinstance(p.get("appf_programme"), str) and len(p["appf_programme"].strip()) > 20
+        ]
+        assert len(non_null) >= 10
+        assert all(str(p.get("appf_url", "")).startswith("https://www.appf.europa.eu/") for p in profiles)
+
+    groups = ed["parties"]["by_political_group"]
+    assert len(groups) == 8
+    assert [g["spectrum_order"] for g in groups] == list(range(1, 9))
+    for g in groups:
+        assert g["ep_group_abbr"] and g["ep_group"]
+        assert g["party_abbrs"]
+        assert g["ep_2025_total_eur"] == g["ep_2025_parties_eur"] + g["ep_2025_foundations_eur"]
+
+
+def test_eu_lobbying_channels_battlegrounds_and_codex_case_study() -> None:
+    lob = json.loads((OUT / "eu-lobbying.json").read_text(encoding="utf-8"))
+    ed_lob = json.loads((OUT / "eu-data.json").read_text(encoding="utf-8"))["lobbying"]
+
+    for payload in (lob, ed_lob):
+        total_orgs = payload["summary"]["total_organisations"]
+
+        by_ir = payload["by_interest_represented"]
+        assert len(by_ir) == 3
+        assert {r["short_key"] for r in by_ir} == {"commercial_member", "non_commercial", "client_advocacy"}
+        assert sum(r["organisations"] for r in by_ir) == total_orgs
+        non_comm = next(r for r in by_ir if r["short_key"] == "non_commercial")
+        assert non_comm["cost_mid_eur"] == 0
+        assert non_comm["declared_budget_eur"] > 0
+
+        camps = payload["channels_by_camp"]
+        assert len(camps) == 6
+        assert sum(c["organisations"] for c in camps) == total_orgs
+        for c in camps:
+            assert all(k in c for k in ("ep_passes", "forums_orgs", "intergroup_orgs", "grants_orgs"))
+
+        bgs = payload["policy_battlegrounds"]
+        assert len(bgs) == 13
+        bg_ids = {b["id"] for b in bgs}
+        assert "csam_encryption" in bg_ids
+        for b in bgs:
+            assert b["total_orgs"] > 0
+            assert str(b.get("oeil_url", "")).startswith("https://oeil.europarl.europa.eu/")
+
+        cs = payload["codex_case_study"]
+        assert cs["total_orgs"] > 100
+        assert str(cs.get("oeil_url", "")).startswith("https://oeil.europarl.europa.eu/")
+        assert str(cs.get("eurlex_url", "")).startswith("https://eur-lex.europa.eu/")
+        for actor_key in (
+            "child_safety_ngos",
+            "digital_rights_privacy_ngos",
+            "tech_telecom_industry",
+            "think_tanks_research",
+        ):
+            actors = cs.get(actor_key) or []
+            assert len(actors) > 0, f"expected {actor_key} to be populated"
+            for actor in actors:
+                assert actor.get("name") and actor.get("tr_url")
+
+
+def _walk_json_urls_and_privacy(obj: object, path: str) -> None:
+    forbidden = {"address", "postCode", "phone", "Address", "Postal code", "Phone"}
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            assert k not in forbidden, f"forbidden privacy key {k!r} at {path}"
+            if k == "tr_url" and v is not None:
+                assert isinstance(v, str) and v.startswith("https://transparency-register.europa.eu/"), (
+                    f"bad tr_url at {path}: {v!r}"
+                )
+            elif k == "website_url" and v is not None:
+                assert isinstance(v, str) and (v.startswith("http://") or v.startswith("https://")), (
+                    f"bad website_url at {path}: {v!r}"
+                )
+            elif k == "oeil_url" and v is not None:
+                assert isinstance(v, str) and v.startswith("https://oeil.europarl.europa.eu/"), (
+                    f"bad oeil_url at {path}: {v!r}"
+                )
+            elif k == "appf_url" and v is not None:
+                assert isinstance(v, str) and v.startswith("https://www.appf.europa.eu/"), (
+                    f"bad appf_url at {path}: {v!r}"
+                )
+            _walk_json_urls_and_privacy(v, f"{path}.{k}")
+    elif isinstance(obj, list):
+        for idx, item in enumerate(obj):
+            _walk_json_urls_and_privacy(item, f"{path}[{idx}]")
+
+
+def test_eu_all_json_urls_and_privacy_invariants() -> None:
+    json_files = sorted(OUT.glob("eu-*.json"))
+    assert json_files, "expected generated out/eu-*.json files"
+    for path in json_files:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        _walk_json_urls_and_privacy(data, path.name)

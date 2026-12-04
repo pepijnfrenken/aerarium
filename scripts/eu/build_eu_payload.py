@@ -8,11 +8,34 @@ from __future__ import annotations
 
 import datetime
 import json
+import re
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "out"
+
+APPF_PARTIES_URL = "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+APPF_FOUNDATIONS_URL = "https://www.appf.europa.eu/en/parties-and-foundations/registered-foundations"
+TR_ORG_DETAIL_BASE = "https://transparency-register.europa.eu/searchregister-or-update/organisation-detail_en?id="
+
+
+def norm_org_name(name: str | None) -> str:
+    s = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode("ascii").lower()
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def attach_tr_links(row: dict, candidates: list[str | None], tr_index: dict[str, list]) -> dict:
+    out = dict(row)
+    for cand in candidates:
+        nk = norm_org_name(cand)
+        if nk and nk in tr_index:
+            oid, website_url = tr_index[nk]
+            out["tr_url"] = f"{TR_ORG_DETAIL_BASE}{oid}"
+            out["website_url"] = website_url
+            break
+    return out
 
 
 def load(name: str) -> dict:
@@ -120,6 +143,10 @@ def main() -> int:
     ent_don_map = {(e["recipient_class"], e["recipient_abbr"]): e for e in appf_don.get("entity_summaries", [])}
     aff_by_party = {a["party_abbr"]: a for a in appf_don.get("party_foundation_affiliations", []) if a.get("party_abbr")}
     aff_by_found = {a["foundation_abbr"]: a for a in appf_don.get("party_foundation_affiliations", []) if a.get("foundation_abbr")}
+    prof_by_party = {p["party_abbr"]: p for p in appf_don.get("political_profiles", []) if p.get("party_abbr")}
+    prof_by_found = {p["foundation_abbr"]: p for p in appf_don.get("political_profiles", []) if p.get("foundation_abbr")}
+    tr_found_map = {t["foundation_abbr"]: t for t in lobby.get("think_tanks", {}).get("affiliated_foundations_in_tr", [])}
+    tr_index = lobby.get("tr_name_index", {})
 
     ABBR_RULES = [
         ("patriots for europe foundation", "PfE"), ("identity and democracy foundation", "PfE"),
@@ -144,6 +171,7 @@ def main() -> int:
     for ent in party_ents:
         abbr = match_abbr(ent["name"])
         ent["abbr"] = abbr
+        ent["appf_url"] = APPF_PARTIES_URL
         if abbr:
             ad = ent_don_map.get(("parties", abbr))
             if ad:
@@ -155,10 +183,18 @@ def main() -> int:
             if af:
                 ent["affiliated_foundation"] = af.get("foundation_abbr")
                 ent["affiliated_foundation_name"] = af.get("foundation_name")
+            pr = prof_by_party.get(abbr)
+            if pr:
+                ent["ep_group"] = pr["ep_group"]
+                ent["ep_group_abbr"] = pr["ep_group_abbr"]
+                ent["spectrum_order"] = pr["spectrum_order"]
+                ent["political_family"] = pr["political_family"]
+                ent["appf_programme"] = pr.get("appf_programme")
 
     for ent in found_ents:
         abbr = match_abbr(ent["name"])
         ent["abbr"] = abbr
+        ent["appf_url"] = APPF_FOUNDATIONS_URL
         if abbr:
             ad = ent_don_map.get(("foundations", abbr))
             if ad:
@@ -170,11 +206,84 @@ def main() -> int:
             if af:
                 ent["affiliated_party"] = af.get("party_abbr")
                 ent["affiliated_party_name"] = af.get("party_name")
+            pr = prof_by_found.get(abbr)
+            if pr:
+                ent["ep_group"] = pr["ep_group"]
+                ent["ep_group_abbr"] = pr["ep_group_abbr"]
+                ent["spectrum_order"] = pr["spectrum_order"]
+                ent["political_family"] = pr["political_family"]
+                ent["appf_programme"] = pr.get("appf_programme")
+            trf = tr_found_map.get(abbr)
+            if trf:
+                ent["tr_category"] = trf["tr_category"]
+                ent["tr_ep_passes"] = trf["tr_ep_passes"]
+                ent["tr_has_forums"] = trf["tr_has_forums"]
+                ent["tr_goals"] = trf["tr_goals"]
+                ent["tr_leg_excerpt"] = trf["tr_leg_excerpt"]
+                ent["tr_url"] = trf.get("tr_url")
+                ent["website_url"] = trf.get("website_url")
+
+    # Aggregate 2025 EP public ceilings & 2022-26 APPF private income by EP political group (left -> right)
+    groups_agg: dict[str, dict] = {}
+    for pr in appf_don.get("political_profiles", []):
+        ga = pr["ep_group_abbr"]
+        slot = groups_agg.setdefault(ga, {
+            "ep_group_abbr": ga,
+            "ep_group": pr["ep_group"],
+            "spectrum_order": pr["spectrum_order"],
+            "party_abbrs": [],
+            "foundation_abbrs": [],
+            "ep_2025_parties_eur": 0,
+            "ep_2025_foundations_eur": 0,
+            "appf_contrib_2022_2024_eur": 0.0,
+            "appf_donations_2022_2026_eur": 0.0,
+        })
+        if pr["party_abbr"] not in slot["party_abbrs"]:
+            slot["party_abbrs"].append(pr["party_abbr"])
+        if pr.get("foundation_abbr") and pr["foundation_abbr"] not in slot["foundation_abbrs"]:
+            slot["foundation_abbrs"].append(pr["foundation_abbr"])
+
+    for ent in party_ents:
+        ga = ent.get("ep_group_abbr")
+        if ga and ga in groups_agg:
+            slot = groups_agg[ga]
+            slot["ep_2025_parties_eur"] += int(ent.get("max_2025_eur") or 0)
+            slot["appf_contrib_2022_2024_eur"] = round(slot["appf_contrib_2022_2024_eur"] + (ent.get("appf_contrib_2022_2024_eur") or 0.0), 2)
+            slot["appf_donations_2022_2026_eur"] = round(
+                slot["appf_donations_2022_2026_eur"] + (ent.get("appf_donations_2022_2024_eur") or 0.0) + (ent.get("appf_donations_2025_2026_eur") or 0.0), 2
+            )
+    for ent in found_ents:
+        ga = ent.get("ep_group_abbr")
+        if ga and ga in groups_agg:
+            slot = groups_agg[ga]
+            slot["ep_2025_foundations_eur"] += int(ent.get("max_2025_eur") or 0)
+            slot["appf_contrib_2022_2024_eur"] = round(slot["appf_contrib_2022_2024_eur"] + (ent.get("appf_contrib_2022_2024_eur") or 0.0), 2)
+            slot["appf_donations_2022_2026_eur"] = round(
+                slot["appf_donations_2022_2026_eur"] + (ent.get("appf_donations_2022_2024_eur") or 0.0) + (ent.get("appf_donations_2025_2026_eur") or 0.0), 2
+            )
+    for slot in groups_agg.values():
+        slot["ep_2025_total_eur"] = slot["ep_2025_parties_eur"] + slot["ep_2025_foundations_eur"]
+    by_political_group = sorted(groups_agg.values(), key=lambda g: (g["spectrum_order"], -g["ep_2025_total_eur"]))
 
     p25 = [r for r in parties_art["data"] if r["year"] == 2025]
     f25 = [r for r in foundations_art["data"] if r["year"] == 2025]
     p23 = [r for r in parties_art["data"] if r["year"] == 2023]
     f23 = [r for r in foundations_art["data"] if r["year"] == 2023]
+
+    top_donors_enriched = [
+        attach_tr_links(d, [d.get("donor")], tr_index)
+        for d in appf_don["top_corporate_donors"][:40]
+    ]
+    named_donations_enriched = [
+        attach_tr_links(d, [d.get("donor_norm"), d.get("donor_name")], tr_index)
+        for d in appf_don["named_donations"]
+    ]
+    fts_eu_summary = dict(fts24.get("eu_summary", {}))
+    if "top_beneficiaries" in fts_eu_summary:
+        fts_eu_summary["top_beneficiaries"] = [
+            attach_tr_links(b, [b.get("name")], tr_index)
+            for b in fts_eu_summary["top_beneficiaries"]
+        ]
 
     fuzzy_hits = [
         {
@@ -315,6 +424,7 @@ def main() -> int:
             },
             "parties_entities_list": party_ents,
             "foundations_entities_list": found_ents,
+            "by_political_group": by_political_group,
             "parties_by_year": party_yearly,
             "foundations_by_year": found_yearly,
             "legacy_sources": [
@@ -334,9 +444,10 @@ def main() -> int:
                 "summary": appf_don["summary"],
                 "by_year": appf_don["by_year"],
                 "affiliations": appf_don["party_foundation_affiliations"],
-                "top_corporate_donors": appf_don["top_corporate_donors"][:40],
+                "political_profiles": appf_don.get("political_profiles", []),
+                "top_corporate_donors": top_donors_enriched,
                 "donors_by_country": appf_don["donors_by_country"],
-                "named_donations": appf_don["named_donations"],
+                "named_donations": named_donations_enriched,
             },
         },
         "think_tanks": {
@@ -346,7 +457,12 @@ def main() -> int:
         "lobbying": {
             "summary": lobby["summary"],
             "privacy_note": lobby["privacy_note"],
+            "reporting_split_note": lobby.get("reporting_split_note", ""),
             "by_category": lobby["by_category"],
+            "by_interest_represented": lobby.get("by_interest_represented", []),
+            "channels_by_camp": lobby.get("channels_by_camp", []),
+            "policy_battlegrounds": lobby.get("policy_battlegrounds", []),
+            "codex_case_study": lobby.get("codex_case_study"),
             "by_country": lobby["by_country"],
             "by_policy_interest": lobby["by_policy_interest"],
             "top_spenders": lobby["top_spenders"],
@@ -356,7 +472,7 @@ def main() -> int:
             "counts": fts24["counts"],
             "structure": fts24["structure"],
             "amounts": fts24["amounts"],
-            "eu_summary": fts24.get("eu_summary", {}),
+            "eu_summary": fts_eu_summary,
             "top_countries": fts24.get("top_countries", []),
             "top_programmes": fts24.get("top_programmes", []),
             "watch_summary": fts24["watch"]["summary"],

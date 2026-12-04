@@ -98,6 +98,13 @@
    "bytes": 100569
   }
  ],
+ "registered_parties_source": {
+  "title": "APPF Registered European Political Parties & Summary Programmes",
+  "url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties",
+  "file": "registered_parties.html",
+  "sha256": "b8d804ff3ccdff7a779beb2f465371a7107dda4b25712eef365bdfd42441b08b",
+  "bytes": 53681
+ },
  "summary": {
   "annual_years": [
    2022,
@@ -230,6 +237,140 @@
    "party_name": "Europe of Sovereign Nations",
    "foundation_abbr": null,
    "foundation_name": null
+  }
+ ],
+ "political_profiles": [
+  {
+   "party_abbr": "EL",
+   "party_name": "Party of the European Left",
+   "foundation_abbr": "TE",
+   "ep_group_abbr": "The Left",
+   "ep_group": "The Left in the European Parliament (GUE/NGL)",
+   "spectrum_order": 1,
+   "political_family": "Alternative & progressive Left",
+   "appf_programme": "We unite democratic parties of the alternative and progressive Left on the European continent that strive for the consistent transformation of today’s social relationships into a peaceful and socially just society on the basis of the diversity of our situations, our histories and our common values. For more information visit https://www.europeanleft.org/manifesto/",
+   "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+  },
+  {
+   "party_abbr": "ELA",
+   "party_name": "European Left Alliance for the People and the Planet",
+   "foundation_abbr": null,
+   "ep_group_abbr": "The Left",
+   "ep_group": "The Left in the European Parliament (GUE/NGL)",
+   "spectrum_order": 1,
+   "political_family": "Green-left, eco-socialist & feminist",
+   "appf_programme": "The European Left Alliance for the People and the Planet unites green left feminist parties in order to build another Europe of cooperation, social progress, workers’ rights, peace, solidarity, equality and climate justice. We defend an alternative to capitalism and are committed to a sustainable and inclusive future for all.",
+   "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+  },
+  {
+   "party_abbr": "EGP",
+   "party_name": "European Green Party",
+   "foundation_abbr": "GEF",
+   "ep_group_abbr": "Greens/EFA",
+   "ep_group": "Group of the Greens/European Free Alliance",
+   "spectrum_order": 2,
+   "political_family": "Green / environmental & social transformation",
+   "appf_programme": "The European Green Party stands and acts for a political, social, and economic transformation based on the values of environmental responsibility, social justice, inclusion, diversity, and peace. Together with our member parties, we advocate for policies and actions to counter the challenge of climate change and the growing social inequalities, while investing in building a Greener, safer, and responsible Europe that leaves no one behind.",
+   "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+  },
+  {
+   "party_abbr": "EFA",
+   "party_name": "European Free Alliance",
+   "foundation_abbr": "Coppieters",
+   "ep_group_abbr": "Greens/EFA",
+   "ep_group": "Group of the Greens/European Free Alliance",
+   "spectrum_order": 2,
+   "political_family": "Regionalist / democratic self-determination",
+   "appf_programme": "The European Free Alliance (EFA) promotes the right to democratic self-determination and supports the peoples’ aspirations to choose their own political future, including independence, greater autonomy or linguistic and cultural recognition for minorities. EFA aims for European unity in diversity based on the principle of subsidiarity and social justice.",
+   "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+  },
+  {
+   "party_abbr": "PES",
+   "party_name": "Party of European Socialists",
+   "foundation_abbr": "FEPS",
+   "ep_group_abbr": "S&D",
+   "ep_group": "Progressive Alliance of Socialists and Democrats",
+   "spectrum_order": 3,
+   "political_family": "Socialist & social democratic",
+   "appf_programme": "The Party of European Socialists brings together socialist, social democratic, labour and democratic parties from the European Union, UK and Norway. Together with our associate and observer parties, we promote our shared values of social fairness, equality, and societal wellbeing and fight for a progressive, fair, free and sustainable Europe.",
+   "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+  },
+  {
+   "party_abbr": "ALDE",
+   "party_name": "Alliance of Liberals and Democrats for Europe",
+   "foundation_abbr": "ELF",
+   "ep_group_abbr": "Renew",
+   "ep_group": "Renew Europe Group",
+   "spectrum_order": 4,
+   "political_family": "Liberal / pro-European market & civil liberties",
+   "appf_programme": "Our liberal vision is anchored around a free, democratic, entrepreneurial, sustainable, and united continent open to the world. European values are Liberal values. This Manifesto is our pledge to protect fundamental values amid rising anti-liberal forces, reinforce a world-leading and prosperous Europe, and build a more liberal Europe for all.",
+   "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+  },
+  {
+   "party_abbr": "EDP",
+   "party_name": "European Democratic Party",
+   "foundation_abbr": "IED",
+   "ep_group_abbr": "Renew",
+   "ep_group": "Renew Europe Group",
+   "spectrum_order": 4,
+   "political_family": "Centrist / pro-European democratic",
+   "appf_programme": "The European Democratic Party (EDP) brings together political parties and MEPs who want a Union closer to its citizens. We are a trans-national political movement committed to building a European democracy based on the shared values of peace, freedom, solidarity, and education, while proudly affirming its culture in tomorrow’s world.",
+   "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+  },
+  {
+   "party_abbr": "EPP",
+   "party_name": "European People's Party",
+   "foundation_abbr": "WMCES",
+   "ep_group_abbr": "EPP",
+   "ep_group": "Group of the European People's Party (Christian Democrats)",
+   "spectrum_order": 5,
+   "political_family": "Centre & centre-right / Christian democratic",
+   "appf_programme": "The EPP is the political family of the centre and the centre-right in Europe. We put the human being at the centre of our convictions. Our actions are based on the principles of justice and the common good, solidarity and responsibility. We defend a strong European Union based on pluralist democracy, the social market economy and environmental sustainability”.",
+   "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+  },
+  {
+   "party_abbr": "ECR",
+   "party_name": "European Conservatives and Reformists Party",
+   "foundation_abbr": "ND",
+   "ep_group_abbr": "ECR",
+   "ep_group": "European Conservatives and Reformists Group",
+   "spectrum_order": 6,
+   "political_family": "Centre-right / national sovereignty & limited government",
+   "appf_programme": "We are united by our centre-right values. The ECR Party is dedicated to individual liberty, national sovereignty, parliamentary democracy, private property, limited government, free trade, family values and the devolution of power. These values underpin our politics, including our vision for a reformed European Union.",
+   "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+  },
+  {
+   "party_abbr": "ECPP",
+   "party_name": "European Christian Political Party",
+   "foundation_abbr": "Sallux",
+   "ep_group_abbr": "ECR",
+   "ep_group": "European Conservatives and Reformists Group",
+   "spectrum_order": 6,
+   "political_family": "Christian political / social conservative",
+   "appf_programme": "The European Christian Political Party (ECPP) is the only European political party explicitly promoting Christian values in European politics around seven political spearheads: Human dignity; Healthy families; Economy benefiting people and planet; Freedom, Security and Stability; Fighting Modern Slavery; Reforming the EU; Preserving Christian Culture and Heritage.",
+   "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+  },
+  {
+   "party_abbr": "Patriots.eu",
+   "party_name": "Patriots.eu",
+   "foundation_abbr": "PfE",
+   "ep_group_abbr": "PfE",
+   "ep_group": "Patriots for Europe Group",
+   "spectrum_order": 7,
+   "political_family": "National sovereignist (Patriots for Europe group)",
+   "appf_programme": null,
+   "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+  },
+  {
+   "party_abbr": "ESN",
+   "party_name": "Europe of Sovereign Nations",
+   "foundation_abbr": null,
+   "ep_group_abbr": "ESN",
+   "ep_group": "Europe of Sovereign Nations Group",
+   "spectrum_order": 8,
+   "political_family": "Sovereign nation states (ESN group)",
+   "appf_programme": "The ESN Party is committed to the preservation of a Europe of sovereign nation states. We are convinced that our prosperity depends on free European trade and the free movement of goods and people. We want to protect the traditional family and we want to preserve our European identity and sovereignty.",
+   "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
   }
  ],
  "entity_summaries": [

@@ -14,6 +14,7 @@ Privacy rule:
 from __future__ import annotations
 
 import hashlib
+import html as html_lib
 import json
 import re
 from collections import defaultdict
@@ -156,6 +157,85 @@ def donor_group_key(name: str) -> str:
     )
     s = re.sub(r"\s+", " ", s).strip(" ,.-")
     return s
+
+
+REG_PARTIES_URL = "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+REG_PARTIES_FILE = "registered_parties.html"
+
+# Statutory EP political groups & hemicycle left-to-right seating (verified against EP & APPF)
+POLITICAL_PROFILES = [
+    {"party_abbr": "EL", "party_name": "Party of the European Left", "foundation_abbr": "TE",
+     "ep_group_abbr": "The Left", "ep_group": "The Left in the European Parliament (GUE/NGL)", "spectrum_order": 1,
+     "political_family": "Alternative & progressive Left"},
+    {"party_abbr": "ELA", "party_name": "European Left Alliance for the People and the Planet", "foundation_abbr": None,
+     "ep_group_abbr": "The Left", "ep_group": "The Left in the European Parliament (GUE/NGL)", "spectrum_order": 1,
+     "political_family": "Green-left, eco-socialist & feminist"},
+    {"party_abbr": "EGP", "party_name": "European Green Party", "foundation_abbr": "GEF",
+     "ep_group_abbr": "Greens/EFA", "ep_group": "Group of the Greens/European Free Alliance", "spectrum_order": 2,
+     "political_family": "Green / environmental & social transformation"},
+    {"party_abbr": "EFA", "party_name": "European Free Alliance", "foundation_abbr": "Coppieters",
+     "ep_group_abbr": "Greens/EFA", "ep_group": "Group of the Greens/European Free Alliance", "spectrum_order": 2,
+     "political_family": "Regionalist / democratic self-determination"},
+    {"party_abbr": "PES", "party_name": "Party of European Socialists", "foundation_abbr": "FEPS",
+     "ep_group_abbr": "S&D", "ep_group": "Progressive Alliance of Socialists and Democrats", "spectrum_order": 3,
+     "political_family": "Socialist & social democratic"},
+    {"party_abbr": "ALDE", "party_name": "Alliance of Liberals and Democrats for Europe", "foundation_abbr": "ELF",
+     "ep_group_abbr": "Renew", "ep_group": "Renew Europe Group", "spectrum_order": 4,
+     "political_family": "Liberal / pro-European market & civil liberties"},
+    {"party_abbr": "EDP", "party_name": "European Democratic Party", "foundation_abbr": "IED",
+     "ep_group_abbr": "Renew", "ep_group": "Renew Europe Group", "spectrum_order": 4,
+     "political_family": "Centrist / pro-European democratic"},
+    {"party_abbr": "EPP", "party_name": "European People's Party", "foundation_abbr": "WMCES",
+     "ep_group_abbr": "EPP", "ep_group": "Group of the European People's Party (Christian Democrats)", "spectrum_order": 5,
+     "political_family": "Centre & centre-right / Christian democratic"},
+    {"party_abbr": "ECR", "party_name": "European Conservatives and Reformists Party", "foundation_abbr": "ND",
+     "ep_group_abbr": "ECR", "ep_group": "European Conservatives and Reformists Group", "spectrum_order": 6,
+     "political_family": "Centre-right / national sovereignty & limited government"},
+    {"party_abbr": "ECPP", "party_name": "European Christian Political Party", "foundation_abbr": "Sallux",
+     "ep_group_abbr": "ECR", "ep_group": "European Conservatives and Reformists Group", "spectrum_order": 6,
+     "political_family": "Christian political / social conservative"},
+    {"party_abbr": "Patriots.eu", "party_name": "Patriots.eu", "foundation_abbr": "PfE",
+     "ep_group_abbr": "PfE", "ep_group": "Patriots for Europe Group", "spectrum_order": 7,
+     "political_family": "National sovereignist (Patriots for Europe group)"},
+    {"party_abbr": "ESN", "party_name": "Europe of Sovereign Nations", "foundation_abbr": None,
+     "ep_group_abbr": "ESN", "ep_group": "Europe of Sovereign Nations Group", "spectrum_order": 8,
+     "political_family": "Sovereign nation states (ESN group)"},
+]
+
+PROGRAMME_NEEDLES = [
+    ("EPP", ("the epp is the political family",)),
+    ("PES", ("party of european socialists",)),
+    ("ECR", ("the ecr party is dedicated",)),
+    ("ALDE", ("our liberal vision is anchored", "european values are liberal values")),
+    ("EDP", ("european democratic party (edp)",)),
+    ("EGP", ("european green party stands",)),
+    ("EFA", ("european free alliance (efa)",)),
+    ("ESN", ("the esn party is committed",)),
+    ("ELA", ("european left alliance for the people",)),
+    ("EL", ("europeanleft.org/manifesto", "alternative and progressive left")),
+    ("ECPP", ("european christian political party (ecpp)",)),
+    ("Patriots.eu", ("patriots.eu",)),
+]
+
+
+def parse_appf_programmes(html_text: str) -> dict[str, str | None]:
+    """Extract verbatim party summary programme quotes from the APPF registered-parties HTML."""
+    clean_html = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html_text, flags=re.S | re.I)
+    paragraphs = [
+        " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", m.group(1))).split())
+        for m in re.finditer(r"<p[^>]*>(.*?)</p>", clean_html, flags=re.S | re.I)
+    ]
+    quotes: dict[str, str | None] = {p["party_abbr"]: None for p in POLITICAL_PROFILES}
+    for para in paragraphs:
+        if len(para) < 40 or not para.startswith(('"', "“")):
+            continue
+        stripped = para.strip(' "“”„\'').rstrip(' "“”')
+        low = stripped.lower()
+        for abbr, needles in PROGRAMME_NEEDLES:
+            if any(n in low for n in needles):
+                quotes[abbr] = stripped
+                break
+    return quotes
 
 
 def ensure_file(fn: str, url: str) -> tuple[Path, str]:
@@ -329,6 +409,20 @@ def main() -> int:
             named_donations.extend(parse_immediate_sheet(wb[wb.sheetnames[0]], year, rclass))
         wb.close()
 
+    reg_path, reg_sha = ensure_file(REG_PARTIES_FILE, REG_PARTIES_URL)
+    reg_quotes = parse_appf_programmes(reg_path.read_text(encoding="utf-8", errors="replace"))
+    reg_source_meta = {
+        "title": "APPF Registered European Political Parties & Summary Programmes",
+        "url": REG_PARTIES_URL,
+        "file": REG_PARTIES_FILE,
+        "sha256": reg_sha,
+        "bytes": reg_path.stat().st_size,
+    }
+    political_profiles = [
+        {**prof, "appf_programme": reg_quotes.get(prof["party_abbr"]), "appf_url": REG_PARTIES_URL}
+        for prof in POLITICAL_PROFILES
+    ]
+
     for r in annual_totals:
         r["member_contributors_listed"] = member_counts.get((r["year"], r["recipient_class"], r["recipient_abbr"]), 0)
 
@@ -364,6 +458,7 @@ def main() -> int:
         "donations_immediate_2025_2026_eur": 0.0, "named_legal_donations_count": 0,
         "max_member_contributors_listed": 0,
     })
+
     for r in annual_totals:
         k = (r["recipient_class"], r["recipient_abbr"])
         e = ent_agg[k]
@@ -439,6 +534,7 @@ def main() -> int:
             "source_page": "https://www.appf.europa.eu/en/donations-and-contributions",
         },
         "sources": sources_meta,
+        "registered_parties_source": reg_source_meta,
         "summary": {
             "annual_years": [2022, 2023, 2024],
             "immediate_years": [2025, 2026],
@@ -452,6 +548,7 @@ def main() -> int:
         },
         "by_year": by_year,
         "party_foundation_affiliations": AFFILIATIONS,
+        "political_profiles": political_profiles,
         "entity_summaries": sorted(ent_agg.values(), key=lambda x: -(x["contrib_2022_2024_eur"] + x["donations_2022_2024_eur"])),
         "annual_totals": annual_totals,
         "top_corporate_donors": top_donors,

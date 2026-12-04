@@ -1142,3 +1142,170 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .ovh-step-desc{
   font-size:12px;line-height:1.45;color:#3d4145;margin-top:4px;
 }
+
+/* EU ideology badges, verbatim statutory quotes & legislative battleground rows */
+.eu-badges{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
+.eu-badge{
+  display:inline-block;font-family:var(--sans);font-size:10px;font-weight:600;
+  padding:2px 7px;border-radius:999px;background:var(--paper);
+  border:1px solid var(--rule);color:var(--ink);white-space:nowrap;
+}
+.eu-badge.teal{background:rgba(47,108,109,.1);border-color:rgba(47,108,109,.35);color:#1f4f50}
+.eu-badge.accent{background:rgba(154,44,37,.09);border-color:rgba(154,44,37,.35);color:#7a1f1a}
+.eu-badge.gold{background:rgba(168,130,63,.12);border-color:rgba(168,130,63,.35);color:#6b4f1d}
+.eu-quote{
+  margin:8px 0 0;padding:8px 10px;background:var(--paper);
+  border-left:2.5px solid var(--teal);border-radius:0 4px 4px 0;
+  font-family:var(--serif);font-size:12.5px;line-height:1.42;color:var(--ink);font-style:italic;
+}
+.eu-quote-cite{
+  display:block;font-family:var(--sans);font-style:normal;font-size:9.5px;
+  color:var(--muted);margin-top:4px;letter-spacing:.03em;text-transform:uppercase;
+}
+.bg-row{
+  display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;
+  border-radius:4px;padding:7px 9px;margin-bottom:5px;cursor:pointer;font-family:var(--sans);
+  transition:background .12s,border-color .12s;
+}
+.bg-row:hover{background:rgba(31,35,38,.035);border-color:var(--rule2)}
+.bg-row.active{background:rgba(47,108,109,.08);border-color:var(--teal)}
+.bg-row-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;margin-bottom:4px}
+.bg-row-bar{display:flex;height:9px;background:#ece8dc;border-radius:2px;overflow:hidden}
+.chan-tbl{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:11.5px}
+.chan-tbl th{
+  font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+  text-align:left;padding:6px 6px;border-bottom:1.5px solid var(--ink);font-weight:600;
+}
+.chan-tbl th.n,.chan-tbl td.n{text-align:right}
+.chan-tbl td{padding:6px 6px;border-bottom:1px solid var(--rule2);vertical-align:middle}
+.chan-tbl tr:last-child td{border-bottom:0}
+
+/* Clickable organisation & legislative links */
+.org-name-link{
+  color:var(--ink);font-weight:600;border-bottom:1px dotted rgba(154,44,37,.45);
+  transition:color .12s,border-color .12s;
+}
+.org-name-link:hover{color:var(--accent);border-bottom-color:var(--accent);border-bottom-style:solid}
+.org-links{display:inline-flex;align-items:center;gap:4px;margin-left:6px;vertical-align:baseline}
+.org-chip{
+  display:inline-flex;align-items:center;font-family:var(--num);font-size:9.5px;font-weight:600;
+  letter-spacing:.03em;padding:1px 5px;border-radius:3px;border:1px solid var(--rule);
+  background:var(--paper);color:var(--sub);text-decoration:none;white-space:nowrap;line-height:1.35;
+  transition:all .12s;
+}
+.org-chip:hover{border-color:var(--accent);color:var(--accent);background:#fff}
+.org-chip.tr{border-color:rgba(47,108,109,.35);color:#1f5253;background:rgba(47,108,109,.07)}
+.org-chip.tr:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.org-chip.web{border-color:rgba(57,67,75,.28);color:var(--sub)}
+.org-chip.appf{border-color:rgba(168,130,63,.35);color:#6e5018;background:rgba(168,130,63,.09)}
+.org-chip.oeil,.org-chip.eurlex{
+  border-color:rgba(154,44,37,.35);color:var(--accent);background:rgba(154,44,37,.07);
+}
+.org-chip.oeil:hover,.org-chip.eurlex:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Graph explainers (.chart-guide) & collapsible deep dives (.codex-deep) */
+.chart-guide{
+  margin:4px 0 10px 0;padding:8px 12px;
+  background:rgba(47,108,109,.06);border:1px solid rgba(47,108,109,.22);border-left:3px solid var(--teal);
+  border-radius:4px;font-family:var(--sans);font-size:12px;line-height:1.48;color:#2f3437;
+}
+.chart-guide b{color:var(--ink)}
+.codex-deep{
+  margin:10px 0 14px 0;background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);
+}
+.codex-deep > summary{
+  list-style:none;cursor:pointer;padding:8px 13px;font-family:var(--sans);font-size:11.5px;
+  font-weight:600;color:var(--sub);display:flex;align-items:center;justify-content:space-between;
+  user-select:none;
+}
+.codex-deep > summary::-webkit-details-marker{display:none}
+.codex-deep > summary::after{content:'▾';font-size:12px;color:var(--muted);transition:transform .15s}
+.codex-deep[open] > summary{border-bottom:1px solid var(--rule2);color:var(--ink)}
+.codex-deep[open] > summary::after{transform:rotate(180deg)}
+.codex-deep > summary:hover{background:rgba(31,35,38,.03)}
+.codex-deep-body{padding:10px 14px;font-family:var(--sans);font-size:12px;line-height:1.55;color:#343739}
+.codex-deep-body p{margin:0 0 8px 0}
+.codex-deep-body p:last-child{margin-bottom:0}
+.codex-deep-body code{font-family:var(--num);font-size:11px;background:var(--rule2);padding:1px 4px;border-radius:2px}
+
+/* Brussels Codex: 5-stage legislative machine, 4 fault lines & CSAM case study */
+.codex-pipeline{
+  display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:10px 0 12px 0;
+}
+.codex-arrow{
+  display:inline-flex;align-items:center;color:var(--muted);font-family:var(--num);font-size:14px;font-weight:700;
+}
+.codex-stage-btn{
+  flex:1 1 160px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  text-align:left;padding:9px 11px;background:var(--panel);border:1px solid var(--rule);
+  border-radius:var(--radius);cursor:pointer;font-family:var(--sans);transition:all .14s;
+}
+.codex-stage-btn:hover{border-color:var(--ink);background:#f3efe4}
+.codex-stage-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.codex-stage-btn .cs-num{
+  font-family:var(--num);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--accent);
+}
+.codex-stage-btn.active .cs-num{color:#f5c5be}
+.codex-stage-btn .cs-lbl{font-size:12px;font-weight:600;line-height:1.25}
+.codex-stage-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;
+}
+.codex-stat-txt{font-family:var(--sans);font-size:12px;line-height:1.45;color:var(--ink);margin-top:4px}
+
+.codex-fault-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px;
+}
+.codex-fault-card{
+  background:var(--panel);border:1px solid var(--rule);border-top:3px solid var(--sub);
+  border-radius:var(--radius);padding:13px 15px;font-family:var(--sans);
+}
+.codex-fault-card .cf-tag{
+  font-family:var(--num);font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;
+}
+.codex-fault-card h4{margin:4px 0 8px 0;font-family:var(--serif);font-size:17px;font-weight:400;line-height:1.25;color:var(--ink)}
+.cf-poles{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;
+}
+.cf-pole{
+  font-size:10.5px;font-weight:600;padding:3px 7px;border-radius:3px;background:var(--paper);border:1px solid var(--rule2);
+}
+.cf-pole.a{border-color:rgba(47,108,109,.35);color:#1f5253;background:rgba(47,108,109,.07)}
+.cf-pole.b{border-color:rgba(154,44,37,.35);color:#7a1f1a;background:rgba(154,44,37,.07)}
+.cf-vs{font-family:var(--num);font-size:11px;color:var(--muted)}
+.cf-body{font-size:12px;line-height:1.5;color:#343739;margin:0 0 8px 0}
+.cf-files{font-size:11px;color:var(--muted);padding-top:6px;border-top:1px solid var(--rule2)}
+
+.codex-case-banner{
+  background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--accent);
+  border-radius:var(--radius);padding:14px 16px;
+}
+.codex-timeline{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--rule2);
+}
+.ct-step{
+  background:var(--paper);border:1px solid var(--rule2);border-radius:4px;padding:8px 10px;
+  font-family:var(--sans);font-size:11.5px;line-height:1.4;display:flex;flex-direction:column;gap:2px;
+}
+.ct-step .ct-date{font-family:var(--num);font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase}
+.ct-step span:last-child{color:#4a4e52;font-size:11px}
+
+.codex-actors-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.codex-actor-card{
+  background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:12px 14px;font-family:var(--sans);display:flex;flex-direction:column;gap:6px;
+}
+.ca-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.ca-name{font-size:13px;line-height:1.35}
+.ca-meta{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.ca-stats{
+  display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--ink);
+  padding:5px 0;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2);
+}
+.ca-leg{font-size:11px;line-height:1.42;color:#4a4e52}
+
+@media (max-width:900px){
+  .codex-stage-grid,.codex-fault-grid,.codex-timeline,.codex-actors-grid{grid-template-columns:1fr}
+  .codex-arrow{display:none}
+}
