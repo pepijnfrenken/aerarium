@@ -153,6 +153,12 @@
    "file": "PROBE-016-eu-fts-2024-export.md",
    "claim": "The Financial Transparency System export read whole: 106.358 records, 28.788 commitments, 424 budget lines, and no European party or foundation among the beneficiaries.",
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-016-eu-fts-2024-export.md"
+  },
+  {
+   "ref": "017",
+   "file": "PROBE-017-eu-earlier-years-where-they-exist.md",
+   "claim": "Earlier editions do exist at real URLs: 15 edition years 2011-2025 verified as PDFs, rows starting 2004 for parties and late 2008 for foundations, every link traceable to a Wayback capture or a Parliament page.",
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-017-eu-earlier-years-where-they-exist.md"
   }
  ],
  "artifacts": [
@@ -210,6 +216,11 @@
    "name": "eu-nl-overlap.json",
    "bytes": 5525,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-nl-overlap.json"
+  },
+  {
+   "name": "eu-party-amount-index.json",
+   "bytes": 729013,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amount-index.json"
   },
   {
    "name": "eu-party-amounts-foundations.json",
