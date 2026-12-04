@@ -105,12 +105,42 @@
    "file": "PROBE-010-where-the-two-registers-join.md",
    "claim": "Where the two registers actually join: chapter × instrument type, not article, because the same word names a policy instrument on one side and a category on the other.",
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-010-where-the-two-registers-join.md"
+  },
+  {
+   "ref": "011",
+   "file": "PROBE-011-eu-party-funding-what-the-appf-publishes.md",
+   "claim": "The Authority publishes names and no money: 13 parties and 12 foundations as HTML with zero tables, and the amounts are two Parliament PDFs.",
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-011-eu-party-funding-what-the-appf-publishes.md"
+  },
+  {
+   "ref": "012",
+   "file": "PROBE-012-eu-budget-chain-what-the-commission-publishes.md",
+   "claim": "The EU budget followed rung by rung: which levels are machine-readable and which exist only as adopted documents.",
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-012-eu-budget-chain-what-the-commission-publishes.md"
+  },
+  {
+   "ref": "013",
+   "file": "PROBE-013-eu-beneficiaries-what-the-fts-returns.md",
+   "claim": "The Financial Transparency System publishes an annual CSV with 39 fields and 106.358 records: a budget line, a programme and a registration number per beneficiary.",
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-013-eu-beneficiaries-what-the-fts-returns.md"
+  },
+  {
+   "ref": "014",
+   "file": "PROBE-014-eu-audit-what-the-eca-publishes.md",
+   "claim": "The Court of Auditors attaches assurance to MFF spending areas and names programmes in prose; nothing machine-readable attaches a finding to a budget line.",
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-014-eu-audit-what-the-eca-publishes.md"
+  },
+  {
+   "ref": "015",
+   "file": "PROBE-015-eu-party-amounts-are-a-pdf.md",
+   "claim": "The party money is a WAF-gated PDF whose rows sit 0.11 points apart: 235 party-years and 195 foundation-years parsed, EUR 44.36 m to 11 parties and EUR 23.66 m to 10 foundations in 2025.",
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-015-eu-party-amounts-are-a-pdf.md"
   }
  ],
  "artifacts": [
   {
    "name": "budget-trajectory.json",
-   "bytes": 329853,
+   "bytes": 315137,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/budget-trajectory.json"
   },
   {
@@ -120,32 +150,62 @@
   },
   {
    "name": "cbs-population.json",
-   "bytes": 1363,
+   "bytes": 1311,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/cbs-population.json"
   },
   {
    "name": "debts-2025.json",
-   "bytes": 28111,
+   "bytes": 26943,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/debts-2025.json"
   },
   {
    "name": "donor-claims.json",
-   "bytes": 14369,
+   "bytes": 13982,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/donor-claims.json"
   },
   {
    "name": "donor-typology.json",
-   "bytes": 608354,
+   "bytes": 574172,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/donor-typology.json"
   },
   {
+   "name": "eu-budget.json",
+   "bytes": 12286,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-budget.json"
+  },
+  {
+   "name": "eu-eca.json",
+   "bytes": 1870,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-eca.json"
+  },
+  {
+   "name": "eu-fts.json",
+   "bytes": 2712,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-fts.json"
+  },
+  {
+   "name": "eu-party-amounts-foundations.json",
+   "bytes": 37277,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-foundations.json"
+  },
+  {
+   "name": "eu-party-amounts-parties.json",
+   "bytes": 43247,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-parties.json"
+  },
+  {
+   "name": "eu-party-funding.json",
+   "bytes": 11444,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-funding.json"
+  },
+  {
    "name": "flow.json",
-   "bytes": 7677,
+   "bytes": 7446,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/flow.json"
   },
   {
    "name": "gift-timing.json",
-   "bytes": 8518,
+   "bytes": 8154,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gift-timing.json"
   },
   {
@@ -155,7 +215,7 @@
   },
   {
    "name": "gifts-2025-election.json",
-   "bytes": 4493,
+   "bytes": 4298,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gifts-2025-election.json"
   },
   {
@@ -175,17 +235,17 @@
   },
   {
    "name": "govrun.json",
-   "bytes": 43859,
+   "bytes": 42197,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/govrun.json"
   },
   {
    "name": "media-debt.json",
-   "bytes": 10188,
+   "bytes": 9789,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/media-debt.json"
   },
   {
    "name": "neveninstellingen-functie.json",
-   "bytes": 5588,
+   "bytes": 5494,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/neveninstellingen-functie.json"
   },
   {
@@ -195,12 +255,12 @@
   },
   {
    "name": "overhead.json",
-   "bytes": 107433,
+   "bytes": 103393,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/overhead.json"
   },
   {
    "name": "overshoots.json",
-   "bytes": 37784,
+   "bytes": 36374,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/overshoots.json"
   },
   {
@@ -210,27 +270,27 @@
   },
   {
    "name": "party-lineage.json",
-   "bytes": 3167,
+   "bytes": 3135,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/party-lineage.json"
   },
   {
    "name": "rekenkamer-verdicts-2025.json",
-   "bytes": 53087,
+   "bytes": 51420,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/rekenkamer-verdicts-2025.json"
   },
   {
    "name": "rekenkamer.json",
-   "bytes": 1917197,
+   "bytes": 1871893,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/rekenkamer.json"
   },
   {
    "name": "revenues.json",
-   "bytes": 657584,
+   "bytes": 632034,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/revenues.json"
   },
   {
    "name": "seats.json",
-   "bytes": 1768,
+   "bytes": 1688,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/seats.json"
   },
   {
@@ -240,7 +300,7 @@
   },
   {
    "name": "thinktanks.json",
-   "bytes": 38195,
+   "bytes": 36803,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/thinktanks.json"
   }
  ],
