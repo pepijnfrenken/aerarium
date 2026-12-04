@@ -49,6 +49,11 @@ YEAR = re.compile(r"^((?:19|20)\d{2})(?:/(\d{1,2}))?$")
 AMOUNT = re.compile(r"^\d{1,3}(?:\.\d{3})+$")
 POSTCODE = re.compile(r"^\d{4,5}$")
 WEBSITE = re.compile(r"www\.|\.(?:eu|org|com|net)$", re.I)
+ADDRESS_WORDS = {
+    "du", "de", "des", "la", "le", "les", "van", "der", "den", "het", "d'", "l'", "via", "c/o",
+    "Rue", "rue", "Avenue", "avenue", "Boulevard", "boulevard", "Bld", "bd", "Bd", "Straat", "straat",
+    "Laan", "laan", "Plein", "plein", "Square", "square", "Street", "street", "Road", "road",
+}
 STREETY = re.compile(r"^(?:rue|avenue|boulevard|street|str\.|square|square|straat|laan|weg|platz|via|calle|piazza|"
                      r"flat|st\.|st|road|plein|d'|de |du |des |van )", re.I)
 
@@ -70,92 +75,144 @@ def page_words(html: str) -> list[list[tuple[float, float, float, float, str]]]:
     return out
 
 
-def rows_on_page(words) -> list[dict]:
+def rows_on_page(blocks: list[dict]) -> list[dict]:
+    """One row per visual line that carries a year token and at least one amount.
+
+    Words come from the layout blocks; identical strings at the same position are the file's duplicated text layer.
+    """
+    seen, words = set(), []
+    for b in blocks:
+        for x0, y0, text in b["words"]:
+            key = (round(x0, 1), round(y0, 1), text)
+            if key in seen:
+                continue
+            seen.add(key)
+            words.append((x0, y0, text))
     rows = []
-    for x0, y0, _x1, _y1, text in words:
+    for x0, y0, text in words:
         m = YEAR.match(text)
         if not m or not (440 <= x0 < 478):
             continue
-        amounts = sorted((wx, wt) for wx, wy, _wx1, _wy1, wt in words
+        amounts = sorted((wx, wt) for wx, wy, wt in words
                          if 478 <= wx < 570 and abs(wy - y0) < 1.2 and AMOUNT.match(wt))
         rows.append({"y": y0, "year": int(m.group(1)), "amounts": [int(a.replace(".", "")) for _x, a in amounts]})
     rows.sort(key=lambda r: r["y"])
     return rows
 
 
-def identity_column_end(words) -> float:
-    """Where the name column stops, read from the publisher's own header row.
+def page_blocks(chunk: str) -> list[dict]:
+    """The layout XML groups each physical column into its own <block>.
 
-    The party file has Party | Address | Country | Website and the foundation file inserts Affiliated to party between
-    the name and the address. Taking the boundary from the header keeps the affiliated party out of the foundation's
-    name instead of hard-coding an offset that only suits one of the two files.
+    This is the signal a coordinate cut cannot give: the name column wraps, so a fragment of a long name can sit at the
+    same x as the address of the row beside it. The block, not the coordinate, tells the columns apart.
     """
-    for x0, _y0, _x1, _y1, text in words:
-        if text == "Affiliated":
-            return x0 - 2
-    for x0, _y0, _x1, _y1, text in words:
-        if text == "Address":
-            return x0 - 2
-    return 175.0
+    blocks = []
+    for x0, y0, x1, y1, body in re.findall(
+            r'<block xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</block>', chunk, re.S):
+        words = [(float(a), float(b), t) for a, b, t in re.findall(
+            r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="[\d.]+" yMax="[\d.]+">([^<]*)', body)]
+        blocks.append({"x0": float(x0), "y0": float(y0), "x1": float(x1), "y1": float(y1),
+                       "text": html_lib.unescape(" ".join(t for _x, _y, t in words)), "words": words})
+    return blocks
 
 
-def identity_for(words, y_lo: float, y_hi: float, x_max: float = 175.0) -> str | None:
-    """The party's own name: alphabetic text in the identity column, inside the block's vertical span."""
-    # The name occupies the leftmost column; the street address starts around x=175 and the country at 266. A block's
-    # identity is therefore the leftmost column only, which keeps "Rue d'Idalie 11" out of the party's name.
-    tokens = [(x0, y0, t) for x0, y0, _x1, _y1, t in words if x0 < x_max and y_lo - 1 <= y0 <= y_hi + 1]
-    tokens.sort(key=lambda t: (round(t[1], 1), t[0]))
-    kept: list[str] = []
-    for _x, _y, t in tokens:
-        if t in COUNTRIES or WEBSITE.search(t) or POSTCODE.match(t) or AMOUNT.match(t) or YEAR.match(t):
+def name_blocks(blocks: list[dict]) -> list[dict]:
+    """Blocks that can only be a party or foundation name: leftmost column, no digits, no header words."""
+    out = []
+    for b in blocks:
+        text = b["text"].strip()
+        if b["x0"] >= 150 or b["x1"] > 200 or len(text) < 12:
             continue
-        if STREETY.match(t):
+        # A name may carry a year range in a parenthetical ("formerly Green European Institute, 2008- 2010"), so a
+        # blanket digit filter would drop real names. What separates a name from a header is that it has words.
+        if len(re.findall(r"[A-Za-z]{3,}", text)) < 2 or text in {"Foundation", "Party", "Affiliated to party"}:
             continue
-        if not re.search(r"[A-Za-z]{2,}", t):
+        if re.search(r"Maximum|Grants from|Financing|Directorate", text):
             continue
-        kept.append(t)
-    name = html_lib.unescape(" ".join(kept)).strip()
-    return name or None
+        out.append(b)
+    return out
+
+
+def assign_names(block_spans: list[tuple[float, float]], names: list[dict]) -> dict[int, str]:
+    """Give each party block the nearest name block, one name per block, closest pair first.
+
+    Nearest rather than containing, because a party with a single year row has a name that no row band reaches.
+    """
+    pairs = []
+    for i, (lo, hi) in enumerate(block_spans):
+        centre = (lo + hi) / 2
+        for j, nb in enumerate(names):
+            pairs.append((abs((nb["y0"] + nb["y1"]) / 2 - centre), i, j))
+    pairs.sort()
+    taken_i, taken_j, out = set(), set(), {}
+    for _d, i, j in pairs:
+        if i in taken_i or j in taken_j:
+            continue
+        taken_i.add(i)
+        taken_j.add(j)
+        out[i] = names[j]["text"].strip()
+    return out
+
+
+def text_layer(pdf: Path) -> str:
+    """The plain text extraction, used only to check that each parsed amount appears in the document verbatim."""
+    return subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
+
+
+def thousands(value: int) -> str:
+    """The publisher's notation: 12000000 is written 12.000.000."""
+    return f"{value:,}".replace(",", ".")
 
 
 def parse(pdf: Path, kind: str) -> dict:
     html = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"], capture_output=True, text=True,
                           check=True).stdout
     data: list[dict] = []
-    blocks = 0
-    for page_no, words in enumerate(page_words(html), 1):
-        rows = rows_on_page(words)
+    blocks_total = 0
+    raw_text = text_layer(pdf)
+    for page_no, chunk in enumerate(re.split(r"<page\b", html)[1:], 1):
+        blocks = page_blocks(chunk)
+        rows = rows_on_page(blocks)
         if not rows:
             continue
-        x_end = identity_column_end(words)
-        # A party block ends where the year sequence falls back; each block is one party on one page.
+        # A party block ends where the year sequence falls back: 2004 following 2025 is the next party.
         starts = [0] + [i for i in range(1, len(rows)) if rows[i]["year"] <= rows[i - 1]["year"]]
+        spans, groups = [], []
         for n, start in enumerate(starts):
             end = starts[n + 1] if n + 1 < len(starts) else len(rows)
             block = rows[start:end]
-            name = identity_for(words, block[0]["y"], block[-1]["y"], x_end)
+            spans.append((block[0]["y"], block[-1]["y"]))
+            groups.append(block)
+        names = assign_names(spans, name_blocks(blocks))
+        for idx, block in enumerate(groups):
+            name = names.get(idx)
             # A single row is usually a title artefact, but a party funded for the first time has exactly one row.
-            # Keep it when the identity column resolves and the year is in the current funding period.
             if len(block) < 2 and not (name and block[0]["year"] >= 2024):
                 continue
-            blocks += 1
+            blocks_total += 1
             for r in block:
-                amounts = r["amounts"]
                 data.append({
                     "party_or_foundation": name,
                     "year": r["year"],
-                    "maximum_awarded_eur": amounts[0] if amounts else None,
-                    "final_amount_eur": amounts[1] if len(amounts) > 1 else None,
+                    "maximum_awarded_eur": r["amounts"][0] if r["amounts"] else None,
+                    "final_amount_eur": r["amounts"][1] if len(r["amounts"]) > 1 else None,
                     "page": page_no,
                 })
-    unnamed = sum(1 for d in data if not d["party_or_foundation"])
+    # Every amount must also be findable, as printed, in the document's own text layer. This is the cheapest check
+    # that the coordinate reading did not silently shift a column.
+    checked = [d for d in data if d["maximum_awarded_eur"] is not None]
+    matched = sum(1 for d in checked if thousands(d["maximum_awarded_eur"]) in raw_text)
+    finals = [d for d in data if d["final_amount_eur"] is not None]
+    finals_matched = sum(1 for d in finals if thousands(d["final_amount_eur"]) in raw_text)
     return {
         "kind": kind,
+        "text_layer_check": {"maximum_awarded": f"{matched}/{len(checked)}",
+                             "final_amount": f"{finals_matched}/{len(finals)}"},
         "source": pdf.name,
         "sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(),
         "rows": len(data),
-        "blocks": blocks,
-        "unnamed_rows": unnamed,
+        "blocks": blocks_total,
+        "unnamed_rows": sum(1 for d in data if not d["party_or_foundation"]),
         "max_amount_nul": sum(1 for d in data if d["maximum_awarded_eur"] is None),
         "final_amount_null": sum(1 for d in data if d["final_amount_eur"] is None),
         "data": data,
