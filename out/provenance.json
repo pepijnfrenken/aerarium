@@ -55,6 +55,12 @@
    "file": "FINDING-009-the-join-covers-46-percent.md",
    "claim": "The join covers 48,6% of realised expenditure; the other 50,4% is a vocabulary gap, not a disclosure failure. Also the correction that removed the draft phase from every appropriation in 008.",
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/FINDING-009-the-join-covers-46-percent.md"
+  },
+  {
+   "ref": "010",
+   "file": "FINDING-010-eu-party-money-and-where-the-chain-stops.md",
+   "claim": "What Europe pays its parties: EUR 45.4 m to 12 parties and EUR 23.7 m to 10 foundations as ceilings in 2025, and payments followable only to 2022 and 2023.",
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/FINDING-010-eu-party-money-and-where-the-chain-stops.md"
   }
  ],
  "probes": [
@@ -135,6 +141,12 @@
    "file": "PROBE-015-eu-party-amounts-are-a-pdf.md",
    "claim": "The party money is a WAF-gated PDF whose rows sit 0.11 points apart: 235 party-years and 195 foundation-years parsed, EUR 44.36 m to 11 parties and EUR 23.66 m to 10 foundations in 2025.",
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-015-eu-party-amounts-are-a-pdf.md"
+  },
+  {
+   "ref": "016",
+   "file": "PROBE-016-eu-fts-2024-export.md",
+   "claim": "The Financial Transparency System export read whole: 106.358 records, 28.788 commitments, 424 budget lines, and no European party or foundation among the beneficiaries.",
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-016-eu-fts-2024-export.md"
   }
  ],
  "artifacts": [
@@ -179,18 +191,23 @@
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-eca.json"
   },
   {
+   "name": "eu-fts-2024.json",
+   "bytes": 3139071,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-fts-2024.json"
+  },
+  {
    "name": "eu-fts.json",
    "bytes": 2712,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-fts.json"
   },
   {
    "name": "eu-party-amounts-foundations.json",
-   "bytes": 37277,
+   "bytes": 35124,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-foundations.json"
   },
   {
    "name": "eu-party-amounts-parties.json",
-   "bytes": 43247,
+   "bytes": 42201,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-parties.json"
   },
   {

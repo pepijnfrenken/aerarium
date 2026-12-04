@@ -1774,6 +1774,51 @@ print()
 # The house style is a gate: a document may not add a long money run in prose. Legacy is recorded in
 # docs/style-baseline.json, and every edit should retire some of it.
 import subprocess as _sp
+# ---------------------------------------------------------------- FINDING-010, the European layer
+# Every figure in FINDING-010 is recomputed from the two parsed Parliament files, never re-typed.
+f10 = REPO / "docs" / "FINDING-010-eu-party-money-and-where-the-chain-stops.md"
+eup = json.loads((OUT / "eu-party-amounts-parties.json").read_text(encoding="utf-8"))
+euf = json.loads((OUT / "eu-party-amounts-foundations.json").read_text(encoding="utf-8"))
+
+
+def _year_sum(art, year, field):
+    vals = [r[field] for r in art["data"] if r["year"] == year and r[field] is not None]
+    return sum(vals), len(vals)
+
+
+p25_max, _ = _year_sum(eup, 2025, "maximum_awarded_eur")
+f25_max, _ = _year_sum(euf, 2025, "maximum_awarded_eur")
+p_all_max = sum(r["maximum_awarded_eur"] or 0 for r in eup["data"])
+f_all_max = sum(r["maximum_awarded_eur"] or 0 for r in euf["data"])
+p_all_fin = sum(r["final_amount_eur"] or 0 for r in eup["data"])
+f_all_fin = sum(r["final_amount_eur"] or 0 for r in euf["data"])
+
+bind("FINDING-010 2025 party ceiling", f10, r"at most \*\*€([\d.]+) m\*\*", p25_max / 1e6, tol=0.06)
+bind("FINDING-010 2025 foundation ceiling", f10, r"\*\*€([\d.]+) m\*\* in 2025", f25_max / 1e6, tol=0.06)
+bind("FINDING-010 cumulative party ceilings", f10, r"\*\*€(\d+) m\*\* to parties", p_all_max / 1e6, tol=0.51)
+bind("FINDING-010 cumulative foundation ceilings", f10, r"\*\*€(\d+) m\*\* to foundations", f_all_max / 1e6, tol=0.51)
+bind("FINDING-010 cumulative party payments", f10, r"Cumulative payments: \*\*€(\d+) m\*\*", p_all_fin / 1e6, tol=0.51)
+
+# The two structural claims: no payment after 2022 for parties, after 2023 for foundations, and every amount
+# the parser emitted is also in the document's own text layer.
+checked += 1
+_party_final_years = {r["year"] for r in eup["data"] if r["final_amount_eur"] is not None}
+_found_final_years = {r["year"] for r in euf["data"] if r["final_amount_eur"] is not None}
+if max(_party_final_years) == 2022 and max(_found_final_years) == 2023:
+    print(f"PASS  FINDING-010 last paid year: parties {max(_party_final_years)}, foundations {max(_found_final_years)}")
+else:
+    fails.append(f"FINDING-010 last paid year moved: {max(_party_final_years)} / {max(_found_final_years)}")
+    print("FAIL  FINDING-010 last paid year moved")
+
+for art, label in ((eup, "parties"), (euf, "foundations")):
+    checked += 1
+    chk = art["text_layer_check"]
+    ok = chk["maximum_awarded"].split("/")[0] == chk["maximum_awarded"].split("/")[1] == str(art["rows"]) \
+        and chk["final_amount"].split("/")[0] == chk["final_amount"].split("/")[1]
+    print(f"{'PASS' if ok else 'FAIL'}  {label}: every emitted amount found in the document text layer ({chk['maximum_awarded']}, {chk['final_amount']})")
+    if not ok:
+        fails.append(f"{label} text-layer check {chk}")
+
 _style = _sp.run([sys.executable, str(REPO / "scripts" / "check_style.py"), "--strict"],
                  capture_output=True, text=True)
 checked += 1
