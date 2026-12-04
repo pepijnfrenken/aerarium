@@ -236,7 +236,7 @@ seven-digit integer: a reader should never have to divide by a thousand to under
 - A balance is not a floor, and a percentage whose numerator and denominator cover different periods is not a share.
 - No motive is inferred. The registers record transactions; where a reason is documented, it is quoted and attributed.
 - **The gate prints its own count.** `scripts/verify_bindings.py` ends with a verdict line that begins
-  **`237 checks: 9 through the prose-figure parser`**; the rest compare an artifact, a document or the rendered
+  **`245 checks: 14 through the prose-figure parser`**; the rest compare an artifact, a document or the rendered
   page against the thing it describes. The count is read off that line rather than maintained here, so it cannot
   drift from the gate unnoticed: adding or removing a check changes the line, not this sentence. Saying "237 bound
   figures" would overstate what the gate reads, which is the defect the gate exists to catch: every figure the

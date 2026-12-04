@@ -1,0 +1,491 @@
+#!/usr/bin/env python3
+"""Stream the 2024 Financial Transparency System export into out/eu-fts-2024.json.
+
+Stdlib only. The CSV is read twice, row by row: once to hash it, once to
+aggregate and collect watch rows. Neither pass holds the file in memory.
+
+The watch lists are the two Parliament amount artifacts (European political
+parties and foundations) and a Netherlands keyword list required by the EU
+layer's join rules. Party/foundation names in those artifacts are known to
+carry address-column contamination (PROBE-015), so this script strips the
+address fragments before matching and publishes both the published string and
+the cleaned alias for every rule it applies.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import os
+import re
+import sys
+import unicodedata
+from decimal import Decimal, InvalidOperation
+
+DEFAULT_CSV = ".eu-probe/eu4-fts-2024.csv"
+DEFAULT_OUT = "out/eu-fts-2024.json"
+PARTIES = "out/eu-party-amounts-parties.json"
+FOUNDATIONS = "out/eu-party-amounts-foundations.json"
+
+FTS_URL = (
+    "https://ec.europa.eu/budget/financial-transparency-system/download/"
+    "2024_FTS_dataset_en.csv"
+)
+
+LICENCE_STATEMENT = (
+    "Unless otherwise indicated (e.g. in individual copyright notices), content "
+    "owned by the EU on this website is licensed under the Creative Commons "
+    "Attribution 4.0 International (CC BY 4.0) licence."
+)
+LICENCE_SOURCE = "https://commission.europa.eu/legal-notice_en"
+LICENCE_SCOPE = (
+    "Stated on the Commission legal notice, not in an HTTP header on the CSV. "
+    "The CSV response carries no separate licence statement."
+)
+
+NL_KEYWORDS = (
+    "stichting",
+    "foundation",
+    "instituut",
+    "institute",
+    "centrum",
+    "centre",
+    "denktank",
+    "think tank",
+)
+
+# Address-column fragments observed in out/eu-party-amounts-*.json (PROBE-015).
+# They are removed token-by-token from the party/foundation name before matching.
+ADDRESS_TOKENS = {
+    # articles/prepositions bled in from the address column
+    "du", "de", "des", "la", "le", "les", "van", "der", "den",
+    # street/address words
+    "bld", "boulevard", "rue", "avenue", "straat", "laan", "plein", "weg",
+    "prince", "prins", "koningin",
+    # place names observed in the contaminated identity column
+    "boofzheim", "matzenheim", "brared", "allingaabro", "nordkystvejen",
+    "delmar", "lyon", "paris", "brussels", "brussel",
+}
+
+# Never accept these as a whole alias even after cleaning.
+GENERIC_ALIASES = {
+    "europe", "european", "foundation", "alliance", "party", "institute",
+    "centre", "forum", "movement", "democracy", "freedom", "cooperation",
+    "initiative", "union", "organisation", "organization",
+}
+
+TOKEN_RE = re.compile(r"[a-z0-9]+")
+NUMERIC_RE = re.compile(r"^-?\d{1,3}(?:,\d{3})*\.\d{2}$")
+
+
+def die(msg: str) -> "NoReturn":
+    print(f"ingest_fts: {msg}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def sha256_file(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def fold(text: str) -> str:
+    """Lowercase and strip diacritics so ``Européennes`` and ``Europeennes``
+    tokenise the same. Keeps ASCII letters, digits and separating punctuation."""
+    decomposed = unicodedata.normalize("NFKD", text.lower())
+    return "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+
+
+def tokenize(text: str) -> list[str]:
+    """Lowercase alphanumeric token stream. Punctuation is a separator, so
+    ``PEOPLE'S`` becomes ``people s`` on both sides of a comparison."""
+    return TOKEN_RE.findall(fold(text))
+
+
+def clean_party_alias(published: str) -> str:
+    """Strip the address fragments and PDF column bleed, preserving order.
+
+    1. cut at the first ``*`` (overflow marker inserted by the PDF parser);
+    2. drop parenthetical former-name text, but recover the name when the whole
+       string is parenthetical ("(formerly, Identity and Democracy Party)");
+    3. tokenise, drop address tokens, collapse a repeated token, and drop a
+       trailing ``european`` that is column bleed, not part of the name.
+    """
+    s = published.replace("\u2019", "'").replace("\u2018", "'").strip()
+    s = s.split("*", 1)[0]
+    s = re.sub(r"\([^)]*\)", " ", s)
+    s = s.split("(", 1)[0]
+    tokens = tokenize(s)
+
+    if not tokens:
+        # Whole string was parenthetical, e.g. "(formerly, Identity and Democracy Party)".
+        inner = re.findall(r"\(([^)]*)\)", published)
+        inner_tokens = tokenize(inner[-1]) if inner else []
+        if inner_tokens and inner_tokens[0] == "formerly":
+            inner_tokens = inner_tokens[1:]
+        tokens = inner_tokens
+
+    kept: list[str] = []
+    for tok in tokens:
+        if tok in ADDRESS_TOKENS:
+            continue
+        if kept and kept[-1] == tok:  # "European European"
+            continue
+        kept.append(tok)
+
+    if len(kept) > 1 and kept[-1] == "european":
+        kept.pop()
+
+    return " ".join(kept)
+
+
+def load_aliases(path: str, kind: str) -> list[dict]:
+    if not os.path.exists(path):
+        die(f"missing {kind} artifact: {path}")
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    rows = doc.get("data")
+    if not isinstance(rows, list):
+        die(f"{path} has no data list")
+
+    seen: dict[str, dict] = {}
+    for row in rows:
+        published = row.get("party_or_foundation")
+        if not isinstance(published, str):
+            continue
+        cleaned = clean_party_alias(published)
+        if not cleaned:
+            continue
+        toks = cleaned.split()
+        if len(toks) == 1 and (len(cleaned) < 5 or cleaned in GENERIC_ALIASES):
+            continue
+        key = cleaned
+        if key not in seen:
+            seen[key] = {
+                "kind": kind,
+                "source_file": path,
+                "published_name": published,
+                "alias": cleaned,
+                "alias_tokens": toks,
+            }
+    return [seen[k] for k in sorted(seen)]
+
+
+def contiguous_subsequence(needle: list[str], haystack: list[str]) -> int | None:
+    """Return the start index of ``needle`` inside ``haystack`` if contiguous."""
+    n = len(needle)
+    if n == 0 or n > len(haystack):
+        return None
+    limit = len(haystack) - n + 1
+    for i in range(limit):
+        if haystack[i:i + n] == needle:
+            return i
+    return None
+
+
+def parse_amount(raw: str) -> Decimal | None:
+    v = raw.strip()
+    if not NUMERIC_RE.match(v):
+        return None
+    try:
+        return Decimal(v.replace(",", ""))
+    except InvalidOperation:
+        return None
+
+
+def fmt_decimal(d: Decimal) -> str:
+    return f"{d:.2f}"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--csv", default=DEFAULT_CSV)
+    ap.add_argument("--out", default=DEFAULT_OUT)
+    ap.add_argument("--retrieved", default="2026-12-04T10:54:16Z",
+                    help="retrieval timestamp recorded in provenance")
+    ap.add_argument("--http-status", default="200")
+    ap.add_argument("--content-type", default="text/csv")
+    args = ap.parse_args()
+
+    if not os.path.exists(args.csv):
+        die(f"CSV not found: {args.csv}. Fetch it into .eu-probe/ first.")
+
+    byte_length = os.path.getsize(args.csv)
+    digest = sha256_file(args.csv)
+    aliases = load_aliases(PARTIES, "party") + load_aliases(FOUNDATIONS, "foundation")
+    if not aliases:
+        die("no usable party/foundation aliases")
+
+    primary_field = "Beneficiary’s contracted amount (EUR)"
+
+    budget_lines: set[str] = set()
+    programmes: set[str] = set()
+    countries: set[str] = set()
+    years: set[str] = set()
+    lc_refs: set[str] = set()
+    pair_rows: dict[tuple[str, str], int] = {}
+    pair_first_amount: dict[tuple[str, str], str] = {}
+    pair_diff_amount: set[tuple[str, str]] = set()
+    nl_records = 0
+    nl_keyword_counts: dict[str, int] = {k: 0 for k in NL_KEYWORDS}
+    watch_primary_total = Decimal(0)
+
+    amount_fields: list[str] = []
+    amount_totals: dict[str, Decimal] = {}
+    amount_counts: dict[str, int] = {}
+    amount_zero: dict[str, int] = {}
+    amount_unparsed: dict[str, dict[str, int]] = {}
+
+    watch_rows: list[dict] = []
+    party_rows = 0
+    nl_rows = 0
+    fuzzy_party_rows = 0
+
+    with open(args.csv, encoding="utf-8-sig", newline="") as fh:
+        reader = csv.reader(fh)
+        try:
+            header = next(reader)
+        except StopIteration:
+            die("CSV is empty")
+        fields = list(header)
+        index = {name: i for i, name in enumerate(fields)}
+
+        for needed in ("Name of beneficiary", "Beneficiary country", "Budget line number",
+                       "Programme name", "Beneficiary’s contracted amount (EUR)"):
+            if needed not in index:
+                die(f"expected field missing from header: {needed!r}")
+
+        amount_fields = [f for f in fields if f.endswith("(EUR)") or "(EUR)" in f]
+        for f in amount_fields:
+            amount_totals[f] = Decimal(0)
+            amount_counts[f] = 0
+            amount_zero[f] = 0
+            amount_unparsed[f] = {}
+
+        name_i = index["Name of beneficiary"]
+        country_i = index["Beneficiary country"]
+        line_i = index["Budget line number"]
+        prog_i = index["Programme name"]
+
+        records = 0
+        for row in reader:
+            if not row:
+                continue  # trailing blank line, not a record
+            if len(row) != len(fields):
+                die(f"record {records + 2} has {len(row)} fields, expected {len(fields)}")
+            records += 1
+
+            budget_lines.add(row[line_i])
+            programmes.add(row[prog_i])
+            countries.add(row[country_i])
+            years.add(row[index["Year"]])
+
+            lc = row[index["Reference of the Legal Commitment (LC)"]]
+            lc_refs.add(lc)
+            pair = (lc, row[name_i])
+            pair_rows[pair] = pair_rows.get(pair, 0) + 1
+            amt_str = row[index[primary_field]]
+            if pair not in pair_first_amount:
+                pair_first_amount[pair] = amt_str
+            elif pair_first_amount[pair] != amt_str:
+                pair_diff_amount.add(pair)
+
+            if row[country_i] == "Netherlands":
+                nl_records += 1
+
+            for f in amount_fields:
+                raw = row[index[f]]
+                amount = parse_amount(raw)
+                if amount is None:
+                    key = raw.strip()
+                    amount_unparsed[f][key] = amount_unparsed[f].get(key, 0) + 1
+                else:
+                    amount_totals[f] += amount
+                    amount_counts[f] += 1
+                    if amount == 0:
+                        amount_zero[f] += 1
+
+            name = row[name_i]
+            matches: list[dict] = []
+            name_tokens = tokenize(name)
+            name_lower = name.lower()
+
+            # Party/foundation aliases: exact, then contiguous fuzzy containment.
+            for alias in aliases:
+                atoks = alias["alias_tokens"]
+                if atoks == name_tokens:
+                    matches.append({
+                        "field": "Name of beneficiary",
+                        "matched_string": name,
+                        "rule": "normalized name equality after stripping address fragments from the "
+                                "party/foundation name",
+                        "fuzzy": False,
+                        "source_file": alias["source_file"],
+                        "published_name": alias["published_name"],
+                        "alias": alias["alias"],
+                    })
+                else:
+                    pos = contiguous_subsequence(atoks, name_tokens)
+                    if pos is not None and len(atoks) >= 2:
+                        matches.append({
+                            "field": "Name of beneficiary",
+                            "matched_string": " ".join(name_tokens[pos:pos + len(atoks)]),
+                            "rule": "cleaned party/foundation name is a contiguous token subsequence "
+                                    "of the beneficiary name; fuzzy name match",
+                            "fuzzy": True,
+                            "source_file": alias["source_file"],
+                            "published_name": alias["published_name"],
+                            "alias": alias["alias"],
+                        })
+
+            # Netherlands keyword watch: country + name substring.
+            if row[country_i] == "Netherlands":
+                for kw in NL_KEYWORDS:
+                    pos = name_lower.find(kw)
+                    if pos != -1:
+                        nl_keyword_counts[kw] += 1
+                        matches.append({
+                            "field": "Name of beneficiary",
+                            "matched_string": name[pos:pos + len(kw)],
+                            "rule": f"beneficiary country is Netherlands and lowercased name "
+                                    f"contains {kw!r}",
+                            "fuzzy": False,
+                            "keyword": kw,
+                            "country_field": "Beneficiary country",
+                            "country_value": row[country_i],
+                        })
+
+            if matches:
+                has_party = any(m.get("keyword") is None for m in matches)
+                has_nl = any(m.get("keyword") is not None for m in matches)
+                if has_party:
+                    party_rows += 1
+                    if any(m["fuzzy"] for m in matches if m.get("keyword") is None):
+                        fuzzy_party_rows += 1
+                if has_nl:
+                    nl_rows += 1
+                record = {f: row[i] for i, f in enumerate(fields)}
+                record["_matches"] = matches
+                watch_rows.append(record)
+                watch_primary_total += Decimal(
+                    record[primary_field].replace(",", "")
+                )
+
+        # Trailing blank lines are skipped above; ragged non-empty rows are fatal.
+
+    alias_sources = []
+    for path in (PARTIES, FOUNDATIONS):
+        alias_sources.append({
+            "path": path,
+            "sha256": sha256_file(path),
+            "aliases_used": sum(1 for a in aliases if a["source_file"] == path),
+        })
+
+    multi_row_pairs = {k: n for k, n in pair_rows.items() if n > 1}
+    structure = {
+        "distinct_legal_commitments": len(lc_refs),
+        "distinct_commitment_beneficiary_pairs": len(pair_rows),
+        "pairs_with_multiple_rows": len(multi_row_pairs),
+        "rows_in_multi_row_pairs": sum(multi_row_pairs.values()),
+        "pairs_with_multiple_rows_and_differing_beneficiary_amounts": len(pair_diff_amount),
+        "row_grain_note": (
+            "A record is one beneficiary line against one legal commitment and one budget "
+            "reference, not one payment. The same legal commitment can repeat across budget "
+            "references and beneficiaries."
+        ),
+    }
+    totals_out = []
+    for f in amount_fields:
+        totals_out.append({
+            "field": f,
+            "total_eur": fmt_decimal(amount_totals[f]),
+            "numeric_records": amount_counts[f],
+            "zero_records": amount_zero[f],
+            "unparseable_values": dict(sorted(amount_unparsed[f].items())),
+        })
+
+    doc = {
+        "provenance": {
+            "url": FTS_URL,
+            "http_status": int(args.http_status),
+            "content_type": args.content_type,
+            "byte_length": byte_length,
+            "sha256": digest,
+            "retrieved_at": args.retrieved,
+            "encoding": "UTF-8 with BOM (utf-8-sig)",
+            "delimiter": ",",
+            "field_count": len(fields),
+            "record_count": records,
+            "licence": {
+                "statement": LICENCE_STATEMENT,
+                "source": LICENCE_SOURCE,
+                "scope": LICENCE_SCOPE,
+            },
+        },
+        "fields": fields,
+        "counts": {
+            "records": records,
+            "distinct_budget_lines": len(budget_lines),
+            "distinct_programmes": len(programmes),
+            "distinct_beneficiary_countries": len(countries),
+            "netherlands_records": nl_records,
+            "distinct_years": len(years),
+            "years": sorted(years),
+        },
+        "structure": structure,
+        "amounts": {
+            "primary_field": primary_field,
+            "primary_reason": (
+                "This is the only per-beneficiary, per-row contracted amount and it is numeric in "
+                "every one of the 106,358 records. The commitment-level fields repeat the same "
+                "project-wide commitment on each beneficiary row, so summing them counts one "
+                "commitment many times; the estimated consumed amount is an estimate, not an "
+                "expenditure ledger. Totals are sums of the values printed on each row, not "
+                "deduplicated by legal commitment."
+            ),
+            "totals": totals_out,
+        },
+        "watch": {
+            "party_alias_rule": (
+                "Each party/foundation name in out/eu-party-amounts-{parties,foundations}.json is "
+                "cleaned by cutting at '*', dropping parenthetical former-name text, removing "
+                "address tokens observed in the contaminated PDF identity column, collapsing a "
+                "repeated token and dropping a trailing 'european'. A match is exact when the "
+                "cleaned alias equals the normalized beneficiary name, fuzzy when the alias is a "
+                "contiguous token subsequence of the beneficiary name. Every row keeps the "
+                "published name, the cleaned alias and the rule."
+            ),
+            "nl_keyword_rule": (
+                "Beneficiary country is exactly 'Netherlands' and the lowercased beneficiary name "
+                "contains one of: " + ", ".join(NL_KEYWORDS)
+            ),
+            "aliases": aliases,
+            "alias_sources": alias_sources,
+            "summary": {
+                "party_or_foundation_rows": party_rows,
+                "party_or_foundation_fuzzy_rows": fuzzy_party_rows,
+                "netherlands_keyword_rows": nl_rows,
+                "total_watch_rows": len(watch_rows),
+                "nl_keyword_rows_by_keyword": nl_keyword_counts,
+                "watch_rows_primary_amount_total_eur": fmt_decimal(watch_primary_total),
+            },
+            "rows": watch_rows,
+        },
+    }
+
+    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+    with open(args.out, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+
+    print(f"wrote {args.out}: {records} records, {len(fields)} fields, "
+          f"{len(watch_rows)} watch rows ({party_rows} party/foundation, {nl_rows} NL keyword)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

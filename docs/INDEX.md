@@ -26,6 +26,7 @@ documents they correct, not in a changelog.
 | 007 | `FINDING-007-what-the-state-pays-foundations.md` | What the state pays policy institutes and party-international foundations, split by scheme, with the anonymised rows reported beside. |
 | 008 | `FINDING-008-the-appropriation-never-carried.md` | €178,5bn of recipient money has no **realised** appropriation line behind it: premium- and fund-financed flows, graded as financed outside the appropriation. |
 | 009 | `FINDING-009-the-join-covers-46-percent.md` | The join covers 48,6% of realised expenditure; the other 50,4% is a vocabulary gap, not a disclosure failure. Also the correction that removed the draft phase from every appropriation in 008. |
+| 010 | `FINDING-010-eu-party-money-and-where-the-chain-stops.md` | What Europe pays its parties: EUR 45.4 m to 12 parties and EUR 23.7 m to 10 foundations as ceilings in 2025, and payments followable only to 2022 and 2023. |
 
 ## Probes — what a source returns
 
@@ -44,6 +45,7 @@ documents they correct, not in a changelog.
 | 013 | `PROBE-013-eu-beneficiaries-what-the-fts-returns.md` | The Financial Transparency System publishes an annual CSV with 39 fields and 106.358 records: a budget line, a programme and a registration number per beneficiary. |
 | 014 | `PROBE-014-eu-audit-what-the-eca-publishes.md` | The Court of Auditors attaches assurance to MFF spending areas and names programmes in prose; nothing machine-readable attaches a finding to a budget line. |
 | 015 | `PROBE-015-eu-party-amounts-are-a-pdf.md` | The party money is a WAF-gated PDF whose rows sit 0.11 points apart: 235 party-years and 195 foundation-years parsed, EUR 44.36 m to 11 parties and EUR 23.66 m to 10 foundations in 2025. |
+| 016 | `PROBE-016-eu-fts-2024-export.md` | The Financial Transparency System export read whole: 106.358 records, 28.788 commitments, 424 budget lines, and no European party or foundation among the beneficiaries. |
 
 **Numbering gaps are real, not typos.** `PROBE-002` and `PROBE-003` do not exist — they were never written, and
 the numbers were not reused. A gap in a series that is not announced reads as a lost document, so it is announced

@@ -107,6 +107,8 @@ PIPELINE: list[dict] = [
     # (the Parliament's host gates them behind a WAF, so they are fetched by hand and parsed locally).
     {"step": "scripts/eu/fetch_appf.py", "writes": ["eu-party-funding.json"], "reads": [],
      "note": "Authority and Parliament pages: names and pointers, no money; network only"},
+    {"step": "scripts/eu/ingest_fts.py", "writes": ["eu-fts-2024.json"], "reads": [],
+     "note": "106,358-record FTS export: structure, amount columns and the NL watch rows; network plus .eu-probe CSV"},
     {"step": "scripts/eu/fetch_fts.py", "writes": ["eu-fts.json"], "reads": [],
      "note": "Financial Transparency System: beneficiary export shape; network only"},
     {"step": "scripts/eu/fetch_eca.py", "writes": ["eu-eca.json"], "reads": [],
