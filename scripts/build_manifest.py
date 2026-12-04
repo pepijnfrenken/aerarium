@@ -102,6 +102,20 @@ PIPELINE: list[dict] = [
                "party-lineage.json", "seats.json", "donor-typology.json"],
      "note": "the derivation has to land in the payload, so the export runs twice; this pass repeats pass one's "
              "loaders and adds the typology"},
+    # The European layer (docs/SCOPE-EU.md). Each probe step writes one shape summary; the parser writes the only
+    # artifact in this layer that carries amounts, and it reads two PDFs that are deliberately not in the repository
+    # (the Parliament's host gates them behind a WAF, so they are fetched by hand and parsed locally).
+    {"step": "scripts/eu/fetch_appf.py", "writes": ["eu-party-funding.json"], "reads": [],
+     "note": "Authority and Parliament pages: names and pointers, no money; network only"},
+    {"step": "scripts/eu/fetch_fts.py", "writes": ["eu-fts.json"], "reads": [],
+     "note": "Financial Transparency System: beneficiary export shape; network only"},
+    {"step": "scripts/eu/fetch_eca.py", "writes": ["eu-eca.json"], "reads": [],
+     "note": "European Court of Auditors report index shape; network only"},
+    {"step": "scripts/eu/fetch_budget.py", "writes": ["eu-budget.json"], "reads": [],
+     "note": "Commission budget chain: what is machine-readable per rung; network only"},
+    {"step": "scripts/eu/parse_ep_amounts.py",
+     "writes": ["eu-party-amounts-parties.json", "eu-party-amounts-foundations.json"], "reads": [],
+     "note": "reads the Parliament's two amount PDFs from .eu-probe/ (not tracked) and emits one row per party-year"},
     # Acquisition steps added with the CBS and overhead tabs. They read the network, not local files, which is why
     # their reads are empty and why a cold rebuild needs the network: without them the state payload cannot order.
     {"step": "scripts/fetch_budget_series.py", "writes": ["budget-trajectory.json"], "reads": [],

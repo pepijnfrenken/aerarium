@@ -39,6 +39,11 @@ documents they correct, not in a changelog.
 | 008 | `PROBE-008-rekenkamer-is-documents-not-data.md` | The Rekenkamer publishes findings as PDFs, not data; rung 6 is classification, not a key join. |
 | 009 | `PROBE-009-rekenkamer-crawl-and-what-titles-carry.md` | The publication register enumerated from its own sitemap, harvested whole (2.677 of 2.677), and what titles alone can carry: 1.003 publications with 1.202 chapter attachments, body text unread. |
 | 010 | `PROBE-010-where-the-two-registers-join.md` | Where the two registers actually join: chapter × instrument type, not article, because the same word names a policy instrument on one side and a category on the other. |
+| 011 | `PROBE-011-eu-party-funding-what-the-appf-publishes.md` | The Authority publishes names and no money: 13 parties and 12 foundations as HTML with zero tables, and the amounts are two Parliament PDFs. |
+| 012 | `PROBE-012-eu-budget-chain-what-the-commission-publishes.md` | The EU budget followed rung by rung: which levels are machine-readable and which exist only as adopted documents. |
+| 013 | `PROBE-013-eu-beneficiaries-what-the-fts-returns.md` | The Financial Transparency System publishes an annual CSV with 39 fields and 106.358 records: a budget line, a programme and a registration number per beneficiary. |
+| 014 | `PROBE-014-eu-audit-what-the-eca-publishes.md` | The Court of Auditors attaches assurance to MFF spending areas and names programmes in prose; nothing machine-readable attaches a finding to a budget line. |
+| 015 | `PROBE-015-eu-party-amounts-are-a-pdf.md` | The party money is a WAF-gated PDF whose rows sit 0.11 points apart: 235 party-years and 195 foundation-years parsed, EUR 44.36 m to 11 parties and EUR 23.66 m to 10 foundations in 2025. |
 
 **Numbering gaps are real, not typos.** `PROBE-002` and `PROBE-003` do not exist — they were never written, and
 the numbers were not reused. A gap in a series that is not announced reads as a lost document, so it is announced

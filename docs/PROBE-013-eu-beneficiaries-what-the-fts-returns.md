@@ -18,7 +18,7 @@ Both rows carry the line name `Deployment`, legal commitment `JAG.1504690`, budg
 | `GRAND DUCHE DE LUXEMBOURG - COMMISSION GROUSS HERZOGTUM VU LETZEBURG*GRAND DUCHY OF LUXEMBOURG` | 1,026,692.17 | 616,014.96 |
 | `CARITAS-JEUNES ET FAMILLES ASBL*KJT CJT KAJUTEL` | 178,581.83 | 107,149.04 |
 
-`Year` is the year the commitment was booked. The FAQ distinguishes the beneficiary's initial contracted amount, estimated contracted amount after changes and estimated consumed amount, all in EUR. The commitment-level columns track contracted, additional/reduced, total and consumed amounts. The project-wide total of 1,205,274.00 and consumed amount of 723,164.00 each repeat on both sampled rows. The CSV's `Source of (estimated) detailed amount` explains the allocation method, including estimates or reliance on an invoicing party or coordinator when shares are unavailable. This source cannot establish an annual cash-payment ledger by named legal entity or reconcile a budget line's outturn to recipients.
+`Year` is the year the commitment was booked. The FAQ distinguishes the beneficiary's initial contracted amount, estimated contracted amount after changes and estimated consumed amount, all in EUR. The commitment-level columns track contracted, additional/reduced, total and consumed amounts. The project-wide total of € 1.21 m and the consumed amount of € 723 k each repeat on both sampled rows. The CSV's `Source of (estimated) detailed amount` explains the allocation method, including estimates or reliance on an invoicing party or coordinator when shares are unavailable. This source cannot establish an annual cash-payment ledger by named legal entity or reconcile a budget line's outturn to recipients.
 
 ### Publication boundary
 

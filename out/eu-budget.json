@@ -1,0 +1,182 @@
+{
+  "probe": "PROBE-012",
+  "lane": "EU-2 (retry)",
+  "subject": "The EU budget chain: what the Commission publishes as data and what only as a document",
+  "retrieved_utc": "2026-12-04T10:24:00Z/2026-12-04T10:37:00Z",
+  "raw_responses_dir": ".eu-probe/ (gitignored, not committed)",
+  "fetcher": "scripts/eu/fetch_budget.py",
+  "user_agent_used": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "consent": "not applicable: public institutional pages, no authentication, no personal data retrieved",
+  "sources": [
+    {
+      "requested_url": "https://commission.europa.eu/strategy-and-policy/eu-budget_en",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 183274,
+      "shape": "landing page, title 'The budgetary system of the European Union', 0 tables, 0 document links",
+      "fields_observed": ["navigation to annual budget, long-term budget, lifecycle, IFAR"],
+      "note": "the site navigation is the only reliable route: guessed /info/ paths 404"
+    },
+    {
+      "requested_url": "https://commission.europa.eu/strategy-and-policy/eu-budget/annual-eu-budget/all-annual-budgets/2024_en",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 166867,
+      "shape": "publication index for 2024, 0 <table>, 0 <tr>",
+      "fields_observed": ["amending budget 1-5/2024", "amending letter 1/2024", "2 solidarity-fund mobilisations", "statement of estimates", "implementation reports", "working documents", "adopted budget 2024 (link)"],
+      "fields_absent": ["any table of amounts", "any dataset or csv/xlsx link"]
+    },
+    {
+      "requested_url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/spending-and-revenue_en",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 153569,
+      "shape": "one document link, an XLSX of 1.08 MB named eu_budget_spending_and_revenue_2000-2025.xlsx; 0 tables",
+      "fields_observed": ["link to the spending and revenue xlsx"]
+    },
+    {
+      "requested_url": "https://commission.europa.eu/document/download/9f334bee-d097-4b68-8f93-2225eabeb631_en?filename=eu_budget_spending_and_revenue_2000-2025.xlsx",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 1136438,
+      "shape": "XLSX, 26 sheets named 2000..2025; sheet 2024 has 198 <row> elements and columns: A dotted code, B label, C total, D earmarked, E of which NGEU, G non-EU, H EU-27, I-AI the 27 member states",
+      "unit": "EUR million (stated in the sheet header cell '2024 (EUR million)')",
+      "sample_codes": ["1. Single Market, Innovation and Digital", "1.0.1 Cluster 01 - Research and Innovation", "1.0.11 Horizon Europe", "1.0.221 Connecting Europe Facility (CEF) - Transport"],
+      "rung": "r1: MFF heading -> cluster -> programme",
+      "machine_readable": true
+    },
+    {
+      "requested_url": "https://commission.europa.eu/publications/amending-budget-no-12024_en",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 159760,
+      "shape": "publication page, 2 PDF links, 0 tables",
+      "documents": [
+        {"file": "COM_2024_80_1_EN_ACT_part1_v4.pdf", "size": "294.97 KB"},
+        {"file": "COM_2024_80_1_EN_Budgetary annex.pdf", "size": "1.37 MB"}
+      ],
+      "rung": "r2: amending budget",
+      "machine_readable": false
+    },
+    {
+      "requested_url": "https://ec.europa.eu/budget/financial-transparency-system/index.html",
+      "status": 200,
+      "content_type": "text/html; UTF-8",
+      "bytes": 37403,
+      "server": "rps",
+      "shape": "FTS application shell, 0 tables, 0 document links, search UI rendered by script",
+      "fields_observed": ["scope statement: funding implemented directly by the Commission at HQ or in EU delegations"],
+      "note": "shared management (cohesion, agriculture) is outside this system by its own scope statement"
+    },
+    {
+      "requested_url": "https://data.europa.eu/api/hub/search/search?q=financial+transparency+system&limit=5",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 449229,
+      "shape": "JSON search response, result.results[]; hit id 'fts'",
+      "fields_observed": ["dataset id fts", "52 distributions (51 XLSX, 1 HTML)", "years 2007-2023 x en/de/fr", "access_right public", "publisher DG BUDG", "modified 2024-06-21"],
+      "fields_absent": ["licence field"]
+    },
+    {
+      "requested_url": "https://ec.europa.eu/budget/financial-transparency-system/download/2023_FTS_dataset_en.xlsx",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 20712586,
+      "shape": "single sheet, 118324 <row> elements (header + 118323 data rows), 39 columns",
+      "columns": ["A Year", "B Budget", "C Reference of the Legal Commitment (LC)", "D Reference (Budget)", "E Name of beneficiary", "F Main registration number of beneficiary", "G VAT number of beneficiary", "H NFPO", "I NGO", "J Coordinator", "K Address", "L City", "M Postal code", "N Beneficiary country", "O NUTS2", "P Beneficiary's contracted amount (EUR)", "Q Beneficiary's estimated contracted amount (EUR)", "R Beneficiary's estimated consumed amount (EUR)", "S Commitment contracted amount (EUR) (A)", "T Additional/Reduced amount (EUR) (B)", "U Commitment total amount (EUR) (A+B)", "V Commitment consumed amount (EUR)", "W Source of (estimated) detailed amount", "X Expense type", "Y Call ID", "Z Project ID", "AA Project Acronym", "AB Subject of grant or contract", "AC Responsible department", "AD Budget line number", "AE Budget line name", "AF Programme name", "AG Beneficiary type", "AH Project start date", "AI Project end date", "AJ Type of contract*", "AK Management type", "AL Benefiting country", "AM Count"],
+      "sample_row": {"Year": 2023, "Budget line number": "14 02 02 40", "Budget line name": "People - Global Challenges", "Programme name": "6.0.111 - Neighbourhood, Development and International Cooperation Instrument", "Beneficiary": "INTERNATIONAL BANK FOR RECONSTRUCTION ...", "Beneficiary country": "United States", "Commitment contracted amount (EUR) (A)": 427000000, "Commitment consumed amount (EUR)": 227000000, "Management type": "Direct management", "Type of contract*": "Action Grant"},
+      "rung": "r3 budget line as a column, r4 beneficiary and named amount",
+      "machine_readable": true,
+      "note": "amounts are commitments, contracted and estimated/consumed; not payments and not the certified outturn"
+    },
+    {
+      "requested_url": "https://data.europa.eu/api/hub/search/search?q=EU+budget+expenditure+by+budget+line&limit=8",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 272160,
+      "shape": "8 hits, all national/municipal datasets (govdata, data-gv-at, data-gov-be, French open data)",
+      "result": "no EU-level budget-line dataset"
+    },
+    {
+      "requested_url": "https://data.europa.eu/api/hub/search/catalogs/budg/datasets?limit=50",
+      "status": 404,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 53,
+      "shape": "literal body 'Resource not found'"
+    },
+    {
+      "requested_url": "https://data.europa.eu/api/hub/search/search?q=budget&catalog=budg&limit=20",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 604194,
+      "shape": "20 hits from national portals only; the catalog parameter is ignored, so this row proves nothing about BUDG's catalogue",
+      "note": "reported as a failed query, not as evidence of absence"
+    },
+    {
+      "requested_url": "https://commission.europa.eu/publications/integrated-financial-and-accountability-reporting_en",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 162503,
+      "shape": "index of 11 year pages, 2015-2025"
+    },
+    {
+      "requested_url": "https://commission.europa.eu/publications/integrated-financial-and-accountability-reporting-2024_en",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 156741,
+      "shape": "package page, 0 direct document links, 6 sub-publication links",
+      "fields_observed": ["annual management and performance report", "internal audit report", "consolidated annual accounts", "overview", "long-term forecast 2026-2034", "discharge follow-up"]
+    },
+    {
+      "requested_url": "https://commission.europa.eu/document/download/49259949-5d22-478d-b28a-405662874396_en",
+      "final_url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=oj:L_202400207",
+      "status": 202,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 2035,
+      "server": "CloudFront",
+      "shape": "AWS WAF challenge (x-amzn-waf-action: challenge); body 'JavaScript is disabled ... verify that you're not a robot'",
+      "document_reference": "OJ L 2024/207 (adopted budget 2024)",
+      "machine_readable": false,
+      "note": "same WAF gate PROBE-011 recorded for europarl.europa.eu; the legal act is unreachable to a non-JS client, not absent"
+    },
+    {
+      "requested_url": "https://commission.europa.eu/publications/consolidated-annual-accounts-european-union-financial-year-2024_en",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 150948,
+      "shape": "one PDF link",
+      "documents": [{"file": "2024 IFAR_Annual Accounts_COM_2025_359_1_EU_WEB.pdf", "size": "3.1 MB", "document_reference": "COM(2025) 359"}],
+      "rung": "execution, certified; document only"
+    },
+    {
+      "requested_url": "https://data.europa.eu/api/hub/search/search?q=amending+budget+European+Union&limit=5",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 157810,
+      "shape": "5 hits: Salzburg supplementary budget, two Zenodo research datasets, two Dutch HICP series",
+      "result": "no EU amending-budget dataset"
+    }
+  ],
+  "answers": {
+    "r1_mff_headings_and_programmes": "machine-readable: eu_budget_spending_and_revenue_2000-2025.xlsx, 26 year sheets, hierarchical dotted code, amounts in EUR million",
+    "r2_amending_and_transfer_budgets": "documents only: one proposal PDF + one 'Budgetary annex' PDF per amending budget; no dataset on data.europa.eu; transfers not located",
+    "r3_budget_lines": "machine-readable only as columns of the FTS file (Budget line number / name / Programme name); no standalone nomenclature, so lines with zero payments are not enumerated",
+    "r4_execution": "beneficiary level: FTS XLSX per year 2007-2023, 39 columns, commitments contracted and consumed; certified level: one PDF (COM(2025) 359). Shared management is outside FTS by its own scope statement.",
+    "where_it_stops_being_machine_readable": "rung 2: the amendment (and the legal adopted budget, which is an EUR-Lex OJ page behind a WAF challenge)",
+    "programme_code_crosswalk": "FTS prints 6.0.111, the budget xlsx prints 1.0.11: same dotted scheme, different granularity; a crosswalk is a join to be built and verified, not a fact in the source",
+    "licence": {
+      "commission_pages_and_xlsx": "not stated on any page fetched; legal notice linked but not read",
+      "data_europa_eu_record_fts": "access_right public; no licence field in the record",
+      "eur_lex": "not observed (WAF challenge)"
+    },
+    "retrieval_date": "2026-12-04"
+  },
+  "cannot_establish_from_this_probe": [
+    "whether a transfers (mouvements de credits) register exists, and in what format",
+    "whether the Budgetary annex PDF of an amending budget is a line-level table",
+    "whether the adopted budget exists as structured data inside EUR-Lex (Cellar/FORMEX not attempted)",
+    "whether FTS continues past 2023 (data.europa.eu record stops there; the download directory was not enumerated)",
+    "the licence of any Commission file fetched"
+  ],
+  "most_useful_next_fetch": "https://commission.europa.eu/strategy-and-policy/eu-budget/how-it-works/annual-lifecycle/figures-2021-2027_en (a nav link observed on row 1, not yet visited): the Commission's per-heading execution figures belong there, and it decides whether rung 4 has an aggregate time series or only the PDF."
+}
