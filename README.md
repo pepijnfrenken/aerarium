@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.svg" alt="AERARIUM banner" width="100%"></p>
+
 <div align="center">
 
 # AERARIUM
@@ -8,7 +10,7 @@ There is no shared identifier between them. This repository builds the join, and
 [![Verify AERARIUM](https://github.com/pepijnfrenken/aerarium/actions/workflows/verify.yml/badge.svg)](https://github.com/pepijnfrenken/aerarium/actions/workflows/verify.yml)
 [![Deploy ledger page](https://github.com/pepijnfrenken/aerarium/actions/workflows/pages.yml/badge.svg)](https://github.com/pepijnfrenken/aerarium/actions/workflows/pages.yml)
 [![Live Ledger](https://img.shields.io/badge/live_ledger-EN_%7C_NL-9a2c25)](https://pepijnfrenken.github.io/aerarium/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-39434b)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-2f6c6d)](pyproject.toml)
 
 **[Parties & Gifts →](https://pepijnfrenken.github.io/aerarium/)** · **[The State →](https://pepijnfrenken.github.io/aerarium/state.html)** · **[Documentation Index](docs/INDEX.md)** · **[Grading Contract](docs/GRADING.md)**
@@ -268,4 +270,4 @@ To follow public money and political party financing in the Netherlands with exp
 
 ## License
 
-The code, scripts, and documentation in this repository are licensed under the MIT License; see [LICENSE](LICENSE). Third-party government datasets retain their respective upstream terms described under [Data](#data).
+The code, scripts, and documentation in this repository are licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), SPDX identifier `LicenseRef-MITNC-1.0`: MIT terms for everyone except Anthropic, PBC; source-available and not OSI-approved. The full text is in [LICENSE](LICENSE) and its canonical upstream is [github.com/the-shop/mitnc](https://github.com/the-shop/mitnc). Third-party government datasets retain their respective upstream terms described under [Data](#data).
