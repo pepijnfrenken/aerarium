@@ -1834,15 +1834,18 @@ _party_final_years = {r["year"] for r in eup["data"] if r["final_amount_eur"] is
 _found_final_years = {r["year"] for r in euf["data"] if r["final_amount_eur"] is not None}
 _party_2023_paid = [r for r in eup["data"] if r["year"] == 2023 and r["final_amount_eur"] is not None]
 _party_2023_rows = [r for r in eup["data"] if r["year"] == 2023]
+_party_2023_zero = [r for r in _party_2023_paid if r["final_amount_eur"] == 0]
 _ok_edge = (max(_party_final_years) == 2023 and max(_found_final_years) == 2023
-            and len(_party_2023_paid) == 5 and len(_party_2023_rows) == 10)
+            and len(_party_2023_rows) == 10 and len(_party_2023_paid) == 10
+            and len(_party_2023_zero) == 5)
 print(f"{'PASS' if _ok_edge else 'FAIL'}  FINDING-010 edge: last paid year parties {max(_party_final_years)}, "
-      f"foundations {max(_found_final_years)}; 2023 parties paid {len(_party_2023_paid)} of {len(_party_2023_rows)}")
+      f"foundations {max(_found_final_years)}; 2023 parties published {len(_party_2023_paid)} of {len(_party_2023_rows)}, "
+      f"{len(_party_2023_zero)} printed as 0")
 if not _ok_edge:
     fails.append("FINDING-010 edge moved")
 
 bind("FINDING-010 cumulative party payments", f10, r"Cumulative payments: \*\*€(\d+) m\*\*", p_all_fin / 1e6, tol=0.51)
-bind_en("FINDING-010 2023 party payments", f10, r"\| 2023 \| [\d,]+ \| ([\d,]+) \|", 8167462, tol=0.51)
+bind_en("FINDING-010 2023 party payments", f10, r"\| 2023 \| [\d,]+ \| ([\d,]+) over five rows", 8167462, tol=0.51)
 
 for art, label in ((eup, "parties"), (euf, "foundations")):
     checked += 1

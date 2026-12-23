@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AERARIUM — what Europe publishes about party money</title>
+<meta name="description" content="Ceiling against payment for European political parties and foundations, where publication stops, and why the Commission's beneficiary register names no Dutch party institute.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231b263b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23f5f1e6'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css?v=a1f06439">
+<style>
+.mast-plain{padding:26px 0 14px;border-bottom:3px solid var(--ink);margin-bottom:6px}
+.mast-plain h1{margin:0 0 6px;font-size:30px;letter-spacing:.06em}
+.mast-plain .kicker{margin:0}
+.eu-mark{display:inline-block;padding:1px 8px;border:1px solid var(--rule);border-radius:10px;font-size:12.5px;white-space:nowrap}
+.eu-mark.yes{border-color:var(--ink);font-weight:600}
+.eu-mark.no{border-style:dashed}
+.eu-table th,.eu-table td{padding:7px 10px;font-size:13.5px;text-align:left;vertical-align:top}
+.eu-table td.nw,.eu-table th.nw{text-align:right}
+.eu-table td.nw{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast-plain">
+  <h1>AERARIUM</h1>
+  <p class="kicker">Europe · what the Parliament publishes about party money, and what it does not</p>
+</header>
+
+<main>
+<section id="eu-series">
+  <div class="sec-head"><span class="sec-no">01</span><h2>Ceiling against payment, by year</h2><span class="sec-meta" id="eu-series-meta"></span></div>
+  <p class="lede" id="eu-series-lede"></p>
+  <p class="panelnote" id="eu-series-note"></p>
+  <div class="tablewrap" id="eu-series-table"></div>
+  <p class="panelnote" id="eu-series-gap"></p>
+</section>
+
+<section id="eu-edge">
+  <div class="sec-head"><span class="sec-no">02</span><h2>The year that is half published</h2><span class="sec-meta" id="eu-edge-meta"></span></div>
+  <p class="lede" id="eu-edge-lede"></p>
+  <div class="tablewrap" id="eu-edge-table"></div>
+  <p class="panelnote" id="eu-edge-zero"></p>
+</section>
+
+<section id="eu-chain">
+  <div class="sec-head"><span class="sec-no">03</span><h2>Where the chain stops</h2><span class="sec-meta" id="eu-chain-meta"></span></div>
+  <p class="lede" id="eu-chain-lede"></p>
+  <div class="tablewrap" id="eu-chain-table"></div>
+</section>
+
+<section id="eu-nl">
+  <div class="sec-head"><span class="sec-no">04</span><h2>The Dutch join: records without the party institutes</h2><span class="sec-meta" id="eu-nl-meta"></span></div>
+  <p class="lede" id="eu-nl-lede"></p>
+  <div class="subhead"><h3>a · The corpus</h3></div>
+  <div class="tablewrap" id="eu-corpus-table"></div>
+  <p class="panelnote">The two totals differ because the register repeats a commitment across its beneficiaries. Neither is what the Netherlands received: these are contracted amounts on commitments, not payments made, and the register covers Commission-managed expenditure only.</p>
+  <div class="subhead"><h3>b · The control set that makes the negative meaningful</h3></div>
+  <p class="panelnote" id="eu-nl-rule"></p>
+  <div class="tablewrap" id="eu-controls-table"></div>
+  <div class="subhead"><h3>c · The party institutes, each looked for</h3></div>
+  <p class="panelnote" id="eu-nl-grade"></p>
+  <div class="tablewrap" id="eu-targets-table"></div>
+  <p class="panelnote">The absence has structural reasons, and none of them is a missing number. European party and foundation money is paid by the Parliament, not the Commission, so it never enters this register. Programmes run through a national agency record the agency, not the Dutch institute behind it. Money that reaches an institute through a European political foundation is recorded against the foundation.</p>
+</section>
+
+<section id="eu-legacy">
+  <div class="sec-head"><span class="sec-no">05</span><h2>Earlier editions of the same document</h2></div>
+  <p class="lede" id="eu-legacy-lede"></p>
+  <div class="tablewrap" id="eu-legacy-table"></div>
+</section>
+
+<section id="eu-sources">
+  <div class="sec-head"><span class="sec-no">06</span><h2>Sources</h2></div>
+  <p class="lede">Every figure on this page comes from one of the documents below. Each carries its publisher, retrieval date and licence position.</p>
+  <div class="tablewrap" id="eu-sources-table"></div>
+</section>
+
+<section id="eu-reading">
+  <div class="sec-head"><span class="sec-no">07</span><h2>How to read this page</h2></div>
+  <p class="panelnote">Money in sentences is scaled to k, m, bn or tn at three significant figures. A table cell shows the same scaled figure, and its tooltip holds the exact euro amount. Shares are given at three significant figures, with two decimals below one percent.</p>
+  <p class="panelnote"><b>Absence is not zero.</b> "Not published" means the document prints a ceiling and leaves the payment column empty. It does not mean nothing was paid. A printed zero is a published measurement and is shown as zero.</p>
+  <p class="panelnote">A ceiling is the maximum amount awarded. A payment is the final amount paid. The two are different rungs of the same chain and are never added to each other.</p>
+</section>
+</main>
+</div>
+
+<script type="application/json" id="eu-data">{"amounts":{"parties":{"years":[{"year":2004,"rows":8,"ceiling_rows":8,"paid_rows":8,"ceiling":4647157,"paid":3217387,"printed_zero":0,"partial_paid":null},{"year":2005,"rows":8,"ceiling_rows":8,"paid_rows":8,"ceiling":8308887,"paid":7227977,"printed_zero":0,"partial_paid":null},{"year":2006,"rows":8,"ceiling_rows":8,"paid_rows":8,"ceiling":8680391,"paid":7926873,"printed_zero":0,"partial_paid":null},{"year":2007,"rows":10,"ceiling_rows":10,"paid_rows":10,"ceiling":10196612,"paid":9319614,"printed_zero":0,"partial_paid":null},{"year":2008,"rows":10,"ceiling_rows":10,"paid_rows":10,"ceiling":10339866,"paid":9973680,"printed_zero":0,"partial_paid":null},{"year":2009,"rows":9,"ceiling_rows":9,"paid_rows":9,"ceiling":10512377,"paid":10048275,"printed_zero":0,"partial_paid":null},{"year":2010,"rows":10,"ceiling_rows":10,"paid_rows":10,"ceiling":13954330,"paid":13146478,"printed_zero":0,"partial_paid":null},{"year":2011,"rows":11,"ceiling_rows":11,"paid_rows":11,"ceiling":17289881,"paid":16453797,"printed_zero":0,"partial_paid":null},{"year":2012,"rows":13,"ceiling_rows":13,"paid_rows":13,"ceiling":18900001,"paid":18246910,"printed_zero":0,"partial_paid":null},{"year":2013,"rows":13,"ceiling_rows":13,"paid_rows":13,"ceiling":21585793,"paid":20291867,"printed_zero":0,"partial_paid":null},{"year":2014,"rows":13,"ceiling_rows":13,"paid_rows":13,"ceiling":27713794,"paid":25788105,"printed_zero":0,"partial_paid":null},{"year":2015,"rows":15,"ceiling_rows":15,"paid_rows":15,"ceiling":27913879,"paid":24596771,"printed_zero":0,"partial_paid":null},{"year":2016,"rows":14,"ceiling_rows":14,"paid_rows":14,"ceiling":30175015,"paid":25521122,"printed_zero":1,"partial_paid":null},{"year":2017,"rows":12,"ceiling_rows":12,"paid_rows":12,"ceiling":28632041,"paid":24696290,"printed_zero":1,"partial_paid":null},{"year":2018,"rows":10,"ceiling_rows":10,"paid_rows":10,"ceiling":30244435,"paid":28149801,"printed_zero":0,"partial_paid":null},{"year":2019,"rows":10,"ceiling_rows":10,"paid_rows":10,"ceiling":47295218,"paid":45354051,"printed_zero":0,"partial_paid":null},{"year":2020,"rows":10,"ceiling_rows":10,"paid_rows":10,"ceiling":41834942,"paid":34077240,"printed_zero":0,"partial_paid":null},{"year":2021,"rows":10,"ceiling_rows":10,"paid_rows":10,"ceiling":43414891,"paid":35137875,"printed_zero":0,"partial_paid":null},{"year":2022,"rows":10,"ceiling_rows":10,"paid_rows":10,"ceiling":43921638,"paid":34357107,"printed_zero":0,"partial_paid":null},{"year":2023,"rows":10,"ceiling_rows":10,"paid_rows":10,"ceiling":43623105,"paid":8167462,"printed_zero":5,"partial_paid":null},{"year":2024,"rows":10,"ceiling_rows":10,"paid_rows":0,"ceiling":48817680,"paid":null,"printed_zero":0,"partial_paid":0},{"year":2025,"rows":12,"ceiling_rows":12,"paid_rows":0,"ceiling":45351695,"paid":null,"printed_zero":0,"partial_paid":0}],"entities":19,"rows":236,"first_year":2004,"last_year":2025,"last_fully_paid_year":2023,"partial_years":[],"unpaid_years":[{"year":2024,"rows":10,"ceiling_rows":10,"paid_rows":0,"ceiling":48817680,"paid":null,"printed_zero":0,"partial_paid":0},{"year":2025,"rows":12,"ceiling_rows":12,"paid_rows":0,"ceiling":45351695,"paid":null,"printed_zero":0,"partial_paid":0}],"ceiling_without_payment_rows":[],"largest_gap":{"year":2023,"name":"European Democratic Party","ceiling":1219000,"paid":305740,"share":0.2508121410992617},"cumulative_ceiling":583353628,"cumulative_paid":401698682,"paid_rows":214,"unnamed_rows":0,"text_layer_check":{"maximum_awarded":"236/236","final_amount":"214/214"},"source":{"file":"parties_2025.pdf","sha256":"8cb7e9edd2253ecd8e6c1df38532e3cc476ac829e321ae60e8388eccd3a6c5d3"}},"foundations":{"years":[{"year":2008,"rows":8,"ceiling_rows":8,"paid_rows":8,"ceiling":3844984,"paid":3420849,"printed_zero":0,"partial_paid":null},{"year":2009,"rows":8,"ceiling_rows":8,"paid_rows":8,"ceiling":6365561,"paid":6011040,"printed_zero":0,"partial_paid":null},{"year":2010,"rows":9,"ceiling_rows":9,"paid_rows":9,"ceiling":8778850,"paid":7750914,"printed_zero":0,"partial_paid":null},{"year":2011,"rows":11,"ceiling_rows":11,"paid_rows":11,"ceiling":11095390,"paid":10243796,"printed_zero":0,"partial_paid":null},{"year":2012,"rows":12,"ceiling_rows":12,"paid_rows":12,"ceiling":11955272,"paid":10768014,"printed_zero":0,"partial_paid":null},{"year":2013,"rows":13,"ceiling_rows":13,"paid_rows":13,"ceiling":12399998,"paid":11324755,"printed_zero":0,"partial_paid":null},{"year":2014,"rows":13,"ceiling_rows":13,"paid_rows":13,"ceiling":13393986,"paid":12139801,"printed_zero":0,"partial_paid":null},{"year":2015,"rows":15,"ceiling_rows":15,"paid_rows":15,"ceiling":16060699,"paid":14689337,"printed_zero":0,"partial_paid":null},{"year":2016,"rows":14,"ceiling_rows":14,"paid_rows":14,"ceiling":18179531,"paid":15934494,"printed_zero":1,"partial_paid":null},{"year":2017,"rows":12,"ceiling_rows":12,"paid_rows":12,"ceiling":17683871,"paid":15459885,"printed_zero":1,"partial_paid":null},{"year":2018,"rows":10,"ceiling_rows":10,"paid_rows":10,"ceiling":19084628,"paid":17201650,"printed_zero":0,"partial_paid":null},{"year":2019,"rows":10,"ceiling_rows":10,"paid_rows":10,"ceiling":19700000,"paid":18771920,"printed_zero":0,"partial_paid":null},{"year":2020,"rows":10,"ceiling_rows":10,"paid_rows":10,"ceiling":20999998,"paid":17640985,"printed_zero":0,"partial_paid":null},{"year":2021,"rows":10,"ceiling_rows":10,"paid_rows":10,"ceiling":22953721,"paid":18946057,"printed_zero":0,"partial_paid":null},{"year":2022,"rows":10,"ceiling_rows":10,"paid_rows":10,"ceiling":22895929,"paid":19929189,"printed_zero":0,"partial_paid":null},{"year":2023,"rows":10,"ceiling_rows":10,"paid_rows":10,"ceiling":22920591,"paid":21533733,"printed_zero":0,"partial_paid":null},{"year":2024,"rows":10,"ceiling_rows":10,"paid_rows":0,"ceiling":23843021,"paid":null,"printed_zero":0,"partial_paid":0},{"year":2025,"rows":10,"ceiling_rows":10,"paid_rows":0,"ceiling":23662163,"paid":null,"printed_zero":0,"partial_paid":0}],"entities":15,"rows":195,"first_year":2008,"last_year":2025,"last_fully_paid_year":2023,"partial_years":[],"unpaid_years":[{"year":2024,"rows":10,"ceiling_rows":10,"paid_rows":0,"ceiling":23843021,"paid":null,"printed_zero":0,"partial_paid":0},{"year":2025,"rows":10,"ceiling_rows":10,"paid_rows":0,"ceiling":23662163,"paid":null,"printed_zero":0,"partial_paid":0}],"ceiling_without_payment_rows":[],"largest_gap":{"year":2023,"name":"Patriots for Europe Foundation (formerly, Identity and Democracy Foundation)","ceiling":2000000,"paid":869997,"share":0.4349985},"cumulative_ceiling":295818193,"cumulative_paid":221766419,"paid_rows":175,"unnamed_rows":0,"text_layer_check":{"maximum_awarded":"195/195","final_amount":"175/175"},"source":{"file":"foundations_2025.pdf","sha256":"b4e487fff020bed99407b6216e0a86d5a1834f3c17060a44298f2b19ef461784"}}},"edge":{"year":2024,"parties":[{"name":"European People's Party","ceiling":13593645,"paid":null},{"name":"Party of European Socialists","ceiling":10678500,"paid":null},{"name":"Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)","ceiling":5671527,"paid":null},{"name":"European Green Party","ceiling":4864548,"paid":null},{"name":"European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)","ceiling":4436535,"paid":null},{"name":"Patriots.eu (formerly, Identity and Democracy Party)","ceiling":4359348,"paid":null},{"name":"Party of the European Left","ceiling":1881000,"paid":null},{"name":"European Democratic Party","ceiling":1329146,"paid":null},{"name":"European Free Alliance","ceiling":1117496,"paid":null},{"name":"European Christian Political Movement","ceiling":885935,"paid":null}]},"chain":[{"rung":1,"question":"The Parliament's budget line that carries party funding","status":"not reached","note":"The amounts documents carry no budget line. This layer did not read one."},{"rung":2,"question":"The funding decision per party per year","status":"not reached","note":"No machine-readable decision list has been found. The ceiling stands in for it, and is a different rung."},{"rung":3,"question":"The ceiling: the maximum amount awarded","status":"reached","parties":{"rows":236,"with_ceiling":236},"foundations":{"rows":195,"with_ceiling":195}},{"rung":4,"question":"The recipient: the party or foundation, named","status":"reached","parties":19,"foundations":15,"unnamed_rows":0},{"rung":5,"question":"The realisation: the final amount paid","status":"not reached","parties":{"last_fully_paid_year":2023,"partial_years":[],"unpaid_years":[2024,2025],"paid_rows":214,"rows":236},"foundations":{"last_fully_paid_year":2023,"partial_years":[],"unpaid_years":[2024,2025],"paid_rows":175,"rows":195}},{"rung":6,"question":"A Court of Auditors finding on the line","status":"not reached","note":"The Court publishes prose, not a finding bound to a line (PROBE-014). The amounts documents carry no audit reference."}],"institute_grade":{"rung":4,"question":"The Dutch party institutes in the Commission's beneficiary register, by name","status":"not reached","targets":27,"matched":0,"controls":3,"controls_found":3,"note":"A statement about this register's reach, not about whether the institutes receive European money."},"legacy":[{"class":"parties","file":"legacy_parties_2004_2008.pdf","rows":50,"null_finals":14,"na_finals":10,"dash_as_zero":8,"unnamed_rows":0,"sha256":"3b20122b26826c16534ead8e8fbd1e7e8be2533de19a40ffa639a2ea326355a8"},{"class":"foundations","file":"legacy_foundations_2011.pdf","rows":39,"null_finals":20,"na_finals":0,"dash_as_zero":0,"unnamed_rows":0,"sha256":"2106d30d3260ff92e9d22a3655db874388b42c019c2a905044c81d0f9c266a27"}],"nl":{"corpus":{"netherlands_records":3429,"distinct_beneficiary_names":948,"contracted_eur":2372570665.54,"unreadable_amounts":0,"contracted_eur_deduplicated_by_commitment":2221277353.71,"commitment_beneficiary_pairs":2791,"dedupe_note":"as printed sums every row; deduplicated keeps one row per legal commitment and beneficiary","distinct_budget_lines":161,"distinct_programmes":66},"targets":[{"entity":"Animal Politics Foundation","matched_records":0},{"entity":"Anne Frank Stichting","matched_records":0},{"entity":"Anne Vondeling Stichting","matched_records":0},{"entity":"Clingendael","matched_records":0},{"entity":"Edmund Burke Stichting","matched_records":0},{"entity":"Eduardo Frei Stichting","matched_records":0},{"entity":"FICDD","matched_records":0},{"entity":"Foundation Max van der Stoel","matched_records":0},{"entity":"FvD International","matched_records":0},{"entity":"Groen van Prinsterer Stichting (CU)","matched_records":0},{"entity":"GroenLinks International","matched_records":0},{"entity":"HCSS","matched_records":0},{"entity":"Haya van Somerenstichting","matched_records":0},{"entity":"IDI (D66)","matched_records":0},{"entity":"Mr. Hans van Mierlo Stichting","matched_records":0},{"entity":"Nicolaas G. Pierson Stichting","matched_records":0},{"entity":"ProDemos","matched_records":0},{"entity":"Rathenau Instituut","matched_records":0},{"entity":"SGP-Internationaal","matched_records":0},{"entity":"SP Internationaal","matched_records":0},{"entity":"Teldersstichting","matched_records":0},{"entity":"Volt There","matched_records":0},{"entity":"WRR","matched_records":0},{"entity":"Wetenschappelijk Bureau GroenLinks","matched_records":0},{"entity":"Wetenschappelijk Bureau SP","matched_records":0},{"entity":"Wetenschappelijk Instituut CDA","matched_records":0},{"entity":"Wiardi Beckman Stichting","matched_records":0}],"controls":[{"keyword":"mondiaal fnv","records":1,"names":["MONDIAAL FNV"],"expected_fragment":"MONDIAAL FNV"},{"keyword":"seo economisch","records":3,"names":["STICHTING SEO ECONOMISCH ONDERZOEK"],"expected_fragment":"STICHTING SEO ECONOMISCH ONDERZOEK"},{"keyword":"tno","records":80,"names":["NEDERLANDSE ORGANISATIE VOOR TOEGEPAST NATUURWETENSCHAPPELIJK ONDERZOEK TNO"],"expected_fragment":"NEDERLANDSE ORGANISATIE VOOR TOEGEPAST"}],"rule":{"match":"every distinctive token of the register name appears, in order, as a whole token of the FTS name","stop_tokens":["and","association","b.v.","bv","center","centre","centrum","de","den","der","en","fonds","for","foundation","foundation.","fund","het","institute","instituut","nv","of","onderzoek","research","stichting","studies","the","van","vereniging","voor"],"why":"no shared key exists; the FTS carries no usable registration number"},"fts_records":106358,"fts_sha256":"98a580f802135323a9715c24ec59345beccffd0ab063302a2ec552eab399d4fb"}}</script>
+<script type="application/json" id="prov-data">{"sources":[{"id":"ep_parties","label":"Funding amounts: European political parties (PDF, 2025 edition)","publisher":"European Parliament","url":"https://www.europarl.europa.eu/contracts-and-grants/files/political-parties-and-foundations/european-political-parties/en-funding-amounts-parties-2025.pdf","retrieved":"2026-12-04","licence":"No licence statement in the file. Treated as public information cited to the publisher, not as a CC-0 dataset (PROBE-015).","sha256":"8cb7e9edd2253ecd8e6c1df38532e3cc476ac829e321ae60e8388eccd3a6c5d3"},{"id":"ep_foundations","label":"Grant amounts: European political foundations (PDF, 2025 edition)","publisher":"European Parliament","url":"https://www.europarl.europa.eu/contracts-and-grants/files/political-parties-and-foundations/european-political-foundations/en-grant-amounts-foundations-2025.pdf","retrieved":"2026-12-04","licence":"No licence statement in the file. Treated as public information cited to the publisher, not as a CC-0 dataset (PROBE-015).","sha256":"b4e487fff020bed99407b6216e0a86d5a1834f3c17060a44298f2b19ef461784"},{"id":"fts","label":"Financial Transparency System, 2024 dataset (CSV)","publisher":"European Commission","url":"https://ec.europa.eu/budget/financial-transparency-system/download/2024_FTS_dataset_en.csv","retrieved":"2026-12-04T10:54:16Z","licence":"Unless otherwise indicated (e.g. in individual copyright notices), content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence. Stated on the Commission's legal notice, not on the CSV.","sha256":"98a580f802135323a9715c24ec59345beccffd0ab063302a2ec552eab399d4fb"},{"id":"institutes","label":"The list of Dutch party institutes that was matched against the register","publisher":"Aerarium (project artifact out/thinktanks.json, via scripts/eu/join_nl_recipients.py)","url":"","retrieved":"","licence":"Project selection, not a published register."},{"id":"legacy_legacy_parties_2004_2008.pdf","label":"Earlier edition, parties (legacy_parties_2004_2008.pdf)","publisher":"European Parliament, via the Internet Archive","url":"https://web.archive.org/web/20121010202808id_/http://www.europarl.europa.eu/pdf/grants/grant_amounts_parties_2004_2008.pdf","retrieved":"not recorded in the artifact","licence":"No licence statement in the file. Treated as public information cited to the publisher, not as a CC-0 dataset (PROBE-015).","sha256":"3b20122b26826c16534ead8e8fbd1e7e8be2533de19a40ffa639a2ea326355a8"},{"id":"legacy_legacy_foundations_2011.pdf","label":"Earlier edition, foundations (legacy_foundations_2011.pdf)","publisher":"European Parliament, via the Internet Archive","url":"https://web.archive.org/web/20110813121023id_/http://www.europarl.europa.eu/pdf/grants/grant_amounts_foundations.pdf","retrieved":"not recorded in the artifact","licence":"No licence statement in the file. Treated as public information cited to the publisher, not as a CC-0 dataset (PROBE-015).","sha256":"2106d30d3260ff92e9d22a3655db874388b42c019c2a905044c81d0f9c266a27"}]}</script>
+<script>
+(function(){
+  'use strict';
+  var el = document.getElementById('eu-data');
+  if (!el || !el.textContent) return;
+  var D = JSON.parse(el.textContent);
+  var P = JSON.parse(document.getElementById('prov-data').textContent);
+  var NF = new Intl.NumberFormat('en-GB');
+  var NP = new Intl.NumberFormat('en-GB', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function put(id, html){ document.getElementById(id).innerHTML = html; }
+  function int(n){ return NF.format(n); }
+  function sig(x, sf){
+    sf = sf || 3;
+    if (x === 0) return '0';
+    var d = Math.max(0, sf - 1 - Math.floor(Math.log10(Math.abs(x))));
+    var s = x.toFixed(d);
+    var parts = s.split('.');
+    parts[0] = NF.format(Number(parts[0]));
+    return parts.join('.');
+  }
+  function scaled(x){
+    var a = Math.abs(x), u, v;
+    if (a >= 1e12) { u = 'tn'; v = x / 1e12; } else if (a >= 1e9) { u = 'bn'; v = x / 1e9; }
+    else if (a >= 1e6) { u = 'm'; v = x / 1e6; } else if (a >= 1e3) { u = 'k'; v = x / 1e3; } else { return sig(x); }
+    return sig(v) + '\u00a0' + u;
+  }
+  function exact(x){
+    var whole = Math.abs(x - Math.round(x)) < 0.005;
+    var f = whole ? NF.format(Math.round(x)) : NP.format(x);
+    return '\u20ac' + f;
+  }
+  function money(x, extra){
+    if (x == null) return '<span class="na" title="No final amount is published for any row of this year">not published</span>';
+    return '<span class="nw" title="' + esc(exact(x) + (extra ? ' \u00b7 ' + extra : '')) + '">\u20ac\u00a0' + scaled(x) + '</span>';
+  }
+  function share(x){
+    if (x == null) return 'n/a';
+    var p = 100 * x;
+    return (p < 1 ? p.toFixed(2) : sig(p)) + '%';
+  }
+  function mark(ok){ return ok ? '<span class="eu-mark yes">reached</span>' : '<span class="eu-mark no">not reached</span>'; }
+  function table(head, rows){
+    return '<table class="eu-table"><thead><tr>' + head.map(function(h){ return '<th' + (h.r ? ' class="nw"' : '') + '>' + esc(h.t) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + rows.map(function(r){ return '<tr>' + r.map(function(c, i){ return '<td' + (head[i].r ? ' class="nw"' : '') + '>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+  function yearCell(y, cls){
+    if (y.paid != null) return money(y.paid, 'all ' + y.rows + ' rows');
+    if (y.paid_rows > 0) return money(y.partial_paid, 'published rows only: ' + y.paid_rows + ' of ' + y.rows + '; no payment is published for the other ' + (y.rows - y.paid_rows));
+    return money(null);
+  }
+  function listOf(words, joiner){ return words.length === 1 ? words[0] : words.slice(0, -1).join(', ') + ' ' + joiner + ' ' + words[words.length - 1]; }
+
+  var A = D.amounts, p = A.parties, f = A.foundations;
+  var years = [];
+  p.years.concat(f.years).forEach(function(y){ if (years.indexOf(y.year) < 0) years.push(y.year); });
+  years.sort(function(a, b){ return b - a; });
+  var byYear = function(cls, y){ for (var i = 0; i < cls.years.length; i++) if (cls.years[i].year === y) return cls.years[i]; return null; };
+
+  put('eu-series-meta', esc(p.first_year + '\u2013' + p.last_year + ' · exact euro in each tooltip'));
+  function clsSentence(c, label){
+    var stop = c.unpaid_years.map(function(y){ return y.year; });
+    return 'For ' + label + ' the ceilings add to \u20ac\u00a0' + scaled(c.cumulative_ceiling) + ' over ' + c.years.length + ' years, and the payments that are published add to \u20ac\u00a0' + scaled(c.cumulative_paid) + '. Every row carries a payment through ' + c.last_fully_paid_year + '. No payment at all is published for ' + listOf(stop, 'or') + '.';
+  }
+  put('eu-series-lede', esc('The European Parliament publishes a maximum amount awarded to every European political party and foundation each year. It published a final amount paid for every party row through ' + p.last_fully_paid_year + ' and for every foundation row through ' + f.last_fully_paid_year + '. After that the ceiling continues and the payment stops: ' + listOf(p.unpaid_years.map(function(y){ return y.year; }), 'and') + ' carry a ceiling and no payment for either class.') );
+  put('eu-series-note', esc(clsSentence(p, 'parties') + ' ' + clsSentence(f, 'foundations') + ' Those payment sums stop where publication stops, so they are not the total of what was paid.'));
+  put('eu-series-table', table(
+    [{t:'Year'}, {t:'Parties: ceiling', r:1}, {t:'Parties: payment', r:1}, {t:'Rows with a payment', r:1}, {t:'Foundations: ceiling', r:1}, {t:'Foundations: payment', r:1}, {t:'Rows with a payment', r:1}],
+    years.map(function(y){
+      var a = byYear(p, y), b = byYear(f, y);
+      return [esc(String(y)),
+        a ? money(a.ceiling, 'all ' + a.rows + ' rows') : '<span class="na">no row this year</span>', a ? yearCell(a) : '<span class="na">no row this year</span>',
+        a ? (a.paid_rows + ' of ' + a.rows) : '<span class="na">n/a</span>',
+        b ? money(b.ceiling, 'all ' + b.rows + ' rows') : '<span class="na">no row this year</span>', b ? yearCell(b) : '<span class="na">no row this year</span>',
+        b ? (b.paid_rows + ' of ' + b.rows) : '<span class="na">n/a</span>'];
+    })));
+  var g = p.largest_gap, gapText = '';
+  if (g) gapText = 'A ceiling is not a payment. In ' + g.year + ' the party ' + g.name + ' was awarded a ceiling of \u20ac\u00a0' + scaled(g.ceiling) + ' and paid \u20ac\u00a0' + scaled(g.paid) + ', which is ' + share(g.share) + ' of the ceiling.';
+  if (p.ceiling_without_payment_rows.length) gapText += ' ' + p.ceiling_without_payment_rows.length + ' party rows before the unpublished years print a ceiling and no payment: ' + listOf(p.ceiling_without_payment_rows.map(function(r){ return r.name + ' in ' + r.year; }), 'and') + '. The document gives no reason, so they are reported as ceilings with no payment published, not as zero payments.';
+  var rise = null;
+  p.years.forEach(function(y, i){ if (i && p.years[i-1].ceiling) { var r = y.ceiling / p.years[i-1].ceiling - 1; if (!rise || r > rise.r) rise = {r: r, from: p.years[i-1], to: y}; } });
+  if (rise) gapText += ' The largest one-year jump in the party ceiling is ' + share(rise.r) + ': from \u20ac\u00a0' + scaled(rise.from.ceiling) + ' in ' + rise.from.year + ' to \u20ac\u00a0' + scaled(rise.to.ceiling) + ' in ' + rise.to.year + '. The document carries the numbers and no explanation.';
+  put('eu-series-gap', esc(gapText));
+
+  var E = D.edge, ep = byYear(p, E.year), ef = byYear(f, E.year);
+  put('eu-edge-meta', esc(String(E.year) + ' · ' + E.parties.length + ' party rows'));
+  put('eu-edge-lede', esc('In ' + E.year + ' the Parliament prints a ceiling for all ' + E.parties.length + ' party rows and a final amount for ' + ep.paid_rows + '. The other ' + (ep.rows - ep.paid_rows) + ' are not published. They are not zero, and the five published amounts are not a total for the year. The foundation file publishes a payment for ' + ef.paid_rows + ' of ' + ef.rows + ' rows that year.'));
+  put('eu-edge-table', table([{t:'Party'}, {t:'Ceiling', r:1}, {t:'Payment', r:1}],
+    E.parties.map(function(r){ return [esc(r.name), money(r.ceiling), r.paid == null ? '<span class="na" title="The payment cell is blank in the document">not published</span>' : money(r.paid)]; }).concat([[
+      '<b>Rows with a published payment</b>', '<span class="na">not a ceiling total</span>', money(ep.partial_paid, 'sum of the ' + ep.paid_rows + ' published rows only')],
+      ['<b>All ' + ep.rows + ' rows</b>', money(ep.ceiling), '<span class="na" title="' + (ep.rows - ep.paid_rows) + ' of ' + ep.rows + ' rows publish no payment, so no year total exists">no total: ' + (ep.rows - ep.paid_rows) + ' rows are not published</span>']])) );
+  var zeros = E.parties.filter(function(r){ return r.paid === 0; });
+  put('eu-edge-zero', esc(zeros.length ? 'A printed zero is different again. ' + listOf(zeros.map(function(r){ return r.name; }), 'and') + ' prints 0 for ' + E.year + ', which is a published zero, not a blank cell.' : 'No party row prints a zero for ' + E.year + '.'));
+
+  var r5 = D.chain[4];
+  put('eu-chain-meta', esc(D.chain.length + ' rungs · reached or not'));
+  put('eu-chain-lede', esc('A euro to a European party can be followed to a named recipient in every year from ' + p.first_year + ' to ' + p.last_year + ', to a ceiling in every one of those years, and to a payment only through ' + p.last_fully_paid_year + '. In ' + E.year + ' it reaches a payment for ' + ep.paid_rows + ' of ' + ep.rows + ' parties, and for ' + listOf(p.unpaid_years.map(function(y){ return y.year; }), 'and') + ' it stops at the ceiling.'));
+  function evidence(r){
+    if (r.note && !r.parties) return esc(r.note);
+    var parts = [];
+    if (r.rung === 3) parts.push(r.parties.with_ceiling + ' of ' + r.parties.rows + ' party rows and ' + r.foundations.with_ceiling + ' of ' + r.foundations.rows + ' foundation rows carry a ceiling.');
+    if (r.rung === 4) parts.push(r.parties + ' parties and ' + r.foundations + ' foundations are named; ' + r.unnamed_rows + ' rows are unnamed.');
+    if (r.rung === 5) {
+      ['parties', 'foundations'].forEach(function(k){
+        var c = r[k];
+        var s = (k === 'parties' ? 'Parties' : 'Foundations') + ': every row paid through ' + c.last_fully_paid_year;
+        c.partial_years.forEach(function(y){ s += '; ' + y.paid_rows + ' of ' + y.rows + ' rows in ' + y.year; });
+        if (c.unpaid_years.length) s += '; no row in ' + listOf(c.unpaid_years, 'or');
+        parts.push(s + '.');
+      });
+      parts.push(r.note ? r.note : '');
+    }
+    return esc(parts.join(' '));
+  }
+  put('eu-chain-table', table([{t:'Rung'}, {t:'Question'}, {t:'Status'}, {t:'What the documents show'}],
+    D.chain.map(function(r){ return [esc(String(r.rung)), esc(r.question), mark(r.status === 'reached'), evidence(r)]; })));
+
+  var N = D.nl, C = N.corpus, G = D.institute_grade;
+  put('eu-nl-meta', esc('Financial Transparency System · commitments · one register'));
+  put('eu-nl-lede', esc('The Commission\u2019s beneficiary register holds ' + int(C.netherlands_records) + ' records with a Netherlands beneficiary, across ' + int(C.distinct_beneficiary_names) + ' distinct names and ' + int(C.distinct_budget_lines) + ' budget lines, worth \u20ac\u00a0' + scaled(C.contracted_eur_deduplicated_by_commitment) + ' once each commitment is counted once. Not one of the ' + G.targets + ' Dutch party institutes appears among them. That is a statement about this register\u2019s reach, not about whether the institutes receive European money.'));
+  put('eu-corpus-table', table([{t:'Measure'}, {t:'Value', r:1}],
+    [['Records with a Netherlands beneficiary', int(C.netherlands_records)],
+     ['Distinct beneficiary names', int(C.distinct_beneficiary_names)],
+     ['Distinct budget lines', int(C.distinct_budget_lines)],
+     ['Commitment and beneficiary pairs', int(C.commitment_beneficiary_pairs)],
+     ['Contracted amount, as printed (every row)', money(C.contracted_eur)],
+     ['Contracted amount, one row per commitment and beneficiary', money(C.contracted_eur_deduplicated_by_commitment)],
+     ['Records whose amount could not be read', int(C.unreadable_amounts)],
+     ['Records in the whole export, every country', int(N.fts_records)]]));
+  var found = N.controls.filter(function(c){ return c.records > 0; }).length;
+  put('eu-nl-rule', esc('There is no shared key between the two lists, so names are matched by a rule: ' + N.rule.match + '. Legal-form words are removed from both sides. A name rule of this kind can miss, so the same run looks for organisations that must be found if the rule works. ' + found + ' of ' + N.controls.length + ' were found.'));
+  put('eu-controls-table', table([{t:'Control'}, {t:'Name found in the register'}, {t:'Records', r:1}],
+    N.controls.map(function(c){ return [esc(c.keyword), esc(c.names.join('; ')), int(c.records)]; })));
+  put('eu-nl-grade', esc('The same rule finds ' + found + ' of ' + N.controls.length + ' controls and ' + G.matched + ' of ' + G.targets + ' party institutes. For these institutes the recipient rung is therefore not reached from this register: they are absent by name, not by accident of matching.'));
+  put('eu-targets-table', table([{t:'Party institute'}, {t:'Records in the register', r:1}],
+    N.targets.map(function(t){ return [esc(t.entity), t.matched_records ? int(t.matched_records) : '<span class="na">not found</span>']; })));
+
+  put('eu-legacy-lede', esc('The series above uses the latest edition only. Earlier editions of the same document were read separately and cover the same early years, so their rows are not added to it.'));
+  put('eu-legacy-table', table([{t:'Edition'}, {t:'Class'}, {t:'Rows'}, {t:'Rows with no payment printed', r:1}, {t:'Unnamed rows', r:1}],
+    D.legacy.map(function(s){ return [esc(s.file), esc(s.class), int(s.rows), int(s.null_finals), int(s.unnamed_rows)]; })));
+
+  put('eu-sources-table', table([{t:'Source'}, {t:'Publisher'}, {t:'URL'}, {t:'Retrieved'}, {t:'Licence position'}],
+    P.sources.map(function(s){ return [esc(s.label), esc(s.publisher), s.url ? '<a href="' + esc(s.url) + '" rel="noopener">' + esc(s.url) + '</a>' : '<span class="na">not a published register</span>', esc(s.retrieved), esc(s.licence)]; })));
+})();
+</script>
+</body>
+</html>

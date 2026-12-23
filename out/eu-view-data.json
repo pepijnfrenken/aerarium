@@ -1,0 +1,847 @@
+{
+ "amounts": {
+  "parties": {
+   "years": [
+    {
+     "year": 2004,
+     "rows": 8,
+     "ceiling_rows": 8,
+     "paid_rows": 8,
+     "ceiling": 4647157,
+     "paid": 3217387,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2005,
+     "rows": 8,
+     "ceiling_rows": 8,
+     "paid_rows": 8,
+     "ceiling": 8308887,
+     "paid": 7227977,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2006,
+     "rows": 8,
+     "ceiling_rows": 8,
+     "paid_rows": 8,
+     "ceiling": 8680391,
+     "paid": 7926873,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2007,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 10196612,
+     "paid": 9319614,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2008,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 10339866,
+     "paid": 9973680,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2009,
+     "rows": 9,
+     "ceiling_rows": 9,
+     "paid_rows": 9,
+     "ceiling": 10512377,
+     "paid": 10048275,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2010,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 13954330,
+     "paid": 13146478,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2011,
+     "rows": 11,
+     "ceiling_rows": 11,
+     "paid_rows": 11,
+     "ceiling": 17289881,
+     "paid": 16453797,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2012,
+     "rows": 13,
+     "ceiling_rows": 13,
+     "paid_rows": 13,
+     "ceiling": 18900001,
+     "paid": 18246910,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2013,
+     "rows": 13,
+     "ceiling_rows": 13,
+     "paid_rows": 13,
+     "ceiling": 21585793,
+     "paid": 20291867,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2014,
+     "rows": 13,
+     "ceiling_rows": 13,
+     "paid_rows": 13,
+     "ceiling": 27713794,
+     "paid": 25788105,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2015,
+     "rows": 15,
+     "ceiling_rows": 15,
+     "paid_rows": 15,
+     "ceiling": 27913879,
+     "paid": 24596771,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2016,
+     "rows": 14,
+     "ceiling_rows": 14,
+     "paid_rows": 14,
+     "ceiling": 30175015,
+     "paid": 25521122,
+     "printed_zero": 1,
+     "partial_paid": null
+    },
+    {
+     "year": 2017,
+     "rows": 12,
+     "ceiling_rows": 12,
+     "paid_rows": 12,
+     "ceiling": 28632041,
+     "paid": 24696290,
+     "printed_zero": 1,
+     "partial_paid": null
+    },
+    {
+     "year": 2018,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 30244435,
+     "paid": 28149801,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2019,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 47295218,
+     "paid": 45354051,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2020,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 41834942,
+     "paid": 34077240,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2021,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 43414891,
+     "paid": 35137875,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2022,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 43921638,
+     "paid": 34357107,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2023,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 43623105,
+     "paid": 8167462,
+     "printed_zero": 5,
+     "partial_paid": null
+    },
+    {
+     "year": 2024,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 0,
+     "ceiling": 48817680,
+     "paid": null,
+     "printed_zero": 0,
+     "partial_paid": 0
+    },
+    {
+     "year": 2025,
+     "rows": 12,
+     "ceiling_rows": 12,
+     "paid_rows": 0,
+     "ceiling": 45351695,
+     "paid": null,
+     "printed_zero": 0,
+     "partial_paid": 0
+    }
+   ],
+   "entities": 19,
+   "rows": 236,
+   "first_year": 2004,
+   "last_year": 2025,
+   "last_fully_paid_year": 2023,
+   "partial_years": [],
+   "unpaid_years": [
+    {
+     "year": 2024,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 0,
+     "ceiling": 48817680,
+     "paid": null,
+     "printed_zero": 0,
+     "partial_paid": 0
+    },
+    {
+     "year": 2025,
+     "rows": 12,
+     "ceiling_rows": 12,
+     "paid_rows": 0,
+     "ceiling": 45351695,
+     "paid": null,
+     "printed_zero": 0,
+     "partial_paid": 0
+    }
+   ],
+   "ceiling_without_payment_rows": [],
+   "largest_gap": {
+    "year": 2023,
+    "name": "European Democratic Party",
+    "ceiling": 1219000,
+    "paid": 305740,
+    "share": 0.2508121410992617
+   },
+   "cumulative_ceiling": 583353628,
+   "cumulative_paid": 401698682,
+   "paid_rows": 214,
+   "unnamed_rows": 0,
+   "text_layer_check": {
+    "maximum_awarded": "236/236",
+    "final_amount": "214/214"
+   },
+   "source": {
+    "file": "parties_2025.pdf",
+    "sha256": "8cb7e9edd2253ecd8e6c1df38532e3cc476ac829e321ae60e8388eccd3a6c5d3"
+   }
+  },
+  "foundations": {
+   "years": [
+    {
+     "year": 2008,
+     "rows": 8,
+     "ceiling_rows": 8,
+     "paid_rows": 8,
+     "ceiling": 3844984,
+     "paid": 3420849,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2009,
+     "rows": 8,
+     "ceiling_rows": 8,
+     "paid_rows": 8,
+     "ceiling": 6365561,
+     "paid": 6011040,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2010,
+     "rows": 9,
+     "ceiling_rows": 9,
+     "paid_rows": 9,
+     "ceiling": 8778850,
+     "paid": 7750914,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2011,
+     "rows": 11,
+     "ceiling_rows": 11,
+     "paid_rows": 11,
+     "ceiling": 11095390,
+     "paid": 10243796,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2012,
+     "rows": 12,
+     "ceiling_rows": 12,
+     "paid_rows": 12,
+     "ceiling": 11955272,
+     "paid": 10768014,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2013,
+     "rows": 13,
+     "ceiling_rows": 13,
+     "paid_rows": 13,
+     "ceiling": 12399998,
+     "paid": 11324755,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2014,
+     "rows": 13,
+     "ceiling_rows": 13,
+     "paid_rows": 13,
+     "ceiling": 13393986,
+     "paid": 12139801,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2015,
+     "rows": 15,
+     "ceiling_rows": 15,
+     "paid_rows": 15,
+     "ceiling": 16060699,
+     "paid": 14689337,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2016,
+     "rows": 14,
+     "ceiling_rows": 14,
+     "paid_rows": 14,
+     "ceiling": 18179531,
+     "paid": 15934494,
+     "printed_zero": 1,
+     "partial_paid": null
+    },
+    {
+     "year": 2017,
+     "rows": 12,
+     "ceiling_rows": 12,
+     "paid_rows": 12,
+     "ceiling": 17683871,
+     "paid": 15459885,
+     "printed_zero": 1,
+     "partial_paid": null
+    },
+    {
+     "year": 2018,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 19084628,
+     "paid": 17201650,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2019,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 19700000,
+     "paid": 18771920,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2020,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 20999998,
+     "paid": 17640985,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2021,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 22953721,
+     "paid": 18946057,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2022,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 22895929,
+     "paid": 19929189,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2023,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 22920591,
+     "paid": 21533733,
+     "printed_zero": 0,
+     "partial_paid": null
+    },
+    {
+     "year": 2024,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 0,
+     "ceiling": 23843021,
+     "paid": null,
+     "printed_zero": 0,
+     "partial_paid": 0
+    },
+    {
+     "year": 2025,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 0,
+     "ceiling": 23662163,
+     "paid": null,
+     "printed_zero": 0,
+     "partial_paid": 0
+    }
+   ],
+   "entities": 15,
+   "rows": 195,
+   "first_year": 2008,
+   "last_year": 2025,
+   "last_fully_paid_year": 2023,
+   "partial_years": [],
+   "unpaid_years": [
+    {
+     "year": 2024,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 0,
+     "ceiling": 23843021,
+     "paid": null,
+     "printed_zero": 0,
+     "partial_paid": 0
+    },
+    {
+     "year": 2025,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 0,
+     "ceiling": 23662163,
+     "paid": null,
+     "printed_zero": 0,
+     "partial_paid": 0
+    }
+   ],
+   "ceiling_without_payment_rows": [],
+   "largest_gap": {
+    "year": 2023,
+    "name": "Patriots for Europe Foundation (formerly, Identity and Democracy Foundation)",
+    "ceiling": 2000000,
+    "paid": 869997,
+    "share": 0.4349985
+   },
+   "cumulative_ceiling": 295818193,
+   "cumulative_paid": 221766419,
+   "paid_rows": 175,
+   "unnamed_rows": 0,
+   "text_layer_check": {
+    "maximum_awarded": "195/195",
+    "final_amount": "175/175"
+   },
+   "source": {
+    "file": "foundations_2025.pdf",
+    "sha256": "b4e487fff020bed99407b6216e0a86d5a1834f3c17060a44298f2b19ef461784"
+   }
+  }
+ },
+ "edge": {
+  "year": 2024,
+  "parties": [
+   {
+    "name": "European People's Party",
+    "ceiling": 13593645,
+    "paid": null
+   },
+   {
+    "name": "Party of European Socialists",
+    "ceiling": 10678500,
+    "paid": null
+   },
+   {
+    "name": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+    "ceiling": 5671527,
+    "paid": null
+   },
+   {
+    "name": "European Green Party",
+    "ceiling": 4864548,
+    "paid": null
+   },
+   {
+    "name": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+    "ceiling": 4436535,
+    "paid": null
+   },
+   {
+    "name": "Patriots.eu (formerly, Identity and Democracy Party)",
+    "ceiling": 4359348,
+    "paid": null
+   },
+   {
+    "name": "Party of the European Left",
+    "ceiling": 1881000,
+    "paid": null
+   },
+   {
+    "name": "European Democratic Party",
+    "ceiling": 1329146,
+    "paid": null
+   },
+   {
+    "name": "European Free Alliance",
+    "ceiling": 1117496,
+    "paid": null
+   },
+   {
+    "name": "European Christian Political Movement",
+    "ceiling": 885935,
+    "paid": null
+   }
+  ]
+ },
+ "chain": [
+  {
+   "rung": 1,
+   "question": "The Parliament's budget line that carries party funding",
+   "status": "not reached",
+   "note": "The amounts documents carry no budget line. This layer did not read one."
+  },
+  {
+   "rung": 2,
+   "question": "The funding decision per party per year",
+   "status": "not reached",
+   "note": "No machine-readable decision list has been found. The ceiling stands in for it, and is a different rung."
+  },
+  {
+   "rung": 3,
+   "question": "The ceiling: the maximum amount awarded",
+   "status": "reached",
+   "parties": {
+    "rows": 236,
+    "with_ceiling": 236
+   },
+   "foundations": {
+    "rows": 195,
+    "with_ceiling": 195
+   }
+  },
+  {
+   "rung": 4,
+   "question": "The recipient: the party or foundation, named",
+   "status": "reached",
+   "parties": 19,
+   "foundations": 15,
+   "unnamed_rows": 0
+  },
+  {
+   "rung": 5,
+   "question": "The realisation: the final amount paid",
+   "status": "not reached",
+   "parties": {
+    "last_fully_paid_year": 2023,
+    "partial_years": [],
+    "unpaid_years": [
+     2024,
+     2025
+    ],
+    "paid_rows": 214,
+    "rows": 236
+   },
+   "foundations": {
+    "last_fully_paid_year": 2023,
+    "partial_years": [],
+    "unpaid_years": [
+     2024,
+     2025
+    ],
+    "paid_rows": 175,
+    "rows": 195
+   }
+  },
+  {
+   "rung": 6,
+   "question": "A Court of Auditors finding on the line",
+   "status": "not reached",
+   "note": "The Court publishes prose, not a finding bound to a line (PROBE-014). The amounts documents carry no audit reference."
+  }
+ ],
+ "institute_grade": {
+  "rung": 4,
+  "question": "The Dutch party institutes in the Commission's beneficiary register, by name",
+  "status": "not reached",
+  "targets": 27,
+  "matched": 0,
+  "controls": 3,
+  "controls_found": 3,
+  "note": "A statement about this register's reach, not about whether the institutes receive European money."
+ },
+ "legacy": [
+  {
+   "class": "parties",
+   "file": "legacy_parties_2004_2008.pdf",
+   "rows": 50,
+   "null_finals": 14,
+   "na_finals": 10,
+   "dash_as_zero": 8,
+   "unnamed_rows": 0,
+   "sha256": "3b20122b26826c16534ead8e8fbd1e7e8be2533de19a40ffa639a2ea326355a8"
+  },
+  {
+   "class": "foundations",
+   "file": "legacy_foundations_2011.pdf",
+   "rows": 39,
+   "null_finals": 20,
+   "na_finals": 0,
+   "dash_as_zero": 0,
+   "unnamed_rows": 0,
+   "sha256": "2106d30d3260ff92e9d22a3655db874388b42c019c2a905044c81d0f9c266a27"
+  }
+ ],
+ "nl": {
+  "corpus": {
+   "netherlands_records": 3429,
+   "distinct_beneficiary_names": 948,
+   "contracted_eur": 2372570665.54,
+   "unreadable_amounts": 0,
+   "contracted_eur_deduplicated_by_commitment": 2221277353.71,
+   "commitment_beneficiary_pairs": 2791,
+   "dedupe_note": "as printed sums every row; deduplicated keeps one row per legal commitment and beneficiary",
+   "distinct_budget_lines": 161,
+   "distinct_programmes": 66
+  },
+  "targets": [
+   {
+    "entity": "Animal Politics Foundation",
+    "matched_records": 0
+   },
+   {
+    "entity": "Anne Frank Stichting",
+    "matched_records": 0
+   },
+   {
+    "entity": "Anne Vondeling Stichting",
+    "matched_records": 0
+   },
+   {
+    "entity": "Clingendael",
+    "matched_records": 0
+   },
+   {
+    "entity": "Edmund Burke Stichting",
+    "matched_records": 0
+   },
+   {
+    "entity": "Eduardo Frei Stichting",
+    "matched_records": 0
+   },
+   {
+    "entity": "FICDD",
+    "matched_records": 0
+   },
+   {
+    "entity": "Foundation Max van der Stoel",
+    "matched_records": 0
+   },
+   {
+    "entity": "FvD International",
+    "matched_records": 0
+   },
+   {
+    "entity": "Groen van Prinsterer Stichting (CU)",
+    "matched_records": 0
+   },
+   {
+    "entity": "GroenLinks International",
+    "matched_records": 0
+   },
+   {
+    "entity": "HCSS",
+    "matched_records": 0
+   },
+   {
+    "entity": "Haya van Somerenstichting",
+    "matched_records": 0
+   },
+   {
+    "entity": "IDI (D66)",
+    "matched_records": 0
+   },
+   {
+    "entity": "Mr. Hans van Mierlo Stichting",
+    "matched_records": 0
+   },
+   {
+    "entity": "Nicolaas G. Pierson Stichting",
+    "matched_records": 0
+   },
+   {
+    "entity": "ProDemos",
+    "matched_records": 0
+   },
+   {
+    "entity": "Rathenau Instituut",
+    "matched_records": 0
+   },
+   {
+    "entity": "SGP-Internationaal",
+    "matched_records": 0
+   },
+   {
+    "entity": "SP Internationaal",
+    "matched_records": 0
+   },
+   {
+    "entity": "Teldersstichting",
+    "matched_records": 0
+   },
+   {
+    "entity": "Volt There",
+    "matched_records": 0
+   },
+   {
+    "entity": "WRR",
+    "matched_records": 0
+   },
+   {
+    "entity": "Wetenschappelijk Bureau GroenLinks",
+    "matched_records": 0
+   },
+   {
+    "entity": "Wetenschappelijk Bureau SP",
+    "matched_records": 0
+   },
+   {
+    "entity": "Wetenschappelijk Instituut CDA",
+    "matched_records": 0
+   },
+   {
+    "entity": "Wiardi Beckman Stichting",
+    "matched_records": 0
+   }
+  ],
+  "controls": [
+   {
+    "keyword": "mondiaal fnv",
+    "records": 1,
+    "names": [
+     "MONDIAAL FNV"
+    ],
+    "expected_fragment": "MONDIAAL FNV"
+   },
+   {
+    "keyword": "seo economisch",
+    "records": 3,
+    "names": [
+     "STICHTING SEO ECONOMISCH ONDERZOEK"
+    ],
+    "expected_fragment": "STICHTING SEO ECONOMISCH ONDERZOEK"
+   },
+   {
+    "keyword": "tno",
+    "records": 80,
+    "names": [
+     "NEDERLANDSE ORGANISATIE VOOR TOEGEPAST NATUURWETENSCHAPPELIJK ONDERZOEK TNO"
+    ],
+    "expected_fragment": "NEDERLANDSE ORGANISATIE VOOR TOEGEPAST"
+   }
+  ],
+  "rule": {
+   "match": "every distinctive token of the register name appears, in order, as a whole token of the FTS name",
+   "stop_tokens": [
+    "and",
+    "association",
+    "b.v.",
+    "bv",
+    "center",
+    "centre",
+    "centrum",
+    "de",
+    "den",
+    "der",
+    "en",
+    "fonds",
+    "for",
+    "foundation",
+    "foundation.",
+    "fund",
+    "het",
+    "institute",
+    "instituut",
+    "nv",
+    "of",
+    "onderzoek",
+    "research",
+    "stichting",
+    "studies",
+    "the",
+    "van",
+    "vereniging",
+    "voor"
+   ],
+   "why": "no shared key exists; the FTS carries no usable registration number"
+  },
+  "fts_records": 106358,
+  "fts_sha256": "98a580f802135323a9715c24ec59345beccffd0ab063302a2ec552eab399d4fb"
+ }
+}

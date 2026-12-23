@@ -48,7 +48,9 @@ COUNTRIES = {
 YEAR = re.compile(r"^((?:19|20)\d{2})(?:/(\d{1,2}))?$")
 # A final amount can carry footnote asterisks ("305.740**"). Without this the token fails the amount pattern and the
 # row silently loses its published payment, which is how a published 2023 final disappeared from this artifact.
-AMOUNT = re.compile(r"^\d{1,3}(?:\.\d{3})+\*{0,3}$")
+# A bare 0 is a published zero, not an absence, and it must survive the pattern. Requiring a thousands group turned
+# European Free Alliance's printed 2023 payment of 0 into null, which is the same error in the opposite direction.
+AMOUNT = re.compile(r"^(?:0|\d{1,3}(?:\.\d{3})+)\*{0,3}$")
 POSTCODE = re.compile(r"^\d{4,5}$")
 WEBSITE = re.compile(r"www\.|\.(?:eu|org|com|net)$", re.I)
 ADDRESS_WORDS = {
@@ -198,6 +200,9 @@ def parse(pdf: Path, kind: str) -> dict:
                     "year": r["year"],
                     "maximum_awarded_eur": r["amounts"][0] if r["amounts"] else None,
                     "final_amount_eur": r["amounts"][1] if len(r["amounts"]) > 1 else None,
+                    # A printed 0 is a mark, not a payment and not an absence. It stays visible and flagged so no
+                    # reader has to guess which of the two it is.
+                    "final_printed_zero": len(r["amounts"]) > 1 and r["amounts"][1] == 0,
                     "page": page_no,
                 })
     # Every amount must also be findable, as printed, in the document's own text layer. This is the cheapest check

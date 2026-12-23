@@ -52,6 +52,7 @@ const __byId = {
   'prov-data': Object.assign(__el('prov-data'), { textContent: __prov }),
   'timing-data': Object.assign(__el('timing-data'), { textContent: __timing }),
 };
+Object.assign(__byId, { 'eu-data': Object.assign(__el('eu-data'), { textContent: globalThis.__EU__ || '' }) });
 globalThis.document = {
   getElementById: (id) => (__byId[id] || (__byId[id] = __el(id))),
   querySelector: () => __el('q'), querySelectorAll: () => [],
@@ -78,8 +79,8 @@ globalThis.navigator = { userAgent: 'node' };
 """
 
 
-def extract(html: str, page: pathlib.Path | None = None) -> tuple[str, str, str]:
-    """Return (payload_json, app_script).
+def extract(html: str, page: pathlib.Path | None = None) -> tuple[str, str, str, str]:
+    """Return (payload_json, app_script, state_payload, eu_payload).
 
     The payload is the application/json block. The app script used to be inline; it now lives in
     `assets/app.js` and is referenced by `<script src=...>`, so a gate that only reads inline blocks would
@@ -110,14 +111,19 @@ def extract(html: str, page: pathlib.Path | None = None) -> tuple[str, str, str]
             parts.append(path.read_text(encoding="utf-8", errors="replace"))
         elif body.strip():
             parts.append(body)
-    return payload, "\n".join(parts), state
+    eu = ""
+    me = re.search(r'<script[^>]*id="eu-data"[^>]*>(.*?)</script>', html, re.S)
+    if me:
+        eu = me.group(1)
+    return payload, "\n".join(parts), state, eu
 
 
-PAGES = [("index.html", "data"), ("state.html", "state-data")]
+PAGES = [("index.html", "data"), ("state.html", "state-data"), ("eu.html", "eu-data")]
 
 # Tables whose cells are amounts. Everything else may carry identifiers (KvK, dossier numbers) and is not held to the
 # scale rule.
-MONEY_TABLES = ["st-spend-table", "st-chapter-table", "st-join-table", "st-outside-table", "budget-table"]
+MONEY_TABLES = ["st-spend-table", "st-chapter-table", "st-join-table", "st-outside-table", "budget-table",
+                "eu-series-table", "eu-edge-table", "eu-corpus-table"]
 
 
 def main() -> int:
@@ -134,7 +140,7 @@ def main() -> int:
         return 2
     wanted = [(name, bid) for name, bid in PAGES]
     if len(sys.argv) > 1:
-        wanted = [(sys.argv[1], "data" if "index" in sys.argv[1] else "state-data")]
+        wanted = [(sys.argv[1], dict(PAGES).get(sys.argv[1], "data"))]
     for name, bid in wanted:
         if not (ROOT / "out" / name).exists():
             print(f"out/{name} missing", file=sys.stderr)
@@ -194,13 +200,95 @@ def bind_state_text(stdout: str) -> int:
     return 0
 
 
+def bind_eu_text(stdout: str) -> int:
+    """Bind the rendered text of the European page to out/eu-view-data.json.
+
+    The page draws an unpublished payment as "not published", never as a sum over the rows that do exist. Each
+    expectation is recomputed here from the payload, never typed in.
+    """
+    import math
+
+    texts: dict[str, str] = {}
+    for line in stdout.splitlines():
+        if line.startswith("EUTEXT "):
+            _, tid, txt = line.split(" ", 2)
+            texts[tid] = txt
+    d = json.loads((ROOT / "out" / "eu-view-data.json").read_text(encoding="utf-8"))
+    am = d["amounts"]
+
+    def sig(x, sf=3):
+        if x == 0:
+            return "0"
+        dd = max(0, sf - 1 - int(math.floor(math.log10(abs(x)))))
+        whole, _, frac = f"{x:.{dd}f}".partition(".")
+        whole = f"{int(whole):,}"
+        return whole + ("." + frac if frac else "")
+
+    def scaled(x):
+        for cut, unit in ((1e12, "tn"), (1e9, "bn"), (1e6, "m"), (1e3, "k")):
+            if abs(x) >= cut:
+                return sig(x / cut) + " " + unit
+        return sig(x)
+
+    def yr(cls, year):
+        return next(y for y in am[cls]["years"] if y["year"] == year)
+
+    last = am["parties"]["last_year"]
+    series = texts.get("eu-series-table", "").replace("\u00a0", " ")
+    bad: list[str] = []
+    for cls in ("parties", "foundations"):
+        for y in am[cls]["unpaid_years"]:
+            if scaled(yr(cls, y["year"])["ceiling"]) not in series:
+                bad.append(f"{cls} {y['year']} ceiling {scaled(yr(cls, y['year'])['ceiling'])!r} missing from the series table")
+    n_unpublished = series.count("not published")
+    want_unpublished = sum(len(am[c]["unpaid_years"]) for c in ("parties", "foundations"))
+    if n_unpublished != want_unpublished:
+        bad.append(f"series table prints 'not published' {n_unpublished} times, payload has {want_unpublished} unpublished years")
+    checks = [
+        ("eu-series-lede", f"through {am['parties']['last_fully_paid_year']}", "parties paid through"),
+        ("eu-series-lede", f"through {am['foundations']['last_fully_paid_year']}", "foundations paid through"),
+        ("eu-series-lede", f"{am['parties']['unpaid_years'][-1]['year']} carry a ceiling and no payment", "unpaid years named"),
+        ("eu-series-note", scaled(am["parties"]["cumulative_ceiling"]), "cumulative party ceiling"),
+        ("eu-series-note", scaled(am["parties"]["cumulative_paid"]), "cumulative party payment"),
+        ("eu-edge-lede", f"final amount for {sum(1 for r in d['edge']['parties'] if r['paid'] is not None)}", "published rows counted"),
+        ("eu-edge-lede", f"The other {sum(1 for r in d['edge']['parties'] if r['paid'] is None)} are not published", "unpublished rows counted"),
+        ("eu-edge-table", scaled(yr("parties", d["edge"]["year"])["partial_paid"]), "sum of the published rows"),
+        ("eu-nl-lede", f"{d['nl']['corpus']['netherlands_records']:,}", "Dutch record count"),
+        ("eu-nl-lede", scaled(d["nl"]["corpus"]["contracted_eur_deduplicated_by_commitment"]), "Dutch contracted amount"),
+        ("eu-nl-lede", str(d["institute_grade"]["targets"]), "institute count"),
+    ]
+    for tid, want, what in checks:
+        if want not in texts.get(tid, "").replace("\u00a0", " "):
+            bad.append(f"{what}: expected {want!r} in #{tid}")
+    chain = texts.get("eu-chain-table", "")
+    reached = len(re.findall(r"(?<!not )reached", chain))
+    reached = chain.count(">reached<") + sum(1 for m in re.findall(r"(?:^|\s)(reached)(?=\s|$)", chain.replace("not reached", "")))
+    if reached != sum(1 for r in d["chain"] if r["status"] == "reached"):
+        bad.append("chain table marks a different number of rungs reached than the payload")
+    if texts.get("eu-targets-table", "").count("not found") != d["institute_grade"]["targets"]:
+        bad.append("institute table does not list every institute as not found")
+    if bad:
+        print("FAIL  rendered European figures disagree with the payload")
+        for b in bad:
+            print("   ", b)
+        return 1
+    print(f"PASS  {len(checks) + 4} rendered European statements match the payload")
+    return 0
+
+
+EUTEXT_LOG = (
+    "Object.keys(__byId).forEach(function(id){ var h = __byId[id].innerHTML || ''; "
+    "if (h) { console.log('EUTEXT ' + id + ' ' + h.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim()); } });\n"
+)
+
+
 def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
     page_text = page.read_text(encoding="utf-8", errors="replace")
-    payload, app, state = extract(page_text, page)
+    payload, app, state, eu = extract(page_text, page)
     if not app:
         print(f"could not extract the app script from {page.name}", file=sys.stderr)
         return 2
-    own = payload if payload_id == "data" else state
+    own = {"data": payload, "state-data": state, "eu-data": eu}[payload_id]
     if not own:
         print(f"FAIL  {page.name} draws its ledger but carries no #{payload_id} payload")
         return 1
@@ -244,6 +332,7 @@ def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
         + "globalThis.__STATE__ = " + json.dumps(state) + ";\n"
         + "globalThis.__PROV__ = " + json.dumps(prov) + ";\n"
         + "globalThis.__TIMING__ = " + json.dumps(timing) + ";\n"
+        + "globalThis.__EU__ = " + json.dumps(eu) + ";\n"
         + PRELUDE
         + "\ntry {\n" + app
         + "\nvar __want = " + want + ";\n"
@@ -274,6 +363,7 @@ def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
         + "  var txt = h.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim();\n"
         + "  console.log('MONEYTEXT ' + id + ' ' + txt);\n"
         + "});\n"
+        + (EUTEXT_LOG if payload_id == "eu-data" else "")
         + "console.log('EXECUTED_CLEAN');\n}"
         + " catch (e) { console.error('THREW: ' + (e && e.stack ? e.stack.split('\\n').slice(0,4).join('\\n') : e)); "
         + "process.exitCode = 1; }\n"
@@ -288,6 +378,10 @@ def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
         print(f"PASS  {page.name}: {len(wrap_ids)} declared tables drawn")
         if page.name == "state.html":
             rc = bind_state_text(r.stdout)
+            if rc != 0:
+                return rc
+        if page.name == "eu.html":
+            rc = bind_eu_text(r.stdout)
             if rc != 0:
                 return rc
         return 0
