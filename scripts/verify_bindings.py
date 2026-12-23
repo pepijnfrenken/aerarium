@@ -1633,6 +1633,17 @@ else:
     print("FAIL  FINDING-003 still asserts the money path as traced")
     fails.append("FINDING-003 asserts an untraced path")
 
+# The manifest is rebuilt here, and a failed rebuild fails this gate. Otherwise a broken ordering step can leave a
+# stale manifest on disk under a green run.
+import subprocess as _sp
+_manifest = _sp.run([sys.executable, str(REPO / "scripts" / "build_manifest.py")], capture_output=True, text=True)
+checked += 1
+if _manifest.returncode != 0:
+    print("FAIL  manifest does not rebuild cleanly: " + (_manifest.stdout.strip().splitlines() or [""])[-1][:120])
+    fails.append("manifest rebuild")
+else:
+    print("PASS  manifest rebuilds cleanly")
+
 fc = (REPO / "scripts" / "fetch_corpus.sh").read_text(encoding="utf-8")
 mf = (REPO / "docs" / "MANIFEST.md").read_text(encoding="utf-8")
 checked += 1
@@ -1836,14 +1847,21 @@ _party_final_years = {r["year"] for r in eup["data"] if r["final_amount_eur"] is
 _found_final_years = {r["year"] for r in euf["data"] if r["final_amount_eur"] is not None}
 _party_2023_paid = [r for r in eup["data"] if r["year"] == 2023 and r["final_amount_eur"] is not None]
 _party_2023_rows = [r for r in eup["data"] if r["year"] == 2023]
+_party_2023_zero = [r for r in _party_2023_paid if r["final_amount_eur"] == 0]
+# The edge is asserted by its shape against the independent census of the printed document: 244 party rows, 22 entities,
+# 221 published finals, and ten 2023 party rows of which five print 0** as an interim first part.
 _ok_edge = (max(_party_final_years) == 2023 and max(_found_final_years) == 2023
-            and len(_party_2023_paid) == 5 and len(_party_2023_rows) == 10)
+            and len(_party_2023_rows) == 10 and len(_party_2023_paid) == 10
+            and len(_party_2023_zero) == 5
+            and len({r["party_or_foundation"] for r in eup["data"] if r["party_or_foundation"]}) == 22
+            and sum(1 for r in eup["data"] if r["final_amount_eur"] is not None) == 221)
 print(f"{'PASS' if _ok_edge else 'FAIL'}  FINDING-010 edge: last paid year parties {max(_party_final_years)}, "
-      f"foundations {max(_found_final_years)}; 2023 parties paid {len(_party_2023_paid)} of {len(_party_2023_rows)}")
+      f"foundations {max(_found_final_years)}; 2023 parties published {len(_party_2023_paid)} of {len(_party_2023_rows)}, "
+      f"{len(_party_2023_zero)} printed as 0**")
 if not _ok_edge:
     fails.append("FINDING-010 edge moved")
 
-bind_en("FINDING-010 2023 party payments", f10, r"\| 2023 \| [\d,]+ \| ([\d,]+) \|", 8167462, tol=0.51)
+bind_en("FINDING-010 2023 party payments", f10, r"\| 2023 \| [\d,]+ \| ([\d,]+) over five rows", 8167462, tol=0.51)
 
 for art, label in ((eup, "parties"), (euf, "foundations")):
     checked += 1

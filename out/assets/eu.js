@@ -92,7 +92,7 @@
   if (A.registerGlossary) {
     A.registerGlossary({
       eu_ceiling_paid: {
-        en: { term: 'Ceiling vs. Final Paid (EP Grants)', body: 'The European Parliament publishes a maximum awarded ceiling first and settles the final amount paid 1–2 years later. For 2024 and 2025, only ceilings exist; final amounts remain unpublished (null), never € 0.' },
+        en: { term: 'Ceiling vs. Final Paid (EP Grants)', body: 'The European Parliament publishes a maximum awarded ceiling first and settles the final amount paid 1–2 years later. For 2024 and 2025, only ceilings exist; final amounts remain unpublished (null), never € 0. A final printed as 0** is an interim first part: the document fixes the total after its 2024 closing procedure.' },
         nl: { term: 'Plafond vs. definitief betaald (EP-subsidies)', body: 'Het Europees Parlement publiceert eerst het toegekende maximumplafond en stelt het definitieve bedrag 1–2 jaar later vast. Voor 2024 en 2025 bestaan alleen plafonds; betalingen zijn niet gepubliceerd (null), nooit € 0.' }
       },
       eu_appf_cap: {
@@ -919,7 +919,7 @@
         var yM = py(y.max_awarded_eur), hM = Math.max(0, py(0) - yM);
         var paid = y.paid_entities > 0 ? y.final_paid_eur : 0;
         var yF = py(paid), hF = Math.max(0, py(0) - yF);
-        var tip = y.year + ' (' + y.entities + ' parties)\nCeiling: ' + fmtE(y.max_awarded_eur) + '\nFinal paid: ' + (y.paid_entities > 0 ? fmtE(y.final_paid_eur) : npTxt);
+        var tip = y.year + ' (' + y.entities + ' parties)\nCeiling: ' + fmtE(y.max_awarded_eur) + '\nFinal paid: ' + (y.paid_entities > 0 ? fmtE(y.final_paid_eur) + (y.interim_entities ? ' (' + y.interim_entities + ' interim, printed 0**)' : '') : npTxt);
         var lbl = (y.year % 5 === 0)
           ? '<text x="' + (x0 + bw).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9.5" fill="#525558" font-family="var(--num)">' + y.year + '</text>' : '';
         return '<rect x="' + x0.toFixed(1) + '" y="' + yM.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hM.toFixed(1) + '" fill="#39434b" rx="1"/>' +

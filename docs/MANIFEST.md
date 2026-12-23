@@ -27,6 +27,8 @@ fails the build; a hand-made file must be declared CURATED with a reason.
 | `eu-party-amounts-foundations.json` | scripts/eu/parse_ep_amounts.py | reads the Parliament's two amount PDFs from .eu-probe/ (not tracked) and emits one row per party-year |
 | `eu-party-amounts-legacy.json` | scripts/eu/parse_ep_legacy.py | the 2004-2019 editions: their own layout, spaces as thousands separators, dash and N/A as null |
 | `eu-party-amounts-parties.json` | scripts/eu/parse_ep_amounts.py | reads the Parliament's two amount PDFs from .eu-probe/ (not tracked) and emits one row per party-year |
+| `eu-party-amounts-series-adjudicated.json` | scripts/eu/adjudicate_series.py | one stated rule, latest edition wins, every overwritten value kept as a revisions list; ambiguous keys stay unresolved |
+| `eu-party-amounts-series.json` | scripts/eu/build_series.py | the 2004-2025 series across 31 editions: one row per entity per year, the reader and file named on every row, edition disagreements kept as conflicts |
 | `eu-party-donations.json` | scripts/eu/ingest_appf_donations.py | APPF annual accounts (2022-2024) & immediate >€12k disclosures (2025-2026) for EU parties & foundations |
 | `eu-party-funding.json` | scripts/eu/fetch_appf.py | Authority and Parliament pages: names and pointers, no money; network only |
 | `eu.html` | scripts/reembed_view.py | injects each page's payload into the markup that owns the block, and stamps the asset URLs with the assets' current content hashes so a cached script cannot arrive beside a new page |
@@ -57,7 +59,7 @@ fails the build; a hand-made file must be declared CURATED with a reason.
 | `thinktanks.json` | scripts/thinktanks.py |  |
 | `view-data.json` | scripts/export_view.py (second pass) | the derivation has to land in the payload, so the export runs twice; this pass repeats pass one's loaders and adds the typology |
 
-50 artifacts: 5 curated, 45 generated.
+52 artifacts: 5 curated, 47 generated.
 
 ## Rebuild order
 
@@ -90,23 +92,25 @@ reads a file nothing earlier produces fails this script rather than producing a 
 23. `scripts/eu/find_year_index.py` — earlier years of the two amount PDFs: Wayback captures and verified PDF bodies; network only
 24. `scripts/eu/parse_ep_legacy.py` — the 2004-2019 editions: their own layout, spaces as thousands separators, dash and N/A as null
 25. `scripts/eu/parse_ep_amounts.py` — reads the Parliament's two amount PDFs from .eu-probe/ (not tracked) and emits one row per party-year
-26. `scripts/eu/join_nl_recipients.py` — joins the FTS Dutch records to the party-institute register, with a control set; reads the .eu-probe CSV
-27. `scripts/eu/ingest_fts.py` — 106,358-record FTS export: structure, amount columns and compact NL watch rows; network plus .eu-probe CSV
-28. `scripts/eu/fetch_fts.py` — Financial Transparency System: beneficiary export shape; network only
-29. `scripts/eu/fetch_eca.py` — European Court of Auditors report index shape; network only
-30. `scripts/eu/fetch_budget.py` — Commission budget chain: what is machine-readable per rung; network only
-31. `scripts/eu/ingest_budget_series.py` — Commission 2000-2025 EU budget spending & revenue XLSX (CC BY 4.0) across all 27 Member States & MFF funds
-32. `scripts/eu/ingest_appf_donations.py` — APPF annual accounts (2022-2024) & immediate >€12k disclosures (2025-2026) for EU parties & foundations
-33. `scripts/eu/ingest_transparency_register.py` — EU Transparency Register June 2026 XML (17,424 orgs, 746 think tanks) & EP accredited passes (8,958); org-level only
-34. `scripts/fetch_budget_series.py` — realised accounts and proposed budgets in one payload; network only
-35. `scripts/fetch_cbs_population.py` — CBS 85496NED residents and households; network only
-36. `scripts/fetch_overhead.py` — CBS 84116NED and 84122NED cost-of-government layers; network only
-37. `scripts/fetch_revenues.py` — CBS 84120NED and 84493NED revenue and household income; network only
-38. `scripts/fetch_rekenkamer_verdicts.py` — 2025 verdicts parsed from the Rekenkamer publication index; network only
-39. `scripts/build_provenance.py` — findings and probes parsed from docs/INDEX.md; artifact list read off out/. The donor file is the redaction input, read when present and never published
-40. `scripts/build_state_payload.py` — the CBS, revenue and budget-trajectory payloads are inputs to the state page, so this step declares them rather than mentioning them
-41. `scripts/eu/build_eu_payload.py` — assembles the EU-wide ledger payload rendered by out/eu.html
-42. `scripts/reembed_view.py` — injects each page's payload into the markup that owns the block, and stamps the asset URLs with the assets' current content hashes so a cached script cannot arrive beside a new page
-43. `scripts/check_page_renders.py` — executes each page's script against its embedded payload under node
-44. `scripts/build_manifest.py` — this file
-45. `scripts/verify_bindings.py` — binds prose to artifacts; must exit 0, then --canary must trip
+26. `scripts/eu/build_series.py` — the 2004-2025 series across 31 editions: one row per entity per year, the reader and file named on every row, edition disagreements kept as conflicts
+27. `scripts/eu/adjudicate_series.py` — one stated rule, latest edition wins, every overwritten value kept as a revisions list; ambiguous keys stay unresolved
+28. `scripts/eu/join_nl_recipients.py` — joins the FTS Dutch records to the party-institute register, with a control set; reads the .eu-probe CSV
+29. `scripts/eu/ingest_fts.py` — 106,358-record FTS export: structure, amount columns and compact NL watch rows; network plus .eu-probe CSV
+30. `scripts/eu/fetch_fts.py` — Financial Transparency System: beneficiary export shape; network only
+31. `scripts/eu/fetch_eca.py` — European Court of Auditors report index shape; network only
+32. `scripts/eu/fetch_budget.py` — Commission budget chain: what is machine-readable per rung; network only
+33. `scripts/eu/ingest_budget_series.py` — Commission 2000-2025 EU budget spending & revenue XLSX (CC BY 4.0) across all 27 Member States & MFF funds
+34. `scripts/eu/ingest_appf_donations.py` — APPF annual accounts (2022-2024) & immediate >€12k disclosures (2025-2026) for EU parties & foundations
+35. `scripts/eu/ingest_transparency_register.py` — EU Transparency Register June 2026 XML (17,424 orgs, 746 think tanks) & EP accredited passes (8,958); org-level only
+36. `scripts/fetch_budget_series.py` — realised accounts and proposed budgets in one payload; network only
+37. `scripts/fetch_cbs_population.py` — CBS 85496NED residents and households; network only
+38. `scripts/fetch_overhead.py` — CBS 84116NED and 84122NED cost-of-government layers; network only
+39. `scripts/fetch_revenues.py` — CBS 84120NED and 84493NED revenue and household income; network only
+40. `scripts/fetch_rekenkamer_verdicts.py` — 2025 verdicts parsed from the Rekenkamer publication index; network only
+41. `scripts/build_provenance.py` — findings and probes parsed from docs/INDEX.md; artifact list read off out/. The donor file is the redaction input, read when present and never published
+42. `scripts/build_state_payload.py` — the CBS, revenue and budget-trajectory payloads are inputs to the state page, so this step declares them rather than mentioning them
+43. `scripts/eu/build_eu_payload.py` — assembles the EU-wide ledger payload rendered by out/eu.html
+44. `scripts/reembed_view.py` — injects each page's payload into the markup that owns the block, and stamps the asset URLs with the assets' current content hashes so a cached script cannot arrive beside a new page
+45. `scripts/check_page_renders.py` — executes each page's script against its embedded payload under node
+46. `scripts/build_manifest.py` — this file
+47. `scripts/verify_bindings.py` — binds prose to artifacts; must exit 0, then --canary must trip

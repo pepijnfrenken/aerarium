@@ -103,6 +103,7 @@ def group_ep_entities(rows: list[dict]) -> tuple[list[dict], list[dict]]:
             "max_awarded_eur": 0,
             "final_paid_eur": 0,
             "paid_entities": 0,
+            "interim_entities": 0,
             "null_final_entities": 0,
         })
         yslot["entities"] += 1
@@ -111,8 +112,18 @@ def group_ep_entities(rows: list[dict]) -> tuple[list[dict], list[dict]]:
         if fn is not None:
             yslot["final_paid_eur"] += fn
             yslot["paid_entities"] += 1
+            # A final printed as 0** is an interim first part, not a settled zero: the document says the total is fixed
+            # after its 2024 closing procedure. It is counted apart so the page can say so.
+            if fn == 0 and (r.get("final_mark") or "").endswith("**"):
+                yslot["interim_entities"] += 1
         else:
             yslot["null_final_entities"] += 1
+
+    # A year in which no row publishes a payment has no payment total. Null is the honest value; a zero would read as
+    # "nothing was paid", which the document does not say.
+    for yslot in by_year.values():
+        if yslot["paid_entities"] == 0:
+            yslot["final_paid_eur"] = None
 
     entities = sorted(by_name.values(), key=lambda e: (-(e["max_2025_eur"] or 0), -e["total_max_eur"]))
     for e in entities:
@@ -402,6 +413,8 @@ def main() -> int:
                 "parties_2025_max_eur": sum(r["maximum_awarded_eur"] or 0 for r in p25),
                 "parties_2025_count": len(p25),
                 "parties_2023_paid_count": sum(1 for r in p23 if r["final_amount_eur"] is not None),
+                "parties_2023_interim_count": sum(1 for r in p23 if r["final_amount_eur"] == 0),
+                "parties_2023_settled_count": sum(1 for r in p23 if r["final_amount_eur"]),
                 "parties_2023_total_count": len(p23),
                 "parties_2023_paid_eur": sum(r["final_amount_eur"] or 0 for r in p23),
                 "parties_null_finals": parties_art["final_amount_null"],

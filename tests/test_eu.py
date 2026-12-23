@@ -71,8 +71,11 @@ def test_eu_data_payload_and_fts_privacy() -> None:
     assert all(s.get("id") and s.get("url") and s.get("licence") for s in ed["sources"])
 
     ps = ed["parties"]["summary"]
-    assert ps["parties_entities"] == 19
-    assert ps["foundations_entities"] == 15
+    # 22 and 19 are the counts of entities the printed document carries, measured by an independent census of its
+    # coordinates. The earlier values here, 19 and 15, came from a reader that dropped every row whose printed year
+    # carried three or more footnote asterisks.
+    assert ps["parties_entities"] == 22
+    assert ps["foundations_entities"] == 19
     assert ed["parties"]["donations"]["summary"]["named_legal_donations_rows"] > 300
     assert ed["fts"]["eu_summary"]["distinct_beneficiaries"] > 20000
     assert [r["rung"] for r in ed["eca"]["rungs"]] == [1, 2, 3, 4, 5, 6]

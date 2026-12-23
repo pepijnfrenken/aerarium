@@ -233,6 +233,21 @@ def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
         print(f"FAIL  {page.name} has no #prov-data block, so its provenance section cannot draw")
         return 1
 
+    if payload_id == "eu-data":
+        # Absence is not zero, and an interim first part is neither. Both are checked in the payload the page renders
+        # from, because a chart bar and a tooltip both start there.
+        ep = json.loads(eu_data)["parties"]
+        absent_as_zero = [y["year"] for y in ep["parties_by_year"]
+                          if y["paid_entities"] == 0 and y["final_paid_eur"] is not None]
+        if absent_as_zero:
+            print(f"FAIL  {page.name}: years with no published payment carry a payment total: {absent_as_zero}")
+            return 1
+        s23 = ep["summary"]
+        if s23.get("parties_2023_interim_count") != 5 or s23.get("parties_2023_settled_count") != 5:
+            print(f"FAIL  {page.name}: 2023 party rows are not split into 5 settled and 5 interim: "
+                  f"{s23.get('parties_2023_settled_count')} / {s23.get('parties_2023_interim_count')}")
+            return 1
+
     ids = re.findall(r'\sid="([^"]+)"', page_text)
     dupes = sorted({i for i in ids if ids.count(i) > 1})
     if dupes:
