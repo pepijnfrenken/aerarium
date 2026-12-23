@@ -1631,6 +1631,17 @@ else:
     print("FAIL  FINDING-003 still asserts the money path as traced")
     fails.append("FINDING-003 asserts an untraced path")
 
+# The manifest is rebuilt here, and a failed rebuild fails this gate. Before this line the gate read whatever
+# docs/MANIFEST.md already held, so a broken ordering step could leave a stale manifest and a green run.
+import subprocess as _sp
+_manifest = _sp.run([sys.executable, str(REPO / "scripts" / "build_manifest.py")], capture_output=True, text=True)
+checked += 1
+if _manifest.returncode != 0:
+    print("FAIL  manifest does not rebuild cleanly: " + (_manifest.stdout.strip().splitlines() or [""])[-1][:120])
+    fails.append("manifest rebuild")
+else:
+    print("PASS  manifest rebuilds cleanly")
+
 fc = (REPO / "scripts" / "fetch_corpus.sh").read_text(encoding="utf-8")
 mf = (REPO / "docs" / "MANIFEST.md").read_text(encoding="utf-8")
 checked += 1

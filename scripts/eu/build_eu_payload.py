@@ -68,6 +68,10 @@ def series(rows: list[dict]) -> dict:
         # the year's payment, so it is kept apart under `partial_paid` and `paid` stays null.
         if y["paid_rows"] == y["rows"]:
             y["partial_paid"] = None
+        elif y["paid_rows"] == 0:
+            # No row publishes a payment: an absence, not a zero. Rendering this as EUR 0 is the error the page audit
+            # caught, and the gate had learned to expect it.
+            y["partial_paid"], y["paid"] = None, None
         else:
             y["partial_paid"], y["paid"] = y["paid"], None
     return years
@@ -120,15 +124,21 @@ def amount_block() -> dict:
 
 
 def edge_2023(am: dict) -> dict:
-    """The 2023 party rows, named, so the half-paid year is shown and not folded into a total."""
+    """The last year in which any party row publishes a payment, named row by row, with the printed mark kept.
+
+    The first version took last_fully_paid_year + 1, which is 2024: a year that publishes nothing at all. The year a
+    reader needs to see is the one that publishes five settled rows and five interim ones.
+    """
     p = load("eu-party-amounts-parties.json")["data"]
-    y = am["parties"]["last_fully_paid_year"]
-    return {
-        "year": y + 1 if y is not None else None,
-        "parties": sorted(({"name": display(r["party_or_foundation"]), "ceiling": r["maximum_awarded_eur"],
-                            "paid": r["final_amount_eur"]} for r in p if r["year"] == y + 1),
-                          key=lambda r: -(r["ceiling"] or 0)),
-    }
+    paid_years = [r["year"] for r in p if r["final_amount_eur"] is not None]
+    year = max(paid_years)
+    rows = sorted(({"name": display(r["party_or_foundation"]), "ceiling": r["maximum_awarded_eur"],
+                    "paid": r["final_amount_eur"], "mark": r.get("final_mark")} for r in p if r["year"] == year),
+                  key=lambda r: -(r["ceiling"] or 0))
+    interim = [r for r in rows if r["paid"] == 0 and (r["mark"] or "").endswith("**")]
+    return {"year": year, "parties": rows,
+            "settled": sum(1 for r in rows if r["paid"] is not None and r["paid"] != 0),
+            "interim": len(interim), "unpublished": sum(1 for r in rows if r["paid"] is None)}
 
 
 def chain(am: dict, nl: dict) -> list[dict]:
@@ -153,7 +163,9 @@ def chain(am: dict, nl: dict) -> list[dict]:
          "parties": p["entities"], "foundations": f["entities"],
          "unnamed_rows": p["unnamed_rows"] + f["unnamed_rows"]},
         {"rung": 5, "question": "The realisation: the final amount paid",
-         "status": "reached" if not p["partial_years"] and not p["unpaid_years"] else "not reached",
+         # Reached through the last year in which every row publishes a payment, as FINDING-010 grades it. The years
+         # after that are a lag in publication, not a break in the chain, and the evidence cell says so.
+         "status": "reached" if p["last_fully_paid_year"] is not None else "not reached",
          "parties": {"last_fully_paid_year": p["last_fully_paid_year"],
                      "partial_years": [{"year": y["year"], "rows": y["rows"], "paid_rows": y["paid_rows"]}
                                        for y in p["partial_years"]],
@@ -407,14 +419,25 @@ TEMPLATE = r"""<!doctype html>
   put('eu-series-gap', esc(gapText));
 
   var E = D.edge, ep = byYear(p, E.year), ef = byYear(f, E.year);
+  function sumOf(rs){ var t = 0; rs.forEach(function(r){ t += r.paid; }); return t; }
   put('eu-edge-meta', esc(String(E.year) + ' · ' + E.parties.length + ' party rows'));
-  put('eu-edge-lede', esc('In ' + E.year + ' the Parliament prints a ceiling for all ' + E.parties.length + ' party rows and a final amount for ' + ep.paid_rows + '. The other ' + (ep.rows - ep.paid_rows) + ' are not published. They are not zero, and the five published amounts are not a total for the year. The foundation file publishes a payment for ' + ef.paid_rows + ' of ' + ef.rows + ' rows that year.'));
+  // Three states, said three ways: a settled payment, an interim first part printed as 0**, and a cell the document
+  // leaves blank. Folding any two of them together is the error the page audit returned.
+  var settledRows = E.parties.filter(function(r){ return r.paid !== null && r.paid !== 0; });
+  var interimRows = E.parties.filter(function(r){ return r.paid === 0; });
+  var blankRows = E.parties.filter(function(r){ return r.paid === null; });
+  function cell(r){
+    if (r.paid === null) return '<span class="na" title="The payment cell is blank in the document">not published</span>';
+    if (r.paid === 0) return '<span class="na" title="Printed ' + esc(r.mark || '0') + ': first part only, the total is fixed after the 2024 closing procedure (document footnote)">interim, first part ' + esc(r.mark || '0') + '</span>';
+    return money(r.paid);
+  }
+  var lede = 'In ' + E.year + ' the Parliament prints a ceiling for all ' + E.parties.length + ' party rows and a final amount for ' + (settledRows.length + interimRows.length) + ' of them: ' + settledRows.length + ' settled and ' + interimRows.length + ' interim, printed as 0**. ' + (blankRows.length ? 'The other ' + blankRows.length + ' are not published. ' : '') + 'The interim rows are first parts, not settled years: the document says the total is fixed after its 2024 closing procedure. The settled rows add to \u20ac\u00a0' + scaled(sumOf(settledRows)) + ' and that is not a total for the year. The foundation file publishes a payment for ' + ef.paid_rows + ' of ' + ef.rows + ' rows that year.';
+  put('eu-edge-lede', esc(lede));
   put('eu-edge-table', table([{t:'Party'}, {t:'Ceiling', r:1}, {t:'Payment', r:1}],
-    E.parties.map(function(r){ return [esc(r.name), money(r.ceiling), r.paid == null ? '<span class="na" title="The payment cell is blank in the document">not published</span>' : money(r.paid)]; }).concat([[
-      '<b>Rows with a published payment</b>', '<span class="na">not a ceiling total</span>', money(ep.partial_paid, 'sum of the ' + ep.paid_rows + ' published rows only')],
-      ['<b>All ' + ep.rows + ' rows</b>', money(ep.ceiling), '<span class="na" title="' + (ep.rows - ep.paid_rows) + ' of ' + ep.rows + ' rows publish no payment, so no year total exists">no total: ' + (ep.rows - ep.paid_rows) + ' rows are not published</span>']])) );
-  var zeros = E.parties.filter(function(r){ return r.paid === 0; });
-  put('eu-edge-zero', esc(zeros.length ? 'A printed zero is different again. ' + listOf(zeros.map(function(r){ return r.name; }), 'and') + ' prints 0 for ' + E.year + ', which is a published zero, not a blank cell.' : 'No party row prints a zero for ' + E.year + '.'));
+    E.parties.map(function(r){ return [esc(r.name), money(r.ceiling), cell(r)]; }).concat([[
+      '<b>Rows with a settled payment</b>', '<span class="na">not a ceiling total</span>', settledRows.length ? money(sumOf(settledRows), 'sum of the ' + settledRows.length + ' settled rows only') : '<span class="na">not published</span>'],
+      ['<b>All ' + ep.rows + ' rows</b>', money(ep.ceiling), '<span class="na" title="' + blankRows.length + ' of ' + ep.rows + ' rows publish no payment, so no year total exists">' + (blankRows.length ? 'no total: ' + blankRows.length + ' rows are not published' : 'no total: ' + interimRows.length + ' rows are interim') + '</span>']])) );
+  put('eu-edge-zero', esc(interimRows.length ? 'A printed zero is different again. ' + listOf(interimRows.map(function(r){ return r.name; }), 'and') + ' print 0** for ' + E.year + ': a first part, with the total to be fixed after the 2024 closing procedure. That is neither a settled zero nor a blank cell.' : 'No party row prints a zero for ' + E.year + '.'));
 
   var r5 = D.chain[4];
   put('eu-chain-meta', esc(D.chain.length + ' rungs · reached or not'));
@@ -427,7 +450,7 @@ TEMPLATE = r"""<!doctype html>
     if (r.rung === 5) {
       ['parties', 'foundations'].forEach(function(k){
         var c = r[k];
-        var s = (k === 'parties' ? 'Parties' : 'Foundations') + ': every row paid through ' + c.last_fully_paid_year;
+        var s = (k === 'parties' ? 'Parties' : 'Foundations') + ': every row publishes a payment through ' + c.last_fully_paid_year + ', with interim first parts marked 0** where the document prints them';
         c.partial_years.forEach(function(y){ s += '; ' + y.paid_rows + ' of ' + y.rows + ' rows in ' + y.year; });
         if (c.unpaid_years.length) s += '; no row in ' + listOf(c.unpaid_years, 'or');
         parts.push(s + '.');

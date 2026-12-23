@@ -250,9 +250,11 @@ def bind_eu_text(stdout: str) -> int:
         ("eu-series-lede", f"{am['parties']['unpaid_years'][-1]['year']} carry a ceiling and no payment", "unpaid years named"),
         ("eu-series-note", scaled(am["parties"]["cumulative_ceiling"]), "cumulative party ceiling"),
         ("eu-series-note", scaled(am["parties"]["cumulative_paid"]), "cumulative party payment"),
-        ("eu-edge-lede", f"final amount for {sum(1 for r in d['edge']['parties'] if r['paid'] is not None)}", "published rows counted"),
-        ("eu-edge-lede", f"The other {sum(1 for r in d['edge']['parties'] if r['paid'] is None)} are not published", "unpublished rows counted"),
-        ("eu-edge-table", scaled(yr("parties", d["edge"]["year"])["partial_paid"]), "sum of the published rows"),
+        ("eu-edge-lede", f"{d['edge']['settled']} settled and {d['edge']['interim']} interim", "settled and interim rows counted apart"),
+        # The year total is the settled rows only. A year with no settled row is an absence and must say so.
+        ("eu-edge-table", (lambda settled: scaled(settled) if settled else "not published")(
+            sum(r["paid"] for r in d["edge"]["parties"] if r["paid"] not in (None, 0))), "sum of the settled rows, or absence"),
+        ("eu-edge-table", f"interim, first part", "interim rows named as interim"),
         ("eu-nl-lede", f"{d['nl']['corpus']['netherlands_records']:,}", "Dutch record count"),
         ("eu-nl-lede", scaled(d["nl"]["corpus"]["contracted_eur_deduplicated_by_commitment"]), "Dutch contracted amount"),
         ("eu-nl-lede", str(d["institute_grade"]["targets"]), "institute count"),
@@ -260,6 +262,14 @@ def bind_eu_text(stdout: str) -> int:
     for tid, want, what in checks:
         if want not in texts.get(tid, "").replace("\u00a0", " "):
             bad.append(f"{what}: expected {want!r} in #{tid}")
+    # Absence must render as absence. A Payment cell that prints a bare zero is the failure the page audit found, and
+    # the figures above cannot see it because a zero and an absence both come out of the payload as "nothing to add".
+    edge_text = texts.get("eu-edge-table", "").replace("\u00a0", " ")
+    n_na = edge_text.count("not published")
+    if n_na != d["edge"]["unpublished"]:
+        bad.append(f"edge table prints 'not published' {n_na} times, payload has {d['edge']['unpublished']} blank rows")
+    if re.search(r"\u20ac ?0(?!\d)", edge_text) and "first part" not in edge_text:
+        bad.append("edge table prints a bare zero where a payment would sit")
     chain = texts.get("eu-chain-table", "")
     reached = len(re.findall(r"(?<!not )reached", chain))
     reached = chain.count(">reached<") + sum(1 for m in re.findall(r"(?:^|\s)(reached)(?=\s|$)", chain.replace("not reached", "")))

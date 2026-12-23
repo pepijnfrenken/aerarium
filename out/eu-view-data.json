@@ -210,7 +210,7 @@
      "ceiling": 48817680,
      "paid": null,
      "printed_zero": 0,
-     "partial_paid": 0
+     "partial_paid": null
     },
     {
      "year": 2025,
@@ -220,7 +220,7 @@
      "ceiling": 45351695,
      "paid": null,
      "printed_zero": 0,
-     "partial_paid": 0
+     "partial_paid": null
     }
    ],
    "entities": 22,
@@ -249,7 +249,7 @@
      "ceiling": 48817680,
      "paid": null,
      "printed_zero": 0,
-     "partial_paid": 0
+     "partial_paid": null
     },
     {
      "year": 2025,
@@ -259,7 +259,7 @@
      "ceiling": 45351695,
      "paid": null,
      "printed_zero": 0,
-     "partial_paid": 0
+     "partial_paid": null
     }
    ],
    "ceiling_without_payment_rows": [
@@ -459,7 +459,7 @@
      "ceiling": 23843021,
      "paid": null,
      "printed_zero": 0,
-     "partial_paid": 0
+     "partial_paid": null
     },
     {
      "year": 2025,
@@ -469,7 +469,7 @@
      "ceiling": 23662163,
      "paid": null,
      "printed_zero": 0,
-     "partial_paid": 0
+     "partial_paid": null
     }
    ],
    "entities": 19,
@@ -498,7 +498,7 @@
      "ceiling": 23843021,
      "paid": null,
      "printed_zero": 0,
-     "partial_paid": 0
+     "partial_paid": null
     },
     {
      "year": 2025,
@@ -508,7 +508,7 @@
      "ceiling": 23662163,
      "paid": null,
      "printed_zero": 0,
-     "partial_paid": 0
+     "partial_paid": null
     }
    ],
    "ceiling_without_payment_rows": [
@@ -540,59 +540,72 @@
   }
  },
  "edge": {
-  "year": 2024,
+  "year": 2023,
   "parties": [
    {
     "name": "European People's Party",
-    "ceiling": 13593645,
-    "paid": null
+    "ceiling": 12397000,
+    "paid": 0,
+    "mark": "0**"
    },
    {
     "name": "Party of European Socialists",
-    "ceiling": 10678500,
-    "paid": null
+    "ceiling": 8526150,
+    "paid": 0,
+    "mark": "0**"
    },
    {
     "name": "Alliance of Liberals and Democrats Party (formerly European Liberal Democrat Reform Party)",
-    "ceiling": 5671527,
-    "paid": null
+    "ceiling": 5199394,
+    "paid": 4121409,
+    "mark": "4.121.409**"
    },
    {
     "name": "European Green Party",
-    "ceiling": 4864548,
-    "paid": null
+    "ceiling": 4462000,
+    "paid": 2554993,
+    "mark": "2.554.993**"
    },
    {
     "name": "European Conservatives and Reformists (formerly Alliance of Conservatives and Europe)",
-    "ceiling": 4436535,
-    "paid": null
+    "ceiling": 4117000,
+    "paid": 0,
+    "mark": "0**"
    },
    {
     "name": "Patriots.eu (formerly, Identity and Democracy",
-    "ceiling": 4359348,
-    "paid": null
+    "ceiling": 4000000,
+    "paid": 0,
+    "mark": "0**"
    },
    {
     "name": "Party of the European Left",
-    "ceiling": 1881000,
-    "paid": null
+    "ceiling": 1876500,
+    "paid": 744509,
+    "mark": "744.509**"
    },
    {
     "name": "European Democratic Party",
-    "ceiling": 1329146,
-    "paid": null
+    "ceiling": 1219000,
+    "paid": 305740,
+    "mark": "305.740**"
    },
    {
     "name": "European Free Alliance",
-    "ceiling": 1117496,
-    "paid": null
+    "ceiling": 1087273,
+    "paid": 0,
+    "mark": "0**"
    },
    {
     "name": "European Christian Political Movement",
-    "ceiling": 885935,
-    "paid": null
+    "ceiling": 738788,
+    "paid": 440811,
+    "mark": "440.811**"
    }
-  ]
+  ],
+  "settled": 5,
+  "interim": 5,
+  "unpublished": 0
  },
  "chain": [
   {
@@ -631,7 +644,7 @@
   {
    "rung": 5,
    "question": "The realisation: the final amount paid",
-   "status": "not reached",
+   "status": "reached",
    "parties": {
     "last_fully_paid_year": 2023,
     "partial_years": [

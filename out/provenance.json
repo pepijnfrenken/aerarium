@@ -165,6 +165,18 @@
    "file": "PROBE-018-eu-legacy-editions-parse.md",
    "claim": "The older editions read: 89 rows from 2004-2008 parties and the 2011 foundations with every numeric cell found in the text layer, a printed dash and an N/A both null and counted apart.",
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-018-eu-legacy-editions-parse.md"
+  },
+  {
+   "ref": "019",
+   "file": "PROBE-019-eu-series-2004-2025.md",
+   "claim": "The series across 31 editions: 983 named rows, 291 conflicts kept as conflicts with both values and both files, 32 unresolved names, per-year counts printed so a thin year shows.",
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-019-eu-series-2004-2025.md"
+  },
+  {
+   "ref": "020",
+   "file": "PROBE-020-eu-series-adjudication.md",
+   "claim": "One stated rule, latest edition wins: 1,269 entity-year rows, 442 revisions kept, 213 restatements against 78 real disagreements, 37 keys left unresolved rather than chosen.",
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-020-eu-series-adjudication.md"
   }
  ],
  "artifacts": [
@@ -242,6 +254,11 @@
    "name": "eu-party-amounts-parties.json",
    "bytes": 62399,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-parties.json"
+  },
+  {
+   "name": "eu-party-amounts-series-adjudicated.json",
+   "bytes": 1031015,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-series-adjudicated.json"
   },
   {
    "name": "eu-party-amounts-series.json",

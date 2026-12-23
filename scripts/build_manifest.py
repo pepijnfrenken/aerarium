@@ -128,6 +128,8 @@ PIPELINE: list[dict] = [
      "note": "reads the Parliament's two amount PDFs from .eu-probe/ (not tracked) and emits one row per party-year"},
     {"step": "scripts/eu/build_series.py", "writes": ["eu-party-amounts-series.json"], "reads": ["eu-party-amounts-parties.json", "eu-party-amounts-foundations.json", "eu-party-amounts-legacy.json"],
      "note": "the 2004-2025 series: one row per entity per year, the reader and file named on every row, edition disagreements kept as conflicts"},
+    {"step": "scripts/eu/adjudicate_series.py", "writes": ["eu-party-amounts-series-adjudicated.json"], "reads": ["eu-party-amounts-series.json"],
+     "note": "one stated rule, latest edition wins, every overwritten value kept in a revisions list; ambiguous keys stay unresolved"},
     # Acquisition steps added with the CBS and overhead tabs. They read the network, not local files, which is why
     # their reads are empty and why a cold rebuild needs the network: without them the state payload cannot order.
     {"step": "scripts/fetch_budget_series.py", "writes": ["budget-trajectory.json"], "reads": [],
