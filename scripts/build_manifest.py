@@ -117,6 +117,11 @@ PIPELINE: list[dict] = [
     {"step": "scripts/eu/parse_ep_amounts.py",
      "writes": ["eu-party-amounts-parties.json", "eu-party-amounts-foundations.json"], "reads": [],
      "note": "reads the Parliament's two amount PDFs from .eu-probe/ (not tracked) and emits one row per party-year"},
+
+    {"step": "scripts/eu/build_series.py", "writes": ["eu-party-amounts-series.json"], "reads": ["eu-party-amounts-parties.json", "eu-party-amounts-foundations.json", "eu-party-amounts-legacy.json"],
+     "note": "the 2004-2025 series across 31 editions: one row per entity per year, the reader and file named on every row, edition disagreements kept as conflicts"},
+    {"step": "scripts/eu/adjudicate_series.py", "writes": ["eu-party-amounts-series-adjudicated.json"], "reads": ["eu-party-amounts-series.json"],
+     "note": "one stated rule, latest edition wins, every overwritten value kept as a revisions list; ambiguous keys stay unresolved"},
     {"step": "scripts/eu/join_nl_recipients.py", "writes": ["eu-nl-overlap.json"], "reads": ["thinktanks.json"],
      "note": "joins the FTS Dutch records to the party-institute register, with a control set; reads the .eu-probe CSV"},
     {"step": "scripts/eu/ingest_fts.py", "writes": ["eu-fts-2024.json"],

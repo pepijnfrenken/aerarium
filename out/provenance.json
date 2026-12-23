@@ -177,12 +177,24 @@
    "file": "PROBE-020-eu-transparency-register-lobbying.md",
    "claim": "The EU Transparency Register (June 2026): 17,424 organisations, 8,958 EP passes, EUR 1.74 bn–EUR 2.06 bn in declared lobbying brackets, and 746 Category IV think tanks (with a EUR 260 bn single-entry outlier flagged).",
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-020-eu-transparency-register-lobbying.md"
+  },
+  {
+   "ref": "021",
+   "file": "PROBE-021-eu-series-2004-2025.md",
+   "claim": "The series across 31 editions: 983 named rows, 291 conflicts kept as conflicts with both values and both files, 32 unresolved names, per-year counts printed so a thin year shows.",
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-021-eu-series-2004-2025.md"
+  },
+  {
+   "ref": "022",
+   "file": "PROBE-022-eu-series-adjudication.md",
+   "claim": "One stated rule, latest edition wins: 1,269 entity-year rows, 442 revisions kept, 213 restatements against 78 real disagreements, 37 keys left unresolved rather than chosen.",
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/docs/PROBE-022-eu-series-adjudication.md"
   }
  ],
  "artifacts": [
   {
    "name": "budget-trajectory.json",
-   "bytes": 329853,
+   "bytes": 315137,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/budget-trajectory.json"
   },
   {
@@ -192,22 +204,22 @@
   },
   {
    "name": "cbs-population.json",
-   "bytes": 1363,
+   "bytes": 1311,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/cbs-population.json"
   },
   {
    "name": "debts-2025.json",
-   "bytes": 28111,
+   "bytes": 26943,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/debts-2025.json"
   },
   {
    "name": "donor-claims.json",
-   "bytes": 14369,
+   "bytes": 13982,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/donor-claims.json"
   },
   {
    "name": "donor-typology.json",
-   "bytes": 608354,
+   "bytes": 574172,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/donor-typology.json"
   },
   {
@@ -237,7 +249,7 @@
   },
   {
    "name": "eu-lobbying.json",
-   "bytes": 111635,
+   "bytes": 2066384,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-lobbying.json"
   },
   {
@@ -252,22 +264,32 @@
   },
   {
    "name": "eu-party-amounts-foundations.json",
-   "bytes": 35125,
+   "bytes": 52745,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-foundations.json"
   },
   {
    "name": "eu-party-amounts-legacy.json",
-   "bytes": 32742,
+   "bytes": 32739,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-legacy.json"
   },
   {
    "name": "eu-party-amounts-parties.json",
-   "bytes": 42214,
+   "bytes": 62399,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-parties.json"
   },
   {
+   "name": "eu-party-amounts-series-adjudicated.json",
+   "bytes": 1031015,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-series-adjudicated.json"
+  },
+  {
+   "name": "eu-party-amounts-series.json",
+   "bytes": 1306673,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-series.json"
+  },
+  {
    "name": "eu-party-donations.json",
-   "bytes": 225052,
+   "bytes": 225484,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-donations.json"
   },
   {
@@ -277,12 +299,12 @@
   },
   {
    "name": "flow.json",
-   "bytes": 7677,
+   "bytes": 7446,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/flow.json"
   },
   {
    "name": "gift-timing.json",
-   "bytes": 8518,
+   "bytes": 8154,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gift-timing.json"
   },
   {
@@ -292,7 +314,7 @@
   },
   {
    "name": "gifts-2025-election.json",
-   "bytes": 4493,
+   "bytes": 4298,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/gifts-2025-election.json"
   },
   {
@@ -312,17 +334,17 @@
   },
   {
    "name": "govrun.json",
-   "bytes": 43859,
+   "bytes": 42197,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/govrun.json"
   },
   {
    "name": "media-debt.json",
-   "bytes": 10188,
+   "bytes": 9789,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/media-debt.json"
   },
   {
    "name": "neveninstellingen-functie.json",
-   "bytes": 5588,
+   "bytes": 5494,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/neveninstellingen-functie.json"
   },
   {
@@ -332,12 +354,12 @@
   },
   {
    "name": "overhead.json",
-   "bytes": 107433,
+   "bytes": 103393,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/overhead.json"
   },
   {
    "name": "overshoots.json",
-   "bytes": 37784,
+   "bytes": 36374,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/overshoots.json"
   },
   {
@@ -347,27 +369,27 @@
   },
   {
    "name": "party-lineage.json",
-   "bytes": 3167,
+   "bytes": 3135,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/party-lineage.json"
   },
   {
    "name": "rekenkamer-verdicts-2025.json",
-   "bytes": 53087,
+   "bytes": 51420,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/rekenkamer-verdicts-2025.json"
   },
   {
    "name": "rekenkamer.json",
-   "bytes": 1917197,
+   "bytes": 1871893,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/rekenkamer.json"
   },
   {
    "name": "revenues.json",
-   "bytes": 657584,
+   "bytes": 632034,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/revenues.json"
   },
   {
    "name": "seats.json",
-   "bytes": 1768,
+   "bytes": 1688,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/seats.json"
   },
   {
@@ -377,7 +399,7 @@
   },
   {
    "name": "thinktanks.json",
-   "bytes": 38195,
+   "bytes": 36803,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/thinktanks.json"
   }
  ],

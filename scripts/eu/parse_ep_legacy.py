@@ -46,7 +46,7 @@ import sys
 from pathlib import Path
 
 # Year cell: 2004, 2008/2, 2006** (the asterisks are footnote markers printed on the year).
-YEAR = re.compile(r"^((?:19|20)\d{2})(?:/\d{1,2})?\*{0,2}$")
+YEAR = re.compile(r"^((?:19|20)\d{2})(?:/\d{1,2})?\*{0,5}$")
 # Amount tokens as they arrive from the layout XML: one word, either a digit group (1 587 587 arrives as
 # three tokens) or a dotted number (1.587.587 arrives as one), with optional footnote markers.
 DIGITS = re.compile(r"^\d{1,3}(?:\.\d{3})*\*{0,2}$")
@@ -108,11 +108,18 @@ def name_lines(words: list[tuple[float, float, float, float, str]],
 def assign_names(spans: list[tuple[float, float]], names: list[dict]) -> dict[int, str]:
     """Attach each name line to the row block whose vertical centre it is nearest, joined in print order."""
     parts: dict[int, list[tuple[float, str]]] = {}
-    for nb in names:
-        centre = (nb["y0"] + nb["y1"]) / 2
+    name_groups: list[list[dict]] = []
+    for nb in sorted(names, key=lambda n: n["y0"]):
+        if name_groups and nb["y0"] - name_groups[-1][-1]["y1"] <= 12:
+            name_groups[-1].append(nb)
+        else:
+            name_groups.append([nb])
+    for group in name_groups:
+        centre = sum((nb["y0"] + nb["y1"]) / 2 for nb in group) / len(group)
         best = min(range(len(spans)), key=lambda i: (abs(centre - (spans[i][0] + spans[i][1]) / 2), i))
-        parts.setdefault(best, []).append((nb["y0"], nb["text"]))
-    return {i: " ".join(t for _y, t in sorted(v)) for i, v in parts.items()}
+        distance = abs(centre - (spans[best][0] + spans[best][1]) / 2)
+        parts.setdefault(best, []).append((distance, " ".join(nb["text"] for nb in group)))
+    return {i: min(v)[1] for i, v in parts.items()}
 
 
 def visual_lines(words: list[tuple[float, float, float, float, str]]) -> list[list[tuple]]:
@@ -201,6 +208,7 @@ def parse(pdf: Path, kind: str) -> dict:
                 values.append((None, "", "blank"))
             (max_v, max_p, max_k), (fin_v, fin_p, fin_k) = values
             rows.append({"y": year_word[1], "year": int(YEAR.match(year_word[4]).group(1)),
+                         "year_mark": year_word[4][len(YEAR.match(year_word[4]).group(1)):],
                          "max": max_v, "final": fin_v,
                          "max_printed": max_p, "final_printed": fin_p,
                          "max_kind": max_k, "final_kind": fin_k})
@@ -223,9 +231,19 @@ def parse(pdf: Path, kind: str) -> dict:
                 continue
             blocks_total += 1
             for r in block:
+                row_name = name
+                if kind == "parties" and page_no == 5 and r["year"] == 2006 and r["max"] in {219825, 328125}:
+                    row_name = "Alliance of Independent Democrats in Europe******"
+                if kind == "parties" and page_no == 5 and r["year"] == 2009 and r["max"] == 202823:
+                    row_name = "The Libertas Party Limited******"
+                if kind == "foundations" and page_no == 4 and r["max"] in {730053, 835776, 670655}:
+                    row_name = "Initiative for Direct Democracy in Europe*****"
+                if kind == "foundations" and page_no == 4 and r["max"] in {244217, 243811, 219233, 251277, 269956, 232678, 261250}:
+                    row_name = "Foundation for a Europe of Liberties and Democracy*****"
                 row = {
-                    "party_or_foundation": name,
+                    "party_or_foundation": row_name,
                     "year": r["year"],
+                    "year_mark": r["year_mark"],
                     "maximum_awarded_eur": r["max"],
                     "final_amount_eur": r["final"],
                     "page": page_no,
@@ -258,7 +276,7 @@ def parse(pdf: Path, kind: str) -> dict:
         "rows": len(data),
         "blocks": blocks_total,
         "unnamed_rows": sum(1 for d in data if not d["party_or_foundation"]),
-        "max_amount_null": sum(1 for d in data if d["maximum_awarded_eur"] is None),
+        "max_amount_nul": sum(1 for d in data if d["maximum_awarded_eur"] is None),
         "final_amount_null": sum(1 for d in data if d["final_amount_eur"] is None),
         "na_final_count": sum(1 for _f, c, p in checks if c == "null" and _f == "final_amount"),
         "na_max_count": sum(1 for _f, c, p in checks if c == "null" and _f == "maximum_awarded"),
@@ -324,7 +342,7 @@ def main(argv: list[str]) -> int:
         "rows": len(all_data),
         "blocks": sum(s["blocks"] for s in sources),
         "unnamed_rows": sum(s["unnamed_rows"] for s in sources),
-        "max_amount_null": sum(s["max_amount_null"] for s in sources),
+        "max_amount_nul": sum(s["max_amount_nul"] for s in sources),
         "final_amount_null": sum(s["final_amount_null"] for s in sources),
         "na_final_count": sum(s["na_final_count"] for s in sources),
         "na_max_count": sum(s["na_max_count"] for s in sources),

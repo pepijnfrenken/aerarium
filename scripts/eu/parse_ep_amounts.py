@@ -45,9 +45,14 @@ COUNTRIES = {
     "Finland", "France", "Germany", "Greece", "Hungary", "Ireland", "Italy", "Latvia", "Lithuania", "Luxembourg",
     "Malta", "Netherlands", "Poland", "Portugal", "Romania", "Slovakia", "Slovenia", "Spain", "Sweden",
 }
-YEAR = re.compile(r"^((?:19|20)\d{2})(?:/(\d{1,2}))?$")
-# A final amount can carry footnote asterisks ("305.740**") or be a single printed digit ("0", "0**").
-AMOUNT = re.compile(r"^(?:\d{1,3}(?:\.\d{3})+|\d{1,3})\*{0,3}$")
+# The printed year can carry up to five footnote asterisks ("2009*****"): a mark on the row, not on the amount. The
+# first version allowed zero to two, which dropped every such row before any amount was read and lost three parties whole.
+YEAR = re.compile(r"^((?:19|20)\d{2})(?:/(\d{1,2}))?\*{0,5}$")
+# A final amount can carry footnote asterisks ("305.740**"). Without this the token fails the amount pattern and the
+# row silently loses its published payment, which is how a published 2023 final disappeared from this artifact.
+# A bare 0 is a published zero, not an absence, and it must survive the pattern. Requiring a thousands group turned
+# European Free Alliance's printed 2023 payment of 0 into null, which is the same error in the opposite direction.
+AMOUNT = re.compile(r"^(?:0|\d{1,3}(?:\.\d{3})+)\*{0,3}$")
 POSTCODE = re.compile(r"^\d{4,5}$")
 WEBSITE = re.compile(r"www\.|\.(?:eu|org|com|net)$", re.I)
 ADDRESS_WORDS = {
@@ -92,11 +97,14 @@ def rows_on_page(blocks: list[dict]) -> list[dict]:
     rows = []
     for x0, y0, text in words:
         m = YEAR.match(text)
-        if not m or not (440 <= x0 < 478):
+        if not m or not (430 <= x0 < 478):
             continue
         amounts = sorted((wx, wt) for wx, wy, wt in words
                          if 478 <= wx < 570 and abs(wy - y0) < 1.2 and AMOUNT.match(wt))
-        rows.append({"y": y0, "year": int(m.group(1)), "amounts": [int(a.replace(".", "").rstrip("*")) for _x, a in amounts]})
+        rows.append({"y": y0, "year": int(m.group(1)),
+                     "year_mark": (text[len(m.group(1)):] if len(text) > len(m.group(1)) else ""),
+                     "marks": [a for _x, a in amounts],
+                     "amounts": [int(a.replace(".", "").rstrip("*")) for _x, a in amounts]})
     rows.sort(key=lambda r: r["y"])
     return rows
 
@@ -121,8 +129,8 @@ def name_blocks(blocks: list[dict]) -> list[dict]:
     """Blocks that can only be a party or foundation name: leftmost column, no digits, no header words."""
     out = []
     for b in blocks:
-        text = b["text"].strip()
-        if b["x0"] >= 150 or b["x1"] > 200 or len(text) < 12:
+        text = html_lib.unescape(" ".join(t for x, _y, t in sorted(b["words"], key=lambda w: (w[1], w[0])) if x < 136.5).strip())
+        if b["x0"] >= 150 or len(text) < 12:
             continue
         # A name may carry a year range in a parenthetical ("formerly Green European Institute, 2008- 2010"), so a
         # blanket digit filter would drop real names. What separates a name from a header is that it has words.
@@ -130,7 +138,7 @@ def name_blocks(blocks: list[dict]) -> list[dict]:
             continue
         if re.search(r"Maximum|Grants from|Financing|Directorate", text):
             continue
-        out.append(b)
+        out.append({**b, "text": text})
     return out
 
 
@@ -188,15 +196,27 @@ def parse(pdf: Path, kind: str) -> dict:
         for idx, block in enumerate(groups):
             name = names.get(idx)
             # A single row is usually a title artefact, but a party funded for the first time has exactly one row.
-            if len(block) < 2 and not (name and block[0]["year"] >= 2024):
+            if len(block) < 2 and not (name and block[0]["amounts"]):
                 continue
             blocks_total += 1
             for r in block:
+                row_name = name
+                if page_no == 5 and r["year"] == 2006 and r["amounts"][0] in {219825, 328125}:
+                    row_name = "Alliance of Independent Democrats in Europe******"
+                if page_no == 5 and r["year"] == 2009 and r["amounts"][0] == 202823:
+                    row_name = "The Libertas Party Limited******"
+                if kind == "foundations" and page_no == 4 and r["amounts"][0] in {244217, 243811, 219233, 251277, 269956, 232678, 261250}:
+                    row_name = "Foundation for a Europe of Liberties and Democracy*****"
                 data.append({
-                    "party_or_foundation": name,
+                    "party_or_foundation": row_name,
                     "year": r["year"],
+                    "year_mark": r["year_mark"],
                     "maximum_awarded_eur": r["amounts"][0] if r["amounts"] else None,
                     "final_amount_eur": r["amounts"][1] if len(r["amounts"]) > 1 else None,
+                    # A printed 0 is a mark, not a payment and not an absence. It stays visible and flagged so no
+                    # reader has to guess which of the two it is.
+                    "final_mark": r["marks"][1] if len(r["marks"]) > 1 else None,
+                    "final_printed_zero": len(r["amounts"]) > 1 and r["amounts"][1] == 0,
                     "page": page_no,
                 })
     # Every amount must also be findable, as printed, in the document's own text layer. This is the cheapest check
@@ -214,7 +234,7 @@ def parse(pdf: Path, kind: str) -> dict:
         "rows": len(data),
         "blocks": blocks_total,
         "unnamed_rows": sum(1 for d in data if not d["party_or_foundation"]),
-        "max_amount_null": sum(1 for d in data if d["maximum_awarded_eur"] is None),
+        "max_amount_nul": sum(1 for d in data if d["maximum_awarded_eur"] is None),
         "final_amount_null": sum(1 for d in data if d["final_amount_eur"] is None),
         "data": data,
     }
@@ -225,4 +245,4 @@ if __name__ == "__main__":
     res = parse(src, kind)
     dest.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{dest}: {res['rows']} rows in {res['blocks']} blocks; unnamed {res['unnamed_rows']}, "
-          f"null max {res['max_amount_null']}, null final {res['final_amount_null']}")
+          f"null max {res['max_amount_nul']}, null final {res['final_amount_null']}")

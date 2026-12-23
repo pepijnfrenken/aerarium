@@ -1,6 +1,6 @@
 {
  "generated_by": "scripts/eu/build_eu_payload.py",
- "generated_at": "2026-12-04",
+ "generated_at": "2026-12-23",
  "sources": [
   {
    "id": "eu_budget_xlsx",
@@ -42,7 +42,7 @@
  "provenance_summary": {
   "findings": 2,
   "probes": 10,
-  "eu_artifacts": 13
+  "eu_artifacts": 15
  },
  "budget": {
   "generated_by": "scripts/eu/ingest_budget_series.py",
@@ -11774,37 +11774,39 @@
  },
  "parties": {
   "summary": {
-   "parties_rows": 236,
-   "parties_entities": 19,
-   "parties_cum_max_eur": 583353628,
-   "parties_cum_final_eur": 401698682,
+   "parties_rows": 244,
+   "parties_entities": 22,
+   "parties_cum_max_eur": 586745431,
+   "parties_cum_final_eur": 402282225,
    "parties_2025_max_eur": 45351695,
    "parties_2025_count": 12,
-   "parties_2023_paid_count": 5,
+   "parties_2023_paid_count": 10,
+   "parties_2023_interim_count": 5,
+   "parties_2023_settled_count": 5,
    "parties_2023_total_count": 10,
    "parties_2023_paid_eur": 8167462,
-   "parties_null_finals": 29,
-   "foundations_rows": 195,
-   "foundations_entities": 15,
-   "foundations_cum_max_eur": 295818193,
-   "foundations_cum_final_eur": 221766419,
+   "parties_null_finals": 23,
+   "foundations_rows": 202,
+   "foundations_entities": 19,
+   "foundations_cum_max_eur": 297884367,
+   "foundations_cum_final_eur": 222312651,
    "foundations_2025_max_eur": 23662163,
    "foundations_2025_count": 10,
    "foundations_2023_paid_count": 10,
    "foundations_2023_total_count": 10,
-   "foundations_null_finals": 22,
+   "foundations_null_finals": 21,
    "appf_registered_parties": 13,
    "appf_registered_foundations": 12,
    "legacy_rows": 89,
    "legacy_na_finals": 10,
    "legacy_dash_zeros": 8,
    "text_layer_parties": {
-    "maximum_awarded": "236/236",
-    "final_amount": "207/207"
+    "maximum_awarded": "244/244",
+    "final_amount": "221/221"
    },
    "text_layer_foundations": {
-    "maximum_awarded": "195/195",
-    "final_amount": "173/173"
+    "maximum_awarded": "202/202",
+    "final_amount": "181/181"
    }
   },
   "parties_entities_list": [
@@ -11931,7 +11933,7 @@
      {
       "year": 2023,
       "maximum_awarded_eur": 12397000,
-      "final_amount_eur": null,
+      "final_amount_eur": 0,
       "page": 3
      },
      {
@@ -11949,11 +11951,11 @@
     ],
     "total_max_eur": 176573208,
     "total_final_eur": 126501127,
-    "paid_years": 19,
-    "null_final_years": 3,
+    "paid_years": 20,
+    "null_final_years": 2,
     "max_2025_eur": 12000000,
     "max_2023_eur": 12397000,
-    "final_2023_eur": null,
+    "final_2023_eur": 0,
     "min_year": 2004,
     "max_year": 2025,
     "abbr": "EPP",
@@ -12093,7 +12095,7 @@
      {
       "year": 2023,
       "maximum_awarded_eur": 8526150,
-      "final_amount_eur": null,
+      "final_amount_eur": 0,
       "page": 3
      },
      {
@@ -12111,11 +12113,11 @@
     ],
     "total_max_eur": 131742312,
     "total_final_eur": 98402106,
-    "paid_years": 19,
-    "null_final_years": 3,
+    "paid_years": 20,
+    "null_final_years": 2,
     "max_2025_eur": 9139787,
     "max_2023_eur": 8526150,
-    "final_2023_eur": null,
+    "final_2023_eur": 0,
     "min_year": 2004,
     "max_year": 2025,
     "abbr": "PES",
@@ -12133,9 +12135,9 @@
     "appf_programme": "The Party of European Socialists brings together socialist, social democratic, labour and democratic parties from the European Union, UK and Norway. Together with our associate and observer parties, we promote our shared values of social fairness, equality, and societal wellbeing and fight for a progressive, fair, free and sustainable Europe."
    },
    {
-    "id": "Patriots.eu (formerly, Identity and Democracy Party)",
-    "name": "Patriots.eu (formerly, Identity and Democracy Party)",
-    "published_name": "Patriots.eu (formerly, Identity and Democracy Party)",
+    "id": "Patriots.eu (formerly, Identity and Democracy",
+    "name": "Patriots.eu (formerly, Identity and Democracy",
+    "published_name": "Patriots.eu (formerly, Identity and Democracy",
     "footnote_stars": 0,
     "years": [
      {
@@ -12189,7 +12191,7 @@
      {
       "year": 2023,
       "maximum_awarded_eur": 4000000,
-      "final_amount_eur": null,
+      "final_amount_eur": 0,
       "page": 4
      },
      {
@@ -12207,11 +12209,11 @@
     ],
     "total_max_eur": 35273479,
     "total_final_eur": 5978234,
-    "paid_years": 8,
-    "null_final_years": 3,
+    "paid_years": 9,
+    "null_final_years": 2,
     "max_2025_eur": 5405417,
     "max_2023_eur": 4000000,
-    "final_2023_eur": null,
+    "final_2023_eur": 0,
     "min_year": 2015,
     "max_year": 2025,
     "abbr": "Patriots.eu",
@@ -12229,9 +12231,9 @@
     "appf_programme": null
    },
    {
-    "id": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
-    "name": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
-    "published_name": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+    "id": "European Conservatives and Reformists (formerly Alliance of Conservatives and Europe)",
+    "name": "European Conservatives and Reformists (formerly Alliance of Conservatives and Europe)",
+    "published_name": "European Conservatives and Reformists (formerly Alliance of Conservatives and Europe)",
     "footnote_stars": 0,
     "years": [
      {
@@ -12315,7 +12317,7 @@
      {
       "year": 2023,
       "maximum_awarded_eur": 4117000,
-      "final_amount_eur": null,
+      "final_amount_eur": 0,
       "page": 1
      },
      {
@@ -12333,11 +12335,11 @@
     ],
     "total_max_eur": 45841096,
     "total_final_eur": 23577507,
-    "paid_years": 13,
-    "null_final_years": 3,
+    "paid_years": 14,
+    "null_final_years": 2,
     "max_2025_eur": 4890332,
     "max_2023_eur": 4117000,
-    "final_2023_eur": null,
+    "final_2023_eur": 0,
     "min_year": 2010,
     "max_year": 2025,
     "abbr": "ECR",
@@ -12355,9 +12357,9 @@
     "appf_programme": "We are united by our centre-right values. The ECR Party is dedicated to individual liberty, national sovereignty, parliamentary democracy, private property, limited government, free trade, family values and the devolution of power. These values underpin our politics, including our vision for a reformed European Union."
    },
    {
-    "id": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
-    "name": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
-    "published_name": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+    "id": "Alliance of Liberals and Democrats Party (formerly European Liberal Democrat Reform Party)",
+    "name": "Alliance of Liberals and Democrats Party (formerly European Liberal Democrat Reform Party)",
+    "published_name": "Alliance of Liberals and Democrats Party (formerly European Liberal Democrat Reform Party)",
     "footnote_stars": 0,
     "years": [
      {
@@ -13039,9 +13041,9 @@
     "appf_programme": "The European Democratic Party (EDP) brings together political parties and MEPs who want a Union closer to its citizens. We are a trans-national political movement committed to building a European democracy based on the shared values of peace, freedom, solidarity, and education, while proudly affirming its culture in tomorrow’s world."
    },
    {
-    "id": "European Left Alliance for the People and the Planet",
-    "name": "European Left Alliance for the People and the Planet",
-    "published_name": "European Left Alliance for the People and the Planet",
+    "id": "European Left Alliance for the People Planet",
+    "name": "European Left Alliance for the People Planet",
+    "published_name": "European Left Alliance for the People Planet",
     "footnote_stars": 0,
     "years": [
      {
@@ -13186,7 +13188,7 @@
      {
       "year": 2023,
       "maximum_awarded_eur": 1087273,
-      "final_amount_eur": null,
+      "final_amount_eur": 0,
       "page": 2
      },
      {
@@ -13204,11 +13206,11 @@
     ],
     "total_max_eur": 14406101,
     "total_final_eur": 10881609,
-    "paid_years": 19,
-    "null_final_years": 3,
+    "paid_years": 20,
+    "null_final_years": 2,
     "max_2025_eur": 898419,
     "max_2023_eur": 1087273,
-    "final_2023_eur": null,
+    "final_2023_eur": 0,
     "min_year": 2004,
     "max_year": 2025,
     "abbr": "EFA",
@@ -13352,106 +13354,39 @@
     "appf_programme": "The European Christian Political Party (ECPP) is the only European political party explicitly promoting Christian values in European politics around seven political spearheads: Human dignity; Healthy families; Economy benefiting people and planet; Freedom, Security and Stability; Fighting Modern Slavery; Reforming the EU; Preserving Christian Culture and Heritage."
    },
    {
-    "id": "European Alliance for Freedom",
-    "name": "European Alliance for Freedom",
-    "published_name": "European Alliance for Freedom******",
+    "id": "Alliance for Direct Democracy in Europe",
+    "name": "Alliance for Direct Democracy in Europe",
+    "published_name": "Alliance for Direct Democracy in Europe******",
     "footnote_stars": 6,
     "years": [
      {
-      "year": 2011,
-      "maximum_awarded_eur": 372753,
-      "final_amount_eur": 368262,
-      "page": 5
-     },
-     {
-      "year": 2012,
-      "maximum_awarded_eur": 360455,
-      "final_amount_eur": 357089,
-      "page": 5
-     },
-     {
-      "year": 2013,
-      "maximum_awarded_eur": 385323,
-      "final_amount_eur": 384064,
-      "page": 5
-     },
-     {
-      "year": 2014,
-      "maximum_awarded_eur": 521198,
-      "final_amount_eur": 521198,
-      "page": 5
-     },
-     {
       "year": 2015,
-      "maximum_awarded_eur": 496440,
-      "final_amount_eur": 494264,
+      "maximum_awarded_eur": 1241725,
+      "final_amount_eur": 820725,
       "page": 5
      },
      {
       "year": 2016,
-      "maximum_awarded_eur": 390696,
-      "final_amount_eur": 390696,
+      "maximum_awarded_eur": 1403388,
+      "final_amount_eur": 0,
       "page": 5
      },
      {
       "year": 2017,
-      "maximum_awarded_eur": 419639,
-      "final_amount_eur": null,
+      "maximum_awarded_eur": 1102643,
+      "final_amount_eur": 0,
       "page": 5
      }
     ],
-    "total_max_eur": 2946504,
-    "total_final_eur": 2515573,
-    "paid_years": 6,
-    "null_final_years": 1,
-    "max_2025_eur": null,
-    "max_2023_eur": null,
-    "final_2023_eur": null,
-    "min_year": 2011,
-    "max_year": 2017,
-    "abbr": null,
-    "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
-   },
-   {
-    "id": "Movement for a Europe of Liberties and Democracy",
-    "name": "Movement for a Europe of Liberties and Democracy",
-    "published_name": "Movement for a Europe of Liberties and Democracy******",
-    "footnote_stars": 6,
-    "years": [
-     {
-      "year": 2012,
-      "maximum_awarded_eur": 621482,
-      "final_amount_eur": 457730,
-      "page": 5
-     },
-     {
-      "year": 2013,
-      "maximum_awarded_eur": 813649,
-      "final_amount_eur": 585606,
-      "page": 5
-     },
-     {
-      "year": 2014,
-      "maximum_awarded_eur": 1052747,
-      "final_amount_eur": 634779,
-      "page": 5
-     },
-     {
-      "year": 2015,
-      "maximum_awarded_eur": 425460,
-      "final_amount_eur": 43689,
-      "page": 5
-     }
-    ],
-    "total_max_eur": 2913338,
-    "total_final_eur": 1721804,
-    "paid_years": 4,
+    "total_max_eur": 3747756,
+    "total_final_eur": 820725,
+    "paid_years": 3,
     "null_final_years": 0,
     "max_2025_eur": null,
     "max_2023_eur": null,
     "final_2023_eur": null,
-    "min_year": 2012,
-    "max_year": 2015,
+    "min_year": 2015,
+    "max_year": 2017,
     "abbr": null,
     "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
    },
@@ -13520,48 +13455,127 @@
       "maximum_awarded_eur": 430720,
       "final_amount_eur": 238050,
       "page": 5
+     },
+     {
+      "year": 2017,
+      "maximum_awarded_eur": 419639,
+      "final_amount_eur": 0,
+      "page": 5
      }
     ],
-    "total_max_eur": 2871667,
+    "total_max_eur": 3291306,
     "total_final_eur": 2136312,
-    "paid_years": 10,
+    "paid_years": 11,
     "null_final_years": 0,
     "max_2025_eur": null,
     "max_2023_eur": null,
     "final_2023_eur": null,
     "min_year": 2007,
-    "max_year": 2016,
+    "max_year": 2017,
     "abbr": null,
     "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
    },
    {
-    "id": "Alliance for Direct Democracy in Europe",
-    "name": "Alliance for Direct Democracy in Europe",
-    "published_name": "Alliance for Direct Democracy in Europe******",
+    "id": "European Alliance for Freedom",
+    "name": "European Alliance for Freedom",
+    "published_name": "European Alliance for Freedom******",
     "footnote_stars": 6,
     "years": [
      {
+      "year": 2011,
+      "maximum_awarded_eur": 372753,
+      "final_amount_eur": 368262,
+      "page": 5
+     },
+     {
+      "year": 2012,
+      "maximum_awarded_eur": 360455,
+      "final_amount_eur": 357089,
+      "page": 5
+     },
+     {
+      "year": 2013,
+      "maximum_awarded_eur": 385323,
+      "final_amount_eur": 384064,
+      "page": 5
+     },
+     {
+      "year": 2014,
+      "maximum_awarded_eur": 521198,
+      "final_amount_eur": 521198,
+      "page": 5
+     },
+     {
       "year": 2015,
-      "maximum_awarded_eur": 1241725,
-      "final_amount_eur": 820725,
+      "maximum_awarded_eur": 496440,
+      "final_amount_eur": 494264,
       "page": 5
      },
      {
       "year": 2016,
-      "maximum_awarded_eur": 1403388,
-      "final_amount_eur": null,
+      "maximum_awarded_eur": 390696,
+      "final_amount_eur": 390696,
+      "page": 5
+     },
+     {
+      "year": 2017,
+      "maximum_awarded_eur": 419639,
+      "final_amount_eur": 0,
       "page": 5
      }
     ],
-    "total_max_eur": 2645113,
-    "total_final_eur": 820725,
-    "paid_years": 1,
-    "null_final_years": 1,
+    "total_max_eur": 2946504,
+    "total_final_eur": 2515573,
+    "paid_years": 7,
+    "null_final_years": 0,
     "max_2025_eur": null,
     "max_2023_eur": null,
     "final_2023_eur": null,
-    "min_year": 2015,
-    "max_year": 2016,
+    "min_year": 2011,
+    "max_year": 2017,
+    "abbr": null,
+    "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+   },
+   {
+    "id": "Movement for a Europe of Liberties Democracy",
+    "name": "Movement for a Europe of Liberties Democracy",
+    "published_name": "Movement for a Europe of Liberties Democracy******",
+    "footnote_stars": 6,
+    "years": [
+     {
+      "year": 2012,
+      "maximum_awarded_eur": 621482,
+      "final_amount_eur": 457730,
+      "page": 5
+     },
+     {
+      "year": 2013,
+      "maximum_awarded_eur": 813649,
+      "final_amount_eur": 585606,
+      "page": 5
+     },
+     {
+      "year": 2014,
+      "maximum_awarded_eur": 1052747,
+      "final_amount_eur": 634779,
+      "page": 5
+     },
+     {
+      "year": 2015,
+      "maximum_awarded_eur": 425460,
+      "final_amount_eur": 43689,
+      "page": 5
+     }
+    ],
+    "total_max_eur": 2913338,
+    "total_final_eur": 1721804,
+    "paid_years": 4,
+    "null_final_years": 0,
+    "max_2025_eur": null,
+    "max_2023_eur": null,
+    "final_2023_eur": null,
+    "min_year": 2012,
+    "max_year": 2015,
     "abbr": null,
     "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
    },
@@ -13682,6 +13696,18 @@
     "footnote_stars": 6,
     "years": [
      {
+      "year": 2006,
+      "maximum_awarded_eur": 219825,
+      "final_amount_eur": 57763,
+      "page": 5
+     },
+     {
+      "year": 2006,
+      "maximum_awarded_eur": 328125,
+      "final_amount_eur": 170064,
+      "page": 5
+     },
+     {
       "year": 2007,
       "maximum_awarded_eur": 356250,
       "final_amount_eur": 239410,
@@ -13694,15 +13720,96 @@
       "page": 5
      }
     ],
-    "total_max_eur": 770240,
-    "total_final_eur": 542461,
+    "total_max_eur": 1318190,
+    "total_final_eur": 770288,
+    "paid_years": 4,
+    "null_final_years": 0,
+    "max_2025_eur": null,
+    "max_2023_eur": null,
+    "final_2023_eur": null,
+    "min_year": 2006,
+    "max_year": 2008,
+    "abbr": null,
+    "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+   },
+   {
+    "id": "Alliance for Peace and Freedom",
+    "name": "Alliance for Peace and Freedom",
+    "published_name": "Alliance for Peace and Freedom******",
+    "footnote_stars": 6,
+    "years": [
+     {
+      "year": 2016,
+      "maximum_awarded_eur": 400000,
+      "final_amount_eur": 328661,
+      "page": 5
+     },
+     {
+      "year": 2017,
+      "maximum_awarded_eur": 419639,
+      "final_amount_eur": 27055,
+      "page": 5
+     }
+    ],
+    "total_max_eur": 819639,
+    "total_final_eur": 355716,
     "paid_years": 2,
     "null_final_years": 0,
     "max_2025_eur": null,
     "max_2023_eur": null,
     "final_2023_eur": null,
-    "min_year": 2007,
-    "max_year": 2008,
+    "min_year": 2016,
+    "max_year": 2017,
+    "abbr": null,
+    "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+   },
+   {
+    "id": "Coalition pour la Vie et la Famille",
+    "name": "Coalition pour la Vie et la Famille",
+    "published_name": "Coalition pour la Vie et la Famille******",
+    "footnote_stars": 6,
+    "years": [
+     {
+      "year": 2017,
+      "maximum_awarded_eur": 299109,
+      "final_amount_eur": 0,
+      "page": 5
+     }
+    ],
+    "total_max_eur": 299109,
+    "total_final_eur": 0,
+    "paid_years": 1,
+    "null_final_years": 0,
+    "max_2025_eur": null,
+    "max_2023_eur": null,
+    "final_2023_eur": null,
+    "min_year": 2017,
+    "max_year": 2017,
+    "abbr": null,
+    "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
+   },
+   {
+    "id": "The Libertas Party Limited",
+    "name": "The Libertas Party Limited",
+    "published_name": "The Libertas Party Limited******",
+    "footnote_stars": 6,
+    "years": [
+     {
+      "year": 2009,
+      "maximum_awarded_eur": 202823,
+      "final_amount_eur": null,
+      "page": 5
+     }
+    ],
+    "total_max_eur": 202823,
+    "total_final_eur": 0,
+    "paid_years": 0,
+    "null_final_years": 1,
+    "max_2025_eur": null,
+    "max_2023_eur": null,
+    "final_2023_eur": null,
+    "min_year": 2009,
+    "max_year": 2009,
     "abbr": null,
     "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-parties"
    }
@@ -15073,6 +15180,43 @@
     "appf_programme": "The European Christian Political Party (ECPP) is the only European political party explicitly promoting Christian values in European politics around seven political spearheads: Human dignity; Healthy families; Economy benefiting people and planet; Freedom, Security and Stability; Fighting Modern Slavery; Reforming the EU; Preserving Christian Culture and Heritage."
    },
    {
+    "id": "Initiative for Direct Democracy in Europe",
+    "name": "Initiative for Direct Democracy in Europe",
+    "published_name": "Initiative for Direct Democracy in Europe*****",
+    "footnote_stars": 5,
+    "years": [
+     {
+      "year": 2015,
+      "maximum_awarded_eur": 730053,
+      "final_amount_eur": 672967,
+      "page": 4
+     },
+     {
+      "year": 2016,
+      "maximum_awarded_eur": 835776,
+      "final_amount_eur": 0,
+      "page": 4
+     },
+     {
+      "year": 2017,
+      "maximum_awarded_eur": 670655,
+      "final_amount_eur": 0,
+      "page": 4
+     }
+    ],
+    "total_max_eur": 2236484,
+    "total_final_eur": 672967,
+    "paid_years": 3,
+    "null_final_years": 0,
+    "max_2025_eur": null,
+    "max_2023_eur": null,
+    "final_2023_eur": null,
+    "min_year": 2015,
+    "max_year": 2017,
+    "abbr": null,
+    "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-foundations"
+   },
+   {
     "id": "Foundation for EU Democracy",
     "name": "Foundation for EU Democracy",
     "published_name": "Foundation for EU Democracy*****",
@@ -15134,9 +15278,9 @@
     "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-foundations"
    },
    {
-    "id": "Fondation Pegasus",
-    "name": "Fondation Pegasus",
-    "published_name": "Fondation Pegasus*****",
+    "id": "Foundation for a Europe of Liberties and Democracy",
+    "name": "Foundation for a Europe of Liberties and Democracy",
+    "published_name": "Foundation for a Europe of Liberties and Democracy*****",
     "footnote_stars": 5,
     "years": [
      {
@@ -15155,6 +15299,12 @@
       "year": 2013,
       "maximum_awarded_eur": 219233,
       "final_amount_eur": 209906,
+      "page": 4
+     },
+     {
+      "year": 2013,
+      "maximum_awarded_eur": 219233,
+      "final_amount_eur": 177082,
       "page": 4
      },
      {
@@ -15178,98 +15328,18 @@
      {
       "year": 2017,
       "maximum_awarded_eur": 261250,
-      "final_amount_eur": null,
+      "final_amount_eur": 0,
       "page": 4
      }
     ],
-    "total_max_eur": 1722422,
-    "total_final_eur": 1418974,
-    "paid_years": 6,
-    "null_final_years": 1,
-    "max_2025_eur": null,
-    "max_2023_eur": null,
-    "final_2023_eur": null,
-    "min_year": 2011,
-    "max_year": 2017,
-    "abbr": null,
-    "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-foundations"
-   },
-   {
-    "id": "Initiative for Direct Democracy in Europe",
-    "name": "Initiative for Direct Democracy in Europe",
-    "published_name": "Initiative for Direct Democracy in Europe*****",
-    "footnote_stars": 5,
-    "years": [
-     {
-      "year": 2015,
-      "maximum_awarded_eur": 730053,
-      "final_amount_eur": 672967,
-      "page": 4
-     },
-     {
-      "year": 2016,
-      "maximum_awarded_eur": 835776,
-      "final_amount_eur": null,
-      "page": 4
-     }
-    ],
-    "total_max_eur": 1565829,
-    "total_final_eur": 672967,
-    "paid_years": 1,
-    "null_final_years": 1,
-    "max_2025_eur": null,
-    "max_2023_eur": null,
-    "final_2023_eur": null,
-    "min_year": 2015,
-    "max_year": 2016,
-    "abbr": null,
-    "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-foundations"
-   },
-   {
-    "id": "Identités & Traditions Européennes",
-    "name": "Identités & Traditions Européennes",
-    "published_name": "Identités & Traditions Européennes*****",
-    "footnote_stars": 5,
-    "years": [
-     {
-      "year": 2013,
-      "maximum_awarded_eur": 219233,
-      "final_amount_eur": 177082,
-      "page": 4
-     },
-     {
-      "year": 2014,
-      "maximum_awarded_eur": 219057,
-      "final_amount_eur": 173976,
-      "page": 4
-     },
-     {
-      "year": 2015,
-      "maximum_awarded_eur": 208411,
-      "final_amount_eur": 169370,
-      "page": 4
-     },
-     {
-      "year": 2016,
-      "maximum_awarded_eur": 233341,
-      "final_amount_eur": 184685,
-      "page": 4
-     },
-     {
-      "year": 2017,
-      "maximum_awarded_eur": 262098,
-      "final_amount_eur": 212402,
-      "page": 4
-     }
-    ],
-    "total_max_eur": 1142140,
-    "total_final_eur": 917515,
-    "paid_years": 5,
+    "total_max_eur": 1941655,
+    "total_final_eur": 1596056,
+    "paid_years": 8,
     "null_final_years": 0,
     "max_2025_eur": null,
     "max_2023_eur": null,
     "final_2023_eur": null,
-    "min_year": 2013,
+    "min_year": 2011,
     "max_year": 2017,
     "abbr": null,
     "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-foundations"
@@ -15326,6 +15396,161 @@
     "final_2023_eur": null,
     "min_year": 2011,
     "max_year": 2016,
+    "abbr": null,
+    "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-foundations"
+   },
+   {
+    "id": "Identités & Traditions Européennes",
+    "name": "Identités & Traditions Européennes",
+    "published_name": "Identités & Traditions Européennes*****",
+    "footnote_stars": 5,
+    "years": [
+     {
+      "year": 2014,
+      "maximum_awarded_eur": 219057,
+      "final_amount_eur": 173976,
+      "page": 4
+     },
+     {
+      "year": 2015,
+      "maximum_awarded_eur": 208411,
+      "final_amount_eur": 169370,
+      "page": 4
+     },
+     {
+      "year": 2016,
+      "maximum_awarded_eur": 233341,
+      "final_amount_eur": 184685,
+      "page": 4
+     },
+     {
+      "year": 2017,
+      "maximum_awarded_eur": 262098,
+      "final_amount_eur": 212402,
+      "page": 4
+     }
+    ],
+    "total_max_eur": 922907,
+    "total_final_eur": 740433,
+    "paid_years": 4,
+    "null_final_years": 0,
+    "max_2025_eur": null,
+    "max_2023_eur": null,
+    "final_2023_eur": null,
+    "min_year": 2014,
+    "max_year": 2017,
+    "abbr": null,
+    "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-foundations"
+   },
+   {
+    "id": "EUROPA Osservatorio sulle politiche dell'unione",
+    "name": "EUROPA Osservatorio sulle politiche dell'unione",
+    "published_name": "EUROPA Osservatorio sulle politiche dell'unione*****",
+    "footnote_stars": 5,
+    "years": [
+     {
+      "year": 2008,
+      "maximum_awarded_eur": 232900,
+      "final_amount_eur": 232900,
+      "page": 4
+     },
+     {
+      "year": 2009,
+      "maximum_awarded_eur": 322150,
+      "final_amount_eur": null,
+      "page": 4
+     }
+    ],
+    "total_max_eur": 555050,
+    "total_final_eur": 232900,
+    "paid_years": 1,
+    "null_final_years": 1,
+    "max_2025_eur": null,
+    "max_2023_eur": null,
+    "final_2023_eur": null,
+    "min_year": 2008,
+    "max_year": 2009,
+    "abbr": null,
+    "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-foundations"
+   },
+   {
+    "id": "Europa Terra Nostra",
+    "name": "Europa Terra Nostra",
+    "published_name": "Europa Terra Nostra*****",
+    "footnote_stars": 5,
+    "years": [
+     {
+      "year": 2016,
+      "maximum_awarded_eur": 197625,
+      "final_amount_eur": 151403,
+      "page": 4
+     },
+     {
+      "year": 2017,
+      "maximum_awarded_eur": 262098,
+      "final_amount_eur": 41428,
+      "page": 4
+     }
+    ],
+    "total_max_eur": 459723,
+    "total_final_eur": 192831,
+    "paid_years": 2,
+    "null_final_years": 0,
+    "max_2025_eur": null,
+    "max_2023_eur": null,
+    "final_2023_eur": null,
+    "min_year": 2016,
+    "max_year": 2017,
+    "abbr": null,
+    "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-foundations"
+   },
+   {
+    "id": "Fondation Politique Européenne pour la Democratie",
+    "name": "Fondation Politique Européenne pour la Democratie",
+    "published_name": "Fondation Politique Européenne pour la Democratie*****",
+    "footnote_stars": 5,
+    "years": [
+     {
+      "year": 2008,
+      "maximum_awarded_eur": 190746,
+      "final_amount_eur": 120501,
+      "page": 4
+     }
+    ],
+    "total_max_eur": 190746,
+    "total_final_eur": 120501,
+    "paid_years": 1,
+    "null_final_years": 0,
+    "max_2025_eur": null,
+    "max_2023_eur": null,
+    "final_2023_eur": null,
+    "min_year": 2008,
+    "max_year": 2008,
+    "abbr": null,
+    "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-foundations"
+   },
+   {
+    "id": "Fondation Pegasus",
+    "name": "Fondation Pegasus",
+    "published_name": "Fondation Pegasus*****",
+    "footnote_stars": 5,
+    "years": [
+     {
+      "year": 2017,
+      "maximum_awarded_eur": 190000,
+      "final_amount_eur": 0,
+      "page": 4
+     }
+    ],
+    "total_max_eur": 190000,
+    "total_final_eur": 0,
+    "paid_years": 1,
+    "null_final_years": 0,
+    "max_2025_eur": null,
+    "max_2023_eur": null,
+    "final_2023_eur": null,
+    "min_year": 2017,
+    "max_year": 2017,
     "abbr": null,
     "appf_url": "https://www.appf.europa.eu/en/parties-and-foundations/registered-foundations"
    }
@@ -15472,6 +15697,7 @@
     "max_awarded_eur": 4647157,
     "final_paid_eur": 3217387,
     "paid_entities": 8,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15480,14 +15706,16 @@
     "max_awarded_eur": 8308887,
     "final_paid_eur": 7227977,
     "paid_entities": 8,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
     "year": 2006,
-    "entities": 8,
-    "max_awarded_eur": 8680391,
-    "final_paid_eur": 7926873,
-    "paid_entities": 8,
+    "entities": 10,
+    "max_awarded_eur": 9228341,
+    "final_paid_eur": 8154700,
+    "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15496,6 +15724,7 @@
     "max_awarded_eur": 10196612,
     "final_paid_eur": 9319614,
     "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15504,15 +15733,17 @@
     "max_awarded_eur": 10339866,
     "final_paid_eur": 9973680,
     "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
     "year": 2009,
-    "entities": 9,
-    "max_awarded_eur": 10512377,
+    "entities": 10,
+    "max_awarded_eur": 10715200,
     "final_paid_eur": 10048275,
     "paid_entities": 9,
-    "null_final_entities": 0
+    "interim_entities": 0,
+    "null_final_entities": 1
    },
    {
     "year": 2010,
@@ -15520,6 +15751,7 @@
     "max_awarded_eur": 13954330,
     "final_paid_eur": 13146478,
     "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15528,6 +15760,7 @@
     "max_awarded_eur": 17289881,
     "final_paid_eur": 16453797,
     "paid_entities": 11,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15536,6 +15769,7 @@
     "max_awarded_eur": 18900001,
     "final_paid_eur": 18246910,
     "paid_entities": 13,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15544,6 +15778,7 @@
     "max_awarded_eur": 21585793,
     "final_paid_eur": 20291867,
     "paid_entities": 13,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15552,6 +15787,7 @@
     "max_awarded_eur": 27713794,
     "final_paid_eur": 25788105,
     "paid_entities": 13,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15560,23 +15796,26 @@
     "max_awarded_eur": 27913879,
     "final_paid_eur": 24596771,
     "paid_entities": 15,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
     "year": 2016,
-    "entities": 14,
-    "max_awarded_eur": 30175015,
-    "final_paid_eur": 25521122,
-    "paid_entities": 13,
-    "null_final_entities": 1
+    "entities": 15,
+    "max_awarded_eur": 30575015,
+    "final_paid_eur": 25849783,
+    "paid_entities": 15,
+    "interim_entities": 0,
+    "null_final_entities": 0
    },
    {
     "year": 2017,
-    "entities": 12,
-    "max_awarded_eur": 28632041,
-    "final_paid_eur": 24696290,
-    "paid_entities": 11,
-    "null_final_entities": 1
+    "entities": 16,
+    "max_awarded_eur": 30873071,
+    "final_paid_eur": 24723345,
+    "paid_entities": 16,
+    "interim_entities": 0,
+    "null_final_entities": 0
    },
    {
     "year": 2018,
@@ -15584,6 +15823,7 @@
     "max_awarded_eur": 30244435,
     "final_paid_eur": 28149801,
     "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15592,6 +15832,7 @@
     "max_awarded_eur": 47295218,
     "final_paid_eur": 45354051,
     "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15600,6 +15841,7 @@
     "max_awarded_eur": 41834942,
     "final_paid_eur": 34077240,
     "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15608,6 +15850,7 @@
     "max_awarded_eur": 43414891,
     "final_paid_eur": 35137875,
     "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15616,6 +15859,7 @@
     "max_awarded_eur": 43921638,
     "final_paid_eur": 34357107,
     "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15623,42 +15867,47 @@
     "entities": 10,
     "max_awarded_eur": 43623105,
     "final_paid_eur": 8167462,
-    "paid_entities": 5,
-    "null_final_entities": 5
+    "paid_entities": 10,
+    "interim_entities": 5,
+    "null_final_entities": 0
    },
    {
     "year": 2024,
     "entities": 10,
     "max_awarded_eur": 48817680,
-    "final_paid_eur": 0,
+    "final_paid_eur": null,
     "paid_entities": 0,
+    "interim_entities": 0,
     "null_final_entities": 10
    },
    {
     "year": 2025,
     "entities": 12,
     "max_awarded_eur": 45351695,
-    "final_paid_eur": 0,
+    "final_paid_eur": null,
     "paid_entities": 0,
+    "interim_entities": 0,
     "null_final_entities": 12
    }
   ],
   "foundations_by_year": [
    {
     "year": 2008,
-    "entities": 8,
-    "max_awarded_eur": 3844984,
-    "final_paid_eur": 3420849,
-    "paid_entities": 8,
+    "entities": 10,
+    "max_awarded_eur": 4268630,
+    "final_paid_eur": 3774250,
+    "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
     "year": 2009,
-    "entities": 8,
-    "max_awarded_eur": 6365561,
+    "entities": 9,
+    "max_awarded_eur": 6687711,
     "final_paid_eur": 6011040,
     "paid_entities": 8,
-    "null_final_entities": 0
+    "interim_entities": 0,
+    "null_final_entities": 1
    },
    {
     "year": 2010,
@@ -15666,6 +15915,7 @@
     "max_awarded_eur": 8778850,
     "final_paid_eur": 7750914,
     "paid_entities": 9,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15674,6 +15924,7 @@
     "max_awarded_eur": 11095390,
     "final_paid_eur": 10243796,
     "paid_entities": 11,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15682,6 +15933,7 @@
     "max_awarded_eur": 11955272,
     "final_paid_eur": 10768014,
     "paid_entities": 12,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15690,6 +15942,7 @@
     "max_awarded_eur": 12399998,
     "final_paid_eur": 11324755,
     "paid_entities": 13,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15698,6 +15951,7 @@
     "max_awarded_eur": 13393986,
     "final_paid_eur": 12139801,
     "paid_entities": 13,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15706,23 +15960,26 @@
     "max_awarded_eur": 16060699,
     "final_paid_eur": 14689337,
     "paid_entities": 15,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
     "year": 2016,
-    "entities": 14,
-    "max_awarded_eur": 18179531,
-    "final_paid_eur": 15934494,
-    "paid_entities": 13,
-    "null_final_entities": 1
+    "entities": 15,
+    "max_awarded_eur": 18377156,
+    "final_paid_eur": 16085897,
+    "paid_entities": 15,
+    "interim_entities": 0,
+    "null_final_entities": 0
    },
    {
     "year": 2017,
-    "entities": 12,
-    "max_awarded_eur": 17683871,
-    "final_paid_eur": 15459885,
-    "paid_entities": 11,
-    "null_final_entities": 1
+    "entities": 15,
+    "max_awarded_eur": 18806624,
+    "final_paid_eur": 15501313,
+    "paid_entities": 15,
+    "interim_entities": 0,
+    "null_final_entities": 0
    },
    {
     "year": 2018,
@@ -15730,6 +15987,7 @@
     "max_awarded_eur": 19084628,
     "final_paid_eur": 17201650,
     "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15738,6 +15996,7 @@
     "max_awarded_eur": 19700000,
     "final_paid_eur": 18771920,
     "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15746,6 +16005,7 @@
     "max_awarded_eur": 20999998,
     "final_paid_eur": 17640985,
     "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15754,6 +16014,7 @@
     "max_awarded_eur": 22953721,
     "final_paid_eur": 18946057,
     "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15762,6 +16023,7 @@
     "max_awarded_eur": 22895929,
     "final_paid_eur": 19929189,
     "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
@@ -15770,22 +16032,25 @@
     "max_awarded_eur": 22920591,
     "final_paid_eur": 21533733,
     "paid_entities": 10,
+    "interim_entities": 0,
     "null_final_entities": 0
    },
    {
     "year": 2024,
     "entities": 10,
     "max_awarded_eur": 23843021,
-    "final_paid_eur": 0,
+    "final_paid_eur": null,
     "paid_entities": 0,
+    "interim_entities": 0,
     "null_final_entities": 10
    },
    {
     "year": 2025,
     "entities": 10,
     "max_awarded_eur": 23662163,
-    "final_paid_eur": 0,
+    "final_paid_eur": null,
     "paid_entities": 0,
+    "interim_entities": 0,
     "null_final_entities": 10
    }
   ],
@@ -20874,7 +21139,7 @@
   }
  },
  "think_tanks": {
-  "foundations_count": 15,
+  "foundations_count": 19,
   "register_think_tanks": {
    "summary": {
     "organisations": 746,

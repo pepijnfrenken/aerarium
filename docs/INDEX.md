@@ -51,6 +51,8 @@ documents they correct, not in a changelog.
 | 018 | `PROBE-018-eu-legacy-editions-parse.md` | The older editions read: 89 rows from 2004-2008 parties and the 2011 foundations with every numeric cell found in the text layer, a printed dash and an N/A both null and counted apart. |
 | 019 | `PROBE-019-eu-appf-donations-and-contributions.md` | The APPF donations & contributions archive (2022–2026): EUR 12.8 m in party member contributions and 365 named legal-person donations worth EUR 3.06 m across 268 donors. |
 | 020 | `PROBE-020-eu-transparency-register-lobbying.md` | The EU Transparency Register (June 2026): 17,424 organisations, 8,958 EP passes, EUR 1.74 bn–EUR 2.06 bn in declared lobbying brackets, and 746 Category IV think tanks (with a EUR 260 bn single-entry outlier flagged). |
+| 021 | `PROBE-021-eu-series-2004-2025.md` | The series across 31 editions: 983 named rows, 291 conflicts kept as conflicts with both values and both files, 32 unresolved names, per-year counts printed so a thin year shows. |
+| 022 | `PROBE-022-eu-series-adjudication.md` | One stated rule, latest edition wins: 1,269 entity-year rows, 442 revisions kept, 213 restatements against 78 real disagreements, 37 keys left unresolved rather than chosen. |
 
 **Numbering gaps are real, not typos.** `PROBE-002` and `PROBE-003` do not exist — they were never written, and
 the numbers were not reused. A gap in a series that is not announced reads as a lost document, so it is announced
