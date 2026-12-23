@@ -52,7 +52,9 @@ YEAR = re.compile(r"^((?:19|20)\d{2})(?:/(\d{1,2}))?\*{0,5}$")
 # row silently loses its published payment, which is how a published 2023 final disappeared from this artifact.
 # A bare 0 is a published zero, not an absence, and it must survive the pattern. Requiring a thousands group turned
 # European Free Alliance's printed 2023 payment of 0 into null, which is the same error in the opposite direction.
-AMOUNT = re.compile(r"^(?:0|\d{1,3}(?:\.\d{3})+)\*{0,3}$")
+# An amount is grouped with dots, or at most three digits ungrouped (the document prints its zeroes that way), and may
+# carry footnote asterisks. Four ungrouped digits are not an amount.
+AMOUNT = re.compile(r"^(?:\d{1,3}(?:\.\d{3})+|\d{1,3})\*{0,3}$")
 POSTCODE = re.compile(r"^\d{4,5}$")
 WEBSITE = re.compile(r"www\.|\.(?:eu|org|com|net)$", re.I)
 ADDRESS_WORDS = {
