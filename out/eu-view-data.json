@@ -24,11 +24,11 @@
     },
     {
      "year": 2006,
-     "rows": 8,
-     "ceiling_rows": 8,
-     "paid_rows": 8,
-     "ceiling": 8680391,
-     "paid": 7926873,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 9228341,
+     "paid": 8154700,
      "printed_zero": 0,
      "partial_paid": null
     },
@@ -54,13 +54,13 @@
     },
     {
      "year": 2009,
-     "rows": 9,
-     "ceiling_rows": 9,
+     "rows": 10,
+     "ceiling_rows": 10,
      "paid_rows": 9,
-     "ceiling": 10512377,
-     "paid": 10048275,
+     "ceiling": 10715200,
+     "paid": null,
      "printed_zero": 0,
-     "partial_paid": null
+     "partial_paid": 10048275
     },
     {
      "year": 2010,
@@ -124,22 +124,22 @@
     },
     {
      "year": 2016,
-     "rows": 14,
-     "ceiling_rows": 14,
-     "paid_rows": 14,
-     "ceiling": 30175015,
-     "paid": 25521122,
+     "rows": 15,
+     "ceiling_rows": 15,
+     "paid_rows": 15,
+     "ceiling": 30575015,
+     "paid": 25849783,
      "printed_zero": 1,
      "partial_paid": null
     },
     {
      "year": 2017,
-     "rows": 12,
-     "ceiling_rows": 12,
-     "paid_rows": 12,
-     "ceiling": 28632041,
-     "paid": 24696290,
-     "printed_zero": 1,
+     "rows": 16,
+     "ceiling_rows": 16,
+     "paid_rows": 16,
+     "ceiling": 30873071,
+     "paid": 24723345,
+     "printed_zero": 4,
      "partial_paid": null
     },
     {
@@ -223,12 +223,23 @@
      "partial_paid": 0
     }
    ],
-   "entities": 19,
-   "rows": 236,
+   "entities": 22,
+   "rows": 244,
    "first_year": 2004,
    "last_year": 2025,
    "last_fully_paid_year": 2023,
-   "partial_years": [],
+   "partial_years": [
+    {
+     "year": 2009,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 9,
+     "ceiling": 10715200,
+     "paid": null,
+     "printed_zero": 0,
+     "partial_paid": 10048275
+    }
+   ],
    "unpaid_years": [
     {
      "year": 2024,
@@ -251,7 +262,13 @@
      "partial_paid": 0
     }
    ],
-   "ceiling_without_payment_rows": [],
+   "ceiling_without_payment_rows": [
+    {
+     "name": "The Libertas Party Limited",
+     "year": 2009,
+     "ceiling": 202823
+    }
+   ],
    "largest_gap": {
     "year": 2023,
     "name": "European Democratic Party",
@@ -259,13 +276,13 @@
     "paid": 305740,
     "share": 0.2508121410992617
    },
-   "cumulative_ceiling": 583353628,
-   "cumulative_paid": 401698682,
-   "paid_rows": 214,
+   "cumulative_ceiling": 586745431,
+   "cumulative_paid": 402282225,
+   "paid_rows": 221,
    "unnamed_rows": 0,
    "text_layer_check": {
-    "maximum_awarded": "236/236",
-    "final_amount": "214/214"
+    "maximum_awarded": "244/244",
+    "final_amount": "221/221"
    },
    "source": {
     "file": "parties_2025.pdf",
@@ -276,23 +293,23 @@
    "years": [
     {
      "year": 2008,
-     "rows": 8,
-     "ceiling_rows": 8,
-     "paid_rows": 8,
-     "ceiling": 3844984,
-     "paid": 3420849,
+     "rows": 10,
+     "ceiling_rows": 10,
+     "paid_rows": 10,
+     "ceiling": 4268630,
+     "paid": 3774250,
      "printed_zero": 0,
      "partial_paid": null
     },
     {
      "year": 2009,
-     "rows": 8,
-     "ceiling_rows": 8,
+     "rows": 9,
+     "ceiling_rows": 9,
      "paid_rows": 8,
-     "ceiling": 6365561,
-     "paid": 6011040,
+     "ceiling": 6687711,
+     "paid": null,
      "printed_zero": 0,
-     "partial_paid": null
+     "partial_paid": 6011040
     },
     {
      "year": 2010,
@@ -356,22 +373,22 @@
     },
     {
      "year": 2016,
-     "rows": 14,
-     "ceiling_rows": 14,
-     "paid_rows": 14,
-     "ceiling": 18179531,
-     "paid": 15934494,
+     "rows": 15,
+     "ceiling_rows": 15,
+     "paid_rows": 15,
+     "ceiling": 18377156,
+     "paid": 16085897,
      "printed_zero": 1,
      "partial_paid": null
     },
     {
      "year": 2017,
-     "rows": 12,
-     "ceiling_rows": 12,
-     "paid_rows": 12,
-     "ceiling": 17683871,
-     "paid": 15459885,
-     "printed_zero": 1,
+     "rows": 15,
+     "ceiling_rows": 15,
+     "paid_rows": 15,
+     "ceiling": 18806624,
+     "paid": 15501313,
+     "printed_zero": 3,
      "partial_paid": null
     },
     {
@@ -455,12 +472,23 @@
      "partial_paid": 0
     }
    ],
-   "entities": 15,
-   "rows": 195,
+   "entities": 19,
+   "rows": 202,
    "first_year": 2008,
    "last_year": 2025,
    "last_fully_paid_year": 2023,
-   "partial_years": [],
+   "partial_years": [
+    {
+     "year": 2009,
+     "rows": 9,
+     "ceiling_rows": 9,
+     "paid_rows": 8,
+     "ceiling": 6687711,
+     "paid": null,
+     "printed_zero": 0,
+     "partial_paid": 6011040
+    }
+   ],
    "unpaid_years": [
     {
      "year": 2024,
@@ -483,7 +511,13 @@
      "partial_paid": 0
     }
    ],
-   "ceiling_without_payment_rows": [],
+   "ceiling_without_payment_rows": [
+    {
+     "name": "EUROPA Osservatorio sulle politiche dell'unione",
+     "year": 2009,
+     "ceiling": 322150
+    }
+   ],
    "largest_gap": {
     "year": 2023,
     "name": "Patriots for Europe Foundation (formerly, Identity and Democracy Foundation)",
@@ -491,13 +525,13 @@
     "paid": 869997,
     "share": 0.4349985
    },
-   "cumulative_ceiling": 295818193,
-   "cumulative_paid": 221766419,
-   "paid_rows": 175,
+   "cumulative_ceiling": 297884367,
+   "cumulative_paid": 222312651,
+   "paid_rows": 181,
    "unnamed_rows": 0,
    "text_layer_check": {
-    "maximum_awarded": "195/195",
-    "final_amount": "175/175"
+    "maximum_awarded": "202/202",
+    "final_amount": "181/181"
    },
    "source": {
     "file": "foundations_2025.pdf",
@@ -519,7 +553,7 @@
     "paid": null
    },
    {
-    "name": "Alliance of Liberals and Democrats for Europe Party (formerly European Liberal Democrat and Reform Party)",
+    "name": "Alliance of Liberals and Democrats Party (formerly European Liberal Democrat Reform Party)",
     "ceiling": 5671527,
     "paid": null
    },
@@ -529,12 +563,12 @@
     "paid": null
    },
    {
-    "name": "European Conservatives and Reformists Party (formerly Alliance of Conservatives and Reformists in Europe)",
+    "name": "European Conservatives and Reformists (formerly Alliance of Conservatives and Europe)",
     "ceiling": 4436535,
     "paid": null
    },
    {
-    "name": "Patriots.eu (formerly, Identity and Democracy Party)",
+    "name": "Patriots.eu (formerly, Identity and Democracy",
     "ceiling": 4359348,
     "paid": null
    },
@@ -578,20 +612,20 @@
    "question": "The ceiling: the maximum amount awarded",
    "status": "reached",
    "parties": {
-    "rows": 236,
-    "with_ceiling": 236
+    "rows": 244,
+    "with_ceiling": 244
    },
    "foundations": {
-    "rows": 195,
-    "with_ceiling": 195
+    "rows": 202,
+    "with_ceiling": 202
    }
   },
   {
    "rung": 4,
    "question": "The recipient: the party or foundation, named",
    "status": "reached",
-   "parties": 19,
-   "foundations": 15,
+   "parties": 22,
+   "foundations": 19,
    "unnamed_rows": 0
   },
   {
@@ -600,23 +634,35 @@
    "status": "not reached",
    "parties": {
     "last_fully_paid_year": 2023,
-    "partial_years": [],
+    "partial_years": [
+     {
+      "year": 2009,
+      "rows": 10,
+      "paid_rows": 9
+     }
+    ],
     "unpaid_years": [
      2024,
      2025
     ],
-    "paid_rows": 214,
-    "rows": 236
+    "paid_rows": 221,
+    "rows": 244
    },
    "foundations": {
     "last_fully_paid_year": 2023,
-    "partial_years": [],
+    "partial_years": [
+     {
+      "year": 2009,
+      "rows": 9,
+      "paid_rows": 8
+     }
+    ],
     "unpaid_years": [
      2024,
      2025
     ],
-    "paid_rows": 175,
-    "rows": 195
+    "paid_rows": 181,
+    "rows": 202
    }
   },
   {

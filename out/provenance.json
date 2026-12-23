@@ -230,7 +230,7 @@
   },
   {
    "name": "eu-party-amounts-foundations.json",
-   "bytes": 41356,
+   "bytes": 52745,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-foundations.json"
   },
   {
@@ -240,8 +240,13 @@
   },
   {
    "name": "eu-party-amounts-parties.json",
-   "bytes": 49737,
+   "bytes": 62399,
    "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-parties.json"
+  },
+  {
+   "name": "eu-party-amounts-series.json",
+   "bytes": 1306673,
+   "url": "https://github.com/pepijnfrenken/aerarium/blob/main/out/eu-party-amounts-series.json"
   },
   {
    "name": "eu-party-funding.json",

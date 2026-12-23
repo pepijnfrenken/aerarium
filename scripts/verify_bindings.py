@@ -1837,7 +1837,9 @@ _party_2023_rows = [r for r in eup["data"] if r["year"] == 2023]
 _party_2023_zero = [r for r in _party_2023_paid if r["final_amount_eur"] == 0]
 _ok_edge = (max(_party_final_years) == 2023 and max(_found_final_years) == 2023
             and len(_party_2023_rows) == 10 and len(_party_2023_paid) == 10
-            and len(_party_2023_zero) == 5)
+            and len(_party_2023_zero) == 5
+            and len({r["party_or_foundation"] for r in eup["data"] if r["party_or_foundation"]}) == 22
+            and sum(1 for r in eup["data"] if r["final_amount_eur"] is not None) == 221)
 print(f"{'PASS' if _ok_edge else 'FAIL'}  FINDING-010 edge: last paid year parties {max(_party_final_years)}, "
       f"foundations {max(_found_final_years)}; 2023 parties published {len(_party_2023_paid)} of {len(_party_2023_rows)}, "
       f"{len(_party_2023_zero)} printed as 0")
