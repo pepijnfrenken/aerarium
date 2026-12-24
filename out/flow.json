@@ -94,7 +94,7 @@
    "year": 2017,
    "rows": 949,
    "anonymised_rows": 949,
-   "named_k": 0,
+   "named_k": null,
    "anonymised_k": 129124549,
    "named_pct": 0.0
   },
@@ -102,7 +102,7 @@
    "year": 2018,
    "rows": 974,
    "anonymised_rows": 974,
-   "named_k": 0,
+   "named_k": null,
    "anonymised_k": 140807305,
    "named_pct": 0.0
   },
@@ -110,7 +110,7 @@
    "year": 2019,
    "rows": 966,
    "anonymised_rows": 966,
-   "named_k": 0,
+   "named_k": null,
    "anonymised_k": 148262829,
    "named_pct": 0.0
   },

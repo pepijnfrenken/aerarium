@@ -125,15 +125,18 @@ def main() -> int:
                   sum(case when not anonymised then bedrag_k else 0 end)
            from recipient_line group by 1 order by 1"""
     ).fetchall():
-        anon_k, named_k = anon_k or 0, named_k or 0
-        tot = anon_k + named_k
+        # A class with no published rows is an absence, not a measured zero. The row count is already on the record,
+        # so the amount is null exactly when the register publishes nothing of that class in that year.
+        anon_k = None if not anon_rows else anon_k
+        named_k = None if (not (rows - anon_rows)) else named_k
+        tot = (anon_k or 0) + (named_k or 0)
         grade.append({
             "year": jaar,
             "rows": rows,
             "anonymised_rows": anon_rows,
             "named_k": named_k,
             "anonymised_k": anon_k,
-            "named_pct": round(100 * named_k / tot, 1) if tot else None,
+            "named_pct": round(100 * (named_k or 0) / tot, 1) if tot else None,
         })
 
     # ---------------------------------------------------------------- C. the claim join
@@ -280,7 +283,9 @@ def main() -> int:
               f"   premium {r['premium_financed_k']:>13,}k")
     print("\nB. disclosure grade within the register")
     for g in grade:
-        print(f"   {g['year']}  named {g['named_k']:>14,}k  anon {g['anonymised_k']:>14,}k  named {g['named_pct']:>5.1f}%")
+        def _k(v):
+            return "absent" if v is None else f"{v:>14,}k"
+        print(f"   {g['year']}  named {_k(g['named_k'])}  anon {_k(g['anonymised_k'])}  named {g['named_pct'] or 0:>5.1f}%")
     print("\nC. the claim join")
     for k, v in join_stats.items():
         if k != "note":
