@@ -203,6 +203,52 @@ def bind_state_text(stdout: str) -> int:
     return 0
 
 
+def bind_index_text(stdout: str, bud: list) -> int:
+    """Bind the chapter VII table's rendered cells to the payload, row by row.
+
+    Absence must print as 'absent' exactly where the register publishes no rows of that class, and a genuine zero
+    (2017: every recipient anonymised) must survive as a zero. The rendered row is found by its year token so the
+    check reads the page a reader sees.
+    """
+    texts: dict[str, str] = {}
+    for line in stdout.splitlines():
+        if line.startswith("MONEYTEXT "):
+            _, tid, txt = line.split(" ", 2)
+            texts[tid] = txt
+    cells = texts.get("budget-table", "").replace("\u00a0", " ")
+    if not cells:
+        print("FAIL  index.html: budget-table rendered no text to bind")
+        return 1
+    fails_here = []
+    n_absent = 0
+    for r in bud:
+        m = re.search(rf"(?<![\d]){r['jaar']} ([^ ]+) ([^ ]+) ([^ ]+) ([^ ]+) ([^ ]+) ", cells)
+        if not m:
+            fails_here.append(f"row {r['jaar']} not found in the rendered table")
+            continue
+        got = list(m.groups())
+        for i, (field, rows_field) in enumerate([("named_k", "named_rows"), ("anon_k", "anon_rows")]):
+            v, want_absent = r[field], r[rows_field] == 0
+            cell = got[2 + i]
+            if want_absent:
+                n_absent += 1
+                if cell != "absent":
+                    fails_here.append(f"{r['jaar']} {field}: register publishes no rows, page prints {cell!r}")
+            elif v == 0 and cell == "absent":
+                fails_here.append(f"{r['jaar']} {field}: a measured zero was rendered as absent")
+            elif v != 0 and cell != "absent":
+                shown = int(cell.replace(",", "").replace("€", "").replace("k", ""))
+                if shown != v:
+                    fails_here.append(f"{r['jaar']} {field}: page prints {cell!r}, payload holds {v}")
+    if cells.count("absent") != n_absent:
+        fails_here.append(f"page prints 'absent' {cells.count('absent')} times, payload carries {n_absent}")
+    if fails_here:
+        print("FAIL  index.html budget table: " + "; ".join(fails_here[:3]))
+        return 1
+    print(f"PASS  index.html: the budget table's {n_absent} absent components render as absent, its genuine zeros survive")
+    return 0
+
+
 def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
     page_text = page.read_text(encoding="utf-8", errors="replace")
     payload, app, state = extract(page_text, page)
@@ -232,6 +278,16 @@ def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
     else:
         print(f"FAIL  {page.name} has no #prov-data block, so its provenance section cannot draw")
         return 1
+
+    if payload_id == "data":
+        # The chapter VII table: absence is carried as null in the payload and rendered as 'absent', never as EUR 0.
+        # This is checked by shape, not by a year list, because the year list is how the defect survived one audit.
+        bud = json.loads(payload)["budget"]
+        n_absent = sum(1 for r in bud if r["named_k"] is None or r["anon_k"] is None)
+        if any((r["named_k"] is None) != (r["named_rows"] == 0) or (r["anon_k"] is None) != (r["anon_rows"] == 0)
+               for r in bud):
+            print(f"FAIL  {page.name}: a budget row's null does not match its published row count")
+            return 1
 
     if payload_id == "eu-data":
         # Absence is not zero, and an interim first part is neither. Both are checked in the payload the page renders
@@ -315,6 +371,10 @@ def check_page(page: pathlib.Path, payload_id: str, node: str) -> int:
         print(f"PASS  {page.name}: {len(wrap_ids)} declared tables drawn")
         if page.name == "state.html":
             rc = bind_state_text(r.stdout)
+            if rc != 0:
+                return rc
+        if page.name == "index.html":
+            rc = bind_index_text(r.stdout, json.loads(payload)["budget"])
             if rc != 0:
                 return rc
         return 0

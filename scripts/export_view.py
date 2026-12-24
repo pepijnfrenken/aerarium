@@ -49,10 +49,13 @@ def load_budget() -> list[dict]:
             "jaar": int(r["jaar"]),
             "ceiling_k": int(r["ceiling_k"]) if r["ceiling_k"] else None,
             "realised_k": int(r["realised_k"]) if r["realised_k"] else None,
-            # not-published is not zero: the recipient register covers 2017-2024 only, so a year outside it
-            # has no named/anonymous split to report. Null, never 0.
-            "named_k": None if r["r4"] == "not-published" else int(r["named_k"] or 0),
-            "anon_k": None if r["r4"] == "not-published" else int(r["anon_k"] or 0),
+            # Not-published is not zero, in either of the two ways it happens: the register covers 2017-2024 only, and
+            # inside those years a class of row can be missing entirely. A zero is carried only when the register
+            # publishes rows of that class and they sum to zero; no rows means null, and the row count travels with it.
+            "named_rows": int(r["named_rows"] or 0),
+            "named_k": None if (r["r4"] == "not-published" or not int(r["named_rows"] or 0)) else int(r["named_k"] or 0),
+            "anon_rows": int(r["anon_rows"] or 0),
+            "anon_k": None if (r["r4"] == "not-published" or not int(r["anon_rows"] or 0)) else int(r["anon_k"] or 0),
             "r4": r["r4"],
             "source": "budget",
         })

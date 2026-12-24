@@ -644,10 +644,13 @@
     '</tr></thead><tbody>' +
     bud.map(function(r){
       var delta = r.realised_k == null ? null : r.realised_k - r.ceiling_k;
-      var namedCell = (r.named_k === 0 && r.r4 === 'aggregate-only')
+      // Absence comes from the payload, not from a year list: null means the register publishes no rows of that class,
+      // and a zero means it publishes rows that sum to zero. Hard-coding the years here is how the page once showed an
+      // absent amount as EUR 0.
+      var namedCell = (r.named_k == null)
         ? '<span class="na" title="No named recipient rows published in this year; absent rather than measured zero">absent</span>'
         : n(r.named_k);
-      var anonCell = (r.anon_k === 0 && (r.jaar === 2020 || r.jaar === 2024))
+      var anonCell = (r.anon_k == null)
         ? '<span class="na" title="No anonymised recipient rows published in this year; absent rather than measured zero">absent</span>'
         : n(r.anon_k);
       return '<tr'+(r.jaar === 2024 ? ' class="hot"' : '')+'>' +
